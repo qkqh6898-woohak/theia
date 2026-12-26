@@ -1,0 +1,8 @@
+// trait table per season from the client version of that time
+const P={1:['9.19','9.20','9.14'],2:['10.2','10.3','9.24'],4:['10.21','10.22','10.24'],5:['11.10','11.14'],6:['11.24','12.2'],8:['12.23','13.1'],9:['13.12','13.14'],10:['13.24','14.1'],11:['14.7','14.8'],12:['14.15','14.17'],19:['pbe','latest']};
+const strip=t=>(t||'').replace(/<br>|<\/?row>/g,' ').replace(/<[^>]+>/g,'').replace(/%i:\w+%/g,'').replace(/\s+/g,' ').trim();
+const fill=(t,v)=>t.replace(/@([^@]+)@/g,(m,k)=>{const [n,x]=k.split('*');const q=Object.keys(v||{}).find(z=>z.toLowerCase()===n.toLowerCase());return q!=null&&v[q]!=null?String(Math.round(v[q]*(x?+x:1)*100)/100):'?'});
+(async()=>{const out=await Promise.all(Object.entries(P).map(async([n,vs])=>{for(const v of vs)for(const loc of['ko_kr','en_us'])try{const r=await fetch(`https://raw.communitydragon.org/${v}/cdragon/tft/${loc}.json`);if(!r.ok)continue;const j=await r.json();
+ let s=(j.setData||[]).filter(x=>x.number==n&&!/TURBO|PAIRS|Tutorial|Evolved|Act2|Stage2/i.test(x.mutator||'')).sort((a,b)=>b.traits.length-a.traits.length)[0]||(j.sets&&j.sets[n]);if(!s)continue;
+ const C=s.champions.filter(c=>c.traits.length&&c.cost<=7);return `\n## ${n} ${s.name} (${v} ${loc}) units ${C.length}\n`+s.traits.map(t=>`${t.name}[${t.effects.map(e=>e.minUnits).join('/')}]${C.filter(c=>c.traits.includes(t.name)).length}`).join(', ')+'\nDESC '+s.traits.filter(t=>t.effects.some(e=>e.minUnits>=7)).map(t=>t.name+': '+strip(t.desc).slice(0,170)).join(' ; ')}catch(e){}return `\n## ${n} none`}));
+require('fs').appendFileSync('raw/tft_sets.txt',out.join('\n'));console.log(out.join('\n').slice(0,15000))})()

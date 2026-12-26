@@ -1,0 +1,2698 @@
+/* Battle screen: the board fills the screen, everything else floats over it.
+   Four text sizes only: 11 small, 12 body, 15 numbers, 20 main. */
+#app #chess{--t1:11px;--t2:12px;--t3:15px;--t4:20px;--panel:#14161bed;--edge:#7b6650;
+  grid-template:32px minmax(0,1fr) 42px 22px 82px / 104px minmax(0,1fr) 140px;grid-template-areas:"hud hud hud" "left . foes" "left bench foes" "plate plate go" "util shop go";gap:0 7px;padding-bottom:calc(3px + var(--sb));background:#101115}
+#app #chess #cb{grid-area:auto;position:absolute;inset:0;z-index:0;background:#17161a}
+#app #chess #cb::after{background:linear-gradient(#10111540,transparent 12%,transparent 72%,#101115cc 90%),linear-gradient(90deg,#10111552,transparent 18%,transparent 84%,#1011154d)}
+#app #chess > :is(.hud,.cl,.cn,.cp,.cplate,.cbt,.cshop,.cgo){z-index:2}
+
+/* top: round, next rounds, opponent, clock */
+#app #chess .hud{background:none;align-items:start;grid-template-columns:1fr auto 1fr}
+#app #chess .hud button{height:36px;min-width:36px;padding:0 8px;justify-content:center;font-size:var(--t2);background:var(--panel);border:1px solid var(--edge);border-radius:4px;margin-top:4px}
+#app #chess .hud #cx{padding:0}
+#app #chess .hud-tools{gap:5px}
+#app #chess .hc{display:flex;align-items:center;gap:10px;height:30px;padding:0 24px;background:var(--panel);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,14px 100%);box-shadow:inset 0 -2px var(--edge)}
+#app #chess .hud #cr{display:flex;align-items:center;gap:9px;margin:0;font-size:var(--t2);line-height:1;white-space:nowrap}
+#app #chess .hud #cr::before{content:none}
+#app #chess #cr > strong,#app #chess.fighting #cr > strong{font-size:var(--t4);color:var(--ivory)}
+#app #chess #cr > small{margin:0;padding:0;border:0;font-size:var(--t2);color:var(--pale-ember)}
+#app #chess .rds{display:flex;gap:6px}
+.rds i{display:flex;color:#8d827b}.rds i.on{color:var(--ember)}.rds .icon{width:13px;height:13px}
+#app #chess #ctime{margin:0;gap:4px}
+#app #chess #ctime strong{font-size:var(--t4)}
+#app #chess #ctime .icon{width:13px;height:13px}
+
+/* left: items in one column, then synergies */
+#app #chess .cl{display:grid;grid-template:minmax(0,1fr) / 34px 104px;gap:0 5px;width:143px;padding:10px 0 4px}
+#app #chess .cl::after,#app #chess .cl > *::after{content:none}
+#app #chess #ci{grid-area:1/1;display:flex;flex-flow:column nowrap;gap:3px;margin:0;padding:0;border:0;background:none;overflow:hidden auto;scrollbar-width:none}
+#app #chess #ci > button{flex:0 0 34px;width:34px;height:34px;min-height:0;padding:0;border:0;background:none}
+#app #chess #ci > small{display:none}
+#app #chess #ct{grid-area:1/2;display:flex;flex-flow:column nowrap;gap:3px;margin:0;padding:0;border:0;background:none;overflow:hidden auto;scrollbar-width:none}
+#app #chess #ct[hidden]{display:none}
+#app #chess #cpan:not([hidden]){grid-area:1/2;margin:0;padding:4px 6px;background:var(--panel);border:1px solid var(--edge);border-radius:4px;min-height:0;max-height:100%;font-size:var(--t1)}
+#app #chess #ct .tr{display:flex;align-items:center;gap:5px;flex:0 0 31px;min-height:31px;max-height:31px;width:max-content;max-width:100%;padding:0 8px 0 0;border:0;border-radius:3px;background:linear-gradient(90deg,transparent 12px,#14161be0 12px);box-shadow:none;color:var(--ivory);font-size:var(--t2);text-align:left}
+#app #chess #ct .tr::before,#app #chess #ct .tr[data-next]::after{content:none}
+#app #chess #ct .hex{flex:none;display:grid;place-items:center;width:26px;height:29px;background:#8a5a3c;color:#fff1e2;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+#app #chess #ct .hex .trait-icon,#app #chess #ct .tr.l2 .hex .trait-icon,#app #chess #ct .tr.l1 .hex .trait-icon{width:16px;height:16px;color:inherit}
+#app #chess #ct .tr.l2 .hex{background:#c99a3f}
+#app #chess #ct .tr.l0 .hex{background:#2a2b31;color:#a89a90}
+#app #chess #ct .tr > b{min-width:9px;font-size:var(--t3);line-height:1;text-align:center}
+#app #chess #ct .tr > span{display:grid;line-height:13px;white-space:nowrap}
+#app #chess #ct .tr small{display:flex;gap:3px;margin:0;font-size:var(--t1);line-height:12px;color:#9d928b}
+#app #chess #ct .tr s{text-decoration:none}
+#app #chess #ct .tr s + s::before{content:"›";margin-right:3px;color:#786e68}
+#app #chess #ct .tr s.on{color:#fff}
+#app #chess #ct .tr.l0{color:#b9ada4}
+#app #chess #ct .tr.l0 > b{display:none}
+#app #chess #ct .tr[data-next="1"] .hex{box-shadow:none;outline:0;filter:drop-shadow(0 0 2px #ffcf7a)}
+#app #chess #ct :is(.ld,.lg){flex:0 0 22px;min-height:22px;padding:0 8px;background:#14161be0;font-size:var(--t1)}
+
+/* right: everyone's face and health */
+#app #chess #cp,#app #chess.fighting #cp{display:flex;justify-self:end;width:104px;padding:8px 0 2px;gap:1px}
+#app #chess #cp button{position:relative;flex:1 1 0;max-height:30px;justify-content:flex-end;gap:5px;color:#e4d9d0;font-size:var(--t1);text-shadow:0 1px 2px #000,0 0 3px #000}
+#app #chess #cp button::after{content:none}
+#app #chess #cp button > :is(span,b){font-size:var(--t2)}
+#app #chess #cp button > b{padding:1px 4px;border-radius:2px;background:#14161be0;color:#fff}
+#app #chess #cp button > .pic{position:relative;inset:auto;flex:none;order:3;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:conic-gradient(var(--hp,#d9493f) var(--h),#2b2627 0)}
+#app #chess #cp .pic s{width:21px;height:21px;border-radius:50%;background-color:#332922;background-repeat:no-repeat}
+#app #chess #cp .me{--hp:#f1c553}
+#app #chess #cp .me > .pic{width:31px;height:31px}#app #chess #cp .me .pic s{width:25px;height:25px}
+#app #chess #cp .me > b{font-size:var(--t3)}
+#app #chess #cp .pal{--hp:var(--ally)}
+#app #chess #cp .vs > b{background:var(--ember);color:#210f0d}
+#app #chess #cp .out{opacity:.6}#app #chess #cp .out .pic{filter:grayscale(1)}
+#app #chess #ckey{display:none}
+
+/* how many knights stand on the board: written on the ground */
+#app #chess #cdep{position:absolute;inset:auto 0 auto 0;top:29%;margin:0;padding:0;border:0;display:flex;justify-content:center;align-items:center;gap:8px;color:#fff;opacity:.2;pointer-events:none}
+#app #chess #cdep .icon{width:30px;height:30px;color:inherit}
+#app #chess #cdep b{font-size:40px;color:inherit}
+#app #chess #cdep.lack{color:var(--pale-ember);opacity:.75}
+#app #chess.fighting #cdep{display:none}
+
+/* knights: rank mark, health, mana, items. No stars */
+#app #chess .cu .bars{left:-20px;width:46px}
+#app #chess .cu.boss .bars{left:-40px;width:80px}
+#app #chess .cu .bars u:not(.mn){height:6px;border:1px solid #0b0c0f;background:#2a1d1c}
+#app #chess .cu .bars .mn{height:3px;margin:0;border:solid #0b0c0f;border-width:0 1px 1px}
+.rk{display:inline-grid;place-items:center;font-style:normal;line-height:0;color:#d08a57}
+.rk.r2{color:#dfe8f2}.rk.r3{color:#ffc93f}
+.rk .icon{width:13px;height:13px;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000)}
+#app #chess .cu .bars > .rk{position:absolute;inset:-3px auto auto -13px;width:14px;height:14px;padding:0;background:none}
+#app #chess .cu .bars > .its{position:absolute;inset:11px 0 auto 0;display:flex;justify-content:center;gap:1px;transform:none}
+#app #chess .cu .bars > .its .it{--it-size:14px;--it-icon:12px;border-radius:2px}
+#app #chess .cu.near .rk,#app #chess .bu.near .rk{animation:rk-near 1.1s ease-in-out infinite alternate}
+@keyframes rk-near{to{filter:brightness(1.5) drop-shadow(0 0 3px #ffcf7a)}}
+@media (prefers-reduced-motion:reduce){#app #chess :is(.cu,.bu).near .rk{animation:none}}
+
+/* bench: a stone step in front of the board */
+#app #chess #cn{background:linear-gradient(#8b7a69d9,#5b4e43e6 55%,#2d2622f2);border-radius:3px;box-shadow:inset 0 1px #e6d3b980,0 3px 8px #0009}
+#app #chess #cn .bs + .bs{box-shadow:inset 1px 0 #1b151159}
+#app #chess #cn .bs::before{width:34px;height:7px;border:0;background:#1b151180}
+#app #chess #cn .bs.sel{background:#ff80674d}
+#app #chess #cn .bu,#app #chess #cn .bu.near{background:none}
+#app #chess #cn .bu .rk,#app #chess #cn .bs .bu.near > .rk{position:absolute;inset:3px auto auto 4px;width:14px;margin:0;padding:0;background:none}
+
+/* bottom: level, odds, gold, streak, lock */
+#app #chess .cplate{grid-area:plate;display:grid;grid-template-columns:104px 1fr auto 1fr 34px;align-items:center;gap:0 7px;font-size:var(--t2);font-variant-numeric:tabular-nums}
+#app #chess #cxl{position:relative;display:flex;align-items:center;justify-content:space-between;height:22px;padding:0 6px 3px;background:var(--panel);border-radius:3px 3px 0 0}
+#app #chess #cxl b{font-size:var(--t2)}#app #chess #cxl small{font-size:var(--t1);color:#cfc4bb}
+#app #chess #cxl i{position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,#71cfe0 var(--x),#2b3036 0)}
+#app #chess #codds{display:flex;gap:9px;padding:0 8px;height:18px;align-items:center;justify-self:start;background:#14161bc7;border-radius:3px;font-size:var(--t2);line-height:1}
+#codds span{display:flex;align-items:center;gap:4px;color:#c8cdd2}#codds i{width:7px;height:7px;border-radius:50%;background:currentColor}
+#codds .o2{color:#8fd3ea}#codds .o2 i{border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#codds .o4{color:#f0cb79}#codds .o4 i{border-radius:0;rotate:45deg}
+#app #chess #cgold{height:24px;padding:0 20px;background:var(--panel);clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 100%,0 100%);gap:5px}
+#app #chess #cgold b{font-size:17px}
+#app #chess #clv{display:flex;align-items:center;gap:6px;font-size:var(--t1);color:#e4d9d0;text-shadow:0 1px 2px #000}
+#app #chess #clock{position:relative;justify-self:end;display:grid;place-items:center;width:34px;height:22px;padding:0;border:0;border-radius:3px 3px 0 0;background:var(--panel)}
+#app #chess #clock::after{content:"";position:absolute;inset:-9px -4px -4px}
+#app #chess #clock .icon{width:14px;height:14px;color:#a99d95}
+#app #chess #clock.on .icon{color:var(--ember)}
+#app #chess.fighting #clock{display:grid}
+
+/* two purchase buttons */
+#app #chess .cbt{grid-area:util;display:grid;grid-template:1fr 1fr / 1fr;gap:4px;padding:0;margin:0}
+#app #chess .cbt > button{grid-area:auto;display:grid;grid-template:1fr 1fr / 1fr 24px;align-items:center;justify-items:start;gap:0;width:100%;height:auto;min-height:0;padding:3px 7px;background:linear-gradient(100deg,#1b2a35,#25445a);border:1px solid #55809a;border-radius:3px;color:var(--ivory);text-align:left}
+#app #chess .cbt > #cre{background:linear-gradient(100deg,#2a231a,#4a3a22);border-color:#957343}
+#app #chess .cbt > button > span{align-self:end;font-size:var(--t2);line-height:14px;white-space:nowrap}
+#app #chess .cbt > button > small{align-self:start;display:flex;align-items:center;gap:3px;font-size:var(--t2);line-height:14px}
+#app #chess .cbt > button > .icon{grid-area:1/2/3/3;width:22px;height:22px;color:#7fd2f0}
+#app #chess .cbt > #cre > .icon{color:#f0cb79}
+#app #chess .cbt > button:disabled{opacity:1;filter:grayscale(1) brightness(.62)}
+
+/* shop cards: picture, synergies on it, one bar with name and price */
+#app #chess #cshop{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;height:auto;padding:0;margin:0;outline:0}
+#app #chess #cshop .sc{--tier:#8c9299;--bar:#363b43;position:relative;height:100%;min-height:0;overflow:hidden;border:0;border-radius:3px;background:#1a1b20}
+#app #chess #cshop .sc.c2{--tier:#4ba3c7;--bar:#1f5069}#app #chess #cshop .sc.c4{--tier:#d9a63d;--bar:#75541a}
+#app #chess #cshop .sc.no{background:#14161b99}
+#app #chess #cshop button.sc > span{inset:0 0 19px}
+#app #chess #cshop button.sc::before{content:"";position:absolute;z-index:1;inset:0 0 19px;height:auto;background:linear-gradient(90deg,#101115d9,#10111566 48%,transparent 72%)}
+#app #chess #cshop button.sc[data-s]::after{content:"";position:absolute;z-index:3;inset:0;background:none;border:0;border-radius:3px;box-shadow:inset 0 0 0 1px var(--tier)}
+#app #chess #cshop button.sc > b{z-index:2;inset:auto 0 0;height:19px;padding:0 5px;background:var(--bar);font-size:var(--t2);line-height:19px;letter-spacing:-.02em;text-align:left;text-shadow:none}
+#app #chess #cshop button.sc > i{z-index:3;inset:auto 4px 0 auto;height:19px;padding:0;background:none;outline:0;font-size:var(--t2);color:#fff}
+#app #chess #cshop button.sc > small{z-index:2;inset:auto auto 22px 4px;display:grid;gap:1px;max-inline-size:none;font-size:var(--t1);line-height:14px;letter-spacing:0;color:#f1e7de;text-align:left;text-shadow:0 1px 2px #000,0 0 3px #000}
+#app #chess #cshop button.sc > small > u{display:flex;align-items:center;gap:3px;text-decoration:none}
+#app #chess #cshop button.sc > small .icon{width:12px;height:12px}
+#app #chess #cshop button.sc > small u.on{color:#ffd98a}
+#app #chess #cshop button.sc > em{z-index:3;inset:3px 3px auto auto;height:auto;padding:1px 4px;border-radius:2px;font-size:var(--t1);line-height:13px;background:#14161be6;color:#e1d6cd}
+#app #chess #cshop button.sc.up > em{flex-direction:row;align-items:center;gap:2px;height:17px;background:var(--ember);color:#210f0d;font-size:var(--t2)}
+#app #chess #cshop button.sc.up > em .icon{width:12px;height:12px}
+#app #chess #cshop button.sc.up[data-s]::after{box-shadow:inset 0 0 0 2px #ffcf7a,inset 0 0 14px #ffb45e}
+#app #chess #cshop button.sc.up{overflow:visible}
+
+/* main button */
+#app #chess .cgo{padding:0;align-items:end}
+#app #chess .cgo .cta strong{font-size:23px}
+#app #chess #cau{grid-area:plate/go/plate/go;align-self:center;min-height:30px;font-size:var(--t2)}
+#app #chess #cld{grid-area:util/go/util/go;min-height:0}
+#app #chess #cinfo:not(.bench-info){grid-area:util/shop/shop/shop;height:82px;background:var(--panel);z-index:4;padding:4px 6px;border:1px solid var(--edge);border-radius:3px}
+#app #chess #cinfo.bench-info{grid-area:2/2;margin-top:8px}
+
+@container (max-width:720px){
+  #app #chess{grid-template-columns:92px minmax(0,1fr) 104px;gap:0 5px}
+  #app #chess .cplate{grid-template-columns:92px 1fr auto 1fr 30px;gap:0 4px}
+  #app #chess #codds{gap:5px;padding:0 4px}
+  #app #chess #cp{width:92px}
+  #app #chess #cshop{gap:3px}
+  #app #chess .cgo .cta strong{font-size:18px}
+  #app #chess .interest-meter{display:none}
+}
+#app #chess .cl{align-self:stretch;height:100%}
+#app #chess #ci{align-self:stretch;height:100%;max-height:none;min-height:0}
+#app #chess:not(.fighting) .cu .bars{display:block}
+#app #chess .cplate{grid-template-rows:22px}
+#app #chess #clv{flex-flow:row nowrap;height:22px;overflow:hidden;white-space:nowrap}
+#app #chess .cl::after{display:none!important}
+.rk.r1{color:#e58a4f}.rk.r2{color:#dce6ee}.rk.r3{color:#ffc93f}
+#app #chess > .crev > b > em > .rev-rank{width:20px;height:20px;color:#dce6ee}
+#app #chess > .crev.s3 > b > em > .rev-rank{color:#ffc93f}
+@media (prefers-reduced-motion:no-preference){#app #chess > .crev > b > em > .rev-rank{animation:reveal-rank 180ms ease-out calc(var(--impact) + 175ms) both}}
+@keyframes reveal-rank{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:scale(1)}}
+#app #chess #codds span{white-space:nowrap}
+@container (max-width:720px){
+  #app #chess #codds{gap:4px;font-size:var(--t1)}#app #chess #codds i{width:6px;height:6px}
+  #app #chess #clv{display:none}
+  #app #chess .cplate{grid-template-columns:92px 1fr auto 30px}
+  #app #chess #cgold{padding:0 14px}
+  #app #chess #cshop button.sc > b{padding:0 3px;font-size:var(--t1);letter-spacing:-.05em}
+  #app #chess #cshop button.sc > i{right:3px;font-size:var(--t1);gap:1px}#app #chess #cshop button.sc > i .icon{width:9px;height:9px}
+  #app #chess #cshop button.sc.up > em{inset:auto 2px 21px auto;height:15px;font-size:var(--t1);padding:0 2px}
+  #app #chess #cshop button.sc:not(.up) > em{display:none}
+}
+#app #chess .cu .bars{opacity:1}
+.rds .icon{width:16px;height:16px}
+#app #chess #cb > .lcut{inset:auto var(--sr) 112px auto;width:150px;height:40px}
+#app #chess #cld{gap:2px;align-self:end}#app #chess .lready .lpic{width:28px;height:28px}#app #chess #cld > strong{font-size:var(--t4);line-height:1.1}
+#app #chess #cpan .pfs{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#app #chess #cm:is(.w,.l){top:40px}
+.tools .audio-tools { display: flex; gap: 8px; }
+.tools .audio-tools:nth-child(4) { margin-left: 15px; }
+.tools .audio-tools button { margin-left: 0; min-height: 44px; white-space: nowrap; }
+#app #chess > .theia-guide > div{top:40px!important}
+#app #chess:not(:has(#cu > .cu:not(.foe), #cn .bu)) > .theia-guide[data-round="1"] > div{top:auto!important;bottom:calc(112px + var(--sb))}
+#app #chess > .crev > .src > i::after{content:none}
+#app #chess .cl{grid-template-rows:minmax(0,1fr)}
+#app #chess #ct{align-self:stretch;height:auto;min-height:0}
+@container (max-width:720px){
+  #app #chess #ct{margin-bottom:44px}
+  #app #chess #cshop button.sc.up > em{inset:2px 2px auto auto;width:19px;height:19px;padding:0;display:flex;align-items:center;justify-content:center;gap:0;line-height:0;font-size:0;overflow:hidden}
+  #app #chess #cshop button.sc.up > em .icon{width:15px;height:15px;margin:0}
+}
+/* 2. 전투판 위 중복 초상과 약한 평타 숫자 정리 */
+#app #chess.fighting #cfx .dm[data-tier="1"]:not(.cr, .sk, .adv) { display: none; }
+#app #chess.fighting #cfx .dm { font-size: var(--t3); }
+#app #chess.fighting #cfx .dm:is([data-tier="3"], .cr) { font-size: var(--t4); }
+#app #chess.fighting #cfx :is(.dm.he, .nm) { font-size: var(--t2); }
+
+/* 3. 돌 바닥을 낮추고 기사 위 정보 정렬 */
+#app #chess #cf { filter: none; }
+#app #chess .cu:not(.boss) .bars {
+  left: 0;
+  width: 33px;
+  translate: -50% 0;
+}
+#app #chess.fighting .cu .bars > .rk.r1 { opacity: 0; }
+#app #chess #cdep b { font-size: var(--t4); }
+
+/* 4. 상점 이름과 가격을 분리하고 골드 강조 */
+#app #chess #cshop button.sc > b { padding-right: 29px; white-space: nowrap; }
+#app #chess #cshop button.sc > small { gap: 0; line-height: 13px; }
+#app #chess #cgold b { font-size: var(--t4); }
+#app #chess #clv { padding-inline: 4px; background: #14161bc7; }
+
+#app #chess #cau{min-height:40px;align-self:start;padding-inline:8px;background:var(--panel);border-radius:4px}
+/* 6. 왼쪽 스크롤 표시와 대기석 경계 */
+#app #chess :is(#ct, #ci).more {
+  mask-image: linear-gradient(#000 calc(100% - 10px), transparent);
+}
+#app #chess #cn .bs + .bs:not(.sel) {
+  box-shadow: inset 1px 0 #1b151199, inset 2px 0 #e6d3b938;
+}
+
+#app #chess #cld{gap:0}
+#app #chess > #cinfo.bench-info{height:auto;min-height:62px;max-height:84px}
+#app #chess .cl{z-index:6;pointer-events:none}#app #chess .cl > *{pointer-events:auto}
+/* one wide picture under the whole screen */
+#app #chess #cf{inset:0!important;width:100%!important;height:100%!important;transform:none!important;background:url(assets/bg/a_ground.webp) 50% 50%/cover}
+#app #chess #cf.water{background-image:url(assets/bg/a_water.webp)}#app #chess #cf.frost{background-image:url(assets/bg/a_frost.webp)}#app #chess #cf.forge{background-image:url(assets/bg/a_forge.webp)}#app #chess #cf.eclipse{background-image:url(assets/bg/a_eclipse.webp)}
+#app #chess:has(> .theia-guide[data-round="5"]:not([hidden])) #cxl{outline:2px solid #ffd98a}
+#app #chess .fin .next{margin:0;color:#ffd98a;font-size:var(--t3)}
+#app #chess #cb > #cduo{inset:9px auto auto calc(var(--sl) + 42px);padding-left:6px;font-size:var(--t1)}
+#app #chess{animation:none}
+#app #chess #cb > #cduo{padding:2px 8px;background:var(--panel);border-radius:3px}
+#app #chess #cpan:not([hidden]){align-self:start;height:auto;max-height:calc(100% - 44px);overflow:hidden auto}
+#app :is(#view,#modal,#fight) .card .el .icon{width:15px;height:15px;color:#fff;filter:drop-shadow(0 1px 2px #000)}
+/* 체스 준비 — 선택 표시 */
+#app #view .clob :is(.ctabs, .solo .seg) button[aria-pressed="true"] {
+  color: var(--ivory);
+  background:
+    linear-gradient(90deg, var(--ember), transparent) bottom / 100% 2px no-repeat,
+    linear-gradient(90deg, #ff806726, transparent);
+}
+
+/* 체스 준비 — 터치 영역 */
+#app #view .clob :is(.ctabs, .solo .seg) button {
+  min-width: 52px;
+  min-height: 44px;
+  padding-inline: 6px;
+  font-size: 13px;
+}
+
+/* 모험 — 잠긴 몬스터의 실루엣 */
+#app #view .quest .st:disabled:not(.now) .mo img {
+  filter: brightness(.58) saturate(.65) drop-shadow(0 2px 3px #080809a0);
+}
+
+/* 기사단 — 기사 이름 */
+#app #view .roster .card .ft {
+  font-size: clamp(11px, 1.54cqw, 13px);
+}
+
+/* 소환 — 능력치 보기 */
+#app #view .summon .promo > small {
+  --theia-weight: 700;
+  color: var(--ivory);
+  font-size: 13px;
+}
+
+/* 소환 — 이전 마크업의 별과 이름 뒤 장식 */
+#app #view .summon .promo .stars,
+#app #view .summon .promo h3::before {
+  display: none;
+}
+#app #view .clob .solo-record {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  margin-top: clamp(14px, 7cqh, 28px);
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+#app #view .clob .solo-record b {
+  margin-inline-start: 3px;
+  color: var(--ivory);
+  font-size: 17px;
+}
+#app #view .clob .solo{margin-top:8px}
+#app #chess:has(#cu > .cu:not(.foe), #cn .bu) > .theia-guide > div{inset:auto var(--sr) calc(50px + var(--sb)) auto!important;transform:none;width:140px;height:auto;min-height:48px;padding:4px 4px 4px 8px;white-space:normal;line-height:1.25;justify-content:space-between}
+#app #chess:has(#cu > .cu:not(.foe), #cn .bu) > .theia-guide > div > button{width:36px;height:40px;padding:0 4px;white-space:normal;word-break:keep-all;font-size:var(--t1);line-height:1.2}
+@container (max-width:720px){#app #chess:has(#cu > .cu:not(.foe), #cn .bu) > .theia-guide > div{width:112px;padding-left:6px;font-size:var(--t1)}#app #chess #cb > .lcut{width:112px;bottom:104px}}
+@container (max-width:720px){#app #chess #cb > .lcut{z-index:7;background:#2a1615}}
+@media (prefers-reduced-motion:no-preference){#app #chess #cm.w:not([hidden]){animation:theia-win 180ms ease-out}@keyframes theia-win{from{transform:translate(-50%,4px) scale(.97);opacity:.75}to{transform:translateX(-50%) scale(1);opacity:1}}}
+#app:has(> #chess:not([hidden])) #toast{--toast-y:calc(158px + var(--sb,0px))}
+#app #chess #cm{z-index:40}
+#app #chess #cm:is(.w,.l){min-width:300px;padding:5px 40px 6px;background:linear-gradient(90deg,transparent,#101115f2 22% 78%,transparent)}
+#app #chess #cm:is(.w,.l) > b{font-size:26px;vertical-align:-4px;margin-right:12px}
+#app #chess #cm.w > b{color:#ffe1a0}
+#app #chess #cm:is(.w,.l) > b{animation:none}
+#app :is(.quest-art,#fight,#fight *)[style*="bg1.webp"]{background-size:118% auto;background-position:100% 45%}
+#app #fight{animation:none}
+#app #chess #cm > em{font-style:normal;font-size:var(--t3);font-weight:700;color:#fff5e8;margin-right:12px}
+#app #chess #cov .choose {
+  gap: 6px 8px;
+  padding: 6px 4px;
+}
+
+#app #chess #cov .choose > h2 { font-size: var(--t4); }
+#app #chess #cov .choose > p { margin: 0; font-size: var(--t2); }
+#app #chess #cov .choose > p.dim { font-size: var(--t1); }
+
+#app #chess #cov .choose > .bl {
+  align-items: center;
+  gap: 4px;
+  min-height: 0;
+  padding: 10px 8px;
+  border: 0;
+  border-radius: 3px;
+  background: #252529;
+  box-shadow: none;
+  color: var(--muted);
+  font-size: var(--t1);
+  line-height: 1.3;
+  text-align: center;
+  text-shadow: none;
+  transition: none;
+}
+
+#app #chess #cov .choose > .bl > .pick-glyph {
+  width: clamp(32px, 10cqh, 40px);
+  height: clamp(32px, 10cqh, 40px);
+  color: #d4c6ba;
+}
+
+#app #chess #cov .choose > .bl > b {
+  padding: 0;
+  font-size: var(--t3);
+}
+
+#app #chess #cov .choose > .bl > .d {
+  min-height: 2.6em;
+  overflow-wrap: anywhere;
+}
+
+#app #chess #cov .choose > .bl[aria-pressed="true"] {
+  background: radial-gradient(ellipse at 50% 28px, #604536, #352a28 72%);
+  box-shadow: inset 0 -3px var(--pale-ember);
+  color: var(--ivory);
+  transform: none;
+}
+
+#app #chess #cov .choose > .bl[aria-pressed="true"] > .pick-glyph {
+  color: var(--skill-color, #ffe2a6);
+}
+
+#app #chess #cov .choose #cxx { font-size: var(--t2); }
+#app #chess #cov .choose #cpick > strong { font-size: var(--t4); }
+#app #chess #ct .tr.ld{display:flex;align-items:center;gap:4px}#app #chess #ct .tr.ld > .icon{width:14px;height:14px;color:var(--pale-ember)}
+#app #chess #ct .tr:is(.l1, .l2) {
+  background: linear-gradient(90deg, transparent 12px, #3b2b20 12px, #171419ed);
+}
+
+#app #chess #cp button:not(.me, .vs) > b {
+  background: linear-gradient(90deg, transparent, #18141aeb 24% 76%, transparent);
+  color: #f5e7d2;
+}
+
+#app #chess #cshop button.sc::before {
+  background: linear-gradient(90deg, #101115c9, transparent 74%),
+              linear-gradient(0deg, #10111594, transparent 58%);
+}
+
+#app #chess #cshop button.sc > b {
+  background: linear-gradient(#ffffff1c, #0005), var(--bar);
+  text-shadow: 0 1px 2px #000c;
+}
+
+#app #chess #cshop button.sc.up > em {
+  background: linear-gradient(#ffd698, #f58c5f);
+}
+
+#app #chess #cgo2:enabled > strong {
+  color: #ffe2b5;
+  text-shadow: 0 1px 2px #120b09, 0 0 6px #bd744f99;
+}
+#app :is(#ct,#ci,#view,#cpan .pb,.banners)::-webkit-scrollbar{display:none}
+#app #chess #cfx .tile-start {
+  --tile: #ffd98a;
+  transform: translate(-50%, 4px);
+  padding: 2px 5px;
+  border: 1px solid var(--tile);
+  border-radius: 3px;
+  background: #14161b;
+  color: var(--tile);
+  font-size: var(--t1);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+#app #chess #cfx .tile-start.power { --tile: #ff9e73; }
+#app #chess #cfx .tile-start.guard { --tile: #91d9ff; }
+@media (prefers-reduced-motion: no-preference) {
+  #app #chess #cfx .tile-start {
+    animation: tile-start var(--fx-life) ease-out both;
+  }
+  @keyframes tile-start {
+    from { box-shadow: 0 0 12px var(--tile); }
+    70% { opacity: 1; }
+    to { opacity: 0; box-shadow: 0 0 0 transparent; }
+  }
+}
+#app #chess #cpan .mix{margin:6px 0 0;padding:0;list-style:none}
+#app #chess #cpan .mix li{display:flex;align-items:center;gap:5px;padding:3px 0;border-top:1px solid var(--edge);font-size:var(--t1);line-height:1.2}
+#app #chess #cpan .mix li > :first-child{flex:none;width:18px;height:18px}
+#app #chess #ci > em{flex:none;font:700 var(--t1)/16px var(--theia-family);color:var(--ivory);text-align:center;background:var(--panel)}
+#app #chess .cplate > :is(#cxl,#cgold){margin:0;border:0;min-width:0;min-height:0;color:inherit;text-align:left;font-family:inherit;box-shadow:none}
+@container (max-width:700px){#app #chess #cshop button.sc > i .icon{display:none}#app #chess #cshop button.sc > b{padding:0 13px 0 3px;font-size:var(--t1);letter-spacing:-.04em}}
+/* arena.css 맨 끝에 추가 */
+#app #chess #cov > .fin {
+  --fin-accent: #c5d2df;
+  --fin-light: #839fb325;
+  --fin-wash: #131c2b35;
+  position: absolute; inset: 0; isolation: isolate;
+  width: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; overflow: hidden;
+  background: radial-gradient(ellipse at 43% 15%, var(--fin-light), transparent 60%),
+              linear-gradient(115deg, #202228, #121419 67%);
+  font-size: var(--t2); line-height: 1.25;
+}
+#app #chess #cov > .fin-high {
+  --fin-accent: #ffc3ae;
+  --fin-light: #ba776b29;
+}
+#app #chess #cov > .fin-win {
+  --fin-accent: #ffdb8e;
+  --fin-light: #ffce6c52;
+  --fin-wash: #7748120d;
+}
+#app #chess #cov .fin-copy {
+  position: relative; z-index: 1;
+  width: 55%; height: 100%; overflow: hidden auto; scrollbar-width: none;
+  display: flex; flex-direction: column; justify-content: safe center;
+  gap: clamp(5px, 1.6cqh, 7px);
+  padding: 12px 10px calc(12px + var(--sb, 0px)) var(--sl, 44px);
+}
+#app #chess #cov .fin-copy > * { flex: none; }
+#app #chess #cov .fin .fin-rank {
+  margin: 0; color: var(--fin-accent);
+  font-size: var(--t4); line-height: 1;
+}
+#app #chess #cov .fin-rank > strong {
+  font-size: clamp(48px, 15cqh, 62px);
+  letter-spacing: -.06em;
+}
+#app #chess #cov .fin p { margin: 0; font-size: var(--t2); line-height: 1.3; }
+#app #chess #cov .fin .fst { margin: 0; gap: 4px; }
+#app #chess #cov .fin .fst > div { padding: 4px 6px; }
+#app #chess #cov .fin .fst dt { font-size: var(--t1); }
+#app #chess #cov .fin .fst dd { font-size: var(--t2); }
+
+#app #chess #cov .fin-team {
+  display: grid; grid-template-columns: repeat(var(--fin-cols), minmax(0, 1fr));
+  gap: 4px; margin: 0; padding: 0; list-style: none;
+}
+#app #chess #cov .fin-team > li {
+  min-width: 0; margin: 0; padding: 2px 0 3px; text-align: center;
+  border-bottom: 1px solid var(--hairline); background: #ffffff0a;
+  font-size: var(--t1); line-height: 1.15; overflow-wrap: anywhere;
+}
+#app #chess #cov .fin-team > li > span {
+  display: flex; align-items: flex-end; justify-content: center; gap: 1px;
+}
+#app #chess #cov .fin-team img {
+  display: block; width: 38px; height: clamp(38px, 13cqh, 54px); object-fit: contain;
+}
+#app #chess #cov .fin .fin-prize { color: var(--fin-accent); }
+#app #chess #cov .fin-prize > b {
+  display: inline-block; font-size: var(--t3); font-variant-numeric: tabular-nums;
+}
+#app #chess #cov .fin .next { color: var(--muted); word-break: keep-all; }
+#app #chess #cov .fin-actions { display: flex; align-items: stretch; gap: 10px; }
+#app #chess #cov .fin-actions > :is(.btn, .cta) { min-height: 44px; margin: 0; width: auto; }
+#app #chess #cov .fin-actions > .btn { padding: 0 3px; font-size: var(--t2); white-space: nowrap; }
+#app #chess #cov .fin-actions > .cta { flex: 1; min-width: 88px; }
+#app #chess #cov .fin-actions .cta > strong { font-size: var(--t4); }
+#app #chess #cov .fin-actions .blade { color: var(--fin-accent); }
+#app #chess #cov .fin-actions .blade * { animation: none; transition: none; }
+
+#app #chess #cov .fin-hero {
+  position: absolute; inset: 0 0 0 50%; margin: 0;
+  clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
+  background-color: #262930; background-repeat: no-repeat;
+}
+#app #chess #cov .fin-hero::before,
+#app #chess #cov .fin-win .fin-hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+}
+#app #chess #cov .fin-hero::before {
+  background: linear-gradient(0deg, #0d1115f5, transparent 42%),
+              linear-gradient(110deg, #1113189c, transparent 34%),
+              radial-gradient(ellipse at 65% 8%, var(--fin-light), transparent 64%),
+              var(--fin-wash);
+}
+#app #chess #cov .fin-win .fin-hero::after {
+  clip-path: polygon(20% 0, 20.65% 0, .65% 100%, 0 100%);
+  background: linear-gradient(#fff1bc, #ffc76a 60%, #9f6734);
+}
+#app #chess #cov .fin-hero figcaption {
+  position: absolute; right: var(--sr, 44px); bottom: calc(16px + var(--sb, 0px));
+  padding-left: 9px; border-left: 2px solid var(--fin-accent);
+}
+#app #chess #cov .fin-hero small { display: block; color: var(--fin-accent); font-size: var(--t1); }
+#app #chess #cov .fin-hero b { display: block; font-size: var(--t4); }
+
+@media (prefers-reduced-motion: no-preference) {
+  #app #chess #cov .fin-head { animation: theia-fin-in 250ms ease-out both; }
+  #app #chess #cov .fin-hero { --fin-x: 10px; animation: theia-fin-in 370ms ease-out 130ms both; }
+  #app #chess #cov .fin-team { animation: theia-fin-in 270ms ease-out 390ms both; }
+  #app #chess #cov .fin-prize > b { animation: theia-fin-in 280ms ease-out 650ms both; }
+  #app #chess #cov .fin-win .fin-hero::after { animation: theia-fin-gold 740ms ease-out 210ms both; }
+}
+@keyframes theia-fin-in {
+  from { opacity: 0; transform: translate(var(--fin-x, 0px), 6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes theia-fin-gold {
+  0% { opacity: .2; }
+  45% { opacity: 1; filter: brightness(1.5); }
+  100% { opacity: .85; filter: none; }
+}
+#app #chess #cov .fin .fst{grid-template-columns:auto auto 1fr;justify-content:start}
+/* site/arena.css 맨 끝 */
+#app #chess #cov > .battle-review {
+  --br-result: #ffae9e;
+  position: absolute; inset: 0;
+  width: auto; max-height: none;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px;
+  padding: 12px var(--sr, 16px) calc(8px + var(--sb, 0px)) var(--sl, 16px);
+  overflow: hidden;
+  background: linear-gradient(112deg, #242932 50%, #1c1d24 50%, #111318);
+  color: var(--ivory); font-size: var(--t2); line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+#app #chess #cov > .battle-review.br-win { --br-result: #ffdb8e; }
+#app #chess #cov .br-head { border-left: 2px solid var(--br-result); padding-left: 10px; }
+#app #chess #cov .br-head h2 { margin: 0; color: var(--ivory); font-size: var(--t3); }
+#app #chess #cov .br-head h2 strong { margin-right: 6px; color: var(--br-result); font-size: var(--t4); }
+#app #chess #cov .br-head p { margin: 3px 0 0; color: #eadbd4; font-size: var(--t2); }
+
+#app #chess #cov .br-teams {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  min-height: 0; overflow: hidden auto;
+  overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin;
+}
+#app #chess #cov .br-team { min-width: 0; --br-tone: #9fdbca; }
+#app #chess #cov .br-enemy { --br-tone: #ff9c8b; }
+#app #chess #cov .br-team h3 {
+  position: sticky; top: 0; z-index: 1;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 6px;
+  margin: 0; padding: 4px 6px;
+  border-bottom: 1px solid var(--br-tone); background: #20232b;
+  color: var(--br-tone); font-size: var(--t2);
+}
+#app #chess #cov .br-ally h3 { flex-direction: row-reverse; }
+#app #chess #cov .br-team h3 span { flex: none; color: #d8d0cc; font-size: var(--t1); }
+#app #chess #cov .br-team h3 strong { color: var(--br-tone); font-size: var(--t3); }
+#app #chess #cov .br-team h3 b, #app #chess #cov .br-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+#app #chess #cov .br-unit {
+  display: grid; grid-template: "data face" 36px / minmax(0, 1fr) 36px;
+  align-items: center; gap: 7px; margin-top: 3px; padding-left: 6px;
+  background: linear-gradient(to left, #ffffff12, #ffffff04);
+}
+#app #chess #cov .br-enemy .br-unit {
+  grid-template: "face data" 36px / 36px minmax(0, 1fr);
+  padding: 0 6px 0 0; background: linear-gradient(to right, #ffffff12, #ffffff04);
+}
+#app #chess #cov .br-face {
+  grid-area: face; align-self: stretch;
+  background: #30343c center / cover no-repeat;
+  border-bottom: 1px solid var(--br-tone);
+}
+#app #chess #cov .br-data { grid-area: data; min-width: 0; }
+#app #chess #cov .br-line { display: flex; align-items: center; gap: 4px; font-size: var(--t2); }
+#app #chess #cov .br-line strong { flex: none; margin-left: auto; color: var(--ivory); }
+#app #chess #cov .br-ally .br-line { flex-direction: row-reverse; }
+#app #chess #cov .br-ally .br-line strong { margin: 0 auto 0 0; }
+#app #chess #cov .br-track { display: flex; height: 4px; margin-top: 4px; background: #ffffff20; }
+#app #chess #cov .br-ally .br-track { justify-content: flex-end; }
+#app #chess #cov .br-track > span { background: var(--br-tone); }
+#app #chess #cov .br-unit.is-down .br-face { opacity: .5; filter: grayscale(.8); }
+#app #chess #cov .br-unit.is-down .br-data { opacity: .72; }
+
+#app #chess #cov .br-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  border-top: 1px solid #ffffff26;
+}
+#app #chess #cov .br-foot small { color: #c9c0bb; font-size: var(--t1); }
+#app #chess #cov .br-foot #cok {
+  flex: none; min-width: 64px; min-height: 44px; margin: 0; padding: 0 12px;
+  border: 0; border-bottom: 1px solid var(--br-result); border-radius: 0;
+  background: #ffffff0a; clip-path: none; font-size: var(--t2);
+}
+
+#app #chess .rds em{font:700 var(--t1)/1 var(--theia-family);font-style:normal;white-space:nowrap;color:#ffd98a}
+#app #chess #ctime em{font:700 var(--t1)/1 var(--theia-family);font-style:normal;color:#ff9e73;white-space:nowrap}
+#app #chess #cov .br-foot #cok{width:auto;flex:0 0 96px}#app #chess #cov .br-foot small{flex:1;min-width:0}
+#app #chess #cov .br-teams{scrollbar-width:none}
+#app #view .clob.invite-wait {
+  --t1: 11px; --t2: 12px; --t3: 15px; --t4: 20px;
+  position: absolute; inset: 0; isolation: isolate;
+  display: block; padding: 0; overflow: hidden;
+  background: linear-gradient(115deg, #242932, #121419 67%);
+}
+#app #view .invite-wait::before,
+#app #view .invite-wait::after { content: none; }
+
+#app #view .invite-wait .wait-art {
+  position: absolute; inset: 0 0 0 50%; pointer-events: none;
+  clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);
+  background-color: #262930; background-repeat: no-repeat;
+}
+#app #view .invite-wait .wait-art::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(0deg, #0d1115ee, transparent 45%),
+              linear-gradient(110deg, #1113189c, transparent 45%);
+}
+#app #view .invite-wait > .dwait {
+  position: relative; box-sizing: border-box;
+  width: 55%; height: 100%; max-width: none; max-height: none;
+  display: flex; flex-direction: column; justify-content: safe center;
+  gap: 8px; overflow: hidden auto;
+  padding: 52px 12px calc(12px + var(--sb, 0px)) var(--sl, 44px);
+  text-align: left; line-height: 1.35;
+}
+#app #view .invite-wait .dwait > * { flex: none; }
+#app #view .invite-wait h2 { margin: 0; font-size: var(--t4); }
+#app #view .invite-wait p { margin: 0; font-size: var(--t2); }
+#app #view .invite-wait :is(h2, p) { word-break: keep-all; }
+
+#app #view .invite-wait .wait-seats {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px; max-width: 280px; margin: 0; padding: 0; list-style: none;
+}
+#app #view .invite-wait .wait-seats li {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr);
+  align-items: center; gap: 7px; min-height: 54px; padding: 6px;
+  box-sizing: border-box; border-bottom: 1px solid #c5d2df80;
+  background: #ffffff0a;
+}
+#app #view .invite-wait .wait-face {
+  width: 34px; height: 34px; box-sizing: border-box;
+  background-color: #30343c; background-repeat: no-repeat;
+}
+#app #view .invite-wait .wait-seats b { font-size: var(--t3); }
+#app #view .invite-wait .wait-seats small {
+  display: block; color: var(--muted); font-size: var(--t1);
+}
+#app #view .invite-wait .wait-friend { border-bottom-color: var(--hairline); }
+#app #view .invite-wait .wait-friend .wait-face {
+  border: 1px dashed #c5d2df70; background: transparent;
+}
+#app #view .invite-wait[data-friend="opened"] .wait-friend {
+  border-bottom-color: var(--pale-ember); background: #ff80671a;
+}
+#app #view .invite-wait[data-friend="opened"] .wait-friend .wait-face {
+  border: 1px solid var(--pale-ember); background: #ff80674d;
+}
+
+#app #view .invite-wait .wait-actions {
+  display: flex; align-items: stretch; gap: 8px; max-width: 280px;
+}
+#app #view .invite-wait #dinv {
+  flex: 1; width: auto; min-width: 0; min-height: 48px;
+  margin: 0; align-items: flex-start; text-align: left;
+}
+#app #view .invite-wait #dinv strong { font-size: var(--t4); }
+#app #view .invite-wait #dcan {
+  flex: none; min-width: 44px; min-height: 44px; margin: 0;
+  border: 0; border-radius: 0; font-size: var(--t2);
+}
+@media (prefers-reduced-motion: reduce) {
+  #app #view .invite-wait .blade * { animation: none; transition: none; }
+  #app #view .invite-wait button:active { translate: none; }
+}
+
+#app #view .clob .duo.guest:not(.away) .seg{display:none}
+#app #view .clob .duo.guest .dd > i{display:block;font-style:normal;font-size:var(--t1);color:var(--pale-ember)}
+#app #view .clob .duo.guest .dd{font-size:var(--t2);line-height:1.5}
+#app #view .clob .duo.guest .dd > b{display:block;margin-bottom:6px;font-size:var(--t4);line-height:1.2;color:var(--ivory);word-break:keep-all}
+#app #view .clob .duo.guest.away .dmake strong{font-size:var(--t3)}
+#app #view .clob.invite-wait > .dwait {margin:0; justify-self:start; place-self:auto; left:0; translate:none; transform:none}
+#app #view .clob .duo.guest .dd {max-width:min(280px,38cqw); word-break:keep-all}
+#app #chess #cov h2 > #cpt{margin-left:8px;font:700 var(--t2)/1 var(--theia-family);color:var(--pale-ember);letter-spacing:0}
+
+/* 모험 전투 */
+#app #fight { font-size: 12px; }
+#app #fight .hud b { font-size: 15px; }
+#app #fight .num { font-size: 15px; }
+#app #fight :is(.num.c, .num.h, .wv) { font-size: 20px; }
+
+#app #fight .units { padding-top: 16px; }
+#app #fight .unit .card { height: auto; }
+#app #fight .unit .bar { display: block; }
+#app #fight .unit .card .im {
+  display: block;
+  position: relative;
+  inset: auto;
+  aspect-ratio: 25 / 17;
+}
+#app #fight .unit .card .ft {
+  display: block;
+  position: relative;
+  inset: auto;
+  padding: 0 3px;
+  background: #17191f;
+  font-size: 11px;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#app #fight .foe {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+#app #fight .foe > img { min-height: 0; }
+#app #fight .foe > :not(img) { flex: none; }
+#app #fight .foe .nm { font-size: 11px; overflow-wrap: anywhere; }
+#app #fight .adv-element .icon {
+  width: 15px;
+  height: 15px;
+  filter: drop-shadow(0 1px 2px #000);
+}
+
+#app #fight .unit.rdy .card {
+  animation: none;
+  border-bottom-color: #ffd795;
+  box-shadow: 0 0 0 2px #ffd795;
+}
+#app #fight .unit.rdy::before {
+  content: "스킬 사용";
+  inset: -16px 0 auto;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  transform: none;
+  border-radius: 0;
+  background: #ffd795;
+  color: #291b15;
+  font-size: 11px;
+  text-shadow: none;
+  pointer-events: none;
+}
+#app #fight .unit.rdy .bar.g i { background: #ffd795; }
+
+/* 모험 결과 */
+#app #fight .adv-result {
+  --adv-accent: var(--ally);
+  isolation: isolate;
+  overflow: hidden;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center stretch;
+  padding: 14px var(--sr) calc(14px + var(--sb, 0px)) var(--sl);
+  background: linear-gradient(115deg, #23262d, #121419 70%);
+}
+#app #fight .adv-has-hero { grid-template-columns: minmax(0, 1fr) 50%; }
+#app #fight .adv-loss { --adv-accent: var(--pale-ember); }
+
+#app #fight .adv-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 8px;
+  width: min(100%, 420px);
+  min-width: 0;
+  max-height: 100%;
+  overflow: auto;
+  text-align: left;
+}
+#app #fight .adv-result p { margin: 0; font-size: 12px; line-height: 1.35; }
+#app #fight :is(.adv-stage, .adv-tip) { color: var(--muted); }
+#app #fight .adv-result h2 {
+  margin: 0;
+  color: var(--adv-accent);
+  font-size: clamp(36px, 12cqh, 48px);
+  line-height: 1.05;
+  word-break: keep-all;
+}
+
+#app #fight .adv-rewards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  list-style: none;
+  margin: 0;
+  padding: 7px 0;
+  border-block: 1px solid var(--hairline);
+}
+#app #fight .adv-rewards li { display: flex; align-items: center; gap: 5px; }
+#app #fight .adv-rewards .icon { width: 18px; height: 18px; }
+#app #fight .adv-rewards .adv-coin { color: #f6c275; }
+#app #fight .adv-rewards .adv-gem { color: var(--gem); }
+#app #fight .adv-rewards .adv-orb { color: #d8c3ff; }
+#app #fight .adv-rewards b { font-size: 15px; font-variant-numeric: tabular-nums; }
+#app #fight .adv-result .adv-first { color: var(--pale-ember); font-size: 11px; }
+
+#app #fight .adv-actions {
+  display: grid;
+  grid-template: repeat(2, minmax(44px, auto)) / max-content minmax(0, 1fr);
+  gap: 0 16px;
+}
+#app #fight .adv-actions .btn {
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  color: var(--ivory);
+  font-size: 12px;
+}
+#app #fight .adv-actions #r1 { grid-area: 1 / 1; }
+#app #fight .adv-actions #r3 { grid-area: 2 / 1; }
+#app #fight .adv-actions #r2 { grid-area: 1 / 2 / span 2; min-width: 0; }
+#app #fight .adv-actions .cta strong { font-size: 20px; word-break: keep-all; }
+#app #fight .adv-actions .blade { color: var(--adv-accent); }
+#app #fight .adv-actions .blade * { animation: none; }
+#app #fight .adv-actions button:focus-visible { outline-offset: -2px; }
+
+#app #fight .adv-hero {
+  position: absolute;
+  inset: 0 0 0 49%;
+  margin: 0;
+  background-color: #25282e;
+  background-repeat: no-repeat;
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+}
+#app #fight .adv-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #101115 0%, transparent 42%),
+              linear-gradient(100deg, #101115a6, transparent 43%);
+}
+#app #fight .adv-hero figcaption {
+  position: absolute;
+  right: var(--sr);
+  bottom: calc(16px + var(--sb, 0px));
+  padding-left: 8px;
+  border-left: 2px solid var(--adv-accent);
+  text-align: left;
+}
+#app #fight .adv-hero small {
+  display: block;
+  color: var(--adv-accent);
+  font-size: 11px;
+}
+#app #fight .adv-hero strong { display: block; font-size: 20px; line-height: 1.15; }
+
+@media (prefers-reduced-motion: reduce) {
+  #app #fight :is(.unit, .unit *, .foe, .foe *, .adv-result, .adv-result *) {
+    animation: none;
+    transition: none;
+  }
+}
+#app:has(> #fight:not([hidden])) #fight:not([hidden]) ~ #toast {--toast-y:calc(150px + var(--sb,0px))}
+#app #fight:has(> .adv-result) ~ #toast {visibility:hidden}
+
+#app #chess :is(#cpan, #cinfo) .rec {
+  display: block; color: #ffd98a; font-size: var(--t1);
+}
+#app #chess #cpan .mix li {
+  display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 0 5px; min-height: 24px; padding-block: 2px;
+}
+#app #chess #cpan .mix li > b { white-space: nowrap; }
+#app #chess #cpan .mix .mh { grid-template-columns: minmax(0, 1fr) auto; min-height: 16px; border: 0; color: var(--muted); }
+#app #chess #cpan .mix .mh > * { font-size: var(--t1); font-weight: 600; color: inherit; }
+#app #chess #cpan:has(.mix) { width: 176px; max-width: none; max-height: none; }
+#app #chess:not(.fighting) #ct .tr.l0 small { display: none; }
+#app #chess:not(.fighting) #cp button:not(.me,.pal,.vs,.peek) > b {
+  background: none; font-size: var(--t1);
+}
+#app #chess:not(.fighting) #codds {
+  background: none; padding-inline: 4px; font-size: var(--t1);
+}
+#app #chess #cfx .battle-cue {
+  width: 48px; height: 30px; opacity: .85;
+  translate: -50% -75%;
+}
+#app #chess #cfx .shield-cue { border: 2px solid #9cdeff; border-bottom: 0; }
+#app #chess #cfx .shatter-cue {
+  translate: -50% -50%;
+  background: linear-gradient(25deg, transparent 46%, #9cdeff 49% 52%, transparent 55%),
+              linear-gradient(145deg, transparent 47%, #ffc48e 49% 51%, transparent 53%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #app #chess #cfx .battle-cue { animation: theia-cue var(--fx-life) ease-out both; }
+}
+@keyframes theia-cue {
+  from { transform: scale(.72); opacity: .85; }
+  to { transform: scale(1.18); opacity: 0; }
+}
+#app #chess #cpan .mix { margin-top: 2px; }
+#app #chess #cpan .mix li { min-height: 21px; padding-block: 1px; }
+#app #chess #cpan .mix .mh { min-height: 14px; }
+#app #chess #cpan:has(.mix) .hot { margin-block: 2px 0; }
+#app #chess #cpan:has(.mix) .hot + p { margin: 0; }
+
+/* a78: clearer choice window, larger start button, brighter guide ring */
+#app #chess #cov .choose #cxx {min-height:44px;background:transparent;border-color:#78665f}
+#app #chess:has(> #cov:not([hidden]) > .choose) > .cgo {visibility:hidden}
+#app #chess #cov .choose > .bl > .d {font-size:var(--t2);line-height:1.3;color:#e4d9d0;word-break:keep-all;overflow-wrap:anywhere}
+#app #chess #cov .choose > .bl[aria-pressed="true"] {box-shadow:inset 0 0 0 2px #e8b78f}
+#app #chess > .theia-guide > i {border-color:#ffe1a0;box-shadow:0 0 0 2px #211b19}
+#app #chess .cgo #cgo2 {min-height:48px;padding-inline:4px;border-radius:4px}
+#app #chess .cgo #cgo2:enabled {background:linear-gradient(90deg,#211b19e8,#211b1966)}
+
+/* a79: the big moments of a battle */
+#app #chess #cfx .nm.signature.rank-cast {z-index:2;background:#2b2019;color:#ffe3a5;border-bottom-color:#ffc93f}
+#app #chess #cfx .last-enemy {z-index:3;transform:translate(-50%,-95%);padding:2px 6px;border:1px solid #ffc93f;border-radius:3px;background:#171410;color:#ffe3a5;font-size:var(--t2);font-style:normal;font-weight:800;white-space:nowrap}
+#app #chess #cm > em.result-moment {color:#ffe3a5;border-bottom:2px solid #ffc93f;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference) {
+  #app #chess #cfx .last-enemy {animation:theia-last-enemy var(--fx-life) ease-out both}
+}
+@keyframes theia-last-enemy {from {transform:translate(-50%,-75%) scale(.94);opacity:0} 18%,78% {transform:translate(-50%,-95%) scale(1);opacity:1} to {transform:translate(-50%,-95%);opacity:0}}
+
+/* a80: phones */
+@media (pointer:coarse) {#app {touch-action:pan-x pan-y}}
+#dlink {width:100%;min-width:0;box-sizing:border-box;min-height:40px;padding:0 8px;border:1px solid #78665f;border-radius:4px;background:#1b1819;color:#ffe3a5;font-size:16px;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+
+/* 둘이 하기: 고마워 신호, 한 판 더 같이 */
+#app #chess #cduo > #cthx:not([hidden]){pointer-events:auto;min-height:32px;margin-left:6px;padding:0 10px;border:0;border-left:1px solid var(--hairline);background:none;font:700 var(--t2)/1 var(--theia-family);color:var(--ivory)}
+#app #chess #cov #cagst{min-height:16px;margin:0;font-size:var(--t2);line-height:16px;color:var(--pale-ember)}
+#app #chess #cov .fin-actions > [hidden]{display:none}
+#app #view .clob #dhost{min-height:40px;margin:6px 0 0;font-size:var(--t2)}
+#app #view .clob .dmake:disabled{opacity:.6}
+
+/* 정찰 중 내 줄 = 복귀 */
+#app #chess #cp button.home > span{color:var(--ember)}
+
+/* 진 까닭 한 줄 */
+#app #chess #cm > .why{display:block;margin-top:3px;font:400 var(--t2)/1.3 var(--theia-family);color:#ffd9b8}
+
+/* 준비 화면 손맛: 새로고침, 레벨 업, 이자, 연승 */
+#app #chess .cplate { position: relative; }
+
+#app #chess #cinterestCue {
+  display: none;
+  position: absolute;
+  left: 4px;
+  bottom: calc(100% + 3px);
+  z-index: 1;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--panel);
+  color: #ffe1a0;
+  font-size: var(--t2);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+#app #chess:not(.fighting) #cinterestCue.prep-interest { display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #app #chess #cshop.prep-reroll { position: relative; }
+
+  #app #chess #cshop.prep-reroll::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 20%, #ffe1a04d 50%, transparent 80%);
+    animation: prep-shop-sweep 160ms ease-out both;
+  }
+
+  #app #chess :is(#cxl, #cdep).prep-level {
+    animation: prep-level-up 240ms ease-out;
+  }
+
+  #app #chess #cinterestCue.prep-interest {
+    animation: prep-interest-in 700ms ease-out both;
+  }
+
+  #app #chess #cm > .result-moment.prep-streak {
+    display: inline-block;
+    animation: prep-streak-pop 220ms ease-out;
+  }
+}
+
+@keyframes prep-shop-sweep {
+  from { transform: translateX(-12%) scaleX(.72); opacity: .9; }
+  to { transform: translateX(12%) scaleX(.72); opacity: 0; }
+}
+
+@keyframes prep-level-up {
+  45% { transform: scale(1.07); }
+}
+
+@keyframes prep-interest-in {
+  from { transform: translateY(3px); opacity: .45; }
+  20%, 75% { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-2px); opacity: 0; }
+}
+
+@keyframes prep-streak-pop {
+  40% { transform: scale(1.09); opacity: .88; }
+}
+#app #chess #ctip:has(> :is(.up,.dn)) {max-width:min(260px,42%)}
+#app #chess #ctip > .up {color:#aff0b6}
+#app #chess #ctip > .dn {color:#ffbfaa}
+#app #chess #cgo2 > small:empty {display:none}
+
+/* 2.5: codex/a91.txt */
+/* 시너지 목록과 설명 창 */
+#app #chess > .cl {
+  position: relative;
+  overflow: visible;
+}
+
+#app #chess #ct[hidden] {
+  display: flex !important;
+}
+
+#app #chess #ct .tr.on {
+  background: linear-gradient(90deg, transparent 12px, #3b2b20 12px, var(--panel));
+  box-shadow: inset 0 0 0 1px var(--edge), inset -2px 0 var(--pale-ember);
+  color: var(--ivory);
+}
+
+#app #chess .cl > #cpan:not([hidden]) {
+  position: absolute;
+  grid-area: auto;
+  inset: 10px auto auto calc(100% + 2px);
+  display: flex;
+  flex-direction: column;
+  width: 148px;
+  max-width: none;
+  height: auto;
+  /* 대기석 위 여백과 아군 첫 줄 위 여백 중 작은 값 */
+  max-height: min(calc(100% - 52px), calc(50cqh - 101px));
+  padding: 3px 6px 4px;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  box-shadow: 2px 2px 5px #0007;
+  font-size: var(--t1);
+}
+
+#app #chess .cl > #cpan:not([hidden]):has(.mix) {
+  width: 176px;
+}
+
+#app #chess.dragging .cl > #cpan:not([hidden]) {
+  display: none;
+}
+
+#app #chess #cpan > .px {
+  justify-content: flex-start;
+  flex: none;
+  height: 26px;
+  min-height: 26px;
+  border-bottom-color: var(--edge);
+  font-size: var(--t2);
+}
+
+#app #chess #cpan > .px > .icon {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+
+#app #chess #cpan > .pb {
+  flex: 0 1 auto;
+  min-height: 0;
+  padding-top: 3px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+#app #chess #cpan .pfs {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+
+#app #chess #cpan .pf > i {
+  width: min(100%, 32px);
+  margin-inline: auto;
+}
+
+#app #chess #cpan .pf > small {
+  text-overflow: ellipsis;
+}
+
+#app #chess #cpan .mix > li:not(.mh) {
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  gap: 4px;
+  min-height: 20px;
+  padding-block: 1px;
+}
+
+#app #chess #cpan .mix > li:not(.mh) > b {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#app #chess #cpan .mix > .mh > b {
+  width: auto;
+  height: auto;
+}
+
+#app #chess #cpan .mix > li > .rec {
+  font-size: 10px;
+}
+
+/* 아이템 그림과 드래그 */
+#app #chess .it {
+  display: inline-block;
+  box-sizing: border-box;
+  flex: none;
+  width: var(--it-size, 18px);
+  height: var(--it-size, 18px);
+  border: 1px solid var(--edge);
+  background: var(--ink) url("assets/items.webp") no-repeat;
+  background-origin: border-box;
+  background-size: 700% 400%;
+  background-position: calc(var(--ix, 0) * 16.6667%) calc(var(--iy, 0) * 33.3333%);
+  box-shadow: none;
+  color: transparent;
+  font-size: 0;
+  text-shadow: none;
+}
+
+#app #chess .it.full {
+  border-color: #f0cb79;
+}
+
+#app #chess #ci > button {
+  min-width: 0;
+}
+
+#app #chess #ci > button > .it {
+  --it-size: 34px;
+  border-radius: 4px;
+}
+
+#app #chess .cu .bars > .its .it {
+  --it-size: 14px;
+  border-radius: 2px;
+}
+
+#app #chess > .cghost.itg {
+  display: grid;
+  place-items: center;
+  left: -19px;
+  top: -48px;
+  width: 38px;
+  height: 38px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px #0009);
+}
+
+#app #chess > .cghost.itg > .it {
+  --it-size: 38px;
+}
+
+#app #chess.dragging #cn > .bs.to {
+  background: #f0cb794d;
+  box-shadow: inset 0 0 0 2px #f0cb79;
+}
+
+/* 체력바 등급 표시와 대기석 기사 */
+#app #chess em.rk.r1 { color: #e58a4f; }
+#app #chess em.rk.r2 { color: #dce6ee; }
+#app #chess em.rk.r3 { color: #ffc93f; }
+
+#app #chess .cu .bars > .rk {
+  position: absolute;
+  z-index: 1;
+  inset: -2px auto auto -12px;
+  width: 13px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid #0b0c0f;
+  border-right: 0;
+  border-radius: 3px 0 0 3px;
+  background: #2a1d1c;
+  pointer-events: none;
+}
+
+#app #chess .cu .bars:has(> .rk) > u:first-child {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+#app #chess.fighting .cu .bars > .rk.r1 {
+  opacity: 1;
+}
+
+#app #chess :is(.cu, .bu).near .rk {
+  animation: none;
+}
+
+#app #chess #cn,
+#app #chess #cn :is(.bs, .bu) {
+  overflow: visible;
+}
+
+#app #chess #cn .bu > img {
+  width: 58px;
+  height: 58px;
+  max-width: none;
+  bottom: 6px;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+}
+
+#app #chess #cn > .bs > :is(.bu, .bu.near) > .rk {
+  z-index: 1;
+  inset: 2px auto auto 3px;
+  width: 12px;
+  height: 11px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  line-height: 0;
+  pointer-events: none;
+}
+
+#app #chess :is(.bars, .bu) > .rk > .icon {
+  width: 11px;
+  height: 9px;
+  color: inherit;
+}
+
+/* 상점 확률, 골드, 이자와 기사 가격 */
+#app #chess :is(#codds > .o1, #cshop .sc.c1) { --tier: #9298a2; --bar: #363b43; }
+#app #chess :is(#codds > .o2, #cshop .sc.c2) { --tier: #78a58d; --bar: #294539; }
+#app #chess :is(#codds > .o3, #cshop .sc.c3) { --tier: #739bc8; --bar: #2b405c; }
+#app #chess :is(#codds > .o4, #cshop .sc.c4) { --tier: #a48abc; --bar: #462f53; }
+#app #chess :is(#codds > .o5, #cshop .sc.c5) { --tier: #c8aa64; --bar: #554424; }
+
+#app #chess .cplate {
+  grid-template-columns: 104px minmax(max-content, 1fr) auto minmax(0, 1fr) 34px;
+}
+
+#app #chess .cplate > #codds {
+  display: flex;
+  flex-wrap: nowrap;
+  width: max-content;
+  gap: 6px;
+  padding-inline: 6px;
+  background: #14161bc7;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+#app #chess #codds > span {
+  flex: none;
+  gap: 3px;
+  color: var(--ivory);
+}
+
+#app #chess #codds > span.nil {
+  opacity: .48;
+}
+
+#app #chess #codds > span > i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--tier);
+  color: var(--ink);
+  clip-path: none;
+  rotate: none;
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: none;
+}
+
+#app #chess #cgold {
+  justify-content: center;
+  height: 22px;
+  gap: 4px;
+  padding-inline: 13px;
+}
+
+#app #chess #cgold > b {
+  font-size: var(--t3);
+  line-height: 1;
+}
+
+#app #chess #clv {
+  display: flex;
+  justify-self: start;
+  height: 18px;
+  gap: 5px;
+  border-radius: 3px;
+  font-size: 10px;
+  line-height: 1;
+}
+
+@container (max-width: 720px) {
+  #app #chess .cplate {
+    grid-template-columns: minmax(66px, 1fr) max-content auto minmax(0, 1.25fr) 30px;
+    column-gap: 4px;
+  }
+
+  #app #chess .cplate > #codds {
+    gap: 3px;
+    padding-inline: 3px;
+  }
+
+  #app #chess #codds > span {
+    gap: 2px;
+  }
+
+  #app #chess #codds > span > i {
+    width: 10px;
+    height: 11px;
+  }
+
+  #app #chess #cgold {
+    padding-inline: 10px;
+  }
+
+  #app #chess #clv {
+    max-width: 100%;
+    gap: 3px;
+    padding-inline: 3px;
+  }
+
+  #app #chess #clv > .interest-meter {
+    display: none;
+  }
+
+  #app #chess #clock {
+    width: 30px;
+  }
+}
+
+#app #chess #cfx .dm.miss {
+  margin: -42px 0 0;
+  translate: -50% 0;
+  color: #b4b7bf;
+  font-size: var(--t1);
+  font-weight: 600;
+  white-space: nowrap;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app #chess :is(#cpan, .cghost.itg, .bs.to, .rk, .dm.miss) {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* the window fits between the list and the board */
+#app #chess .cl > #cpan:not([hidden]),#app #chess .cl > #cpan:not([hidden]):has(.mix){left:calc(100% - 14px);width:128px;max-height:calc(100% - 14px)}
+#app #chess #cpan .mix > li:not(.mh){grid-template-columns:18px 18px minmax(0,1fr)}
+#app #chess #cpan .pfs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#app #chess .cu .bars > .its{inset:auto 0 calc(100% + 1px) 0;flex-flow:row nowrap;gap:1px}
+#app #chess .cl > #cpan{z-index:2}
+#app #chess #cn .bi{position:absolute;inset:auto 3px 4px auto;display:grid;gap:1px;pointer-events:none}#app #chess #cn .bi .it{--it-size:14px;border-radius:2px}
+
+/* 2.6: codex/a96.txt */
+#app {
+  --t1: 11px;
+  --t2: 12px;
+  --t3: 15px;
+  --t4: 20px;
+}
+
+#app #chess {
+  grid-template:
+    "hud hud hud" 38px
+    "left . foes" minmax(0, 1fr)
+    "left bench foes" 42px
+    "left plate go" 32px
+    "util shop go" 66px
+    / 122px minmax(0, 1fr) clamp(104px, 15cqw, 140px);
+  gap: 0 5px;
+  background: var(--ink);
+  font-size: var(--t2);
+}
+
+#app #chess #cb::after { background: #10111524; }
+
+#app #chess .hud button {
+  height: 32px;
+  min-height: 32px;
+}
+
+#app #chess .cplate {
+  grid-template: 32px / minmax(56px, max-content) minmax(0, max-content) auto minmax(0, 1fr) 32px;
+  gap: 0 3px;
+}
+
+#app #chess .cplate > :is(#cxl, #cgold, #clock) {
+  height: 32px;
+  min-height: 32px;
+  border-radius: 0;
+  background: var(--panel);
+}
+
+#app #chess .cplate > #cgold {
+  padding-inline: 4px;
+  clip-path: none;
+}
+
+#app #chess .cplate > #codds {
+  width: auto;
+  min-width: 0;
+  gap: 3px;
+  padding-inline: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-size: var(--t1);
+}
+
+#app #chess #codds > span > i,
+#app #chess #clv,
+#app #chess #cpan .pf > small { font-size: var(--t1); }
+
+#app #chess #clv {
+  max-width: 100%;
+  padding-inline: 3px;
+}
+
+#app #chess .cbt {
+  grid-template: repeat(2, 32px) / minmax(0, 1fr);
+  gap: 2px;
+}
+
+#app #chess .cbt > button {
+  grid-template-rows: 14px 14px;
+  align-content: center;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 6px;
+  border-radius: 0;
+  background: var(--panel);
+}
+
+#app #chess .cbt > #cre,
+#app #chess .cgo #cgo2:enabled { background: var(--panel); }
+
+#app #chess #cshop button.sc { min-height: 32px; }
+#app #chess #cld { min-height: 32px; }
+#app #chess .cgo #cgo2 > strong { font-size: var(--t4); }
+
+@container (max-width: 720px) {
+  #app #chess .cgo #cgo2 > strong { font-size: var(--t3); }
+}
+
+#app #chess > .cl {
+  grid-area: left;
+  grid-template: minmax(0, 1fr) 32px / minmax(0, 1fr);
+  gap: 2px 0;
+  width: 100%;
+  padding: 0;
+}
+
+#app #chess #ct {
+  grid-area: 1 / 1;
+  position: static;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+
+#app #chess :is(#ct, #ci).more { mask-image: none; }
+
+#app #chess #ct > .tr:not(.ld) {
+  --theia-weight: 400;
+  display: grid;
+  grid-template-columns: 22px 31px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 26px;
+  width: 100%;
+  height: 26px;
+  min-height: 26px;
+  max-height: 26px;
+  margin: 0;
+  padding: 0 4px 0 0;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--muted);
+  box-shadow: none;
+  text-shadow: none;
+  font-size: var(--t2);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+#app #chess #ct > .tr:not(.ld) > b {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  font-size: var(--t2);
+  text-align: left;
+  white-space: nowrap;
+}
+
+#app #chess #ct > .tr > b > s {
+  --theia-weight: 400;
+  display: inline;
+  color: inherit;
+  font-size: var(--t1);
+  text-decoration: none;
+}
+
+#app #chess #ct > .tr > span {
+  display: block;
+  min-width: 0;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+#app #chess #ct > .tr > .hex {
+  width: 22px;
+  height: 22px;
+  clip-path: none;
+  background: #2b2b30;
+  color: var(--muted);
+  filter: none;
+  box-shadow: none;
+}
+
+#app #chess #ct > .tr:is(.on, .l1, .l2, .lv2, .lv3):not(.ld) {
+  --theia-weight: 700;
+  background: #2d2320;
+  color: var(--ivory);
+}
+
+#app #chess #ct > .tr:is(.on, .l1, .l2, .lv2, .lv3) > .hex {
+  background: #8a513c;
+  color: var(--ivory);
+}
+
+#app #chess #ct > .tr:is(.l2, .lv2, [aria-label*="2단계 켜짐"]) > .hex {
+  background: #c99a3f;
+  color: var(--ink);
+}
+
+#app #chess #ct > .tr:is(.lv3, [aria-label*="3단계 켜짐"]) > .hex {
+  background: #f0cb79;
+  color: var(--ink);
+}
+
+#app #chess #ct > .tr.on:not(.ld) {
+  outline: 1px solid var(--pale-ember);
+  outline-offset: -1px;
+}
+
+#app #chess #ct > .tr:focus-visible {
+  outline: 2px solid var(--pale-ember);
+  outline-offset: -2px;
+}
+
+#app #chess #ct > .tr.ld {
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: 54px;
+  min-width: 0;
+  height: 32px;
+  min-height: 32px;
+  max-height: 32px;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 2px;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--pale-ember);
+  box-shadow: none;
+  text-shadow: none;
+  font-size: var(--t1);
+}
+
+#app #chess #ct > .tr.ld > .icon { width: 12px; height: 12px; }
+
+#app #chess #ci {
+  grid-area: 2 / 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 32px);
+  grid-auto-rows: 32px;
+  align-content: start;
+  align-items: center;
+  gap: 2px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: none;
+  box-shadow: none;
+}
+
+#app #chess #ct:has(> .tr.ld) ~ #ci { margin-right: 56px; }
+
+#app #chess #ci > em {
+  background: none;
+  color: var(--muted);
+  font-size: var(--t1);
+  text-shadow: none;
+}
+
+#app #chess .it {
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  filter: none;
+}
+
+#app #chess .it.full { border-color: #f0cb79; }
+
+#app #chess #ci > button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  filter: none;
+  animation: none;
+  transition: none;
+  touch-action: none;
+}
+
+#app #chess #ci > button::before,
+#app #chess #ci > button::after { content: none; }
+
+#app #chess #ci > button > .it {
+  --it-size: 28px;
+  border-radius: 0;
+}
+
+#app #chess #ci > button.on {
+  border-color: var(--pale-ember);
+  outline: 0;
+}
+
+#app #chess #ci > button.to {
+  border-color: #f0cb79;
+  background: #594321;
+  outline: 2px solid #f0cb79;
+  outline-offset: -2px;
+}
+
+#app #chess #ci > button:focus-visible {
+  outline: 2px solid var(--pale-ember);
+  outline-offset: -2px;
+}
+
+#app #chess .cl > #cpan:not([hidden]) {
+  inset: 0 auto auto calc(100% + 4px);
+  max-height: calc(100% - 34px);
+  padding: 0 5px 3px;
+  border-radius: 0;
+  background: var(--panel);
+  box-shadow: none;
+  text-shadow: none;
+}
+
+#app #chess .cl > #cpan:not([hidden]):has(.mix) {
+  inset: 0 auto auto calc(100% + 4px);
+  width: 190px;
+  max-height: calc(100% - 34px);
+}
+
+#app #chess #cpan > .px {
+  height: 32px;
+  min-height: 32px;
+  padding-inline: 2px;
+  text-shadow: none;
+}
+
+#app #chess #cpan:has(.mix) > .pb {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 3px;
+}
+
+#app #chess #cpan:has(.mix) > .pb > * { flex: none; }
+
+#app #chess #cpan:has(.mix) .pb > p {
+  margin: 0;
+  font-size: var(--t1);
+  line-height: 13px;
+}
+
+#app #chess #cpan .pb > .hot + p:not(.mh2):has(+ .mh2) { order: 1; }
+
+#app #chess #cpan .mh2 {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+#app #chess #cpan .mix {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#app #chess #cpan .mix > li:not(.mh) {
+  display: block;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#app #chess #cpan .mix > li > button:first-child {
+  display: grid;
+  grid-template-columns: 18px 18px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  height: auto;
+  min-height: 26px;
+  padding: 0 4px;
+  border: 1px solid transparent;
+  border-bottom-color: var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ivory);
+  box-shadow: none;
+  text-shadow: none;
+  text-align: left;
+  font-size: var(--t1);
+  line-height: 13px;
+}
+
+#app #chess #cpan .mix > li > button > b:not(.it) {
+  min-width: 0;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#app #chess #cpan .mix > li > button > em {
+  color: var(--pale-ember);
+  font-size: var(--t1);
+  font-style: normal;
+  white-space: nowrap;
+}
+
+#app #chess #cpan .mix > li > button.can {
+  border-color: var(--edge);
+  border-left-color: var(--ember);
+  background: #352620;
+}
+
+#app #chess #cpan .mix > li > button:disabled {
+  color: #aea29a;
+  opacity: 1;
+  filter: none;
+}
+
+#app #chess #cpan .mix > li > button:disabled > .it { opacity: .58; }
+
+#app #chess > #cinfo:not([hidden]) {
+  gap: 6px;
+  height: auto;
+  min-height: 54px;
+  max-height: 164px;
+  padding: 5px;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--ivory);
+  box-shadow: none;
+  text-shadow: none;
+  animation: none;
+}
+
+#app #chess > #cinfo.bench-info:not([hidden]) {
+  grid-area: 2 / 2;
+  align-self: start;
+  justify-self: center;
+  width: min(100%, 450px);
+  margin: 4px 0 0;
+}
+
+#app #chess > #cinfo.foe:not([hidden]) { border-color: var(--ember); }
+
+#app #chess #cinfo .ia {
+  min-height: 40px;
+  border-bottom: 0;
+  background-repeat: no-repeat;
+}
+
+#app #chess #cinfo .ia.mon {
+  background-size: contain;
+  background-position: center;
+}
+
+#app #chess #cinfo > div {
+  max-height: 152px;
+  overflow: hidden auto;
+  font-size: var(--t2);
+  line-height: 1.25;
+}
+
+#app #chess #cinfo > div > b { font-size: var(--t3); }
+
+#app #chess #cinfo :is(p, small, p b) { font-size: var(--t1); }
+
+#app #chess #cinfo > :is(#csell, #csend) {
+  min-height: 32px;
+  border: 1px solid var(--edge);
+  background: var(--ink);
+  text-shadow: none;
+}
+
+#app #chess #cinfo ul.gear {
+  display: grid;
+  gap: 2px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+#app #chess #cinfo ul.gear > li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: start;
+  gap: 6px;
+  padding: 3px 0;
+  border-top: 1px solid var(--hairline);
+  color: var(--muted);
+  font-size: var(--t1);
+  line-height: 1.25;
+}
+
+#app #chess #cinfo ul.gear > li > .it { --it-size: 24px; }
+
+#app #chess #cinfo ul.gear > li > span > b {
+  --theia-weight: 700;
+  display: block;
+  color: var(--ivory);
+  font-size: var(--t2);
+}
+
+#app #chess > #cp {
+  width: 100%;
+  max-width: 104px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+
+#app #chess:has(> #cdmg:not(.open, [hidden])) > #cp { margin-bottom: 34px; }
+
+#app #chess #cp > button {
+  flex: 0 0 26px;
+  min-height: 26px;
+  max-height: 26px;
+}
+
+#app #chess #cp > button.me > .pic { width: 26px; height: 26px; }
+#app #chess #cp > button.me > .pic > s { width: 22px; height: 22px; }
+
+#app #chess > #cdmg:not([hidden]) {
+  position: absolute;
+  grid-area: foes;
+  inset: auto 0 0 auto;
+  z-index: 24;
+  margin: 0;
+  color: var(--ivory);
+  text-shadow: none;
+  font-size: var(--t2);
+  line-height: 1.2;
+}
+
+#app #chess > #cdmg.open:not([hidden]) {
+  inset: 0 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 150px;
+  min-height: 0;
+  padding: 3px;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  background: var(--ink);
+  box-shadow: none;
+}
+
+#app #chess #cdmg button {
+  height: 32px;
+  min-height: 32px;
+  min-width: 0;
+  padding: 0 5px;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: var(--panel);
+  color: var(--ivory);
+  box-shadow: none;
+  text-shadow: none;
+  font-size: var(--t2);
+}
+
+#app #chess #cdmg > .dt { min-width: 56px; }
+
+#app #chess #cdmg > header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 32px;
+  flex: none;
+  gap: 2px;
+}
+
+#app #chess #cdmg > header button[aria-pressed="true"] {
+  border-color: var(--ember);
+  background: #392823;
+  color: var(--pale-ember);
+}
+
+#app #chess #cdmg .dx { font-size: var(--t4); }
+
+#app #chess #cdmg > ol {
+  display: grid;
+  grid-auto-rows: minmax(24px, auto);
+  align-content: start;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 3px 0;
+  padding: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  touch-action: pan-y;
+  list-style: none;
+}
+
+#app #chess #cdmg li {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: center;
+  gap: 5px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+#app #chess #cdmg li > i {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--edge);
+  background-color: var(--panel);
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+#app #chess #cdmg li > span {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+#app #chess #cdmg li > span::before,
+#app #chess #cdmg li > span > b {
+  grid-area: 1 / 1;
+  height: 5px;
+}
+
+#app #chess #cdmg li > span::before {
+  content: "";
+  background: #373236;
+}
+
+#app #chess #cdmg li > span > b { background: var(--ember); }
+
+#app #chess #cdmg li > span > em {
+  grid-area: 1 / 2;
+  min-width: 28px;
+  color: var(--ivory);
+  font-size: var(--t1);
+  font-style: normal;
+  text-align: right;
+}
+
+#app #chess #cdmg li.dead { opacity: .65; }
+#app #chess #cdmg li.dead > i { filter: grayscale(1); }
+#app #chess #cdmg > .dm2 { flex: none; }
+
+#app #chess #clock { width: 32px; }
+#app #chess #clock::after { content: none; }
+
+#app #chess #clock .icon {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  filter: none;
+}
+
+#app #chess #clock:is(.on, [aria-pressed="true"]),
+#app #chess #clock:is(.on, [aria-pressed="true"]) .icon {
+  color: #f0cb79 !important;
+}
+
+#app #modal:has(> .sheet.rw) {
+  padding: 8px var(--sr) calc(8px + var(--sb, 0px)) var(--sl);
+  overflow: hidden;
+  background: var(--ink);
+  text-shadow: none;
+}
+
+#app #modal > .sheet.rw {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 4px;
+  width: min(100%, 520px);
+  min-height: 0;
+  max-height: 100%;
+  padding: 6px;
+  overflow: hidden;
+  border: 1px solid var(--edge, var(--hairline));
+  background: var(--panel);
+  color: var(--ivory);
+  font-size: var(--t2);
+  line-height: 1.25;
+}
+
+#app #modal .sheet.rw > header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 32px;
+  align-items: center;
+  gap: 6px;
+}
+
+#app #modal .sheet.rw > header > h2 {
+  margin: 0 4px 0 0;
+  font-size: var(--t4);
+}
+
+#app #modal .sheet.rw > header > nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+}
+
+#app #modal .sheet.rw button {
+  position: relative;
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--edge, var(--hairline));
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--ivory);
+  box-shadow: none;
+  text-shadow: none;
+  font-size: var(--t2);
+  white-space: nowrap;
+}
+
+#app #modal .sheet.rw button[aria-selected="true"],
+#app #modal .sheet.rw .rw-get:enabled {
+  border-color: var(--ember);
+  background: #392823;
+  color: var(--pale-ember);
+}
+
+#app #modal .sheet.rw .rw-x { font-size: var(--t4); }
+
+#app #modal .sheet.rw .rw-body {
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  touch-action: pan-y;
+}
+
+#app #modal .sheet.rw :is(.rw-days, .rw-list) {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#app #modal .sheet.rw .rw-days {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+#app #modal .sheet.rw .rw-days > li {
+  display: grid;
+  grid-template-rows: auto auto minmax(13px, auto);
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+  padding: 6px 2px 4px;
+  border: 1px solid var(--hairline);
+  background: var(--ink);
+  text-align: center;
+}
+
+#app #modal .sheet.rw .rw-days em {
+  color: var(--pale-ember);
+  font-size: var(--t1);
+  font-style: normal;
+}
+
+#app #modal .sheet.rw .rw-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content 48px;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 3px;
+  border-left: 1px solid transparent;
+  border-bottom: 1px solid var(--hairline);
+}
+
+#app #modal .sheet.rw .rw-list > li > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(26px, 54px) minmax(30px, max-content);
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+#app #modal .sheet.rw .rw-list b {
+  min-width: 0;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#app #modal .sheet.rw .rw-list small {
+  color: var(--muted);
+  font-size: var(--t1);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#app #modal .sheet.rw progress {
+  width: 100%;
+  height: 5px;
+  border: 0;
+  border-radius: 0;
+  accent-color: var(--ember);
+}
+
+#app #modal .sheet.rw progress::-webkit-progress-bar { background: #373236; }
+#app #modal .sheet.rw progress::-webkit-progress-value { background: var(--ember); }
+#app #modal .sheet.rw progress::-moz-progress-bar { background: var(--ember); }
+
+#app #modal .sheet.rw .rw-list > li > .rw-get {
+  min-height: 26px;
+  padding-inline: 3px;
+}
+
+#app #modal .sheet.rw .pay {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--t1);
+  font-variant-numeric: tabular-nums;
+}
+
+#app #modal .sheet.rw .rw-days .pay {
+  flex-direction: column;
+  gap: 2px;
+}
+
+#app #modal .sheet.rw .pay > i {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+#app #modal .sheet.rw .pay .icon { width: 12px; height: 12px; }
+#app #modal .sheet.rw .pay .coin { color: #f0cb79; }
+#app #modal .sheet.rw .pay .gem { color: var(--gem); }
+
+#app #modal .sheet.rw :is(.rw-days, .rw-list) > .got { opacity: .72; }
+
+#app #modal .sheet.rw .rw-days > .can,
+#app #modal .sheet.rw .rw-list > .can {
+  border-left-color: var(--ember);
+  background: #352620;
+}
+
+#app #modal .sheet.rw .rw-days > .can { border-color: var(--ember); }
+
+#app #modal .sheet.rw .rw-get:disabled {
+  color: var(--muted);
+  background: transparent;
+  opacity: .8;
+}
+
+#app #modal .sheet.rw :is(.rw-foot, .rw-idle) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding-top: 3px;
+  border-top: 1px solid var(--hairline);
+}
+
+#app #modal .sheet.rw .rw-foot { margin-top: 3px; }
+
+#app #modal .sheet.rw :is(.rw-foot, .rw-idle) > .rw-get {
+  flex: none;
+  min-width: 64px;
+  margin-left: auto;
+}
+
+#app #modal .sheet.rw :is(.rw-foot > p, .rw-idle > small) {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--t1);
+}
+
+#app #view .tools > #claim.unread::after,
+#app #modal .sheet.rw > header button.unread::after {
+  content: "";
+  position: absolute;
+  inset: 5px 5px auto auto;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ember);
+  box-shadow: none;
+  pointer-events: none;
+}
+
+#app #view .lobby .hero-id {
+  display: block;
+  bottom: calc(clamp(74px, 22cqh, 88px) + var(--sb, 0px));
+}
+
+#app #view .lobby .hero-id > h2 { font-size: var(--t4); }
+
+#app #view .lobby .hero-id > .ver {
+  --theia-weight: 400;
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  opacity: .8;
+  font-size: var(--t1);
+  line-height: 1.25;
+  text-shadow: none;
+}
+
+@container (max-height: 372px) {
+  #app #view .lobby .hero-id > h2 { display: none; }
+  #app #view .lobby .hero-id > .ver { margin-top: 0; }
+}
+
+#app #chess :is(.cu, .bu).near .rk,
+#app :is(#chess, #view .lobby) .blade :is([data-blade-tip], [data-blade-sweep]) {
+  animation: none;
+}
+
+#app #chess :is(#ct, #ci, #cpan, #cinfo, #cdmg)[hidden],
+#app #modal[hidden] {
+  display: none !important;
+}
+/* 2.6: the bag stands beside the list, seven to a column, nothing hidden */
+#app #chess > .cl #ci { position: absolute; grid-area: auto; inset: 0 auto auto calc(100% + 4px); display: flex; flex-flow: column wrap; align-content: flex-start; justify-content: flex-start; width: max-content; height: 236px; max-height: calc(100% + 2px); margin: 0; overflow: visible; pointer-events: none; }
+#app #chess > .cl #ci > :is(em, small) { display: none; }
+#app #chess > .cl #ci > button { pointer-events: auto; flex: none; }
+#app #chess > .cl #ct { grid-area: 1 / 1; }
+#app #chess > .cl #ct > .tr.ld { inset: auto 0 0 0; width: 100%; justify-content: flex-start; padding: 0 6px; gap: 6px; font-size: var(--t2); }
+#app #chess > .cl > #cpan:not([hidden]), #app #chess > .cl > #cpan:not([hidden]):has(.mix) { left: calc(100% + 40px); }
+#app #chess > .cl:has(#ci > button:nth-of-type(8)) > #cpan:not([hidden]), #app #chess > .cl:has(#ci > button:nth-of-type(8)) > #cpan:not([hidden]):has(.mix) { left: calc(100% + 74px); }
+#app #chess > .cl #ci { height: 187px; gap: 1px 2px; } /* six to a column: the seventh would lie on the bench */
+#app #chess > .cl #ci > button { width: 30px; min-width: 30px; height: 30px; min-height: 30px; }
+#app #chess > .cl:has(#ci > button:nth-of-type(7)) > #cpan:not([hidden]), #app #chess > .cl:has(#ci > button:nth-of-type(7)) > #cpan:not([hidden]):has(.mix) { left: calc(100% + 70px); }
+#app #chess #cpan:has(.mix) .pb > p:not(.hot, .mh2) { display: none; }
+#app #view .tools #claim.unread::after { content: ""; position: absolute; inset: 6px auto auto 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--ember); }
+#app #view .tools #claim { position: relative; }
+#app #chess #cxl > small { margin-left: 5px; }
+#app #chess > #cinfo { text-align: left; }
+
+/* music credits */
+.mus-open,
+.mus-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--hairline);
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: none;
+}
+
+.mus-open {
+  position: absolute;
+  left: 66px;
+  bottom: -15px;
+  border: 0;
+  background: none;
+  color: #c9bcb4;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+#modal > .mus-sheet.sheet {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(100%, 560px);
+  min-height: 0;
+  max-height: 100%;
+  padding: 8px 14px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: var(--ink);
+  text-shadow: none;
+}
+
+.mus-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+#modal .mus-head > h2 {
+  font-size: 20px;
+}
+
+.mus-body {
+  min-height: 0;
+  padding: 10px 8px 10px 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  touch-action: pan-y;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.mus-body:focus-visible {
+  outline: 2px solid var(--pale-ember);
+  outline-offset: -2px;
+}
+
+.mus-section + .mus-section {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+}
+
+.mus-section > h3 {
+  margin: 0 0 4px;
+  color: var(--pale-ember);
+  font-size: 15px;
+}
+
+.mus-source {
+  margin: 0 0 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.mus-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mus-list > li + li {
+  margin-top: 2px;
+}
+
+.mus-list + .mus-source {
+  margin-top: 9px;
+}
+
+.mus-note {
+  padding-top: 7px;
+  border-top: 1px solid var(--hairline);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* in a fight the bars are carried by the 3D knight itself, frame by frame */
+#app #chess.fighting .cu.m3 {transition-property:opacity}
+
+/* 2.7.1: smaller letters, and no black plates behind them. A soft shadow keeps the words readable. */
+#app #chess#chess { --t1: 10px; --t2: 10.5px; --t3: 13px; --t4: 17px; --lift: 0 0 2px #10131a, 0 1px 3px #10131ae6, 0 0 7px #10131a99; --glass: #dfe8f526; --rim: #f3e6d466; }
+.large #app #chess#chess { --t1: 9px; --t2: 9.5px; --t3: 12px; --t4: 16px; }
+#app #chess#chess :is(.hc, #cx, #csp, #cq, #ct .tr, #cp button > b, #cxl, #codds, #cgold, #clv, #clock, #cbt > button, .cbt > button, #cdmg .dt, #cgo2) { text-shadow: var(--lift); }
+#app #chess#chess :is(.hc, #ct .tr, #cp button > b, #cxl, #codds, #cgold, #clv, #clock) { background: none; box-shadow: none; border-color: transparent; }
+#app #chess#chess :is(.hc, #cgold) { clip-path: none; }
+#app #chess#chess :is(#cx, #csp, #cq, #cdmg .dt, #cgo2) { background: var(--glass); border-color: var(--rim); }
+#app #chess#chess .cbt > button { background: #6fc3e833; border-color: #a5dcf266; }
+#app #chess#chess .cbt > #cre { background: #f0cb7933; border-color: #f5dba066; }
+#app #chess#chess :is(.hc, #cxl, #cgold, #clock, #cbt, .cbt, #ct .hex) .icon { filter: drop-shadow(0 1px 2px #10131ae6); }
+#app #chess#chess #ct .tr { gap: 5px; font-size: var(--t2); }
+#app #chess#chess #ct .tr :is(b, span) { font-size: var(--t2); }
+#app #chess#chess #ct .tr.l0 { color: #eee7e0; }
+#app #chess#chess #ct .tr.l0 .hex { background: #dfe8f533; color: #f4eee8; }
+#app #chess#chess #cp button > :is(span, b) { font-size: var(--t2); }
+#app #chess#chess #cp .me > b { color: #ffd873; font-size: var(--t3); }
+#app #chess#chess #cp .vs > b { color: #ff9c86; font-size: var(--t3); }
+#app #chess#chess :is(#cxl b, .cbt > button > :is(span, small), #cr > small, #cr em) { font-size: var(--t2); }
+#app #chess#chess :is(#cxl small, #codds, #codds > span, #codds i, #clv) { font-size: var(--t1); }
+#app #chess#chess #cgold { padding: 0 6px; }
+#app #chess#chess #cgold b { font-size: var(--t3); }
+#app #chess#chess #cgo2 strong { font-size: var(--t3); }
+#app #chess#chess #cgo2 small { font-size: var(--t1); }
+#app #chess#chess #cshop .sc :is(u, b, i, em) { font-size: var(--t1); }
+#app #chess#chess #ci > button { position: relative; }
+#app #chess#chess #ci .cnt { position: absolute; inset: auto 2px 1px auto; color: #fff; font-size: var(--t2); font-weight: 700; line-height: 1; text-decoration: none; text-shadow: 0 0 2px #000, 0 0 2px #000, 0 1px 3px #000; pointer-events: none; }
+/* a word that does not fit drops out whole instead of being cut */
+#app #chess#chess #clv { flex-wrap: wrap; align-content: flex-start; height: 18px; overflow: hidden; }
+#app #chess#chess #clv > * { height: 18px; display: inline-flex; align-items: center; white-space: nowrap; }
+#app #chess#chess #clv::before { content: ""; width: 0; height: 18px; margin-right: -6px; }
+#app #chess#chess #cr em { align-self: center; line-height: 1; margin: 0; }
+#app #chess#chess #ci .cnt { font-size: 14px; }
+/* windows that open over the board: thin slate glass instead of black, smaller words */
+#app #chess#chess { --panel: #46546bee; --ink: #46546bee; }
+#app #chess#chess #cshop .sc { background: #46546b; }
+#app #chess#chess > .cl > #cpan:not([hidden]), #app #chess#chess > #cdmg.open:not([hidden]) { background: #46546bee; border-color: var(--rim); }
+#app #chess#chess #cpan :is(p, small, span, li, button, b:not(.it)) { font-size: var(--t2); line-height: 1.4; }
+#app #chess#chess #cdmg.open:not([hidden]) { inset: 0 0 auto auto; max-height: 100%; }
+#app #chess#chess #cdmg :is(button, li) { font-size: var(--t2); }
+#app #chess#chess #cdmg button { background: var(--glass); border-color: var(--rim); }
+#app #chess#chess #cdmg > header button[aria-pressed="true"] { background: #ff80674d; }
+#app #chess#chess #cdmg .dx { font-size: var(--t3); }
+#app #chess#chess .cside > button { background: var(--glass); border-color: var(--rim); text-shadow: var(--lift); font-size: var(--t2); }
+#app #chess#chess .cside > button :is(b, strong, small, span) { font-size: var(--t2); }
+#app #chess#chess #cld > strong { font-size: var(--t3); }
+#app #chess#chess #cld { background: none; border: 0; }
+#app #chess#chess #cld small { font-size: var(--t1); white-space: nowrap; }
+#app #chess#chess .lready { gap: 5px; min-width: 0; }
+#app #chess#chess #cov .choose button:not(.on, .cta, [aria-pressed="true"]) { background: #56647a80; }
+#app #chess#chess:has(> #cdmg.open:not([hidden])) > #cp { visibility: hidden; }
+#app #chess#chess #cau, #app #chess#chess #cau b { color: var(--ivory); }
+#app #chess#chess #ct .tr.l0 .hex { background: #46546ba6; }
+#app #chess#chess .rds .icon { filter: drop-shadow(0 0 1px #10131a) drop-shadow(0 1px 2px #10131a); }
+#app #chess#chess .rds i:not(.on) { color: #e2dad2; }
+/* battle record: the arena it was fought in, and the best knight of each side */
+#app #chess#chess #cov > .battle-review { background: #2c3646; text-shadow: var(--lift); isolation: isolate; }
+#app #chess#chess #cov .battle-review > :not(.br-bg) { position: relative; z-index: 1; }
+#app #chess#chess #cov .br-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: 50% 50%/cover; }
+#app #chess#chess #cov .br-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#26304066, #26304033 35%, #263040b3), linear-gradient(90deg, #2f6f6652, transparent 45% 55%, #9c43375c); }
+#app #chess#chess #cov .br-bg > i { position: absolute; top: 0; bottom: 0; width: 50%; background: 50% 22%/cover no-repeat; opacity: .8; }
+#app #chess#chess #cov .br-bg > .ha { left: 0; mask-image: linear-gradient(90deg, #000 45%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent); }
+#app #chess#chess #cov .br-bg > .hb { right: 0; mask-image: linear-gradient(270deg, #000 45%, transparent); -webkit-mask-image: linear-gradient(270deg, #000 45%, transparent); }
+#app #chess#chess #cov .br-bg > .mon { background-size: contain; background-position: 50% 60%; }
+#app #chess#chess #cov .br-team h3 { background: #3a475ce0; }
+#app #chess#chess #cov .br-unit { background: linear-gradient(to left, #34405499, #34405466); }
+#app #chess#chess #cov .br-enemy .br-unit { background: linear-gradient(to right, #34405499, #34405466); }
+#app #chess#chess #cov .br-unit { grid-template-rows: 32px; }
+#app #chess#chess #cov .br-foot #cok { background: var(--glass); }
+#app #chess#chess #cov .br-foot small { color: var(--ivory); }
+/* interest lights: between the synergy list and the items */
+#app #chess#chess #cint { background: none; border: 0; padding: 0; box-shadow: none; grid-area: left; justify-self: start; align-self: start; z-index: 2; display: flex; flex-direction: column; gap: 12px; width: 26px; margin: 6px 0 0 calc(100% - 25px); pointer-events: none; }
+#app #chess#chess #cint > i { position: relative; flex: none; width: 26px; height: 26px; }
+#app #chess#chess #cint u { text-decoration: none; }
+/* shop cards: the synergies sit small in the lower corner, so the face stays clear */
+#app #chess#chess #cshop button.sc > small { inset: auto auto 21px 3px; gap: 0; line-height: 9.5px; }
+#app #chess#chess #cshop button.sc > small > u { gap: 2px; font-size: 7.5px; line-height: 9.5px; }
+#app #chess#chess #cshop button.sc > small .icon { width: 8px; height: 8px; }
+.large #app #chess#chess #cshop button.sc > small > u { font-size: 7px; }
+#app #chess#chess #cshop button.sc::before { background: linear-gradient(20deg, #1c2430b3, transparent 38%); }
+/* final standings: one line for each player */
+#app #chess#chess #cov > .standings { gap: 5px; padding-top: 8px; }
+#app #chess#chess #cov .st-list { display: grid; grid-auto-rows: minmax(33px, 1fr); gap: 2px; min-height: 0; max-height: 330px; margin: 0; padding: 0; overflow: hidden auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; list-style: none; }
+#app #chess#chess #cov .st-list > li { display: grid; grid-template-columns: 34px 28px 82px 104px minmax(0, 1fr); align-items: center; gap: 6px; padding: 0 6px 0 4px; background: linear-gradient(90deg, #344054a8, #3440545c); font-size: var(--t2); }
+#app #chess#chess #cov .st-list > .k1 { background: linear-gradient(90deg, #a9803aa8, #a9803a3d); }
+#app #chess#chess #cov .st-list > .me { box-shadow: inset 3px 0 #ffd873; }
+#app #chess#chess #cov .st-list > .pal { box-shadow: inset 3px 0 var(--ally); }
+#app #chess#chess #cov .st-list strong { font-size: var(--t4); text-align: center; }
+#app #chess#chess #cov .st-list .k1 strong { color: #ffdb8e; }
+#app #chess#chess #cov .st-list small { font-size: var(--t1); font-weight: 400; color: #e6ddd6; }
+#app #chess#chess #cov .st-list .pic { width: 27px; height: 27px; border-radius: 50%; background-color: #46546b; background-repeat: no-repeat; }
+#app #chess#chess #cov .st-list .who { display: grid; min-width: 0; line-height: 1.25; }
+#app #chess#chess #cov .st-list .who b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#app #chess#chess #cov .st-list .syn { display: flex; gap: 5px; font-size: var(--t1); }
+#app #chess#chess #cov .st-list .syn span { display: flex; align-items: center; gap: 1px; }
+#app #chess#chess #cov .st-list .syn .icon { width: 12px; height: 12px; color: #ffd98a; }
+#app #chess#chess #cov .st-list .team { display: flex; gap: 4px; min-width: 0; }
+#app #chess#chess #cov .st-list .team > span { --tier: #9298a2; position: relative; flex: 0 1 31px; height: 31px; min-width: 0; }
+#app #chess#chess #cov .st-list .team > .c2 { --tier: #78a58d; }
+#app #chess#chess #cov .st-list .team > .c3 { --tier: #739bc8; }
+#app #chess#chess #cov .st-list .team > .c4 { --tier: #a48abc; }
+#app #chess#chess #cov .st-list .team > .c5 { --tier: #c8aa64; }
+#app #chess#chess #cov .st-list .team i { display: block; }
+#app #chess#chess #cov .st-list .team > span > i:first-child { width: 100%; height: 100%; border-radius: 3px; background-color: #46546b; background-repeat: no-repeat; box-shadow: 0 0 0 1px var(--tier); }
+#app #chess#chess #cov .st-list .team .rk { position: absolute; inset: -2px auto auto -2px; }
+#app #chess#chess #cov .st-list .team em { position: absolute; inset: auto 0 0; display: flex; justify-content: center; gap: 1px; }
+#app #chess#chess #cov .st-list .team .it { --it-size: 12px; --it-icon: 10px; }
+#app #chess#chess #cov .standings .br-foot #cmine { width: auto; flex: 0 0 auto; min-height: 36px; margin: 0; padding: 0 12px; border: 0; border-radius: 0; background: var(--glass); font-size: var(--t2); }
+#app #chess#chess #cint > i {
+  position: relative;
+  display: block;
+  width: 26px;
+  height: 26px;
+  --cint-color: #c38a50;
+  --cint-delay: 0ms;
+}
+#app #chess#chess #cint > i::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 1px #241a1566, inset 0 -1px 0 #fff4db4d;
+}
+#app #chess#chess #cint > i > u {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+#app #chess#chess #cint > i.on > u { opacity: 1; }
+#app #chess#chess #cint > i > u::before,
+#app #chess#chess #cint > i > u::after {
+  content: "";
+  position: absolute;
+}
+#app #chess#chess #cint > i > u::before {
+  inset: 2px;
+  border-radius: var(--cint-radius, 50%);
+  clip-path: var(--cint-shape, none);
+  background: var(--cint-aura, radial-gradient(circle at 50% 60%, transparent 22%, var(--cint-color) 73%));
+  transform: rotate(var(--cint-tilt, 0deg));
+  opacity: .82;
+}
+#app #chess#chess #cint > i > u::after {
+  inset: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fffbe1 0 12%, #ffe083 29%, #eaa82d 57%, #98500e 88%);
+  box-shadow: 0 0 0 1px #663509, 0 0 4px #ffcf6377;
+}
+#app #chess#chess #cint.ruins > i {
+  --cint-radius: 0;
+  --cint-shape: polygon(28% 4%, 72% 4%, 96% 28%, 96% 72%, 72% 96%, 28% 96%, 4% 72%, 4% 28%);
+}
+#app #chess#chess #cint.water > i {
+  --cint-color: #008aa9;
+  --cint-radius: 68% 0 68% 68%;
+  --cint-tilt: -45deg;
+}
+#app #chess#chess #cint.frost > i {
+  --cint-color: #4b9bd4;
+  --cint-radius: 0;
+  --cint-shape: polygon(50% 0, 65% 25%, 94% 25%, 83% 50%, 94% 75%, 65% 75%, 50% 100%, 35% 75%, 6% 75%, 17% 50%, 6% 25%, 35% 25%);
+}
+#app #chess#chess #cint.forge > i {
+  --cint-color: #ff6935;
+  --cint-radius: 0;
+  --cint-shape: polygon(58% 0, 65% 31%, 81% 19%, 94% 60%, 86% 83%, 67% 96%, 34% 96%, 13% 81%, 8% 59%, 29% 33%, 33% 51%);
+}
+#app #chess#chess #cint.eclipse > i {
+  --cint-aura: radial-gradient(circle, transparent 43%, #59327e 49%, #e4baff 59%, #9464d8 65%, transparent 72%);
+}
+#app #chess#chess #cint > i:nth-child(2) { --cint-delay: 35ms; }
+#app #chess#chess #cint > i:nth-child(3) { --cint-delay: 70ms; }
+#app #chess#chess #cint > i:nth-child(4) { --cint-delay: 105ms; }
+#app #chess#chess #cint > i:nth-child(5) { --cint-delay: 140ms; }
+@media (prefers-reduced-motion: no-preference) {
+  #app #chess#chess #cint > i.on.new > u { animation: cint-bloom 600ms ease-out var(--cint-delay) both; }
+  #app #chess#chess #cint > i.gone:not(.on) > u { animation: cint-fade 280ms ease-in both; }
+  #app #chess#chess #cint > i.on > u::before { animation: cint-breathe 6s ease-in-out calc(-16 * var(--cint-delay)) infinite alternate; }
+}
+@keyframes cint-bloom {
+  from { transform: translateY(4px) scale(.45); opacity: 0; }
+  42% { transform: translateY(-2px) scale(1.14); opacity: 1; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes cint-fade {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: translateY(2px) scale(.66); opacity: 0; }
+}
+@keyframes cint-breathe {
+  from { transform: rotate(var(--cint-tilt, 0deg)) scale(.96); opacity: .73; }
+  to { transform: rotate(var(--cint-tilt, 0deg)) scale(1.06); opacity: .93; }
+}
+#app #chess#chess #cint > i > u { text-decoration: none; }
+#app #chess#chess #cshop .sc.no { background: #dfe8f514; box-shadow: inset 0 0 0 1px #dfe8f526; }
+
+/* 2.8.0: live traits as short rows, sleeping traits as a grid of icons (look by Codex a105) */
+#app #chess#chess #ct { inline-size:98px; display:flex; flex-direction:column; gap:0; }
+#app #chess#chess #ct .tr { appearance:none; box-sizing:border-box; display:flex; align-items:center; gap:2px; min-inline-size:0; margin:0; padding:0 2px; border:0; background:transparent; box-shadow:none; color:#f1f4f8; font-size:10px; font-weight:600; line-height:1; min-height:0; text-align:left; cursor:pointer; }
+#app #chess#chess #ct .tr:focus-visible { outline:1px solid #e8e1cb; outline-offset:-1px; }
+#app #chess#chess #ct .tr.act { inline-size:100%; block-size:19px; }
+#app #chess#chess #ct .tr b { color:var(--ink,#dee6ed); font-size:10px; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+#app #chess#chess #ct .tr.act b { min-inline-size:25px; font-size:10.5px; }
+#app #chess#chess #ct .tr s { font-size:9px; font-weight:500; text-decoration:none; }
+#app #chess#chess #ct .tr span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#app #chess#chess #ct .tr .hex { box-sizing:border-box; display:grid; flex:0 0 14px; block-size:14px; place-items:center; clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%); background-color:var(--plate,#536273); color:var(--ink,#dee6ed); }
+#app #chess#chess #ct .tr .hex svg { display:block; inline-size:11px; block-size:11px; fill:currentColor; }
+#app #chess#chess #ct .tr.act.s1 { --plate:#755443; --ink:#ffdabf; }
+#app #chess#chess #ct .tr.act.s2 { --plate:#586b7c; --ink:#edf5ff; }
+#app #chess#chess #ct .tr.act.s3 { --plate:#79652f; --ink:#ffe391; }
+#app #chess#chess #ct .tr.act.s4 { --plate:#366466; --ink:#b5eee0; }
+#app #chess#chess #ct .offs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:1px; }
+#app #chess#chess #ct .tr.off { position:relative; block-size:18px; padding:0 1px; }
+#app #chess#chess #ct .tr.off.near::after { content:""; position:absolute; inset:2px 1px auto auto; inline-size:3px; block-size:3px; border-radius:50%; background:#f2d797; }
+#app #chess#chess #ct .tr.act:is(.s4,.max) .hex { background-image:linear-gradient(110deg,transparent 43%,rgb(255 255 255 / 12%) 50%,transparent 57%); background-size:300% 100%; background-repeat:no-repeat; animation:theia-sheen 10s ease-in-out infinite; }
+@keyframes theia-sheen {
+  0%, 74% { background-position:110% 50%; }
+  96%, 100% { background-position:-10% 50%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #app #chess#chess #ct .tr.act:is(.s4,.max) .hex { animation:none; background-image:none; }
+}
+#app #chess#chess #ct .tr::before { display:none; }
+#app #chess#chess #ct .tr.act::after { display:none; }
+#app #chess#chess #ct .tr.off { height:18px; }
+#app #chess#chess #ct .tr.act { height:19px; }
+#app #chess#chess #cpan .tc { color:#e6ded4; }
+#app #chess#chess #cpan .tsteps { list-style:none; margin:2px 0 4px; padding:0; }
+#app #chess#chess #cpan .tsteps li { display:flex; gap:6px; align-items:baseline; color:#c9cfda; }
+#app #chess#chess #cpan .tsteps li b { flex:0 0 14px; text-align:right; color:inherit; }
+#app #chess#chess #cpan .tsteps li.hot { color:#ffe391; font-weight:700; }
+/* emblem items: a trait icon on a plain plate, no picture in the sheet */
+#app #chess#chess .it.emb { display:inline-grid; place-items:center; background:#3d5a55; color:#d8f0e2; }
+#app #chess#chess .it.emb.full { background:#5a4a2c; color:#ffe391; }
+#app #chess#chess .it.emb > .icon { width:68%; height:68%; }
+#app #chess#chess #ct .offs { width:98px; margin-top:2px; row-gap:1px; }
+#app #chess#chess #ct .tr.off { width:auto; min-width:0; gap:2px; color:#eee7e0; }
+#app #chess#chess #ct .tr.off .hex { width:14px; height:14px; flex:0 0 14px; background:#5d6b80; color:#f4eee8; }
+#app #chess#chess #ct .tr.off b { min-width:0; font-size:9px; color:#f4eee8; }
+#app #chess#chess #ct .tr.off b s { font-size:8px; color:#d6d9e0; }
+#app #chess#chess #ct .tr .hex > .icon { width:11px; height:11px; margin:0; }
+#app #chess#chess#chess#chess #ct > .tr.act { min-height:20px; height:20px; block-size:20px; flex:0 0 20px; padding-block:0; }
+#app #chess#chess #ct .offs .tr { min-height:18px; height:18px; padding-block:0; }
+/* all ten faces of a big trait fit without scrolling */
+#app #chess#chess > .cl > #cpan:not([hidden]):has(.tsteps) { width:176px; max-width:none; }
+#app #chess#chess #cpan .tsteps + .pfs { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:3px 2px; }
+#app #chess#chess #cpan .tsteps + .pfs .pf { width:auto; min-width:0; }
+#app #chess#chess #cpan .tsteps + .pfs .pf > i { width:26px; height:26px; margin-inline:auto; }
+#app #chess#chess #cpan .tsteps + .pfs .pf > small { font-size:7.5px; letter-spacing:-.04em; white-space:nowrap; text-align:center; }
+
+/* 2.10.0: odds of every knight, in the dark look (numbers wear the tier colour, no panel behind) */
+#view .roster > .odds { box-sizing: border-box; align-self: start; width: 100%; max-width: 356px; min-width: 0; color: var(--ivory); }
+#view .roster .odds table { width: 100%; margin-top: 4px; table-layout: fixed; border-collapse: collapse; font-size: 11px; font-variant-numeric: tabular-nums; text-align: center; }
+#view .roster .odds :is(th, td) { box-sizing: border-box; height: 21px; line-height: 14px; padding: 0 2px; border-bottom: 1px solid var(--hairline); white-space: nowrap; }
+#view .roster .odds tbody th { color: var(--muted); }
+#view :is(.roster .odds, #qodds) .o1 { color: #c9ced5; }
+#view :is(.roster .odds, #qodds) .o2 { color: #9fd3b6; }
+#view :is(.roster .odds, #qodds) .o3 { color: #9cc4f0; }
+#view :is(.roster .odds, #qodds) .o4 { color: #d0b1ea; }
+#view :is(.roster .odds, #qodds) .o5 { color: #f0cd7e; }
+#view .roster .odds td.nil { color: var(--muted); opacity: .45; }
+#view .roster .odds p { margin-top: 5px; color: var(--muted); font-size: 10px; line-height: 14px; word-break: keep-all; }
+#view .quest .qp #qodds { display: flex; gap: 10px; }
+#view .quest .qp #qodds i { font-style: normal; font-size: 11px; }
+#view .quest .qp #qodds b { color: inherit; font-size: 14px; }

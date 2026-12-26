@@ -1,0 +1,5100 @@
+@layer old,reset;
+@layer old{
+/* css_src/style.css */
+:root{color-scheme:dark;--ink:#fff6e4;--gold:#f3cf7a;--gold2:#a86f22;--deep:#1b1838;--panel:rgba(24,20,52,.84);--rose:#d8356b;
+--fire:#ff6a3d;--water:#3fa9ff;--wind:#3ecf82;--light:#ffd34d;--dark:#a56bff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none}
+html,body{margin:0;height:100%;background:#0f0d24;color:var(--ink);font:15px/1.5 "Noto Sans KR",sans-serif;overflow:hidden}
+button{font:700 15px/1.2 "Noto Sans KR",sans-serif;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1,h2,h3{font-family:"Gowun Batang",serif;margin:0;line-height:1.2}
+#app{position:relative;height:100cqh;max-width:480px;margin:auto;display:flex;flex-direction:column;overflow:hidden;background:var(--deep);user-select:none}
+#top{display:flex;gap:6px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;background:linear-gradient(#2c2458,#1b1838);border-bottom:2px solid var(--gold2);z-index:2}
+#top b{flex:1;background:#0d0b22;border:1px solid #6b5330;border-radius:14px;padding:4px 9px;font-size:13px;white-space:nowrap;display:flex;justify-content:space-between}
+#top b i{font-style:normal;color:var(--gold)}
+#snd{width:52px;height:32px;font-size:12px;border:1px solid #6b5330;border-radius:14px}
+#view{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;scrollbar-width:none;background-size:cover;background-position:center}
+#nav{display:flex;padding:0 6px env(safe-area-inset-bottom);background:linear-gradient(#33295f,#17132f);border-top:2px solid var(--gold2);z-index:2}
+#nav button{flex:1;height:56px;font:700 17px "Gowun Batang",serif;color:#bfb2dd;position:relative}
+#nav button.on{color:#fff;background:linear-gradient(#7a2b57,#3a1a49);box-shadow:inset 0 2px var(--gold)}
+#nav button.dot::after{content:"";position:absolute;top:9px;right:18%;width:9px;height:9px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 2px #17132f}
+.btn{min-height:48px;padding:10px 16px;border-radius:12px;background:linear-gradient(#f05a86,#b01f52);box-shadow:inset 0 1px #ffb7cc,0 0 0 2px var(--gold2),0 0 0 3px var(--gold);text-shadow:0 1px 2px #5a0b28}
+.btn.alt{background:linear-gradient(#5a56b8,#312a78);box-shadow:inset 0 1px #a9a6ff,0 0 0 2px var(--gold2),0 0 0 3px var(--gold)}
+.btn:disabled{filter:grayscale(.8) brightness(.65);cursor:default}
+.btn small{display:block;font-weight:400;font-size:12px;margin-top:2px}
+.btn:active:not(:disabled){transform:translateY(1px)}
+/* card */
+.card{position:relative;aspect-ratio:3/4;border-radius:9px;padding:4px;background:linear-gradient(150deg,#e7e9f2,#7d86a0 45%,#dfe3ee 60%,#646c86);display:block;width:100%;overflow:hidden;text-align:left}
+.card.r2{background:linear-gradient(150deg,#fff1b8,#c78a2a 40%,#fff4c4 58%,#9a5f16)}
+.card.r3{background:linear-gradient(150deg,#fff3c2,#ff9ac6 26%,#9fd2ff 50%,#ffe79a 72%,#d86bff)}
+.card .im{position:absolute;inset:4px;border-radius:6px;background-size:cover;background-position:50% 0;box-shadow:inset 0 0 0 1px #0008,inset 0 0 0 2px #fff5}
+.card.face .im{background-size:190%;background-position:54% 0}
+.card .el{position:absolute;top:7px;left:7px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 14px "Gowun Batang",serif;color:#1a1028;box-shadow:0 0 0 2px #fff8,0 0 0 3px #0006}
+.card .rr{position:absolute;top:7px;right:8px;font:900 13px "Noto Sans KR";font-style:italic;text-shadow:0 0 3px #000,0 0 4px #000}
+.card .ft{position:absolute;left:4px;right:4px;bottom:4px;padding:18px 7px 5px;border-radius:0 0 6px 6px;background:linear-gradient(transparent,#0b0820e6 60%);font-size:13px;font-weight:700;line-height:1.25}
+.card .ft span{display:flex;justify-content:space-between;font-size:12px;font-weight:400;color:#f7dfa4}
+.card.off .im{filter:grayscale(1) brightness(.35)}
+.card.sel{outline:3px solid #fff;outline-offset:1px}
+.card .tag{position:absolute;left:50%;top:66%;transform:translate(-50%,-50%);background:var(--rose);border-radius:10px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.fire{background:var(--fire)}.water{background:var(--water)}.wind{background:var(--wind)}.light{background:var(--light)}.dark{background:var(--dark)}
+/* home */
+.home{height:100%;min-height:430px;display:flex;flex-direction:column;gap:10px;padding:14px}.home>:last-child{margin-top:auto}
+.home h1{font-size:33px;text-align:center;text-shadow:0 2px 0 #51306b,0 0 18px #2b1a5a,0 0 4px #2b1a5a}
+.hero{flex:1;min-height:0;display:flex;justify-content:center;filter:drop-shadow(0 12px 22px #0009)}
+.hero .card{height:100%;width:auto;max-width:100%}
+.panel{position:relative;background:var(--panel);border:1px solid var(--gold2);border-radius:14px;padding:12px;box-shadow:0 6px 22px #0007}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}.row>.btn{flex:1}
+.pad{padding:14px}.mt{margin-top:12px}.dim{color:#cfc4e6;font-size:13px}
+/* summon */
+.banner{height:min(52cqh,430px);background-size:cover;background-position:50% 12%;display:flex;align-items:flex-end;padding:14px;box-shadow:inset 0 -130px 90px -30px #1b1838}
+.banner h2{font-size:28px;text-shadow:0 2px 8px #000}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.team .slot{aspect-ratio:3/4;border:2px dashed #75659c;border-radius:9px;display:grid;place-items:center;color:#a294c9;font-size:13px}
+.team .card .ft span,.team .card .rr,.unit .rr{display:none}.team .card .ft{font-size:11px;padding:14px 3px 3px;text-align:center}
+.team .el,.unit .el{width:20px;height:20px;font-size:11px;top:5px;left:5px}
+/* map */
+.chap{height:92px;border-radius:14px 14px 0 0;background-size:cover;background-position:50% 35%;display:flex;align-items:flex-end;padding:9px 12px;margin-top:14px;box-shadow:inset 0 -50px 40px -20px #120e2c}
+.chap h3{font-size:20px;text-shadow:0 1px 5px #000}
+.st{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:7px 12px;background:var(--panel);border:1px solid #4a3d70;border-top:0;text-align:left}
+.st b{flex:1;font-size:16px}.st em{font-style:normal;color:var(--gold);font-size:13px}.st:disabled{opacity:.42}
+.st .mo{width:40px;height:40px;background-size:contain;background-repeat:no-repeat;background-position:center}
+.st.now{background:linear-gradient(90deg,#7a2b57,#3a1a49)}
+/* modal */
+#modal{position:absolute;inset:0;z-index:20;background:#120e2c;overflow:hidden auto;scrollbar-width:none;display:flex;flex-direction:column}
+.big{position:relative;width:min(100%,calc((100cqh - 300px)*.75));min-width:210px;margin:0 auto}
+.big .card .ft{font-size:18px;padding:40px 14px 11px}.big .card .el{width:38px;height:38px;font-size:20px;top:12px;left:12px}.big .card .rr{font-size:24px;top:10px;right:14px}
+.info{padding:10px 14px calc(14px + env(safe-area-inset-bottom));flex:1}
+.x{position:absolute;right:10px;top:calc(8px + env(safe-area-inset-top));z-index:5;width:44px;height:44px;border-radius:50%;background:#0b0820c9;border:1px solid var(--gold);font-size:19px}
+.full{flex:1;background-size:contain;background-repeat:no-repeat;background-position:center;min-height:100%}
+.bar{height:8px;border-radius:5px;background:#08061a;overflow:hidden;border:1px solid #0008}.bar i{display:block;height:100%;background:linear-gradient(#a7f58d,#3aa83a);transition:width .18s}
+.reveal{margin:auto;padding:16px;width:100%}
+.reveal .grid.ten{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.reveal .ten .card .ft{font-size:11px;padding:14px 4px 3px}.reveal .ten .card .ft span{display:none}.reveal .ten .card .tag{top:67%;font-size:11px;padding:0 7px}.reveal .ten .card .rr{font-size:11px}.reveal .ten .el{width:20px;height:20px;font-size:11px}
+.pop{animation:pop .5s both cubic-bezier(.2,1.5,.4,1)}@keyframes pop{0%{transform:scale(.2) rotateY(90deg);filter:brightness(5)}60%{filter:brightness(2)}100%{transform:none;filter:none}}
+.r3.pop{box-shadow:0 0 26px 4px #ffd1f4}
+.flash{position:absolute;inset:0;background:#fff;pointer-events:none;animation:fl 1.1s both;z-index:9}@keyframes fl{0%{opacity:0}35%{opacity:1}100%{opacity:0}}
+.rays{position:absolute;inset:0;overflow:hidden;pointer-events:none}.rays::before{content:"";position:absolute;left:50%;top:45%;width:1400px;height:1400px;margin:-700px;background:repeating-conic-gradient(#ffe9a855 0 7deg,transparent 7deg 18deg);animation:sp 26s linear infinite;-webkit-mask:radial-gradient(#000,transparent 50%);mask:radial-gradient(#000,transparent 50%)}@keyframes sp{to{transform:rotate(360deg)}}
+/* fight */
+#fight{position:absolute;inset:0;z-index:10;background-size:cover;background-position:center;display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#fight .hud{display:flex;align-items:center;gap:7px;padding:8px 10px;background:linear-gradient(#0b0820dd,transparent)}
+#fight .hud b{flex:1;word-break:keep-all;font:700 16px "Gowun Batang",serif;text-shadow:0 1px 4px #000}
+.chip{min-width:58px;min-height:40px;border-radius:12px;background:#17132fd9;border:1px solid var(--gold2);font-size:13px;padding:0 8px}.chip.on{background:linear-gradient(#f05a86,#b01f52)}
+.foes{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;padding:0 6px 22px;position:relative}
+.foe{position:relative;flex:1 1 0;max-width:46%;text-align:center;transition:opacity .4s,transform .4s;background:none;padding:0}
+.foe.boss{flex:2.4 1 0;max-width:86%}
+.foe img{width:100%;max-height:42cqh;object-fit:contain;display:block;margin:auto;filter:drop-shadow(0 14px 9px #0009);animation:fl2 2.8s ease-in-out infinite alternate}@keyframes fl2{to{transform:translateY(-8px)}}
+.foe .nm{font-size:13px;font-weight:700;color:#fff;background:#0b0820b8;border-radius:9px;width:max-content;max-width:100%;margin:0 auto 3px;padding:1px 9px 1px 3px;display:flex;gap:4px;justify-content:center;align-items:center;white-space:nowrap}
+.foe .nm u{text-decoration:none;color:#1a1028;border-radius:50%;width:18px;height:18px;display:grid;place-items:center;font-size:11px}
+.foe .bar i{background:linear-gradient(#ff9d7d,#d62f3a)}.foe.dead{opacity:0;transform:scale(.7) translateY(20px)}
+.foe .bar.g,.unit .bar.g{height:5px}.foe .bar.g i{background:#c78bff}.unit .bar.g i{background:linear-gradient(90deg,#ffb52e,#fff3a6)}
+.units{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:10px 8px 12px;background:linear-gradient(transparent,#0b0820e8 25%)}
+.unit{position:relative;padding:0;transition:transform .15s}.unit .bar{margin-top:3px}.unit .card .ft{font-size:11px;text-align:center;padding:14px 2px 3px}
+.unit.atk{transform:translateY(-10px)}.unit.dead{filter:grayscale(1) brightness(.45)}
+.unit.rdy .card{animation:gl .7s infinite alternate}@keyframes gl{from{box-shadow:0 0 0 2px #ffe58a}to{box-shadow:0 0 16px 5px #ffc93d}}
+.unit.rdy::before{content:"스킬 사용";white-space:nowrap;position:absolute;top:-9px;left:50%;transform:translateX(-50%);z-index:2;background:#ffd34d;color:#4a2600;font-size:12px;font-weight:900;border-radius:8px;padding:0 8px}
+.unit.sh .card{outline:3px solid #8fdcff}.stun img{filter:grayscale(.8) brightness(.7);animation:none}
+.shk img,.unit.shk{animation:sk .22s}@keyframes sk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.num{position:absolute;z-index:6;font:900 21px "Noto Sans KR";pointer-events:none;animation:nu .85s both;text-shadow:0 0 3px #000,0 2px 2px #000,0 0 6px #000;transform:translate(-50%,0)}
+.num.c{font-size:29px;color:#ffe04d}.num.h{color:#8dff8a}.num.e{color:#ff5a5a}.num.w{font-size:17px;color:#c9d1e6}@keyframes nu{0%{opacity:0;transform:translate(-50%,8px) scale(.5)}20%{opacity:1;transform:translate(-50%,-6px) scale(1.2)}100%{opacity:0;transform:translate(-50%,-48px)}}
+.burst{position:absolute;z-index:5;width:130px;height:130px;margin:-65px;border-radius:50%;pointer-events:none;mix-blend-mode:screen;animation:bu .45s both}@keyframes bu{from{transform:scale(.2);opacity:1}to{transform:scale(1.5);opacity:0}}
+.cut{position:absolute;left:0;right:0;top:27%;height:32%;z-index:8;pointer-events:none;overflow:hidden;clip-path:polygon(0 14%,100% 0,100% 86%,0 100%);animation:cu .95s both}@keyframes cu{0%{transform:translateX(100%)}16%,78%{transform:none;opacity:1}100%{transform:translateX(-60%);opacity:0}}
+.cut div{position:absolute;inset:0;background-size:120%;background-position:50% 13%}
+.cut p{position:absolute;left:14px;bottom:15%;margin:0;font:700 27px "Gowun Batang",serif;text-shadow:0 0 8px #000,0 2px 3px #000}.cut p small{display:block;font-size:15px}
+.wv{position:absolute;inset:0;display:grid;place-items:center;font:700 34px "Gowun Batang",serif;text-shadow:0 0 14px #000,0 0 5px #000;pointer-events:none;animation:nu2 1.3s both;z-index:7}@keyframes nu2{0%,100%{opacity:0}25%,70%{opacity:1}}
+.res{position:absolute;inset:0;z-index:12;background:#0b0820d9;display:grid;place-items:center;padding:20px;text-align:center}.res .panel{width:100%;padding:22px 16px;background:#241c4a}.res h2{font-size:36px;color:var(--gold)}
+#toast{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);z-index:40;background:#0b0820f2;border:1px solid var(--gold);border-radius:12px;padding:9px 16px;opacity:0;transition:opacity .25s;pointer-events:none;width:max-content;max-width:88%;text-align:center}#toast.on{opacity:1}
+#fight:not([hidden])~#toast{bottom:auto;top:66px}
+@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s;animation-iteration-count:1;transition:none}.num,.cut,.wv{animation-duration:.8s}}
+
+/* css_src/chess.css */
+#chess{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;background:#0d1030 url(assets/bg/board.webp) center/100% 100%;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);touch-action:none;overflow:hidden}
+#chess button{touch-action:manipulation}
+#chess .dim{color:#cfc8ea;font-size:12px}
+.ch{display:flex;align-items:center;gap:6px;padding:6px 8px;background:#0b0c26e6}.ch b{flex:1;text-align:center;font:700 16px "Gowun Batang",serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch button{height:34px;padding:0 10px;border-radius:9px;background:#26224f;font-size:13px;white-space:nowrap}
+.cp{display:flex;gap:3px;padding:3px 5px;background:#0b0c26cc}.cp button{flex:1;height:36px;border-radius:7px;background:#211d47;position:relative;overflow:hidden;font-size:11px;line-height:1.25;padding:2px 0 5px;white-space:nowrap}
+.cp span,.cp b{display:block}.cp b{font-size:13px}.cp i{position:absolute;left:0;bottom:0;height:4px;background:#ff7f8f}.cp .me{background:#2d4f93}.cp .me i{background:#5fe3a1}.cp .vs{box-shadow:inset 0 0 0 2px #ff6f86}.cp .out{opacity:.45}
+.ct{display:flex;gap:4px;padding:4px 6px;overflow-x:auto;scrollbar-width:none;min-height:32px;align-items:center;background:#0b0c2699;touch-action:pan-x pan-y}
+.tr{flex:none;height:24px;padding:0 8px;border-radius:12px;background:#1b1940;color:#b9b2d8;font-size:12px}.tr small{font-weight:400;font-size:11px}.tr.l1{background:#a8692a;color:#fff}.tr.l2{background:linear-gradient(#ffe08a,#d9982c);color:#3a2102}
+.cb{flex:1;position:relative;min-height:0}#cg,#cu,#cfx{position:absolute;inset:0;pointer-events:none}
+.hx{position:absolute;transform:translate(-50%,-50%);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#3b62b84d;transition:background .15s}.hx.e{background:#b0486440}.hx.to{background:#ffd54fcc}.dragging .hx:not(.e):not(.to){background:#3b7be080}.fighting .hx{background:#3a3f6b26}
+.cu:not(#cu){position:absolute;left:0;top:0;width:60px;transition:transform .28s linear}
+.cu>img{display:block;width:100%;aspect-ratio:1;object-fit:contain;object-position:bottom;position:absolute;left:-50%;bottom:-16px;filter:drop-shadow(0 3px 3px #0008);transform-origin:50% 100%}
+.cu.foe>img{scale:-1 1}.cu.boss>img{width:210%;left:-105%;bottom:-40px}
+.cu.sel>img,.bs.sel img{filter:drop-shadow(0 0 5px #ffe27a) drop-shadow(0 0 2px #fff)}
+.bars{position:absolute;left:-40%;width:80%;top:calc(-1*var(--bt,46px));z-index:2;opacity:0}.fighting .bars{opacity:1}.cu.boss .bars{left:-80%;width:160%;top:-92px}
+.bars u{display:block;height:6px;background:#12122e;border-radius:3px;position:relative;overflow:hidden;box-shadow:0 0 0 1px #0a0a20}.bars s{position:absolute;inset:0;background:#4fe08b;transform-origin:0 0}.foe .bars u:first-child s{background:#ff6379}.bars q{position:absolute;top:0;bottom:0;background:#eef4ff;quotes:none}.bars .mn{height:4px;margin-top:1px}.bars .mn s,.foe .bars .mn s{background:#5fb6ff}
+#chess em{font-style:normal;color:#ffd75e;font-size:11px;text-shadow:0 0 2px #000,0 1px 2px #000;letter-spacing:-1px}#chess em.s1{color:#d8dbe8}#chess em.s3{color:#ff9df0}
+.cu>em{position:absolute;left:0;transform:translateX(-50%);bottom:-22px;z-index:2;white-space:nowrap}
+.its{position:absolute;left:28%;bottom:-14px;display:flex;flex-direction:column;gap:1px;z-index:2}.it{display:inline-grid;place-items:center;border-radius:6px;background:#7a5bd0;color:#fff}.its .it{width:15px;height:15px;font-size:9px;border-radius:4px;box-shadow:0 0 0 1px #fff9}
+.it.sword,.it.fang{background:#c33d4d}.it.bow{background:#2d8f5c}.it.mail,.it.heart{background:#8d6a2d}.it.tear{background:#2d73c4}.it.prism{background:#a98a1f}
+.cu.dead{opacity:0;transition:opacity .4s}.cu.dead>img{transform:rotate(50deg) scale(.7);transition:transform .4s}.cu.stun>img{filter:grayscale(.8) brightness(1.2)}
+.cu.hit>img{animation:hit .22s}.cu.ouch>img{animation:ouch .26s}@keyframes hit{40%{transform:translateY(-7px) scale(1.09)}}@keyframes ouch{30%{transform:translateX(5px);filter:brightness(2.2)}60%{transform:translateX(-4px)}}
+#cfx{z-index:3}#cfx i{position:absolute;font-style:normal;pointer-events:none}
+.dm{font:900 13px "Noto Sans KR";text-shadow:0 0 3px #000,0 1px 2px #000;margin:-42px 0 0 -10px;animation:up .7s forwards}.dm.sk{font-size:18px;color:#ffd968}.dm.cr{color:#ff9b5a;font-size:17px}.dm.he{color:#74ffa8}@keyframes up{to{transform:translateY(-26px);opacity:0}}
+#cfx .nm{font:700 13px "Gowun Batang",serif;transform:translate(-50%,-78px);white-space:nowrap;background:#0b0c26d9;padding:1px 8px;border-radius:9px;animation:fad .95s forwards}@keyframes fad{70%{opacity:1}to{opacity:0}}
+.ring,.bo,.sh{--k:#fff}.fire{--k:#ff7a3d}.water{--k:#4fb4ff}.wind{--k:#4be093}.light{--k:#ffe06a}.dark{--k:#b87bff}
+.ring{width:70px;height:70px;margin:-35px;border-radius:50%;border:4px solid var(--k);animation:ring .6s forwards}@keyframes ring{from{transform:scale(.2)}to{transform:scale(1.3);opacity:0}}
+.bo{width:64px;height:64px;margin:-46px -32px;border-radius:50%;background:radial-gradient(circle,#fff,var(--k) 40%,transparent 70%);animation:ring .45s forwards}
+#cfx .sh{width:11px;height:11px;margin:-24px -5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 4px var(--k);transition:transform .2s linear}
+#cm{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:5;background:#0b0c26e8;border:1px solid var(--gold);border-radius:12px;padding:8px 16px;text-align:center;font-size:14px;width:max-content;max-width:90%}#cm:not(.w):not(.l){top:12px;transform:translate(-50%,0);font-size:12px;padding:3px 12px}#cm b{display:block;font:700 30px "Gowun Batang",serif;color:#ffe08a}#cm.l b{color:#ff93a3}
+.ci{display:flex;gap:5px;align-items:center;padding:3px 7px;background:#0b0c26cc;font-size:12px;min-height:36px;overflow-x:auto;scrollbar-width:none}.ci>*{flex:none}.ci .it{width:30px;height:30px;font-size:14px}.ci .it.on{box-shadow:0 0 0 3px #ffe27a}.ci small{flex:1;font-size:12px;line-height:1.3;min-width:150px}
+.cn{display:flex;gap:3px;padding:4px 5px;background:#0b0c26cc}.bs{flex:1;height:46px;border-radius:8px;background:#2a2656;position:relative}.bs.sel{box-shadow:0 0 0 2px #ffe27a}.bu{position:absolute;inset:0}.bu img{position:absolute;left:-8%;bottom:3px;width:116%;height:112%;object-fit:contain}.bu em{position:absolute;left:0;right:0;bottom:-3px;text-align:center}
+.cs{background:linear-gradient(#1c1942,#100e2a);border-top:2px solid var(--gold2);padding:4px 6px 7px;position:relative}.cst{display:flex;align-items:center;gap:8px;font-size:12px;height:28px;white-space:nowrap}.cst>b{color:#ffd968;font-size:16px}.cst span{flex:1;overflow:hidden;text-overflow:ellipsis}.cst .lack{color:#7dffb0}.cst button{font-size:12px;padding:5px 9px;border-radius:8px;background:#2c2860}.cst button.on{background:#a8692a}
+.cshop{display:flex;gap:4px;height:84px}.sc{flex:1;position:relative;border-radius:9px;overflow:hidden;background:#17153a;border:2px solid #7c86a8;font-size:12px;padding:0}.sc.c2{border-color:#c78bff}.sc.c4{border-color:#ffc94d}.sc.no{opacity:.25}.sc:disabled{filter:brightness(.5)}.sc span{position:absolute;inset:0;background-size:165%;background-position:50% 12%}.sc::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#0b0a20 65%)}.sc b,.sc small{position:absolute;left:0;right:0;z-index:1;white-space:nowrap}.sc b{bottom:16px}.sc small{bottom:3px;font-size:10px;font-weight:400;color:#ddd4f5}.sc i{position:absolute;right:2px;top:2px;z-index:1;font-style:normal;width:18px;height:18px;line-height:18px;border-radius:50%;background:#ffd257;color:#3a2102;font-size:12px}.sc em{position:absolute;left:2px;top:2px;z-index:1;letter-spacing:0;font-size:10px;background:#0b0a20d0;color:#fff;border-radius:5px;padding:2px 4px}.sc.up{box-shadow:0 0 0 2px #fff,0 0 12px 3px #ffd257}.sc.up em{background:#d8356b}
+.cbt{display:flex;gap:9px;margin-top:8px}.cbt .btn{flex:1;min-height:44px;padding:4px;font-size:14px}.cbt .btn small{font-size:11px;margin:0}
+.fighting .cs,.fighting .ci{filter:none}
+.cinfo{position:absolute;left:6px;right:6px;top:4px;height:112px;background:#1a1740;border:1px solid var(--gold);border-radius:10px;z-index:3;display:flex;gap:9px;padding:6px;align-items:center}.cinfo .ia{flex:0 0 66px;height:98px;border-radius:7px;background-size:cover;background-position:top}.cinfo div{flex:1;font-size:12px;line-height:1.35;max-height:100px;overflow:auto}.cinfo p{margin:2px 0}.cinfo .btn{flex:0 0 62px;padding:4px;font-size:14px}
+.cov{position:absolute;inset:0;z-index:30;background:#070818c9;display:grid;place-items:center;padding:16px;overflow:auto;touch-action:auto}.cbox{background:#1c1846;border:2px solid var(--gold);border-radius:16px;padding:18px;width:100%;max-width:360px;text-align:center}.cbox h2{color:#ffe08a;font-size:24px}.cbox .pl{font-size:52px}.cbox p{margin:8px 0;font-size:14px}.cbox .hot{color:#ffe08a;font-weight:700}.cbox ol{text-align:left;padding-left:20px;font-size:14px;margin:10px 0}.cbox li{margin:5px 0}.cbox .btn{width:100%;margin-top:8px}
+.bl{display:block;width:100%;margin-top:9px;padding:12px;border-radius:12px;background:#2f2a6e;box-shadow:inset 0 0 0 1px #8d83d8;font-weight:400;font-size:13px}.bl b{display:block;color:#ffe08a;font:700 18px "Gowun Batang",serif;margin-bottom:3px}
+.mem{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}.mem div{width:66px;font-size:12px;opacity:.6}.mem .has{opacity:1}.mem img{width:62px;height:62px;object-fit:contain;display:block;margin:auto}.mem small,.mem em{display:block}
+.crev{position:absolute;left:50%;top:34%;translate:-50% -50%;z-index:25;pointer-events:none;text-align:center;animation:rev 1.2s forwards}.crev.s3{animation-duration:1.9s}.crev span{display:block;width:170px;height:236px;border-radius:14px;background-size:cover;background-position:top;border:3px solid var(--gold);box-shadow:0 0 40px 10px #ffe08a99}.crev.s3 span{border-color:#ff9df0;box-shadow:0 0 60px 20px #ff7bebaa}.crev b{display:block;margin-top:8px;font:700 21px "Gowun Batang",serif;text-shadow:0 2px 5px #000}@keyframes rev{0%{transform:scale(.4) rotateY(90deg);opacity:0}25%,75%{transform:none;opacity:1}100%{opacity:0;transform:translateY(60px) scale(.6)}}
+.cghost{position:absolute;left:-38px;top:-62px;width:76px;height:76px;object-fit:contain;z-index:40;pointer-events:none;filter:drop-shadow(0 8px 6px #0009)}
+.lob{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:18px 14px;background:linear-gradient(#0d0a2455,#0d0a24d9)}.lob h1{text-align:center;font-size:34px;text-shadow:0 2px 8px #000}.lobc{display:flex;justify-content:center}.lobc img{width:26%;margin:0 -4%;object-fit:contain}.lob ul{margin:0 0 12px;padding-left:18px;font-size:14px}.lob li{margin:4px 0}.lobr{text-align:center;margin:0;font-size:13px}.seg{display:flex;margin:12px 0;border-radius:11px;overflow:hidden;box-shadow:0 0 0 1px #7d75c0}.seg button{flex:1;height:40px;background:#221e50;color:#c5bde6}.seg [aria-pressed=true]{background:#7a6be0;color:#fff}
+.ch button{height:30px}.cp button{height:32px}.cshop{height:70px}.bs{height:40px}.cinfo{height:98px}.cinfo .ia{height:84px}.cbt .btn{min-height:40px}
+@media(prefers-reduced-motion:reduce){.crev{animation-timing-function:steps(1)}}
+
+/* css_src/theme.css */
+/* flat graphite interface: thin rules, square corners, one signal colour */
+:root{--ink:#f1f1ee;--gold:#ffd02e;--gold2:#4a4d52;--deep:#1b1d20;--panel:rgba(27,29,32,.93);--rose:#ffd02e;--fire:#e8643c;--water:#4c9fd6;--wind:#5fb074;--light:#e6c65a;--dark:#9a80cf;--ln:#ffffff2b}
+html,body{background:#101113}h1,h2,h3,#nav button,.cut p,.wv,.ch b,.bl b,.crev b,#cm b,#fight .hud b,.nm{font-family:"Noto Sans KR",sans-serif;font-weight:900;letter-spacing:-.02em}
+#top{background:#1b1d20;border-bottom:1px solid var(--ln)}#top b{background:none;border:0;border-left:3px solid var(--gold);border-radius:0;padding:2px 8px}#top b i{color:#a9acb0;font-weight:400}#snd{border-radius:0;border-color:var(--ln)}
+#nav{background:#1b1d20;border-top:1px solid var(--ln);padding:0 0 env(safe-area-inset-bottom)}#nav button{color:#9a9da2;font-size:15px}#nav button.on{background:#f1f1ee;color:#16171a;box-shadow:inset 0 4px var(--gold)}#nav button.dot::after{border-radius:0;box-shadow:none;width:8px;height:8px;top:10px}
+.btn{background:var(--gold);color:#16171a;border-radius:0;box-shadow:none;text-shadow:none;font-weight:900;clip-path:polygon(0 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%)}.btn.alt{background:#3b3e43;color:#f1f1ee;box-shadow:inset 3px 0 #f1f1ee}.btn:disabled{filter:none;background:#2a2c30;color:#7d8085;box-shadow:none}
+.panel{border:0;border-radius:0;border-top:2px solid #f1f1ee;box-shadow:none}.dim{color:#b9bcc0}
+.home h1{color:#17191c;text-shadow:none;text-align:left;font-size:34px;line-height:1.05}.hero{filter:none;justify-content:flex-end}
+.card,.card.r2,.card.r3{padding:0;border-radius:0;background:#2a2c30;box-shadow:inset 0 -3px #9ba0a6}.card.r2{box-shadow:none;border-bottom:4px solid #58a6dc}.card.r3{border-bottom:4px solid var(--gold)}.card.r1{border-bottom:4px solid #9ba0a6}
+.card .im{inset:0;border-radius:0;box-shadow:none}.card .ft{left:0;right:0;bottom:0;border-radius:0;background:linear-gradient(transparent,#141518e6 62%)}.card .ft span{color:#d5d7da}
+.card .el{top:0;left:0;border-radius:0;box-shadow:none;font:900 13px "Noto Sans KR",sans-serif;color:#141518}.team .el,.unit .el{top:0;left:0}.big .card .el{top:0;left:0}.card .rr{top:0;right:0;padding:1px 6px;background:#141518d9;font-style:normal;text-shadow:none;font-size:12px}.big .card .rr{top:0;right:0;font-size:18px;padding:4px 11px}
+.card .tag{border-radius:0;color:#141518;font-weight:900}.team .slot{border:1px dashed #6d7075;border-radius:0;color:#a9acb0}
+.banner{background-position:50% 20%;box-shadow:inset 0 -130px 90px -30px #1b1d20}.chap{border-radius:0;box-shadow:inset 0 -50px 40px -20px #141518}.st{border:0;border-bottom:1px solid var(--ln);background:#232529}.st.now{background:#f1f1ee;color:#16171a}.st.now em{color:#6a5200}
+#modal{background:#1b1d20}.x{border-radius:0;border:0;background:#141518}.bar{border-radius:0;border:0;background:#0d0e10}.bar i{background:#8fd694}.foe .bar i{background:#e0553f}.foe .bar.g i{background:#b9a3e6}.unit .bar.g i{background:var(--gold)}
+.rays::before{background:repeating-conic-gradient(#ffffff12 0 5deg,transparent 5deg 20deg)}.r3.pop{box-shadow:0 0 0 3px var(--gold)}
+#fight .hud{background:linear-gradient(#141518e0,transparent)}.chip{border-radius:0;border:0;background:#1b1d20e0}.chip.on{background:var(--gold);color:#141518}
+.foe .nm{border-radius:0;background:#141518d0;padding-left:0}.foe .nm u{border-radius:0}.foe img{filter:drop-shadow(0 10px 0 #0003)}.units{background:linear-gradient(transparent,#141518e8 25%)}
+.unit.rdy::before{border-radius:0;background:var(--gold);color:#141518}@keyframes gl{from{box-shadow:0 0 0 2px #ffd02e}to{box-shadow:0 0 0 4px #ffd02e}}
+.res{background:#101113e0}.res .panel{background:#232529}.res h2{color:var(--ink)}#toast{border-radius:0;border:0;border-left:4px solid var(--gold);background:#141518f5}
+/* chess */
+#chess{background:#1b1d20 url(assets/bg/board.webp) center/100% 100%}.ch,.cp,.cn,.ci,.ct{background:#1b1d20f0}.ct{background:#1b1d20c9}.ch button,.cst button{border-radius:0;background:#34373c}.cst button.on{background:var(--gold);color:#141518}
+.cp button{border-radius:0;background:#2a2c30}.cp .me{background:#f1f1ee;color:#141518}.cp .me i{background:#3f9a5d}.cp i{background:#e0553f}.cp .vs{box-shadow:inset 0 0 0 2px #e0553f}
+.tr{border-radius:0;background:#2a2c30;color:#b9bcc0}.tr.l1{background:#f1f1ee;color:#141518}.tr.l2{background:var(--gold);color:#141518}
+.hx{background:#2f5f8a42}.hx.e{background:#8a3d2f38}.hx.to{background:#ffd02ed9}.dragging .hx:not(.e):not(.to){background:#2f5f8a80}.fighting .hx{background:#1b1d2014}
+.cu>img{filter:drop-shadow(0 3px 0 #0004)}.cu.sel>img,.bs.sel img{filter:drop-shadow(0 0 0 #ffd02e) drop-shadow(0 0 4px #ffb700)}.bars u{border-radius:0;box-shadow:none;background:#141518}.bars s{background:#6fce82}.foe .bars u:first-child s{background:#e0553f}
+#chess em{color:#ffd02e}#chess em.s1{color:#fff}#chess em.s3{color:#ff9a4d}.it{border-radius:0}
+.bs{border-radius:0;background:#303338}.bs.sel{box-shadow:inset 0 0 0 2px var(--gold)}.cs{background:#1b1d20;border-top:1px solid var(--ln)}.cst>b{color:var(--gold)}.cst .lack{color:var(--gold)}
+.sc{border-radius:0;border:0;border-bottom:3px solid #9ba0a6;background:#2a2c30}.sc.c2{border-color:#58a6dc}.sc.c4{border-color:var(--gold)}.sc span{background-size:150%;background-position:50% 14%}.sc::after{inset:40% 0 0;background:linear-gradient(transparent,#141518f2 60%)}.sc small{color:#d5d7da}.sc i{border-radius:0;right:0;top:0;background:var(--gold);color:#141518;font-weight:900}.sc em{border-radius:0;left:0;top:0;background:#141518}.sc.up{box-shadow:inset 0 0 0 3px var(--gold)}.sc.up em{background:var(--gold);color:#141518}.sc:disabled{filter:brightness(.45) saturate(.4)}
+.cinfo{border-radius:0;border:0;background:#2a2c30;box-shadow:inset 0 2px #f1f1ee}.cinfo .ia{border-radius:0}.cov{background:#101113d9}.cbox{border-radius:0;border:0;border-top:4px solid var(--gold);background:#232529;text-align:left}.cbox h2,.cbox .hot{color:var(--gold)}.cbox .btn{text-align:center}
+.bl{border-radius:0;background:#34373c;box-shadow:inset 3px 0 var(--gold);text-align:left}.bl b{color:var(--ink)}
+.crev span{border-radius:0;border:0;border-bottom:6px solid var(--gold);box-shadow:0 0 0 100vmax #101113b8}.crev.s3 span{border-color:#ff9a4d;box-shadow:0 0 0 100vmax #101113d9}#cm{border:0;border-radius:0;border-left:4px solid var(--gold);background:#141518ee}#cm b{color:#fff}#cm.l{border-color:#e0553f}.nm{border-radius:0;background:#141518d9}
+.lob{background:linear-gradient(#141518,transparent 45%)}.lob h1{text-shadow:none;text-align:left}.seg{border-radius:0;box-shadow:none}.seg button{background:#34373c;color:#b9bcc0}.seg [aria-pressed=true]{background:#f1f1ee;color:#141518}.lobr{background:#1b1d20e0;padding:6px}
+.its{left:22%;bottom:-6px}.its .it{width:14px;height:14px}
+.cp button{font-size:10px;line-height:1.15;padding:1px 0 4px}.cp b{font-size:12px}.ci{min-height:30px}.ci .it{width:25px;height:25px}.ct{min-height:28px;padding:2px 6px}
+.card .im{background-position:50% 8%}.team .card .tag{display:none}.grid .card .tag{top:auto;bottom:44px;transform:translateX(-50%)}
+.cld[hidden],#cgo2[hidden]{display:none}.tr.ld{background:var(--gold);color:#141518}
+.it.pa{background:#c04a3a}.it.pb{background:#3f8f5f}.it.pc{background:#6b7480}.it.pd{background:#7f63b8}.it.full{box-shadow:inset 0 -2px var(--gold)}.its .it{width:auto;min-width:14px;padding:0 1px}.ci button{padding:0}.ci .it{width:auto;min-width:30px;padding:0 5px}.ci .on .it{outline:2px solid var(--gold);outline-offset:1px}
+.hx{display:grid;place-items:center;font:900 11px "Noto Sans KR";font-style:normal;color:#17191c}.hx.t{animation:tl 1.4s infinite alternate}.hx.power{background:#e8643cb8}.hx.guard{background:#4c9fd6b8}.hx.focus{background:#e6c65ad0}@keyframes tl{to{filter:brightness(1.25)}}.fighting .hx.t{animation:none;opacity:.55}
+.cld{flex:1;min-width:0;padding:6px 10px;background:#1b1d20f0;border-left:4px solid #6d7075;text-align:left}.cld b{display:block;font-size:14px}.cld small{font-weight:400;font-size:11px;color:#c5c8cc}.cld.ok{background:var(--gold);color:#141518}.cld.ok small{color:#4a3d00}.cld.aim{background:#fff;color:#141518}.aiming .cb{box-shadow:inset 0 0 0 4px var(--gold)}.aiming .hx{background:#ffd02e40}
+.big{--z:0}#cfx .big{width:190px;height:170px;margin:-100px -95px;border-radius:50%;min-width:0;animation:ring .7s forwards}#cfx .meteor{background:radial-gradient(circle,#fff,#ff8a3d 35%,#c0331a 60%,transparent 70%)}#cfx .ice{background:radial-gradient(circle,#fff,#9edcff 40%,transparent 70%)}#cfx .rain,#cfx .wall{background:radial-gradient(circle,#fff,#7fe0a0 40%,transparent 70%)}
+.sc small{bottom:2px;line-height:1.2}.sc b{bottom:27px}.sc::after{inset:28% 0 0}
+
+/* css_src/motion.css */
+/* fixed rows: the board keeps the same size before, during and after a fight */
+.ci{height:36px;overflow-y:hidden}.cbt{height:48px}.cbt>*{height:48px;min-height:0;overflow:hidden}
+.ci{height:30px;min-height:30px}.cbt,.cbt>*{height:42px}
+/* card with two sides */
+.bk{position:absolute;inset:0;background:repeating-linear-gradient(45deg,#2a2c30 0 7px,#34373c 7px 14px);box-shadow:inset 0 0 0 3px var(--rc,#9ba0a6),inset 0 0 0 7px #1b1d20,inset 0 0 0 8px var(--rc,#9ba0a6)}
+.bk::after{content:"";position:absolute;left:50%;top:50%;width:44%;aspect-ratio:1;translate:-50% -50%;rotate:45deg;background:var(--rc,#9ba0a6);box-shadow:0 0 0 4px #1b1d20,0 0 0 6px var(--rc,#9ba0a6)}
+.c3{perspective:900px;position:relative}.c3.r2,.b2{--rc:#58a6dc}.c3.r3,.b3{--rc:#ffd02e}.c3i{position:relative;transform-style:preserve-3d}.c3i>*{backface-visibility:hidden;-webkit-backface-visibility:hidden}.c3i>.bk{transform:rotateY(180deg)}
+.c3.turn .c3i{animation:turn .75s both cubic-bezier(.2,.8,.3,1);animation-delay:calc(var(--i)*110ms + 150ms)}
+@keyframes turn{0%{transform:translateZ(-260px) rotateY(180deg)}45%{transform:translateZ(130px) rotateY(110deg)}100%{transform:none}}
+.c3.r3.turn .c3i>.card{box-shadow:0 0 0 2px var(--gold)}
+.c3.fly{transform-style:flat}.c3.fly .c3i{animation:fly 1.5s both cubic-bezier(.12,.75,.25,1),sway 5s 1.5s infinite ease-in-out}
+@keyframes fly{0%{transform:translate3d(0,120px,-1600px) rotateX(50deg) rotateY(1260deg)}70%{transform:translate3d(0,0,90px) rotateY(-14deg)}100%{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}}
+@keyframes sway{0%,100%{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}30%{transform:rotateX(calc(var(--rx,0deg) + 3deg)) rotateY(calc(var(--ry,0deg) - 9deg))}70%{transform:rotateX(calc(var(--rx,0deg) - 3deg)) rotateY(calc(var(--ry,0deg) + 9deg))}}
+.c3.fly .card::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff70 50%,transparent 65%) 0 0/300% 100%;animation:glint 2.6s 1.2s infinite}@keyframes glint{from{background-position:120% 0}60%,to{background-position:-40% 0}}
+/* summoning stage: a circle on the floor, cards turning in a ring above it */
+#modal .s3{position:absolute;inset:0;overflow:hidden;perspective:820px;perspective-origin:50% 32%;--rc:#c9ccd0;background:radial-gradient(circle at 50% 62%,#3a3d42,#141518 62%)}
+.s3 .flo{position:absolute;left:50%;top:70%;width:390px;height:390px;margin:-195px;transform:rotateX(74deg);transform-style:preserve-3d}
+.flo i{position:absolute;inset:0;border-radius:50%;border:5px solid var(--rc);animation:spin 5s linear infinite}.flo i:nth-child(1){background:repeating-conic-gradient(var(--rc) 0 3deg,transparent 3deg 15deg);-webkit-mask:radial-gradient(transparent 60%,#000 61%);mask:radial-gradient(transparent 60%,#000 61%)}.flo i:nth-child(2){inset:16%;border-radius:0;animation-duration:3.4s;animation-direction:reverse}.flo i:nth-child(3){inset:16%;border-radius:0;animation-duration:3.4s;animation-delay:-.425s;animation-direction:reverse}@keyframes spin{to{transform:rotate(360deg)}}
+.pil{position:absolute;left:50%;bottom:30%;width:230px;height:90%;translate:-50% 0;transform-origin:50% 100%;background:linear-gradient(to top,var(--rc),transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 50%,transparent);mask:linear-gradient(90deg,transparent,#000 50%,transparent);animation:pil 2.5s both ease-in}@keyframes pil{0%,30%{transform:scaleX(0);opacity:0}75%{transform:scaleX(.5);opacity:.6}100%{transform:scaleX(3.4);opacity:1}}
+.orb{position:absolute;left:50%;top:50%;transform-style:preserve-3d;animation:orb 2.5s both cubic-bezier(.5,0,.8,.6)}@keyframes orb{0%{transform:translateY(190px) rotateX(-12deg) rotateY(0)}35%{transform:translateY(0) rotateX(-12deg) rotateY(260deg)}80%{transform:translateY(-20px) rotateX(-12deg) rotateY(1000deg)}100%{transform:translateY(-60px) rotateX(-12deg) rotateY(1500deg) scale3d(.15,1.5,.15)}}
+.ob{position:absolute;width:78px;height:112px;margin:-56px -39px;transform-style:preserve-3d;transform:rotateY(calc(360deg/var(--n)*var(--i))) translateZ(calc(min(var(--n) - 1,1)*150px))}.ob .bk{--rc:#c9ccd0;backface-visibility:hidden;-webkit-backface-visibility:hidden}.ob .in{transform:rotateY(180deg)}.s3[style="--n:1"] .ob{scale:1.7}
+.s3>p{position:absolute;left:0;right:0;bottom:14px;text-align:center;margin:0}
+.s3.b3 .pil,.s3.b3 .flo{--rc:#ffd02e}.s3.b2 .pil,.s3.b2 .flo{--rc:#58a6dc}
+/* chess: a knight drops onto the circle turning around */
+.cu.born>img{animation:born .85s both}.bu.born img{animation:born .85s both;animation-delay:var(--dl)}
+@keyframes born{0%{transform:perspective(420px) translate3d(0,-130px,-160px) rotateX(-25deg) rotateY(720deg);opacity:0;filter:brightness(3)}20%{opacity:1}62%{transform:perspective(420px) translate3d(0,0,40px) rotateY(0);filter:brightness(1.5)}72%{transform:scale(1.18,.8)}85%{transform:scale(.94,1.08)}100%{transform:none}}
+.cu.leap{transition:transform .5s cubic-bezier(.4,0,.5,1);z-index:30}.cu.leap>img{animation:leap .5s both}@keyframes leap{0%{transform:perspective(420px) scale(1.1,.85)}50%{transform:perspective(420px) translate3d(0,-46px,150px) rotateX(18deg) rotateY(180deg)}90%{transform:perspective(420px) rotateY(360deg)}100%{transform:none}}
+#cfx .mc{background:none;width:104px;height:104px;margin:-42px -52px;transform:perspective(300px) rotateX(64deg);animation:mc .95s both}.mc u,.mc s{position:absolute;inset:0;border:4px solid var(--k);border-radius:50%;animation:spin 2s linear infinite}.mc s{inset:15%;border-radius:0;border-width:3px;animation-direction:reverse}.mc.s2,.mc.s3{--k:#ffd02e}@keyframes mc{0%{opacity:0;scale:.2}25%,65%{opacity:1;scale:1}100%{opacity:0;scale:1.35}}
+.crev{perspective:900px}.crev span{animation:cspin 1.2s both cubic-bezier(.15,.8,.3,1)}@keyframes cspin{0%{transform:translateZ(-700px) rotateY(-540deg)}55%,100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.c3 .c3i,.orb,.flo i,.pil,.cu.born>img,.bu.born img,.cu.leap>img,.mc,.mc *,.crev span,.c3.fly .card::after{animation:none}.pil{opacity:0}}
+
+/* tilted 3D board */
+#cf{position:absolute;left:0;top:0;background:url(assets/bg/ground.webp) 0 0/100% 100%;pointer-events:none}#c3{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.cb{overflow:hidden;background:#59663f}
+.hx{background:#2f5f8a38}.hx.e{background:#8a3d2f2e}.fighting .hx{background:#1b1d200d}.cu.m3>img{visibility:hidden}.cu.m3 .its{left:30%}
+.cu>em{bottom:-14px}.cu>img{bottom:-9px}
+/* phone held sideways: board in the middle, everything else around it */
+
+#app{max-width:none}#app:has(#chess:not([hidden])){max-width:none}#view,#top,#nav,#modal>.info,#modal>.big{width:100%;max-width:480px;margin-inline:auto}
+#chess{display:grid;grid-template:"h b s" 40px "p b s" 1fr "p n s" 50px/106px 1fr minmax(176px,25cqw);background:#1b1d20;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+.ch{grid-area:h;padding:3px;gap:3px;background:none}.ch b{position:absolute;left:106px;right:max(176px,25cqw);top:6px;width:max-content;margin:auto;padding:3px 12px;background:#141518d9;font-size:13px;z-index:6}.ch button{flex:1;height:32px;padding:0;font-size:11px}
+.cp{grid-area:p;flex-direction:column;padding:3px;background:none}.cp button{display:flex;align-items:center;justify-content:space-between;padding:0 7px 4px;min-height:0;height:auto;flex:1;max-height:38px;font-size:11px}
+.cb{grid-area:b}.ct{grid-area:b;align-self:start;z-index:5;background:none;pointer-events:none;flex-direction:column;align-items:flex-start;gap:3px;padding:4px;width:max-content;min-height:0;overflow:hidden;max-height:100%}.ct button{pointer-events:auto}.ct .dim{display:none}
+.cn{grid-area:n;padding:3px}.bs{height:44px}.ci{grid-area:b;align-self:end;z-index:5;height:34px;background:#1b1d20b0;justify-self:center;max-width:100%}.ci small{display:none}.ci:not(:has(button)){display:none}
+.cs{grid-area:s;display:grid;grid-template-rows:auto 1fr auto;border-top:0;border-left:1px solid var(--ln);min-height:0;padding:4px 6px}.cst{flex-wrap:wrap;height:auto;gap:2px 6px;justify-content:space-between}.cst span{font-size:11px;flex:0 0 100%;order:3}
+.cshop{display:grid;height:auto;min-height:0;grid-auto-rows:1fr;gap:3px;margin-top:3px}.sc{min-height:0;border-bottom:0;border-left:3px solid #9ba0a6}.sc span{right:52%;background-position:50% 20%}.sc::after{inset:0 0 0 30%;background:linear-gradient(90deg,transparent,#141518 34%)}.sc b,.sc small{left:46%;text-align:left}.sc b{top:12%;bottom:auto}.sc small{bottom:8%}.sc small{font-size:9px;white-space:normal;right:20px}
+.cbt{height:44px;gap:4px;margin-top:4px}.cbt>*{height:44px;clip-path:none;padding:2px;font-size:11px}.cbt .btn small{font-size:9px}.cld b{font-size:12px}
+.cinfo{top:auto;bottom:52px;left:4px;right:4px;height:128px;gap:5px}.cinfo .ia{flex-basis:44px;height:100px}.cinfo div{font-size:11px}.cinfo .btn{flex-basis:46px;font-size:12px}
+.cbox{max-width:560px;padding:12px}.cbox h2{font-size:19px}.cbox ol{margin:4px 0;font-size:13px}.cbox li{margin:2px 0}.bl{margin-top:6px;padding:8px}.bl b{font-size:15px}.cbox p{margin:4px 0}.cov{place-items:safe center}
+
+.fig{position:absolute;inset:0;width:100%;height:100%;touch-action:none;z-index:2}.in3 .flo{top:75%;width:330px;height:330px;margin:-165px;transform:rotateX(80deg)}.in3>h2{position:absolute;left:18px;top:18px;font-size:30px;z-index:3;pointer-events:none}.in3>p{z-index:3;pointer-events:none}.in3>.x{z-index:4}
+@container (max-height:350px){.sc b{top:3px;font-size:11px}.sc small{bottom:2px;line-height:1.1}.sc small br{display:none}}
+
+/* css_src/type.css */
+/* type.css | 별빛 왕국의 기사단
+   기존 motion.css 다음에 연결
+   기준 화면 375×720 / 800×370
+*/
+
+/* ───── 1. 공통 글꼴과 크기 ───── */
+
+:root {
+  --face: "Noto Sans KR", system-ui,
+          "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  --xs: 11px;
+  --sm: 12px;
+  --body: 14px;
+  --label: 15px;
+  --sub: 18px;
+  --head: 22px;
+  --title: clamp(26px, 8cqw, 34px);
+
+  --coin: #ffda60;
+
+  --edge:
+    -1px 0 #101217,
+    1px 0 #101217,
+    0 -1px #101217,
+    0 1px #101217,
+    0 2px 3px #080a0fc9;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font: 400 var(--body)/1.5 var(--face);
+}
+
+#app,
+#app * {
+  font-family: var(--face) ;
+}
+
+#app {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#app button {
+  font-size: var(--label);
+  line-height: 1.25;
+}
+
+#app :is(h1,h2,h3) {
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+#app h1,
+#app .wv,
+#app .res h2 {
+  font-size: var(--title);
+}
+
+#app h2 {
+  font-size: var(--head);
+}
+
+#app h3,
+#app .info h2 {
+  font-size: var(--sub);
+}
+
+#app .home h1 {
+  color: #141d24;
+  text-shadow: 0 1px 2px #ffffffb0;
+}
+
+#app :is(
+  .lob h1,
+  .banner h2,
+  .chap h3,
+  .in3 h2,
+  .s3>p,
+  .wv,
+  .cut p,
+  .crev b
+) {
+  text-shadow: var(--edge);
+}
+
+#app .banner h2,
+#app .in3 h2 {
+  font-size: 26px;
+}
+
+#app .dim,
+#app .lobr,
+#toast {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+#app .dim {
+  color: #cdd1d7;
+}
+
+#app .btn {
+  padding-inline: 8px;
+  font-weight: 900;
+}
+
+#app .btn:disabled {
+  color: #b8bcc4;
+}
+
+#app small {
+  font-size: var(--sm);
+  line-height: 1.3;
+}
+
+#app .btn small {
+  font-weight: 700;
+}
+
+#app .x {
+  font-size: 20px;
+}
+
+/* 숫자가 바뀌어도 자릿수 폭 유지 */
+
+#app :is(
+  #top,
+  .btn,
+  .ft,
+  .dim,
+  .hud,
+  .res,
+  .num,
+  .dm,
+  .rr,
+  #chess,
+  #clock,
+  #toast,
+  .sc i
+) {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ───── 2. 메뉴와 재화 ───── */
+
+#nav button {
+  padding-inline: 2px;
+  font-size: var(--body);
+  white-space: nowrap;
+}
+
+#nav button:not(.on) {
+  color: #c7cbd1;
+}
+
+#top {
+  gap: 4px;
+  padding-inline: 7px;
+}
+
+#top b {
+  flex: 1 1 auto;
+  gap: 3px;
+  padding-inline: 5px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+#top b i {
+  font-size: var(--xs);
+  font-weight: 700;
+  align-self: center;
+  color: #c7cbd1;
+}
+
+#top #gold,
+#chess #cgold {
+  color: var(--coin);
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+#app #snd {
+  flex: 0 0 52px;
+  font-size: var(--sm);
+  padding: 0;
+  white-space: nowrap;
+}
+
+#app .st b {
+  font-size: var(--label);
+}
+
+#app .st:disabled {
+  opacity: .75;
+}
+
+#app .st em {
+  font-size: var(--sm);
+}
+
+#app #evo {
+  flex-grow: 1.25;
+}
+
+#app #lv5 small,
+#app #evo small {
+  font-size: var(--xs);
+}
+
+/* ───── 3. 카드 이름과 등급 ───── */
+
+#app .card .ft {
+  padding: 16px 5px 4px;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(
+    transparent,
+    #101217e8 40%,
+    #101217fa
+  );
+  text-shadow: 0 1px 2px #000;
+}
+
+#app .card .ft span {
+  font-size: var(--xs);
+  flex-wrap: wrap;
+  column-gap: 2px;
+  color: #e3e6ea;
+}
+
+#app .ft i {
+  font-style: normal;
+}
+
+/* R 은색 / SR 하늘색 / SSR 금색 */
+
+#app .card .rr {
+  font-size: var(--sm);
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: .035em;
+  padding: 2px 5px;
+  background: #101217f5;
+  color: #e3e8f0;
+  text-shadow: none;
+}
+
+#app .r2 .rr {
+  color: #91d5ff;
+}
+
+#app .r3 .rr {
+  color: var(--coin);
+}
+
+#app .big .rr {
+  font-size: var(--sub);
+  padding: 4px 9px;
+}
+
+#app .big .ft {
+  font-size: var(--sub);
+  padding: 30px 12px 9px;
+}
+
+#app .big .ft span {
+  font-size: 13px;
+}
+
+#app .card .tag {
+  font-size: var(--xs);
+  padding: 2px 5px;
+  line-height: 1.25;
+}
+
+/* 다섯 장이 한 줄에 나오는 작은 카드 */
+
+#app :is(.team,.unit,.ten) .card .ft {
+  font-size: var(--xs);
+  white-space: nowrap;
+  text-align: center;
+  padding: 9px 1px 3px;
+  letter-spacing: -.015em;
+}
+
+#app .ten .card .tag {
+  top: auto;
+  bottom: 20px;
+  padding: 1px 3px;
+  transform: translateX(-50%);
+}
+
+#app .ten .card .rr {
+  font-size: var(--xs);
+  padding: 2px 3px;
+}
+
+#app .ten .card .el {
+  top: 0;
+  left: 0;
+}
+
+/* 카드 상세 정보 */
+
+#app .info p {
+  line-height: 1.45;
+}
+
+#app .info p>b {
+  display: block;
+  font-size: var(--label);
+}
+
+/* ───── 4. 일반 전투 ───── */
+
+#fight .hud b {
+  font-size: var(--body);
+  line-height: 1.3;
+  text-shadow: var(--edge);
+}
+
+#fight .chip {
+  font-size: var(--sm);
+  padding-inline: 6px;
+  white-space: nowrap;
+}
+
+#fight #au {
+  min-width: 70px;
+}
+
+/* 체스 스킬명 효과와 몬스터 이름 분리 */
+
+#fight .foe .nm {
+  transform: none;
+  animation: none;
+  font-size: var(--sm);
+  line-height: 1.3;
+  padding: 1px 5px 1px 0;
+}
+
+#fight .unit.rdy::before {
+  padding-inline: 5px;
+  font: 900 var(--xs)/1.45 var(--face);
+}
+
+#fight .cut p {
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+#fight .cut p small {
+  font-size: var(--body);
+}
+
+/* ───── 5. 피해와 회복 숫자 ───── */
+
+#fight .num,
+#cfx .dm {
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  color: #fff;
+  text-shadow: var(--edge);
+  -webkit-text-stroke: .06em #101217;
+  paint-order: stroke fill;
+}
+
+/* 일반 피해 */
+
+#fight .num {
+  font-size: 21px;
+}
+
+/* 불리한 속성 */
+
+#fight .num.w {
+  font-size: 17px;
+  color: #c2d3eb;
+}
+
+/* 아군이 받은 피해 */
+
+#fight .num.e {
+  font-size: 18px;
+  color: #ff9288;
+}
+
+/* 치명타 또는 유리한 속성 */
+
+#fight .num.c {
+  font-size: 27px;
+  color: var(--coin);
+}
+
+/* 체스 피해 */
+
+#cfx .dm {
+  font-size: var(--body);
+  margin-left: 0;
+}
+
+#cfx .dm.sk {
+  font-size: 17px;
+  color: var(--coin);
+}
+
+#cfx .dm.cr {
+  font-size: 19px;
+  color: #ffac76;
+}
+
+/* 양쪽 전투의 회복 색상 통일 */
+
+#fight .num.h,
+#cfx .dm.he {
+  color: #91ffc1;
+}
+
+#cfx .nm {
+  font-size: var(--xs);
+  padding: 2px 1px;
+  line-height: 1.25;
+  background: #101217ed;
+}
+
+#fight .res {
+  overflow-y: auto;
+  place-items: safe center;
+}
+
+#fight .res .panel {
+  max-width: 440px;
+  line-height: 1.5;
+}
+
+/* ───── 6. 기사단 체스 ───── */
+
+#chess .ch b {
+  font-size: var(--body);
+}
+
+#chess .ch button,
+#chess .cp b {
+  font-size: 13px;
+}
+
+#chess .cp button {
+  font-size: var(--xs);
+  line-height: 1.15;
+}
+
+#chess .cp .out {
+  opacity: .72;
+}
+
+#chess .tr,
+#chess .cst button {
+  font-size: var(--sm);
+  white-space: nowrap;
+}
+
+#chess .tr small,
+#chess .mem small {
+  font-size: var(--xs);
+}
+
+#chess .ct .dim {
+  font-size: var(--sm);
+}
+
+#chess .cst {
+  gap: 4px;
+}
+
+#chess #cgold {
+  font-size: var(--label);
+}
+
+#chess #clv {
+  font-size: var(--xs);
+  line-height: 1.3;
+}
+
+#chess #clock {
+  min-width: 70px;
+  padding: 4px 6px;
+}
+
+/* 상점 */
+
+#chess .sc b,
+#chess .sc i {
+  font-size: var(--sm);
+  font-weight: 900;
+}
+
+#chess .sc b {
+  bottom: 29px;
+  line-height: 1.2;
+  text-shadow: 0 1px 3px #000;
+}
+
+#chess .sc small {
+  bottom: 2px;
+  font-size: var(--xs);
+  line-height: 1.15;
+  color: #e5e9ee;
+}
+
+#chess .sc em {
+  font-size: var(--xs) ;
+  line-height: 1.25;
+  text-shadow: none;
+}
+
+/* 구매 불가 상태에서도 이름과 가격 유지 */
+
+#chess .sc:disabled {
+  filter: none;
+}
+
+#chess .sc:disabled span {
+  filter: grayscale(1) brightness(.55);
+}
+
+#chess .sc:disabled i {
+  background: #52565d;
+  color: #fff;
+}
+
+#chess .cbt button {
+  padding: 3px;
+  font-size: var(--body);
+  white-space: nowrap;
+}
+
+#chess .cbt small {
+  display: block;
+  font-size: var(--xs);
+  line-height: 1.25;
+}
+
+#chess .cld {
+  text-align: center;
+}
+
+/* 선택한 기사 정보 */
+
+#chess .cinfo div {
+  max-height: 100%;
+  overflow-y: auto;
+  touch-action:pan-x pan-y;
+  font-size: var(--sm);
+  line-height: 1.4;
+}
+
+#chess #csell {
+  font-size: 13px;
+  padding-inline: 2px;
+}
+
+#chess #csell small {
+  font-size: var(--xs);
+}
+
+/* 아이템 */
+
+#chess .ci {
+  padding-block: 2px;
+  touch-action:pan-x pan-y;
+}
+
+#chess .ci small {
+  font-size: var(--xs);
+  line-height: 1.2;
+}
+
+#chess .ci .on ~ small {
+  display: block;
+  flex: 1 0 238px;
+}
+
+#chess .it {
+  min-height: 0;
+  flex: none;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+#chess .its .it {
+  min-width: 15px;
+  height: 15px;
+  font-size: var(--xs);
+}
+
+#chess .ci .it {
+  font-size: var(--sm);
+}
+
+/* 별 등급 */
+
+#chess em {
+  font-size: var(--xs);
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-shadow: var(--edge);
+}
+
+/* 소환 연출의 .s3 규칙과 3성 표시 분리 */
+
+#chess em.s3 {
+  inset: auto;
+  overflow: visible;
+  background: none;
+  perspective: none;
+}
+
+#chess .cu>em.s3 {
+  left: 0;
+  bottom: -14px;
+}
+
+#chess .bu em.s3 {
+  inset: auto 0 -3px;
+}
+
+#chess :is(.mem,.cinfo) em.s3 {
+  position: static;
+}
+
+#chess .crev {
+  inset: 34% auto auto 50%;
+  background: none;
+  overflow: visible;
+}
+
+#chess .crev b {
+  font-size: var(--sub);
+  white-space: nowrap;
+}
+
+/* 도움말과 선택 창 */
+
+#chess .cov {
+  place-items: safe center;
+  touch-action:pan-x pan-y;
+}
+
+#chess .cbox {
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+#chess .cbox :is(p,ol),
+#app .lob ul {
+  font-size: var(--body);
+  line-height: 1.5;
+}
+
+#chess .cbox .pl {
+  font-size: 42px;
+}
+
+#chess .bl {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+#chess .bl b {
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+#chess #cm {
+  line-height: 1.4;
+}
+
+#chess #cm b {
+  font-size: 26px;
+}
+
+/* ───── 7. 가로 화면 체스 ───── */
+
+
+  #app {
+    --rail: 118px;
+    --shop: clamp(224px, 28.5cqw, 288px);
+  }
+
+  #chess {
+    grid-template-columns:
+      var(--rail)
+      minmax(0,1fr)
+      var(--shop);
+  }
+
+  #chess .ch b {
+    left: calc(var(--rail) + env(safe-area-inset-left));
+    right: calc(var(--shop) + env(safe-area-inset-right));
+    font-size: 13px;
+  }
+
+  #chess .ch button {
+    font-size: var(--xs);
+    padding: 0;
+  }
+
+  #chess .ct {
+    overflow-y: auto;
+    touch-action:pan-x pan-y;
+  }
+
+  #chess .tr {
+    height: 21px;
+    padding-inline: 4px;
+    font-size: var(--xs);
+  }
+
+  #chess .cst {
+    gap: 2px 5px;
+  }
+
+  /* 상점 이름과 직업 설명을 위아래로 정렬 */
+
+  #chess .sc {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 1px;
+  }
+
+  #chess .sc b,
+  #chess .sc small {
+    position: relative;
+    inset: auto;
+    margin-left: 45%;
+    white-space: nowrap;
+    line-height: 1.15;
+  }
+
+  #chess .cbt {
+    gap: 3px;
+  }
+
+  #chess .cbt button {
+    font-size: var(--xs) ;
+  }
+
+  /* 경험치 버튼에 숫자 표시 공간 확보 */
+
+  #chess #cxp {
+    flex-grow: 1.42;
+  }
+
+  #chess .cld b {
+    font-size: var(--xs);
+  }
+
+  #chess .cinfo {
+    height: min(210px, 58cqh);
+  }
+
+  #chess .cinfo .ia {
+    flex-basis: 36px;
+  }
+
+  #chess .cinfo div {
+    font-size: var(--xs);
+  }
+
+  #chess .cbox :is(p,ol) {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  #chess .bl b {
+    font-size: var(--label);
+  }
+
+
+/* ───── 8. 높이가 낮은 가로 화면 ───── */
+
+
+  #app {
+    --title: 26px;
+    --head: 19px;
+  }
+
+  #nav button {
+    height: 44px;
+  }
+
+  #nav button.dot::after {
+    top: 5px;
+  }
+
+  #app .home {
+    min-height: 430px;
+  }
+
+  /* 카드 그림 왼쪽, 상세 설명 오른쪽 */
+
+  #modal:has(> .info) {
+    flex-direction: row;
+    align-items: safe center;
+    justify-content: center;
+    padding-inline: 52px;
+    gap: 12px;
+  }
+
+  #modal>.big.pad {
+    flex: 0 0 min(30cqw,63cqh);
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  #modal>.info {
+    margin: 0;
+    max-width: 420px;
+    padding: 8px;
+  }
+
+  /* 소환 결과 */
+
+  #modal .reveal {
+    max-width: 440px;
+    padding-block: 8px;
+  }
+
+  #modal .reveal .big {
+    width: 49cqh;
+    min-width: 0;
+  }
+
+  #modal .reveal .grid:not(.ten) {
+    max-width: 70cqh;
+    margin: auto;
+  }
+
+  /* 일반 전투 */
+
+  #fight .hud {
+    padding-block: 4px;
+  }
+
+  #fight .foes {
+    min-height: 0;
+    padding-bottom: 12px;
+  }
+
+  #fight .foe img {
+    max-height: 29cqh;
+  }
+
+  #fight .units {
+    align-self: center;
+    width: min(100%,max(350px,105cqh));
+    padding-block: 7px;
+  }
+
+  #fight .cut p {
+    font-size: 20px;
+  }
+
+  #fight .res .panel {
+    padding: 12px;
+  }
+
+  #fight .res p {
+    margin-block: 8px;
+  }
+
+  #chess .crev span {
+    width: 133px;
+    height: 180px;
+  }
+
+
+/* ───── 9. 800×370 왕국 화면 ───── */
+
+
+  #view:has(.home) {
+    max-width: 710px;
+  }
+
+  #app .home {
+    min-height: 252px;
+    padding-block: 6px;
+  }
+
+  #app .home h1 {
+    width: fit-content;
+    background: #e7f3f1e8;
+    padding: 3px 7px;
+  }
+
+  #app .home:has(.hero) {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    grid-template-rows: auto minmax(0,1fr);
+    gap: 6px 14px;
+  }
+
+  #app .home .hero {
+    justify-content: center;
+  }
+
+  #app .hero+div {
+    grid-area: 1 / 2 / 3 / 3;
+    margin-block: auto;
+  }
+
+  #app .home .panel {
+    padding: 8px;
+  }
+
+  #app .home .btn {
+    padding-block: 6px;
+    min-height: 40px;
+  }
+
+  #app .home .mt {
+    margin-top: 6px;
+  }
+
+
+/* the close button sits on the top right corner of the opened card */
+
+
+/* the result box stays in front of the knights */
+#chess #cm {
+  z-index: 40;
+}
+
+/* 1.8: shop folds away during a fight so the board gets the room */
+#chess [hidden]{display:none}
+#ctip{position:absolute;transform:translate(-50%,-100%);z-index:35;pointer-events:none;width:max-content;max-width:70%}
+#chess.folded :is(.cst,.cshop,#cxp,#cre),#chess.folded :is(.ci,.cn){display:none}
+#chess.folded .cbt{margin-top:2px}
+
+#chess.folded{grid-template-columns:var(--rail) minmax(0,1fr);grid-template-rows:40px 1fr;grid-template-areas:"h b" "p b"}
+#chess.folded .ch b{right:env(safe-area-inset-right)}
+#chess.folded .cs{position:absolute;right:calc(6px + env(safe-area-inset-right));bottom:6px;width:210px;display:block;background:none;border:0;padding:0;z-index:8}
+#chess.fighting:not(.folded) .cbt{display:grid;grid-template-columns:1fr 1fr;height:auto}#chess.fighting:not(.folded) .cbt>*{height:34px;min-height:0}
+
+#chess.snap .cu{transition:none} /* bars and stars jump with the board when it changes size */
+#chess .cu.boss.m3 .bars{top:calc(-1*var(--bt,92px))}
+
+/* css_src/fx.css */
+/* fx.css — motion.css 다음에 불러오기 */
+
+/* 화면 전환과 버튼 */
+#app button:enabled {
+  transition:transform 125ms ease-out
+}
+#app button:enabled:active {
+  transform:scale(.966);
+  transition-duration:55ms
+}
+
+#modal:not([hidden]),
+#fight:not([hidden]),
+#chess:not([hidden]) {
+  animation:fx-enter 160ms ease-out
+}
+
+#modal>.full,
+#chess .cbox,
+#cinfo:not([hidden]),
+#fight .res .panel {
+  animation:fx-open 210ms ease-out
+}
+
+@keyframes fx-enter {
+  from {opacity:.78}
+}
+@keyframes fx-open {
+  from {
+    opacity:.45;
+    transform:translateY(7px) scale(.985)
+  }
+}
+
+/* 소환 무대 */
+#modal .flo i,
+#modal .rays::before,
+#modal .fly .card::after {
+  animation:none
+}
+
+#modal .flo i:nth-child(3) {
+  transform:rotate(45deg)
+}
+
+#modal .fly .card::after,
+#modal .flash {
+  display:none
+}
+
+#modal .s3 {
+  --fx-arc:8deg;
+  --fx-beam:.10
+}
+#modal .b2 {
+  --fx-arc:15deg;
+  --fx-beam:.17
+}
+#modal .b3 {
+  --fx-arc:24deg;
+  --fx-beam:.24
+}
+
+#modal .pil {
+  opacity:var(--fx-beam);
+  animation:fx-beam 1600ms ease-out
+}
+#modal .orb {
+  animation:fx-orbit 2400ms ease-in-out both
+}
+
+@keyframes fx-beam {
+  from {
+    opacity:0;
+    transform:scaleX(.25)
+  }
+}
+
+@keyframes fx-orbit {
+  from {
+    transform:translateY(28px) rotateX(-9deg)
+      rotateY(calc(-1 * var(--fx-arc))) scale(.86)
+  }
+  70% {
+    transform:translateY(-6px) rotateX(-9deg)
+  }
+  to {
+    transform:rotateX(-9deg) rotateY(var(--fx-arc))
+  }
+}
+
+/* 카드 뒤집기와 등급별 등장 */
+#modal .c3 {
+  --fx-time:360ms;
+  --fx-lift:0px;
+  --fx-peak:1
+}
+
+#modal .c3.r2 {
+  --fx-time:480ms;
+  --fx-lift:-4px;
+  --fx-peak:1.025
+}
+
+#modal .c3.r3 {
+  --fx-time:620ms;
+  --fx-lift:-7px;
+  --fx-peak:1.045
+}
+
+#modal .c3.fly {
+  --fx-time:820ms;
+  --fx-lift:-10px
+}
+
+#modal .c3 .c3i {
+  animation:fx-flip var(--fx-time)
+    cubic-bezier(.2,.65,.28,1)
+    calc(var(--i,0) * 58ms + 50ms) backwards
+}
+
+/* SSR 카드를 손가락 방향으로 살짝 기울인다 */
+#modal .c3.fly .c3i {
+  transform:
+    rotateX(calc(var(--rx,0deg) * .32))
+    rotateY(calc(var(--ry,0deg) * .32));
+  transition:transform 120ms ease-out
+}
+
+@keyframes fx-flip {
+  0% {
+    transform:translateY(8px) rotateY(180deg) scale(.93)
+  }
+  42% {
+    transform:rotateY(94deg) scale(.97)
+  }
+  79% {
+    transform:translateY(var(--fx-lift))
+      rotateY(-4deg) scale(var(--fx-peak))
+  }
+}
+
+#modal .c3.r2 .rr,
+#modal .c3.r3 .rr {
+  color:var(--rc);
+  animation:fx-seal 240ms ease-out
+    calc(var(--i,0) * 58ms + var(--fx-time) * .7)
+    backwards
+}
+
+/* 진화와 등급 표시 */
+#modal .pop {
+  animation:fx-seal 330ms ease-out
+}
+
+@keyframes fx-seal {
+  from {
+    opacity:.3;
+    transform:scale(.86)
+  }
+  70% {
+    transform:scale(1.06)
+  }
+}
+
+/* 체스
+   칸 좌표는 기존 .cu가 관리한다.
+   공격과 피격은 자식 그림에만 적용한다. */
+#chess .hx.t,
+#app .foe img,
+#chess .cu>img,
+#chess .bu img,
+#chess .crev span,
+#fight .unit.rdy .card {
+  animation:none
+}
+
+/* 쓰러짐 */
+#chess .cu.dead {
+  opacity:0;
+  transition:opacity 330ms ease-in
+}
+#chess .cu.dead>img {
+  transform:rotate(21deg) scale(.8);
+  transition:transform 300ms ease-in
+}
+
+/* 기존 돌격대 이동 경로를 사용한다 */
+#chess .cu.fx-leap {
+  transition:transform 500ms ease-in-out;
+  z-index:30
+}
+
+/* 합성과 승급 */
+#chess .crev {
+  animation:fx-promotion 1200ms both
+}
+#chess .crev.s3 {
+  animation-duration:1900ms
+}
+#chess .crev span {
+  box-shadow:none
+}
+
+@keyframes fx-promotion {
+  0% {
+    opacity:0;
+    transform:translateY(12px) scale(.92)
+  }
+  22%,77% {
+    opacity:1;
+    transform:none
+  }
+  100% {
+    opacity:0;
+    transform:translateY(-8px)
+  }
+}
+
+/* 소환진, 스킬, 지휘관 기술 */
+#cfx .ring,
+#cfx .big,
+#cfx .bo,
+#cfx .mc {
+  background:none;
+  border:2px solid var(--k,var(--gold));
+  border-radius:50%;
+  animation:fx-ring var(--fx-life,600ms) ease-out both
+}
+
+#cfx .mc {
+  border:0
+}
+#cfx .mc u,
+#cfx .mc s {
+  animation:none;
+  border-width:2px
+}
+#cfx .mc s {
+  transform:rotate(45deg)
+}
+
+/* 기술 종류별 색상 */
+#cfx .meteor {
+  --k:#ff9758
+}
+#cfx .ice,
+#cfx .wall {
+  --k:#8ddaff
+}
+#cfx .rain {
+  --k:#85e9a8
+}
+
+/* 작은 타격 표시 */
+#cfx .bo {
+  width:28px;
+  height:28px;
+  margin:-36px -14px;
+  border-style:dashed
+}
+
+/* 원거리 투사체 */
+#cfx .sh {
+  transition:none;
+  box-shadow:none;
+  background:var(--k);
+  width:7px;
+  height:7px
+}
+
+@keyframes fx-ring {
+  0% {
+    scale:.42;
+    opacity:0
+  }
+  28% {
+    opacity:.64
+  }
+  100% {
+    scale:1.07;
+    opacity:0
+  }
+}
+
+/* 체스와 일반 전투의 피해 숫자 */
+#cfx .dm,
+#fight .num {
+  margin:0;
+  white-space:nowrap;
+  pointer-events:none;
+  font-variant-numeric:tabular-nums;
+  transform:translate(-50%,-100%);
+  animation:fx-num var(--fx-life,860ms) ease-out both
+}
+
+#cfx .dm {
+  margin-top:-20px
+}
+
+/* 치명타와 스킬 피해 */
+#cfx .dm.sk,
+#cfx .dm.cr,
+#fight .num.c {
+  --fx-size:1.17
+}
+
+/* 회복 숫자는 반대쪽으로 올라간다 */
+#cfx .dm.he,
+#fight .num.h {
+  --fx-dx:10px
+}
+
+@keyframes fx-num {
+  0% {
+    opacity:0;
+    transform:translate(-50%,-70%) scale(.88)
+  }
+  22% {
+    opacity:1;
+    transform:translate(-50%,-110%)
+      scale(var(--fx-size,1))
+  }
+  68% {
+    opacity:1
+  }
+  100% {
+    opacity:0;
+    transform:
+      translate(
+        calc(-50% + var(--fx-dx,-5px)),
+        calc(-100% - 25px)
+      )
+  }
+}
+
+/* 기술 이름과 일반 전투 */
+#cfx .nm {
+  animation:fx-label var(--fx-life,950ms) ease-out both
+}
+
+#fight .foe .nm {
+  animation:none;
+  transform:none
+}
+
+#fight .cut {
+  animation:fx-label 940ms ease-out both
+}
+#fight .wv {
+  animation:fx-label 1250ms ease-out both
+}
+
+/* 체력과 스킬 게이지 */
+#fight .bar i {
+  transform-origin:left;
+  transition:transform 150ms linear
+}
+
+#fight .unit.rdy .card {
+  box-shadow:0 0 0 2px var(--gold)
+}
+
+#fight .burst {
+  display:none
+}
+
+@keyframes fx-label {
+  0% {
+    opacity:0;
+    translate:0 5px
+  }
+  20%,74% {
+    opacity:1;
+    translate:0 0
+  }
+  100% {
+    opacity:0;
+    translate:0 -4px
+  }
+}
+
+/* 승리, 패배, 최종 순위 */
+#cm.w>b,
+#fight .fx-win h2,
+#cov .pl {
+  animation:fx-seal 360ms ease-out
+}
+
+#cm.l>b,
+#fight .fx-loss h2 {
+  animation:fx-loss 290ms ease-out
+}
+
+@keyframes fx-loss {
+  from {
+    opacity:.4;
+    transform:translateY(-6px)
+  }
+}
+
+/* 금화 획득과 소비 */
+.fx-money {
+  position:absolute;
+  z-index:45;
+  pointer-events:none;
+  left:50%;
+  transform:translateX(-50%);
+  top:calc(48px + env(safe-area-inset-top));
+  white-space:nowrap;
+  background:#141518eb;
+  color:var(--gold);
+  font-size:13px;
+  padding:3px 9px;
+  animation:fx-label 860ms ease-out both
+}
+
+.fx-money.fx-cost {
+  color:#ffb3a5
+}
+
+/* 휴대폰의 모션 줄이기 설정 */
+@media (prefers-reduced-motion:reduce) {
+  #app *,
+  #app *::before,
+  #app *::after {
+    animation:none;
+    transition:none
+  }
+
+  #app button:enabled:active,
+  #modal .c3.fly .c3i,
+  #chess .cu.dead>img,
+  #fight .foe.dead {
+    transform:none
+  }
+
+  #cfx .bo,
+  #cfx .ring,
+  #cfx .big,
+  #cfx .sh,
+  #cfx .mc,
+  #modal .pil {
+    display:none
+  }
+}
+
+/* css_src/chess18.css */
+/* 1. 상점 시너지 예고 */
+
+#chess .sc > .syn {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 45px;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 0 2px;
+  background: #101217f5;
+  color: #91ffc1;
+  font-size: var(--xs);
+  font-weight: 900;
+  line-height: 14px;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  quotes: none;
+  pointer-events: none;
+}
+
+#chess .sc > .syn::before,
+#chess .sc > .syn::after {
+  content: none;
+}
+
+#chess .sc > .syn.full {
+  background: #1b1d20df;
+  color: #c5c8cc;
+  opacity: .8;
+}
+
+/* 높이 70px 카드에서만 글줄 간격 조정 */
+
+
+
+  #chess .sc > .syn {
+    left: 2px;
+    right: auto;
+    bottom: 2px;
+    max-width: 43%;
+    margin: 0;
+    padding-inline: 4px;
+    line-height: 15px;
+  }
+
+
+/* 2. 상점 열기와 접기 */
+
+#chess #cfold {
+  background: #34373c;
+  color: var(--ink);
+  box-shadow: inset 3px 0 #858b94;
+  font-size: var(--sm);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+#chess.folded #cfold {
+  background: #232529;
+  color: var(--coin);
+  box-shadow: inset 3px 0 var(--gold);
+}
+
+#chess:not(.folded) .cs,
+#chess.folded .cbt {
+  animation: chess-shop-in 150ms ease-out;
+}
+
+@keyframes chess-shop-in {
+  from {
+    opacity: .5;
+    transform: var(--shop-enter, translateY(6px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+  #chess:not(.folded) .cs {
+    --shop-enter: translateX(7px);
+  }
+
+
+/* 3. 지휘관 기술 조준 */
+
+#chess .hx:is(.aim,.aimc,.rng,.shd,.to) {
+  opacity: 1;
+  color: #fff;
+  text-shadow: var(--edge);
+  transition: none;
+  animation: none;
+}
+
+#chess .hx.aim {
+  background: #bb481ad1;
+}
+
+#chess .hx.aimc {
+  background: radial-gradient(
+    ellipse closest-side,
+    #ffda60 0 52%,
+    #fff8df 55% 72%,
+    #90360e 75%
+  );
+}
+
+#chess.aimno .hx.aim {
+  background: #414852b8;
+}
+
+#chess.aimno .hx.aimc {
+  background: radial-gradient(
+    ellipse closest-side,
+    #939aa3 0 52%,
+    #e0e3e7 55% 72%,
+    #40464e 75%
+  );
+}
+
+/* 4. 배치 미리보기 */
+
+#chess .hx.rng {
+  background: #24598f9e;
+}
+
+#chess .hx.shd {
+  --shield-edge: #91ffc1;
+  background: radial-gradient(
+    ellipse closest-side,
+    #14634fd9 0 57%,
+    var(--shield-edge) 60% 78%,
+    #12483e 81%
+  );
+}
+
+#chess .hx.to {
+  background: radial-gradient(
+    ellipse closest-side,
+    var(--gold) 0 55%,
+    var(--shield-edge, #fff7ce) 58% 76%,
+    #79520b 79%
+  );
+}
+
+/* 조준과 배치가 함께 쓰는 안내표 */
+
+#chess #ctip {
+  padding: 5px 9px;
+  background: #141518f5;
+  border-left: 3px solid var(--gold);
+  color: var(--ink);
+  font-size: var(--sm);
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  white-space: pre-line;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+#chess #ctip.no {
+  background: #303338f5;
+  border-left-color: #a9acb0;
+  color: #e0e3e7;
+}
+
+/* 5. 지난 전투 단추 */
+
+#chess .tr.lg {
+  background: #232529;
+  font-weight: 900;
+  box-shadow: inset 3px 0 currentColor;
+  padding-inline: 9px 7px;
+}
+
+#chess .tr.lg.w {
+  color: #91ffc1;
+}
+
+#chess .tr.lg.l {
+  color: #ff9288;
+}
+
+#chess .tr.lg::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin: 0 2px 1px 5px;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+/* 전투 결과 두 열 */
+
+#chess #cov .rv {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  max-height: clamp(84px, calc(100cqh - 246px), 370px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action:pan-x pan-y;
+  scrollbar-width: thin;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+#chess #cov .rvs {
+  --rv-color: #91ffc1;
+  --rv-bar: #6fce82;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  background: #1b1d20;
+}
+
+#chess #cov .rvs.foe {
+  --rv-color: #ff9288;
+  --rv-bar: #e86450;
+  max-width: none;
+  transition: none;
+}
+
+#chess #cov .rvs > h3 {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 4px 6px;
+  background: #303338;
+  color: var(--rv-color);
+  box-shadow: inset 3px 0 var(--rv-color);
+  font-size: var(--sm);
+  font-weight: 900;
+  line-height: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#chess #cov .rvr {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 42px;
+  grid-template-rows: 14px 13px;
+  grid-template-areas:
+    "pic name star"
+    "pic bar  dmg";
+  align-items: center;
+  column-gap: 3px;
+  min-width: 0;
+  padding: 3px 4px;
+  box-shadow: inset 0 -1px var(--ln);
+}
+
+#chess #cov .rvr:nth-child(odd) {
+  background: #ffffff06;
+}
+
+/* 기존 일반 전투의 .foe img 효과 분리 */
+#chess #cov .rvr > img {
+  all: unset;
+  grid-area: pic;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#chess #cov .rvr > b {
+  grid-area: name;
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--xs);
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#chess #cov .rvr:not(:has(> em)) > b {
+  grid-column: 2 / 4;
+}
+
+#chess #cov .rvr > em {
+  grid-area: star;
+  position: static;
+  justify-self: end;
+  font-size: var(--xs);
+  line-height: 1;
+  font-style: normal;
+  letter-spacing: -.04em;
+  white-space: nowrap;
+  text-shadow: none;
+}
+
+#chess #cov .rvr > i {
+  grid-area: bar;
+  display: block;
+  width: 100%;
+  height: 5px;
+  overflow: hidden;
+  background: #0d0e10;
+}
+
+#chess #cov .rvr > i > s {
+  display: block;
+  height: 100%;
+  max-width: 100%;
+  background: var(--rv-bar);
+  text-decoration: none;
+}
+
+#chess #cov .rvr > small {
+  grid-area: dmg;
+  color: var(--ink);
+  font-size: var(--xs);
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: right;
+  white-space: nowrap;
+  letter-spacing: -.015em;
+}
+
+/* 쓰러진 기사는 얼굴과 이름만 흐리게 */
+
+#chess #cov .rvr.dead > img {
+  opacity: .35;
+}
+
+#chess #cov .rvr.dead > b {
+  color: #a9acb0;
+}
+
+#chess #cov .rvr.dead::after {
+  content: "";
+  grid-area: pic;
+  place-self: stretch;
+  background: linear-gradient(
+    135deg,
+    transparent 46%,
+    #ff9288 47% 53%,
+    transparent 54%
+  );
+}
+
+/* 낮은 가로 화면에서는 기사 한 명을 한 줄로 */
+
+
+  #chess #cov .rv {
+    --rv-row: clamp(17px, calc((100cqh - 216px) / 9), 28px);
+    max-height: clamp(72px, calc(100cqh - 196px), 280px);
+    gap: 8px;
+  }
+
+  #chess #cov .rvs > h3 {
+    padding-block: 2px;
+    line-height: 16px;
+  }
+
+  #chess #cov .rvr {
+    grid-template-columns:
+      var(--rv-row)
+      minmax(0, 56px)
+      32px
+      minmax(0, 1fr)
+      42px;
+    grid-template-rows: var(--rv-row);
+    grid-template-areas: "pic name star bar dmg";
+    column-gap: 3px;
+    padding-block: 0;
+  }
+
+  #chess #cov .rvr > i {
+    height: 6px;
+  }
+
+  #chess .tr.lg {
+    padding-inline: 7px 5px;
+  }
+
+
+/* 휴대폰 모션 줄이기 */
+
+@media (prefers-reduced-motion: reduce) {
+  #chess:not(.folded) .cs,
+  #chess.folded .cbt,
+  #chess #cfold,
+  #chess .tr.lg,
+  #chess #ctip,
+  #chess .hx:is(.aim,.aimc,.rng,.shd,.to) {
+    animation: none ;
+    transition: none ;
+  }
+
+  #chess #cfold:active,
+  #chess .tr.lg:active {
+    transform: none;
+  }
+}
+
+/* css_src/duo.css */
+/* Two-player panel, status line and motion, written by Codex (codex/a16.txt). */
+/* duo.css */
+
+/* 공통 색상과 글꼴 */
+.panel.duo,
+.cbox.dwait,
+#cb #cduo,
+#csend {
+  --duo-gold: #f0c75e;
+  --duo-bg: #1d1f23;
+  --duo-surface: #282b30;
+  --duo-line: #40434a;
+  --duo-text: #f2f0e9;
+  --duo-muted: #b8bbc3;
+  --duo-dark: #16181b;
+
+  box-sizing: border-box;
+  font-family: "Noto Sans KR", system-ui, sans-serif;
+  color: var(--duo-text);
+}
+
+/* 친구와 한 판 */
+.panel.duo,
+.cbox.dwait {
+  min-width: 0;
+  padding: 16px;
+  background: var(--duo-bg);
+  border: 1px solid var(--duo-line);
+  border-radius: 12px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.panel.duo > h3 {
+  margin: 0 0 12px;
+  color: var(--duo-gold);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+}
+
+/* 공통 단추 */
+.panel.duo button,
+.cbox.dwait .btn,
+#csend {
+  box-sizing: border-box;
+  appearance: none;
+  min-width: 0;
+  min-height: 44px;
+  height: auto;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--duo-line);
+  border-radius: 8px;
+  background: var(--duo-surface);
+  color: var(--duo-text);
+  font: 700 14px/1.4 "Noto Sans KR", system-ui, sans-serif;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.panel.duo button:focus-visible,
+.cbox.dwait .btn:focus-visible,
+#csend:focus-visible,
+#cp button:is(.pal, .t0, .t1, .t2, .t3):focus-visible {
+  outline: 2px solid #f0c75e;
+  outline-offset: 2px;
+}
+
+.panel.duo button:active:not(:disabled),
+.cbox.dwait .btn:active:not(:disabled),
+#csend:active:not(:disabled) {
+  filter: brightness(0.88);
+}
+
+.panel.duo button:disabled,
+.cbox.dwait .btn:disabled,
+#csend:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+/* 모드 선택 */
+.panel.duo .seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  background: var(--duo-dark);
+  border-radius: 10px;
+}
+
+.panel.duo .seg button {
+  padding-inline: 6px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--duo-muted);
+  border-radius: 7px;
+  white-space: nowrap;
+}
+
+.panel.duo .seg button[aria-pressed="true"] {
+  background: #373022;
+  border-color: #897040;
+  color: var(--duo-gold);
+}
+
+.panel.duo .dd {
+  min-height: 4.65em;
+  margin: 12px 0;
+  color: var(--duo-muted);
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.panel.duo .btn.dmake {
+  width: 100%;
+  min-height: 48px;
+  background: var(--duo-gold);
+  border-color: var(--duo-gold);
+  color: #211b10;
+  font-size: 16px;
+}
+
+/* 열려 있는 방 */
+.panel.duo .drooms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.panel.duo .drooms:not(:empty) {
+  margin-top: 14px;
+}
+
+.panel.duo .droom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px;
+  text-align: left;
+}
+
+.panel.duo .droom b {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.panel.duo .droom span {
+  flex: none;
+  color: var(--duo-gold);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.panel.duo .dnone {
+  margin: 14px 0 2px;
+  color: var(--duo-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.panel.duo .dnone:empty {
+  display: none;
+}
+
+/* 친구 기다리기 */
+.cbox.dwait {
+  max-width: min(344px, calc(100% - 24px));
+  padding: 24px 20px 20px;
+  text-align: center;
+}
+
+.cbox.dwait .dpulse {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 24px;
+  margin-bottom: 14px;
+}
+
+.cbox.dwait .dpulse i {
+  display: block;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--duo-gold);
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+
+.cbox.dwait .dpulse i:first-child {
+  background: var(--duo-gold);
+}
+
+.cbox.dwait .dpulse i:last-child {
+  border-color: #947c48;
+}
+
+.cbox.dwait > h2 {
+  margin: 0 0 10px;
+  color: var(--duo-text);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.cbox.dwait > p {
+  margin: 0 0 20px;
+  color: var(--duo-muted);
+  font-size: 14px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.cbox.dwait .btn.alt {
+  width: 100%;
+  background: var(--duo-surface);
+  border-color: var(--duo-line);
+  color: var(--duo-text);
+}
+
+/* 전투판 왼쪽 위 친구 상태줄 */
+#cb #cduo {
+  --duo-state: #c3c8d0;
+
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: calc(100% - 12px);
+  height: 26px;
+  min-height: 0;
+  max-height: 28px;
+  padding: 0 8px;
+  background: #191b1f;
+  border: 1px solid #45484f;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+#cb #cduo.prep {
+  --duo-state: #c3c8d0;
+}
+
+#cb #cduo.ready {
+  --duo-state: #95d5ac;
+}
+
+#cb #cduo.fight {
+  --duo-state: #f0c75e;
+}
+
+#cb #cduo.lost {
+  --duo-state: #f19a8b;
+}
+
+#cb #cduo .dot {
+  display: block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: var(--duo-state);
+  border-radius: 50%;
+}
+
+#cb #cduo b {
+  color: var(--duo-text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+#cb #cduo span {
+  color: var(--duo-state);
+}
+
+#cb #cduo u {
+  display: inline-block;
+  min-width: 2ch;
+  padding-left: 6px;
+  border-left: 1px solid var(--duo-line);
+  color: var(--duo-text);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  text-decoration: none;
+}
+
+#cb #cduo u:not(:empty)::after {
+  content: "초";
+  margin-left: 1px;
+  font-size: 11px;
+}
+
+#cb #cduo u:empty {
+  display: none;
+}
+
+#cb #cduo u.low {
+  color: #ff9984;
+  font-weight: 800;
+}
+
+/* 선수 목록의 친구 초상 */
+#cp button:is(.pal, .t0, .t1, .t2, .t3) {
+  box-sizing: border-box;
+  min-height: 44px;
+}
+
+#cp button.pal {
+  box-shadow: inset 0 0 0 2px #f0c75e;
+}
+
+/* 팀별 작은 표시 */
+#cp button:is(.t0, .t1, .t2, .t3) {
+  position: relative;
+}
+
+#cp button.t0 {
+  --duo-team: #e9c36a;
+}
+
+#cp button.t1 {
+  --duo-team: #87bce6;
+}
+
+#cp button.t2 {
+  --duo-team: #dd9184;
+}
+
+#cp button.t3 {
+  --duo-team: #91c5a0;
+}
+
+#cp button:is(.t0, .t1, .t2, .t3)::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 9px;
+  height: 9px;
+  background: var(--duo-team);
+  border: 1px solid #17191c;
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+#cp button.t0::after {
+  border-radius: 50%;
+}
+
+#cp button.t2::after {
+  transform: rotate(45deg);
+}
+
+#cp button.t3::after {
+  width: 11px;
+  height: 6px;
+  border-radius: 3px;
+}
+
+/* 기사 보내기 */
+#csend {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 68px;
+  padding-inline: 12px;
+  background: #342d20;
+  border-color: #897040;
+  color: var(--duo-gold);
+  white-space: nowrap;
+}
+
+/* 숨김 상태 유지 */
+.panel.duo [hidden],
+.cbox.dwait [hidden],
+.panel.duo[hidden],
+.cbox.dwait[hidden],
+#cb #cduo[hidden],
+#csend[hidden] {
+  display: none;
+}
+
+/* 작은 모션 */
+@keyframes duo-room-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes duo-wait {
+  50% {
+    border-color: #f0c75e;
+    background-color: #66532e;
+  }
+}
+
+@keyframes duo-friend-in {
+  from {
+    opacity: 0;
+    transform: translateX(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes duo-ready {
+  0% {
+    transform: scale(0.8);
+  }
+  45% {
+    transform: scale(1.6);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes duo-low {
+  50% {
+    color: #ffd0a5;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes duo-gift {
+  0%, 100% {
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+  }
+  30% {
+    outline: 2px solid #ffe3a0;
+    outline-offset: -2px;
+    background-color: #604d29;
+  }
+}
+
+/* 모션을 허용한 기기에서만 재생 */
+@media (prefers-reduced-motion: no-preference) {
+  .panel.duo .seg button,
+  .panel.duo .droom,
+  #csend {
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .panel.duo .droom {
+    animation: duo-room-in 220ms ease-out;
+  }
+
+  .cbox.dwait .dpulse i:last-child {
+    animation: duo-wait 1.6s ease-in-out infinite;
+  }
+
+  #cb #cduo {
+    animation: duo-friend-in 260ms ease-out;
+  }
+
+  #cb #cduo .dot,
+  #cb #cduo span {
+    transition:
+      color 160ms ease,
+      background-color 160ms ease;
+  }
+
+  #cb #cduo.ready .dot {
+    animation: duo-ready 380ms ease-out;
+  }
+
+  #cb #cduo u.low {
+    animation: duo-low 1s ease-in-out infinite;
+  }
+
+  .bs.gift {
+    animation: duo-gift 650ms ease-out 1;
+  }
+}
+
+/* 모션을 줄인 기기에서는 색과 테두리로 표시 */
+@media (prefers-reduced-motion: reduce) {
+  .bs.gift {
+    outline: 2px solid #f0c75e;
+    outline-offset: -2px;
+  }
+
+  #cb #cduo u.low {
+    color: #ff9984;
+  }
+}
+
+/* waiting for the partner: my own controls rest */
+#chess.locked :is(#cshop,#cxp,#cre,#clock,#ci){opacity:.45}
+/* team mark: clear of the two-letter names */
+#cp button:is(.t0,.t1,.t2,.t3)::after{top:2px;right:2px;width:7px;height:7px}#cp button.t3::after{width:9px;height:5px}
+/* wide screen: the trait list owns the left edge */
+#cb #cduo{left:auto;right:6px}
+
+/* css_src/ui22.css */
+/* site/ui22.css
+   duo.css 다음에 연결
+   360~430px 세로 화면 우선
+
+   375×720 기본 준비판 330px, 상점 카드 69.4×84px 기준.
+   기존 파일은 수정하지 않고 코드와 배치 치수로 검토했다.
+   브라우저 렌더링과 실제 휴대폰 검증은 하지 않았다.
+*/
+
+/* ───── 1. 공통 색상 ───── */
+
+#app {
+  --u22-deep: #101722;
+  --u22-panel: #1c2736;
+  --u22-raised: #2b394b;
+  --u22-line: #405166;
+  --u22-text: #f6f3e9;
+  --u22-muted: #b9c6d6;
+  --u22-gold: #ffda69;
+  --u22-two: #ffda69;
+  --u22-three: #ffac70;
+  --u22-mint: #94ebc1;
+  --u22-blue: #9cd7ff;
+  --u22-red: #ff9588;
+}
+
+/* 별과 수치가 작아져도 외곽이 남도록 한다. */
+
+#chess {
+  --pair-half: clamp(20px, calc(24px * var(--cw, 1)), 22px);
+  color: var(--u22-text);
+}
+
+#chess button:focus-visible,
+#view .lob button:focus-visible {
+  outline: 2px solid #fff4bb;
+  outline-offset: -3px;
+}
+
+/* ───── 2. 체스 준비 화면 ───── */
+
+/* 기존 헤더, 참가자, 시너지 줄의 높이를 유지한다. */
+
+#chess .ch {
+  background: linear-gradient(#202d40, #151f2d);
+  box-shadow: inset 0 -1px #ffffff16;
+}
+
+#chess .ch button {
+  background: #273446;
+  color: #e1eaf4;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1px #475a70;
+}
+
+#chess #cr {
+  color: #fff7df;
+  letter-spacing: -.02em;
+  text-shadow: 0 1px 2px #0009;
+}
+
+#chess #cp {
+  background: #111a27;
+}
+
+#chess #cp button {
+  background: #222f40;
+  color: #bcc9d9;
+  border-radius: 4px;
+}
+
+#chess #cp button b {
+  color: #f0f3f8;
+}
+
+#chess #cp button i {
+  background: #b86259;
+}
+
+#chess #cp button.me {
+  background: #e1ebf4;
+  color: #162639;
+  box-shadow: inset 0 0 0 1px #fff;
+}
+
+#chess #cp button.me b {
+  color: #112a3c;
+}
+
+#chess #cp button.me i {
+  background: #24895e;
+}
+
+#chess #cp button.vs {
+  background: #422c31;
+  box-shadow: inset 0 0 0 2px #f28a77;
+  color: #ffded3;
+}
+
+#chess #cp button.vs i {
+  background: #ff8c74;
+}
+
+#chess #cp button.pal {
+  box-shadow: inset 0 0 0 2px #f0c75e;
+}
+
+#chess #cp button.out {
+  opacity: .58;
+}
+
+#chess #ct {
+  background: #15202eea;
+  box-shadow: inset 0 -1px #ffffff19;
+}
+
+#chess #ct .tr {
+  border-radius: 4px;
+}
+
+#chess #ct .tr.l0 {
+  background: #243143;
+  color: #b9c8dc;
+  box-shadow: inset 0 0 0 1px #3b4b60;
+}
+
+#chess #ct .tr.l1 {
+  background: #25483e;
+  color: #b4f4d7;
+  box-shadow: inset 0 -2px #67cfa1;
+}
+
+#chess #ct .tr.l2 {
+  background: #4c4026;
+  color: #ffe29a;
+  box-shadow: inset 0 -2px #ffcf60;
+}
+
+#chess #ct .tr.ld {
+  background: #263f59;
+  color: #c0e6ff;
+  box-shadow: inset 3px 0 #83caff;
+}
+
+#chess #ct .tr.lg {
+  background: #202d3d;
+}
+
+#chess #ct .tr small {
+  font-size: 11px;
+  opacity: .88;
+}
+
+/* ───── 3. 전장 깊이와 배치 영역 ───── */
+
+/*
+   #cb, #cu, .cu, .bs의 크기와 transform은 유지한다.
+   바닥과 3D 캐릭터 사이의 기존 격자에만 음영을 넣는다.
+*/
+
+#chess #cg {
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      transparent 36%,
+      #15223416 67%,
+      #101b30a3 115%
+    ),
+    linear-gradient(
+      180deg,
+      #13233030,
+      transparent 25%,
+      transparent 75%,
+      #17263824
+    );
+}
+
+#chess:not(.fighting):not(.dragging)
+#cg .hx:not(.e,.t,.to,.rng,.shd,.aim,.aimc) {
+  background: #386da047;
+}
+
+#chess:not(.fighting):not(.dragging)
+#cg .hx.e:not(.t,.to,.rng,.shd,.aim,.aimc) {
+  background: #a4523e21;
+}
+
+#chess:not(.fighting)
+#cg .hx.t:not(.to,.rng,.shd) {
+  color: #102031;
+  font-size: 11px;
+  font-weight: 900;
+  text-shadow: 0 1px #ffffff60;
+}
+
+#chess:not(.fighting):not(.dragging)
+#cg .hx.power:not(.to,.rng,.shd) {
+  background: #fa936de0;
+}
+
+#chess:not(.fighting):not(.dragging)
+#cg .hx.guard:not(.to,.rng,.shd) {
+  background: #83c7f6e0;
+}
+
+#chess:not(.fighting):not(.dragging)
+#cg .hx.focus:not(.to,.rng,.shd) {
+  background: #f5d571e0;
+}
+
+#chess #ctip {
+  border-radius: 5px;
+  box-shadow: 0 3px 9px #09101c66;
+}
+
+/* 전투 중에는 조준 표시를 제외한 격자를 약하게 한다. */
+
+#chess.fighting:not(.aiming)
+#cg .hx:not(.aim,.aimc) {
+  background: #17243607;
+  color: transparent;
+  text-shadow: none;
+}
+
+/* 체력과 스킬 게이지 */
+
+#chess .bars u {
+  background: #101929;
+  border-radius: 2px;
+  box-shadow:
+    0 0 0 1px #111827e6,
+    0 1px 3px #0008;
+}
+
+#chess .cu:not(.foe) .bars u:first-child s {
+  background: linear-gradient(#a9f0bc,#58c880);
+}
+
+#chess .cu.foe .bars u:first-child s {
+  background: linear-gradient(#ffad91,#e76651);
+}
+
+#chess .bars .mn s {
+  background: #83caff ;
+}
+
+#chess .bars q {
+  quotes: none;
+}
+
+#chess .bars q::before,
+#chess .bars q::after {
+  content: none;
+}
+
+/* ───── 4. 승급까지 한 명 ───── */
+
+/*
+   nr은 모든 유닛에 들어 있다.
+   기본값은 숨김으로 두고 near에서만 표시한다.
+*/
+
+#chess :is(.cu,.bu) > .nr {
+  display: none;
+  position: absolute;
+  z-index: 4;
+  height: 14px;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+  justify-items: center;
+  background: var(--u22-two);
+  color: #31230a;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 14px;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  text-shadow: none;
+  pointer-events: none;
+}
+
+#chess :is(.cu,.bu).near > .nr {
+  display: grid;
+}
+
+#chess :is(.cu,.bu):not(.near) > .nr,
+#chess .cu.foe > .nr,
+#chess.fighting .cu > .nr {
+  display: none;
+}
+
+/* 판 위에서는 발 중앙을 기준으로 왼쪽에 수량, 오른쪽에 별 */
+
+#chess .cu.near > .nr {
+  right: 100%;
+  bottom: -15px;
+  width: var(--pair-half);
+  border-radius: 3px 0 0 3px;
+  box-shadow: 0 1px 3px #101725aa;
+}
+
+#chess .cu.near > em {
+  left: calc(var(--pair-half) / 2);
+  bottom: -15px;
+  width: var(--pair-half);
+  height: 14px;
+  line-height: 14px;
+  font-size: 11px;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: -.09em;
+  color: #fff1ba;
+  background: #182335f5;
+  border-radius: 0 3px 3px 0;
+  box-shadow: 0 1px 3px #101725aa;
+  text-shadow: none;
+  pointer-events: none;
+}
+
+/* 장착 아이템이 수량 표시와 겹치지 않게 한다. */
+
+#chess .cu.near > .its {
+  bottom: 2px;
+}
+
+#chess .cu > .its:has(.it.full) {
+  left: 11px;
+}
+
+#chess .cu > .its .it.full {
+  min-height: 0;
+  flex: none;
+}
+
+#chess .cu:not(.near) > em.s2,
+#chess .bu:not(.near) > em.s2 {
+  color: var(--u22-two);
+  font-size: 12px;
+}
+
+#chess .cu > em.s3,
+#chess .bu > em.s3 {
+  color: var(--u22-three);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: -.05em;
+  text-shadow:
+    -1px 0 #421d16,
+    1px 0 #421d16,
+    0 -1px #421d16,
+    0 1px #421d16,
+    0 0 5px #ffb44d;
+}
+
+/* ───── 5. 아이템과 대기석 ───── */
+
+#chess #ci {
+  background: #1a2636;
+  box-shadow: inset 0 1px #526277;
+}
+
+#chess #ci > span {
+  color: #e3eaf4;
+  font-weight: 900;
+}
+
+#chess #ci > small {
+  color: #c2cddd;
+  font-size: 11px;
+}
+
+#chess #ci button .it {
+  box-shadow:
+    inset 0 1px #ffffff55,
+    inset 0 -2px #0003;
+}
+
+#chess #ci .on .it {
+  outline: 2px solid var(--u22-gold);
+  outline-offset: 1px;
+}
+
+#chess #cn {
+  background: #141f2e;
+}
+
+#chess #cn .bs {
+  background: linear-gradient(#233043,#1b2737);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 0 0 1px #3f5065,
+    inset 0 -3px #0d1623;
+}
+
+#chess #cn .bs.sel {
+  box-shadow:
+    inset 0 0 0 2px var(--u22-gold),
+    inset 0 -3px #715825;
+}
+
+#chess #cn .bu.near {
+  background: linear-gradient(transparent 40%,#87601f48);
+  box-shadow: inset 0 0 0 1px #dfb956;
+  border-radius: 4px;
+}
+
+#chess #cn .bu > img {
+  bottom: 6px;
+  height: 100%;
+  pointer-events: none;
+}
+
+#chess #cn .bu > em {
+  bottom: 0;
+  line-height: 14px;
+  pointer-events: none;
+}
+
+#chess #cn .bu.near > .nr {
+  left: 0;
+  bottom: 0;
+  width: 50%;
+  border-radius: 0 0 0 3px;
+}
+
+#chess #cn .bu.near > em {
+  left: 50%;
+  right: 0;
+  bottom: 0;
+  height: 14px;
+  line-height: 14px;
+  font-size: 11px;
+  letter-spacing: -.09em;
+  color: #fff1ba;
+  background: #172132;
+  border-radius: 0 0 3px 0;
+  text-shadow: none;
+}
+
+/* ───── 6. 상점 ───── */
+
+#chess .cs {
+  background: linear-gradient(#1d2939,#111a28);
+  border-color: #495a71;
+}
+
+#chess #cgold {
+  color: var(--u22-gold);
+  font-weight: 900;
+}
+
+#chess #clv {
+  color: #d3deeb;
+  font-size: 11px;
+}
+
+#chess #clv .lack {
+  color: #ffde80;
+  font-weight: 900;
+}
+
+#chess #clock {
+  background: #2e3c4e;
+  color: #dce7f5;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #4c5c72;
+  font-size: 12px;
+}
+
+#chess #clock.on {
+  background: #493d23;
+  color: #ffe096;
+  box-shadow: inset 0 0 0 1px #c39a44;
+}
+
+/* 가격 등급과 승급 상태는 별도로 표현한다. */
+
+#chess #cshop .sc {
+  --price-line: #94a8bd;
+  --up-color: var(--u22-two);
+  --up-ink: #302206;
+  --up-shadow: #ffc74e50;
+
+  isolation: isolate;
+  background: #192536;
+  border-radius: 5px;
+  box-shadow: none;
+  padding: 0;
+}
+
+#chess #cshop .sc.c2 {
+  --price-line: #72b9fb;
+}
+
+#chess #cshop .sc.c4 {
+  --price-line: #e5bc57;
+}
+
+#chess #cshop .sc.up3 {
+  --up-color: var(--u22-three);
+  --up-ink: #3e170c;
+  --up-shadow: #ff8a477d;
+}
+
+#chess #cshop .sc.no {
+  opacity: 1;
+  background: #111b29;
+  box-shadow: inset 0 0 0 1px #2e3d50;
+}
+
+#chess #cshop .sc.no::after {
+  content: none;
+}
+
+#chess #cshop .sc > span {
+  background-repeat: no-repeat;
+}
+
+#chess #cshop .sc > b {
+  z-index: 2;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px #000;
+}
+
+#chess #cshop .sc > small {
+  z-index: 2;
+  color: #cbd7e6;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+
+#chess #cshop .sc > i {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 5;
+  width: 17px;
+  height: 18px;
+  padding: 0;
+  border-radius: 0 0 0 5px;
+  background: #ffda70;
+  color: #2d2106;
+  box-shadow: 0 1px 3px #141b2b66;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 900;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* 普通 보유 표시 */
+
+#chess #cshop .sc > em {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  margin: 0;
+  padding: 2px 4px;
+  background: #132033e8;
+  color: #edf4ff ;
+  border-radius: 0 0 4px 0;
+  font-size: 11px ;
+  font-weight: 700;
+  line-height: 13px;
+  letter-spacing: 0 ;
+  text-shadow: none;
+  white-space: nowrap;
+}
+
+/*
+   승급은 두 줄로 고정한다.
+   2성 표시 28px, 3성 표시 36px, 가격 17px.
+   360px 화면에서도 서로 침범하지 않는다.
+*/
+
+#chess #cshop .sc.up > em {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  place-items: center;
+  width: 28px;
+  height: 25px;
+  max-width: calc(100% - 19px);
+  padding: 0;
+  background: var(--up-color);
+  color: var(--up-ink) ;
+  font-weight: 900;
+  line-height: 11px;
+  border-radius: 0 0 5px 0;
+  box-shadow: 1px 2px 4px #121b2b65;
+}
+
+#chess #cshop .sc.up3 > em {
+  width: 36px;
+}
+
+#chess #cshop .sc.up > em > s {
+  display: block;
+  width: 100%;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 11px;
+  letter-spacing: -.07em;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+#chess #cshop .sc.up:not(:disabled) {
+  box-shadow: 0 0 7px var(--up-shadow);
+}
+
+#chess #cshop .sc.up::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px var(--up-color);
+  pointer-events: none;
+}
+
+#chess #cshop .sc.up3::before {
+  box-shadow:
+    inset 0 0 0 2px var(--up-color),
+    inset 0 0 0 3px #fff0bc99;
+}
+
+#chess #cshop .sc.up:not(:disabled) > b {
+  color: #fff1c3;
+}
+
+#chess #cshop .sc.up3:not(:disabled) > b {
+  color: #ffdcc0;
+}
+
+/* full 同时用于大图和满员提示，清除大图的高度规则。 */
+
+#chess #cshop .sc > .syn,
+#chess #cshop .sc > .syn.full {
+  z-index: 2;
+  flex: none;
+  width: max-content;
+  max-width: 100%;
+  min-height: 0;
+  height: auto;
+  margin-inline: auto;
+  padding: 0 2px;
+  background: #113128ed;
+  color: #abf3d0;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: -.035em;
+  text-shadow: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  quotes: none;
+  pointer-events: none;
+}
+
+#chess #cshop .sc > .syn.full {
+  background: #1a2738ee;
+  color: #c0cbd9;
+  opacity: 1;
+}
+
+#chess #cshop .sc > .syn::before,
+#chess #cshop .sc > .syn::after {
+  content: none;
+}
+
+/* 구매할 수 없을 때도 가격과 승급 여부는 남긴다. */
+
+#chess #cshop .sc:disabled {
+  filter: none;
+  --up-color: #b5a17e;
+  --up-ink: #261e14;
+  --up-shadow: transparent;
+}
+
+#chess #cshop .sc:disabled > span {
+  filter: grayscale(.85) brightness(.55);
+}
+
+#chess #cshop .sc:disabled > i {
+  background: #56383b;
+  color: #ffc0b5;
+}
+
+#chess #cshop .sc:disabled > b {
+  color: #d4d9e1;
+}
+
+#chess #cshop .sc.up:disabled::before {
+  box-shadow: inset 0 0 0 1px #b5a17e;
+}
+
+/* 세로 상점의 84px 내부 배치 */
+
+
+
+/* 높이 640px 이하에서 기존 상점 높이 70px 유지 */
+
+
+
+/* 기존 가로 화면의 상점 구조 유지 */
+
+
+  #chess #cshop .sc > .syn {
+    margin-inline: 0;
+    max-width: 43%;
+  }
+
+  #chess #cshop .sc.up > em {
+    height: 24px;
+  }
+
+  #chess #cshop .sc > small {
+    font-size: 11px;
+  }
+
+
+/* ───── 7. 하단 조작부 ───── */
+
+#chess .cbt .btn {
+  border-radius: 5px;
+  clip-path: none;
+}
+
+#chess .cbt .btn.alt {
+  background: linear-gradient(#344357,#263449);
+  color: #eef3fa;
+  box-shadow:
+    inset 0 1px #52647b,
+    inset 0 -3px #172333;
+}
+
+#chess .cbt .btn.alt small {
+  color: #c0cfe1;
+}
+
+#chess #cgo2:enabled,
+#view #goc,
+#view #cnew:not(.alt),
+#view #cgo {
+  background: linear-gradient(#ffe38b,#f5c64e);
+  color: #2d220d;
+  text-shadow: none;
+  border-radius: 6px;
+  clip-path: none;
+  box-shadow:
+    inset 0 1px #fff2b9,
+    inset 0 -3px #bf8d30,
+    0 2px 5px #0c152451;
+}
+
+#chess .cbt .btn:disabled {
+  background: #253142;
+  color: #92a1b5;
+  box-shadow: inset 0 0 0 1px #37465a;
+}
+
+#chess .cbt .btn:disabled small {
+  color: #92a1b5;
+}
+
+#chess #cfold {
+  border-radius: 5px;
+  background: #2c394b;
+  color: #dce7f6;
+  box-shadow: inset 0 0 0 1px #485c74;
+}
+
+#chess.folded #cfold {
+  background: #202d3c;
+  color: #f7dd9b;
+  box-shadow: inset 0 0 0 1px #6d6041;
+}
+
+#chess #cinfo {
+  background: #1b293beF;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 2px var(--u22-blue),
+    0 3px 12px #0a101a75;
+}
+
+#chess #cinfo .ia {
+  border-radius: 4px;
+}
+
+#chess #cinfo p {
+  color: #d6e0ed;
+}
+
+#chess #cinfo p b {
+  color: #ffe19a;
+}
+
+/* ───── 8. 승급 연출 ───── */
+
+/*
+   2성 1700ms
+   3성 2400ms
+
+   옛 카드 세 장 → 한 장 → 별 → 수치
+   JS가 정한 제거 시간 안에서 연출을 끝낸다.
+*/
+
+#chess > .crev:is(.s2,.s3) {
+  --life: 1700ms;
+  --gather: 420ms;
+  --impact: calc(var(--gather) - 75ms);
+  --star-gap: 110ms;
+  --art-h: min(21cqh, 166px);
+  --award: #ffda69;
+  --award-soft: #fff2bd;
+  --award-light: #ffcf5c85;
+  --award-ink: #302207;
+  --plate: 204px;
+
+  position: absolute;
+  inset:
+    calc(116px + env(safe-area-inset-top))
+    0
+    calc(264px + env(safe-area-inset-bottom));
+  z-index: 25;
+  width: min(100%, 354px);
+  height: auto;
+  margin: 0 auto;
+  padding: 0;
+
+  display: grid;
+  grid-template-columns: 100%;
+  grid-template-rows: var(--art-h) 26px 34px 43px;
+  align-content: center;
+  place-items: center;
+
+  translate: none;
+  rotate: none;
+  scale: none;
+  transform: none;
+  perspective: none;
+  transform-style: flat;
+
+  overflow: visible;
+  isolation: isolate;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  opacity: 1;
+  text-align: center;
+  pointer-events: none;
+
+  animation: u22-award-end var(--life) ease-out both;
+}
+
+#chess > .crev.s3 {
+  --life: 2400ms;
+  --gather: 540ms;
+  --star-gap: 145ms;
+  --art-h: min(24cqh, 188px);
+  --award: #ffac70;
+  --award-soft: #fff0b4;
+  --award-light: #ff995ca6;
+  --award-ink: #40190c;
+  --plate: 218px;
+}
+
+#chess > .crev *,
+#chess > .crev::before,
+#chess > .crev::after {
+  pointer-events: none;
+}
+
+/* 연속 승급 시 이전 창의 글자가 겹치지 않게 한다. */
+
+#chess > .crev:has(~ .crev) {
+  display: none;
+}
+
+#chess.dragging > .crev {
+  visibility: hidden;
+}
+
+/* 전장 중앙만 어둡게 하고 상점은 그대로 보이게 한다. */
+
+#chess > .crev::before {
+  content: "";
+  grid-area: 1 / 1 / 5 / 2;
+  width: 100%;
+  height: 125%;
+  z-index: 0;
+  background:
+    radial-gradient(
+      ellipse closest-side,
+      #081220ed 22%,
+      #091421ce 53%,
+      #0c17268c 74%,
+      transparent 100%
+    );
+  animation: u22-veil 130ms ease-out both;
+}
+
+/* 카드 뒤 광원 */
+
+#chess > .crev > .rl {
+  position: relative;
+  grid-area: 1 / 1;
+  z-index: 1;
+  width: min(98%, calc(var(--art-h) * 1.92));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      var(--award-soft) 0,
+      var(--award-light) 30%,
+      transparent 68%
+    );
+  animation:
+    u22-light 540ms ease-out
+    calc(var(--impact) - 80ms) both;
+}
+
+#chess > .crev > .rl::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-conic-gradient(
+      from 7deg,
+      var(--award-light) 0deg 2deg,
+      transparent 3deg 15deg
+    );
+  -webkit-mask-image:
+    radial-gradient(circle,#000 16%,transparent 69%);
+  mask-image:
+    radial-gradient(circle,#000 16%,transparent 69%);
+  animation: u22-rays var(--life) linear both;
+}
+
+/* 3성은 바깥쪽 빛의 고리가 한 번 더 퍼진다. */
+
+#chess > .crev.s3 > .rl::before {
+  background:
+    repeating-conic-gradient(
+      from 3deg,
+      #fff2b5b8 0deg 1deg,
+      transparent 2deg 8deg,
+      #ffa87599 9deg 12deg,
+      transparent 13deg 22deg
+    );
+}
+
+#chess > .crev.s3 > .rl::after {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border: 2px solid #ffe6a5;
+  border-radius: 50%;
+  box-shadow:
+    0 0 14px #ffab6e,
+    inset 0 0 12px #ffbd74;
+  animation:
+    u22-wave 800ms ease-out
+    var(--impact) both;
+}
+
+/* 합쳐지는 이전 카드 세 장 */
+
+#chess > .crev > .src {
+  position: relative;
+  grid-area: 1 / 1;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+}
+
+#chess > .crev > .src > i {
+  --side: calc(var(--i) - 1);
+
+  position: relative;
+  grid-area: 1 / 1;
+  display: block;
+  width: calc(var(--art-h) * .405);
+  height: 54%;
+  overflow: hidden;
+
+  background-color: #253348;
+  background-size: cover;
+  background-position: 50% 20%;
+  background-repeat: no-repeat;
+
+  border: 2px solid #d3deec;
+  border-radius: 5px;
+  box-shadow: 0 4px 12px #080f1dcc;
+
+  animation:
+    u22-gather var(--gather)
+    cubic-bezier(.32,.03,.42,1) both;
+}
+
+#chess > .crev > .src > i:nth-child(2) {
+  z-index: 2;
+}
+
+#chess > .crev > .src > i::after {
+  content: "★";
+  position: absolute;
+  inset: auto 0 0;
+  height: 18px;
+  background: #101b2ce8;
+  color: #edf4fc;
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 900;
+  line-height: 18px;
+  text-align: center;
+}
+
+#chess > .crev.s3 > .src > i {
+  border-color: var(--u22-two);
+}
+
+#chess > .crev.s3 > .src > i::after {
+  content: "★★";
+  color: var(--u22-two);
+}
+
+/* 새 카드. 기존 회전과 화면 전체 그림자 제거 */
+
+#chess > .crev:is(.s2,.s3) > span {
+  position: relative;
+  grid-area: 1 / 1;
+  z-index: 4;
+  display: block;
+  width: calc(var(--art-h) * .75);
+  height: var(--art-h);
+  margin: 0;
+  padding: 0;
+
+  translate: none;
+  rotate: none;
+  scale: none;
+  transform: none;
+  transform-origin: center;
+  perspective: none;
+  overflow: hidden;
+
+  background-color: #172436;
+  background-size: cover;
+  background-position: 50% 20%;
+  background-repeat: no-repeat;
+
+  border: 2px solid var(--award-soft);
+  border-radius: 8px 8px 3px 3px;
+  box-shadow:
+    0 0 0 2px var(--award),
+    0 0 24px var(--award-light),
+    0 7px 15px #070d19bd;
+
+  animation:
+    u22-arrive 310ms
+    cubic-bezier(.18,.72,.27,1)
+    var(--impact) both;
+}
+
+#chess > .crev.s3 > span {
+  box-shadow:
+    0 0 0 2px #ffca7e,
+    0 0 0 5px #b9572d,
+    0 0 34px 7px #ff9b6299,
+    0 8px 18px #070d19d9;
+}
+
+/* 3성 카드에 한 번 지나가는 빛 */
+
+#chess > .crev.s3 > span::after {
+  content: "";
+  position: absolute;
+  inset: -25% -45%;
+  background:
+    linear-gradient(
+      105deg,
+      transparent 39%,
+      #fff9dc55 46%,
+      #fffdecc7 50%,
+      transparent 59%
+    );
+  animation:
+    u22-shine 650ms ease-out
+    calc(var(--impact) + 230ms) both;
+}
+
+/* 승급 띠와 이름 */
+
+#chess > .crev > h3,
+#chess > .crev > b,
+#chess > .crev > p {
+  position: relative;
+  inset: auto;
+  z-index: 5;
+  width: var(--plate);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  translate: none;
+  transform: none;
+  white-space: nowrap;
+
+  animation:
+    u22-caption 180ms ease-out
+    calc(var(--impact) + 75ms) both;
+}
+
+#chess > .crev > h3 {
+  grid-area: 2 / 1;
+  height: 26px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--award),
+      var(--award-soft) 48%,
+      var(--award)
+    );
+  color: var(--award-ink);
+  clip-path: polygon(
+    0 0,100% 0,
+    97% 50%,100% 100%,
+    0 100%,3% 50%
+  );
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 26px;
+  letter-spacing: .13em;
+  text-shadow: none;
+}
+
+#chess > .crev > b {
+  grid-area: 3 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 34px;
+  background: #101b2af7;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.2;
+  letter-spacing: -.02em;
+  text-shadow: none;
+}
+
+#chess > .crev > b > em {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  color: var(--award);
+  font-size: 23px;
+  line-height: 1;
+  font-style: normal;
+  letter-spacing: 0;
+  text-shadow: none;
+}
+
+/* 浏览器默认的 q 引号不能出现在星星旁边。 */
+
+#chess > .crev > b > em > q {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  quotes: none;
+  font-size: inherit;
+  line-height: 1;
+  font-weight: 900;
+  color: inherit;
+  transform-origin: 50% 60%;
+
+  animation:
+    u22-stamp 265ms
+    cubic-bezier(.18,.68,.33,1)
+    calc(
+      var(--impact) + 175ms +
+      var(--i) * var(--star-gap)
+    ) both;
+}
+
+#chess > .crev q::before,
+#chess > .crev q::after {
+  content: none ;
+}
+
+#chess > .crev.s3 > b > em > q {
+  color: #ffce80;
+  font-size: 25px;
+  text-shadow:
+    0 0 7px #ff994aaa,
+    0 1px 1px #823a1e;
+}
+
+#chess > .crev > p {
+  grid-area: 4 / 1;
+  position: static;
+  inset: auto;
+  height: 43px;
+  padding: 0 6px 7px;
+  background: #101b2af7;
+  color: #eef3fa;
+  border-radius: 0 0 7px 7px;
+  box-shadow: inset 0 -2px var(--award);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  text-shadow: none;
+  font-variant-numeric: tabular-nums;
+  animation-delay: calc(var(--impact) + 155ms);
+}
+
+/* 背景과 카드에만 시각 효과를 적용한다. */
+
+@keyframes u22-veil {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes u22-gather {
+  0% {
+    opacity: 0;
+    transform:
+      translateX(calc(var(--side) * 135%))
+      translateY(-9px)
+      rotate(calc(var(--side) * 13deg))
+      scale(.8);
+  }
+  22%, 42% {
+    opacity: 1;
+    transform:
+      translateX(calc(var(--side) * 116%))
+      rotate(calc(var(--side) * 7deg));
+  }
+  83% {
+    opacity: 1;
+    transform: translateX(0) rotate(0deg) scale(.84);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(.35);
+  }
+}
+
+@keyframes u22-light {
+  0% {
+    opacity: 0;
+    transform: scale(.27);
+  }
+  42% {
+    opacity: 1;
+    transform: scale(1.09);
+  }
+  100% {
+    opacity: .82;
+    transform: scale(1);
+  }
+}
+
+@keyframes u22-rays {
+  from { transform: rotate(-9deg); }
+  to { transform: rotate(24deg); }
+}
+
+@keyframes u22-wave {
+  0% {
+    opacity: 0;
+    transform: scale(.38);
+  }
+  20% {
+    opacity: .95;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.48);
+  }
+}
+
+@keyframes u22-arrive {
+  0% {
+    opacity: 0;
+    transform: scale(.48);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  80% {
+    transform: scale(.985);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes u22-caption {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes u22-stamp {
+  0% {
+    opacity: 0;
+    transform: translateY(-11px) scale(1.9);
+  }
+  46% {
+    opacity: 1;
+    transform: scale(.78);
+  }
+  72% {
+    transform: scale(1.14);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes u22-shine {
+  from {
+    opacity: 0;
+    transform: translateX(-65%);
+  }
+  24%, 70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(65%);
+  }
+}
+
+@keyframes u22-award-end {
+  0%, 87% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+}
+
+
+
+
+  #chess > .crev:is(.s2,.s3) {
+    inset: 0;
+    --art-h: min(42cqh, 152px);
+  }
+
+  #chess > .crev.s3 {
+    --art-h: min(46cqh, 168px);
+  }
+
+
+/* ───── 9. 체스 로비 ───── */
+
+#view .lob:has(> h1) {
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 14px;
+  background:
+    linear-gradient(
+      180deg,
+      #0d1724a6,
+      #111c2b22 22%,
+      #101925d9 65%,
+      #101925f5
+    );
+}
+
+#view .lob > h1 {
+  margin: 0;
+  color: #fff6e2;
+  font-size: clamp(26px,7.5cqw,32px);
+  letter-spacing: -.035em;
+}
+
+#view .lob > .lobc {
+  flex: none;
+  width: 100%;
+  height: clamp(100px,18cqh,152px);
+  align-items: flex-end;
+  justify-content: center;
+  background:
+    radial-gradient(
+      ellipse at 50% 100%,
+      #b7d4ef38,
+      transparent 70%
+    );
+}
+
+#view .lob .lobc img {
+  width: 24%;
+  height: 96%;
+  margin-inline: -2%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 4px 3px #070e1b88);
+}
+
+#view .lob .lobc img:nth-child(3) {
+  height: 108%;
+  z-index: 1;
+}
+
+#view .lob > .panel:not(.duo) {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 11px;
+  background: #172334f5;
+  border: 1px solid #485a71;
+  border-radius: 9px;
+  box-shadow: 0 6px 18px #060e1b55;
+}
+
+/* 新游戏和继续游戏排在说明之前。 */
+
+#view .lob > .panel:not(.duo) > ul {
+  order: 1;
+  margin: 2px 0 0;
+  padding: 10px 0 0 17px;
+  border-top: 1px solid #415267;
+  color: #c5d1df;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+#view .lob > .panel:not(.duo) > ul li {
+  margin: 3px 0;
+}
+
+#view .lob > .panel:not(.duo) > ul li::marker {
+  color: #8cabcc;
+}
+
+#view .lob > .panel:not(.duo) > .seg {
+  margin: 0;
+  padding: 3px;
+  gap: 3px;
+  border-radius: 6px;
+  background: #101a28;
+}
+
+#view .lob > .panel:not(.duo) > .seg button {
+  height: 40px;
+  background: #243246;
+  color: #bbc9db;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+#view .lob > .panel:not(.duo) > .seg
+button[aria-pressed="true"] {
+  background: #e2ebf4;
+  color: #19283b;
+  box-shadow: inset 0 -2px #94b8da;
+}
+
+#view #cnew,
+#view #cgo {
+  min-height: 52px;
+  font-size: 16px;
+}
+
+#view #cnew.alt {
+  background: #304157;
+  color: #eff4fa;
+  box-shadow: inset 0 0 0 1px #536782;
+  clip-path: none;
+  border-radius: 5px;
+}
+
+#view .lob .lobr {
+  background: #121e2de8;
+  color: #d1dcea;
+  font-size: 12px;
+  border-radius: 5px;
+}
+
+#view .lob .panel.duo {
+  background: #182536;
+  border-color: #455971;
+  border-radius: 9px;
+}
+
+#view .lob .panel.duo .dd {
+  min-height: 0;
+}
+
+/* ───── 10. 지휘관 선택 ───── */
+
+/*
+   기존 fire, water, wind, light, dark의 전체 배경 제거.
+   chess.css에서 지정한 속성별 --k 값만 사용한다.
+*/
+
+#ldr.ldr {
+  width: 100%;
+  margin: 0;
+}
+
+#ldr .lrow,
+#ldr .llist > button {
+  appearance: none;
+  background: #202f42;
+  color: var(--u22-text);
+  border: 0;
+  border-radius: 6px;
+  text-shadow: none;
+  overflow: hidden;
+}
+
+#ldr .lrow {
+  display: grid;
+  grid-template-columns: 46px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 72px;
+  padding: 8px;
+  text-align: left;
+  box-shadow:
+    inset 3px 0 var(--k,#9ebfe2),
+    inset 0 0 0 1px #42556e;
+}
+
+#ldr .lrow[aria-expanded="true"] {
+  background: #27394f;
+  box-shadow:
+    inset 3px 0 var(--k,#9ebfe2),
+    inset 0 0 0 1px #7191b4;
+}
+
+#ldr .lpic,
+#chess #cld .lpic {
+  display: block;
+  aspect-ratio: 1;
+  background-color: #33465c;
+  background-repeat: no-repeat;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 0 0 1px #ffffff4d,
+    0 2px 4px #080e1966;
+}
+
+#ldr .lrow > .lpic {
+  width: 46px;
+  height: 46px;
+}
+
+#ldr .ltx {
+  display: block;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+#ldr .ltx > small {
+  display: inline-block;
+  margin-right: 6px;
+  color: #b6c9de;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: baseline;
+}
+
+#ldr .ltx > b {
+  display: inline;
+  color: #fff7e8;
+  font-size: 15px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+#ldr .ltx > i {
+  display: block;
+  margin-top: 4px;
+  color: #d6e2f0;
+  font-size: 12px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.4;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+#ldr .lrow > u {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  min-height: 34px;
+  padding: 0 6px;
+  background: #354862;
+  color: #e7f1ff;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px #56708d;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+#ldr .lrow > u:empty {
+  display: none;
+}
+
+#ldr .lrow[aria-expanded="true"] > u {
+  background: #d9e7f5;
+  color: #1d3046;
+}
+
+#ldr .llist {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: 5px;
+  width: 100%;
+  margin-top: 7px;
+}
+
+#ldr .llist > button {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  width: 100%;
+  min-height: 82px;
+  padding: 4px 2px 6px;
+
+  background: #1d2b3d;
+  box-shadow:
+    inset 0 0 0 1px #384b64,
+    inset 0 -3px var(--k,#8aa9cc);
+}
+
+#ldr .llist .lpic {
+  width: min(100%,52px);
+  aspect-ratio: 1;
+}
+
+#ldr .llist b {
+  width: 100%;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 15px;
+  letter-spacing: -.035em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+#ldr .llist small {
+  color: #c5d1e1;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 13px;
+  white-space: nowrap;
+}
+
+#ldr .llist > button.on {
+  background: #3b3525;
+  color: #fff0c2;
+  box-shadow:
+    inset 0 0 0 2px var(--u22-gold),
+    inset 0 -4px var(--u22-gold);
+}
+
+#ldr .llist > button.on::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 11px;
+  border-right: 3px solid #fff1b8;
+  border-bottom: 3px solid #fff1b8;
+  transform: rotate(42deg);
+  filter: drop-shadow(0 1px 2px #000);
+  pointer-events: none;
+}
+
+#ldr .llist > button.on small {
+  color: #ffdfa0;
+}
+
+#ldr .lno {
+  margin: 6px 0 0;
+  color: #bfcede;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+
+
+/* ───── 11. 전술 스킬 선택 ───── */
+
+#chess #cov {
+  background: #08121fce;
+}
+
+#chess #cov > .cbox:not(.dwait) {
+  background: #192638;
+  border: 1px solid #485d76;
+  border-top: 3px solid #e4bc67;
+  border-radius: 9px;
+  box-shadow: 0 12px 36px #050c18a8;
+}
+
+#chess #cov .cbox > h2 {
+  color: #ffe6a1;
+}
+
+#chess #cov .cbox > p {
+  color: #d6e0ee;
+}
+
+#chess #cov .cbox > p.hot {
+  color: #ffe19a;
+}
+
+#chess #cov .cbox > p.dim {
+  color: #b6c6db;
+}
+
+#chess #cov .cbox > p.dim:has(+ .bl) {
+  margin: 10px 0 12px;
+  padding: 7px 10px;
+  background: #101c2c;
+  color: #c7def7;
+  border-left: 3px solid #77acd8;
+  border-radius: 3px;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+#chess #cov .bl {
+  --skill-color: #e0bf76;
+
+  position: relative;
+  width: 100%;
+  min-height: 64px;
+  margin-top: 8px;
+  padding: 10px 12px 10px 15px;
+  background: linear-gradient(100deg,#2c3d53,#233146);
+  color: #dce6f3;
+  border-radius: 6px;
+  box-shadow:
+    inset 3px 0 var(--skill-color),
+    inset 0 0 0 1px #465973;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+}
+
+#chess #cov .bl > b {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--skill-color);
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+#chess #cov .bl[data-o="meteor"] {
+  --skill-color: #ffad85;
+}
+
+#chess #cov .bl[data-o="ice"] {
+  --skill-color: #a6dcff;
+}
+
+#chess #cov .bl[data-o="rain"] {
+  --skill-color: #a1ebc2;
+}
+
+#chess #cov .bl[data-o="horn"] {
+  --skill-color: #ffdb80;
+}
+
+#chess #cov .bl[data-o="wall"] {
+  --skill-color: #c9c2ff;
+}
+
+#chess #cov .bl:active {
+  background: #394e67;
+  box-shadow: inset 0 0 0 2px var(--skill-color);
+}
+
+/* ───── 12. 전투 중 전술 스킬 버튼 ───── */
+
+#chess #cld.cld {
+  --face-size: 32px;
+
+  flex: 1;
+  min-width: 0;
+  padding: 3px 7px;
+  border: 0;
+  border-left: 0 ;
+  border-radius: 5px;
+  clip-path: none;
+
+  background: #263448;
+  color: #d1dcea;
+  box-shadow:
+    inset 0 0 0 1px #455a73,
+    inset 0 -3px #182436;
+
+  text-align: left;
+  overflow: hidden;
+}
+
+#chess #cld.cld:not([hidden]) {
+  display: grid;
+  grid-template-columns: var(--face-size) minmax(0,1fr);
+  grid-template-rows: 16px 14px;
+  align-content: center;
+  align-items: center;
+  justify-items: start;
+  column-gap: 6px;
+}
+
+#chess #cld.cld[hidden] {
+  display: none ;
+}
+
+#chess #cld .lpic {
+  grid-area: 1 / 1 / 3 / 2;
+  width: var(--face-size);
+  height: var(--face-size);
+}
+
+#chess #cld > b {
+  grid-area: 1 / 2;
+  display: block;
+  max-width: 100%;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 16px;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+#chess #cld > b > i {
+  font-size: 11px;
+  line-height: 1;
+  font-style: normal;
+  font-weight: 700;
+  color: inherit;
+}
+
+#chess #cld > small {
+  grid-area: 2 / 2;
+  display: block;
+  color: #b9c9dd;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  white-space: nowrap;
+  letter-spacing: -.02em;
+}
+
+#chess #cld:not(.ok):not(.aim) .lpic {
+  filter: grayscale(.65) brightness(.78);
+}
+
+#chess #cld.ok {
+  background: linear-gradient(#ffe699,#f3c459);
+  color: #291e0c;
+  box-shadow:
+    inset 0 1px #fff0bf,
+    inset 0 -3px #b88a37;
+}
+
+#chess #cld.ok > small {
+  color: #503b13;
+}
+
+#chess #cld.aim {
+  background: #e1f1ff;
+  color: #102841;
+  box-shadow:
+    inset 0 0 0 2px #76bdf2,
+    inset 0 -3px #8fbedf;
+}
+
+#chess #cld.aim > small {
+  color: #1c527b;
+}
+
+#chess.folded #cld {
+  flex-grow: 1.5;
+}
+
+/* 전투 중 상점을 열면 버튼 네 개가 한 줄에 들어간다. */
+
+
+
+
+  #chess #cld.cld {
+    --face-size: 25px;
+    padding: 2px;
+    column-gap: 3px;
+  }
+
+  #chess #cld > b,
+  #chess #cld > small {
+    font-size: 11px;
+  }
+
+
+/* ───── 13. 지휘관 컷인 ───── */
+
+/*
+   판 오른쪽 위에 짧게 표시한다.
+   기존 속성별 --k는 얇은 강조선에만 사용한다.
+*/
+
+#cb > .lcut {
+  position: absolute;
+  top: 8px;
+  right: 7px;
+  left: auto;
+  bottom: auto;
+  z-index: 18;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: min(48%,178px);
+  height: 50px;
+  padding: 0 7px 0 0;
+
+  background: linear-gradient(100deg,#182636f7,#0f1929f7);
+  color: #fff;
+  border: 0;
+  border-radius: 5px;
+  box-shadow:
+    inset 0 -2px var(--k,#ffda69),
+    0 3px 8px #050d1970;
+
+  pointer-events: none;
+  overflow: hidden;
+  animation: u22-cutin 880ms ease-out both;
+}
+
+#cb > .lcut * {
+  pointer-events: none;
+}
+
+#cb > .lcut > span {
+  display: block;
+  flex: 0 0 45%;
+  height: 100%;
+  background-color: #31425a;
+  background-repeat: no-repeat;
+  clip-path: polygon(0 0,100% 0,86% 100%,0 100%);
+}
+
+#cb > .lcut > p {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+}
+
+#cb > .lcut > p > small {
+  display: block;
+  color: #d4e1f0;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 15px;
+}
+
+#cb > .lcut > p > b {
+  display: block;
+  color: #fff3d5;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 21px;
+  letter-spacing: -.025em;
+}
+
+/* 가로 화면에서는 친구 상태와 같은 자리를 쓰지 않는다. */
+
+
+  #cb #cduo:not([hidden]) ~ .lcut {
+    top: 37px;
+  }
+
+
+@keyframes u22-cutin {
+  0% {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  15%, 68% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}
+
+/* 같은 속성 아군의 게이지 충전 효과 */
+
+#cfx .link {
+  width: 34px;
+  height: 15px;
+  margin: -8px 0 0 -17px;
+  background: none;
+  border: 2px solid var(--k,#ffda69);
+  border-radius: 50%;
+  box-shadow:
+    0 0 7px var(--k,#ffda69),
+    inset 0 0 5px var(--k,#ffda69);
+  pointer-events: none;
+  animation: u22-charge 750ms ease-out both;
+}
+
+#cfx .link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 3px;
+  height: 14px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: var(--k,#ffda69);
+  box-shadow:
+    -8px 5px 0 var(--k,#ffda69),
+    8px 5px 0 var(--k,#ffda69);
+}
+
+@keyframes u22-charge {
+  0% {
+    opacity: 0;
+    transform: scale(.48);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-19px) scale(1.18);
+  }
+}
+
+/* ───── 14. 왕국과 하단 메뉴 ───── */
+
+#top {
+  background: #172131;
+  border-bottom-color: #36475d;
+}
+
+#top b {
+  border-left-width: 2px;
+}
+
+#top #gold {
+  border-left-color: #e5bc58;
+}
+
+#top #gems {
+  border-left-color: #82bdea;
+}
+
+#top #souls {
+  border-left-color: #b7a1e9;
+}
+
+#app #snd {
+  border-radius: 4px;
+  border-color: #475a72;
+}
+
+#nav {
+  background: #142031;
+  border-top-color: #435671;
+}
+
+#nav button:not(.on) {
+  color: #b9c8dc;
+}
+
+#nav button[data-v="chess"]:not(.on) {
+  color: #ffdc81;
+}
+
+#nav button.on {
+  background: #e7eef6;
+  color: #172638;
+  box-shadow: inset 0 3px #e9b840;
+}
+
+#nav button.dot::after {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffcb5d;
+  box-shadow: 0 0 0 2px #142031;
+}
+
+#view .home .panel {
+  background: #142131ed;
+  border: 1px solid #536781;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px #0a152544;
+}
+
+#view .home #goc {
+  min-height: 56px;
+  font-size: 17px;
+}
+
+#view .home #goc small {
+  color: #5d451b;
+}
+
+#view .home #go {
+  background: #223349ed;
+  color: #e4eefb;
+  box-shadow: inset 0 0 0 1px #536b87;
+  border-radius: 6px;
+  clip-path: none;
+}
+
+
+
+/* ───── 15. 기사단과 소환 ───── */
+
+#view .team .card,
+#view .grid .card {
+  border-radius: 5px;
+}
+
+#view .team .card .im,
+#view .grid .card .im {
+  box-shadow: inset 0 0 0 1px #ffffff21;
+}
+
+#view .grid .card .tag {
+  background: #f5d175;
+  color: #30240c;
+  border-radius: 3px;
+  box-shadow: 0 1px 4px #0006;
+  font-size: 11px;
+}
+
+#view .grid .card .ft {
+  background:
+    linear-gradient(
+      transparent,
+      #101925e8 42%,
+      #101925
+    );
+}
+
+#view .grid .card.off .im {
+  filter: grayscale(.9) brightness(.42);
+}
+
+#view #auto {
+  border-radius: 5px;
+  clip-path: none;
+  background: #2b3a4e;
+  box-shadow: inset 0 0 0 1px #485d77;
+}
+
+
+
+#view .banner > div {
+  color: #e5edf7;
+  font-size: 13px;
+  text-shadow: 0 1px 3px #0009;
+}
+
+#view .banner h2 {
+  margin-bottom: 3px;
+  color: #fff;
+}
+
+#view #p1,
+#view #p10 {
+  border-radius: 6px;
+  clip-path: none;
+}
+
+#view #p1:enabled {
+  background: #304056;
+  box-shadow: inset 0 0 0 1px #536a87;
+}
+
+#view #p10:enabled {
+  background: linear-gradient(#ffe49a,#f3c054);
+  box-shadow: inset 0 -3px #b98c35;
+  color: #2f220c;
+}
+
+/* ───── 16. 모험과 일반 전투 ───── */
+
+#view .chap {
+  border-radius: 7px 7px 0 0;
+  box-shadow: inset 0 -52px 38px -20px #101a2b;
+}
+
+#view .st {
+  background: #202c3c;
+  border-bottom-color: #35465a;
+}
+
+#view .st > em {
+  color: #b5c7da;
+}
+
+#view .st.now {
+  background: linear-gradient(90deg,#fff0be,#f1d58b);
+  color: #2b230f;
+  box-shadow: inset 4px 0 #c89835;
+}
+
+#view .st.now > em {
+  padding: 4px 8px;
+  background: #3c3119;
+  color: #ffe7a4;
+  border-radius: 4px;
+  font-weight: 900;
+}
+
+#view .st:disabled {
+  background: #192432;
+  opacity: .67;
+}
+
+#fight .hud {
+  background: linear-gradient(#101a2be0,transparent);
+}
+
+#fight .chip {
+  border-radius: 5px;
+  background: #152236ed;
+  box-shadow: inset 0 0 0 1px #ffffff35;
+}
+
+#fight .chip.on {
+  background: #f5ca63;
+  color: #2c220d;
+}
+
+#fight .foe .nm {
+  background: #142033ed;
+  border-radius: 4px;
+}
+
+#fight .foe .bar {
+  margin-inline: 5%;
+  border-radius: 2px;
+  background: #111826;
+  box-shadow: 0 0 0 1px #0a1220ca;
+}
+
+#fight .foe .bar:not(.g) i {
+  background: linear-gradient(#ff9c80,#dc5b48);
+}
+
+#fight .foe .bar.g {
+  margin-top: 2px;
+}
+
+#fight .units {
+  background:
+    linear-gradient(
+      transparent,
+      #101c2ce8 22%,
+      #101c2c
+    );
+}
+
+#fight .unit .card {
+  border-radius: 4px;
+}
+
+#fight .unit .bar {
+  border-radius: 2px;
+}
+
+#fight .unit.rdy .card {
+  box-shadow:
+    0 0 0 2px #ffda69,
+    0 0 7px #ffc84c73;
+}
+
+#fight .unit.rdy::before {
+  background: #ffda69;
+  color: #30230c;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+#fight .wv {
+  inset:
+    calc(64px + env(safe-area-inset-top))
+    0 auto;
+  height: 48px;
+  font-size: 25px;
+  color: #fff2ca;
+}
+
+/* ───── 17. 모션 줄이기 ───── */
+
+@media (prefers-reduced-motion: reduce) {
+  #chess > .crev:is(.s2,.s3),
+  #chess > .crev *,
+  #chess > .crev::before,
+  #chess > .crev *::before,
+  #chess > .crev *::after,
+  #cb > .lcut,
+  #cfx .link,
+  #chess #cshop .sc,
+  #chess #cld,
+  #ldr button {
+    animation: none ;
+    transition: none ;
+  }
+
+  /* 옛 카드와 움직이는 빛은 생략하고 결과를 즉시 표시 */
+
+  #chess > .crev > .src,
+  #chess > .crev > .rl::before,
+  #chess > .crev > .rl::after,
+  #chess > .crev.s3 > span::after,
+  #cfx .link::after {
+    display: none;
+  }
+
+  #chess > .crev:is(.s2,.s3),
+  #chess > .crev:is(.s2,.s3) > span,
+  #chess > .crev > h3,
+  #chess > .crev > b,
+  #chess > .crev > p,
+  #chess > .crev q,
+  #cb > .lcut {
+    opacity: 1;
+    transform: none;
+    translate: none;
+  }
+
+  #chess > .crev > .rl {
+    opacity: .45;
+  }
+
+  #cfx .link {
+    opacity: .75;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* 제목 로고 */
+#view .home .tlogo {
+  display: block;
+  flex: none;
+  width: min(100%, 80cqw, 300px);
+  height: auto;
+  max-height: 84px;
+  aspect-ratio: 300 / 84;
+  margin: 0 auto;
+  padding: 0;
+  background: none;
+  line-height: 0;
+  text-shadow: none;
+  pointer-events: none;
+}
+
+#view .home .tlogo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: #101a2c;
+  stroke: #101a2c;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 2px 1.5px #10172238);
+  transform-origin: 50% 45%;
+  animation: theia-title-in .64s cubic-bezier(.2,.76,.22,1) 1 both;
+}
+
+#view .home .tlogo text {
+  font: 700 15px Georgia, "Times New Roman", serif;
+  text-anchor: middle;
+  letter-spacing: 0;
+  fill: #101a2c;
+  stroke: #fff1bf;
+  stroke-width: 1.15;
+  paint-order: stroke fill;
+}
+
+#view .home .tlogo .tlogo-glint {
+  transform-box: view-box;
+  transform-origin: 138px 32px;
+  animation: theia-eclipse-in .76s cubic-bezier(.16,.72,.22,1) 1 both;
+}
+
+@keyframes theia-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(.945);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes theia-eclipse-in {
+  0% {
+    opacity: 0;
+    transform: rotate(-78deg);
+  }
+  42% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #view .home .tlogo svg,
+  #view .home .tlogo .tlogo-glint {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}
+
+
+}

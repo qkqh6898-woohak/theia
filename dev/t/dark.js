@@ -1,0 +1,6 @@
+// words that are hard to read, and dark plates still left
+window.darkScan=()=>{const P=s=>{const m=s.match(/[\d.]+/g)||[];return[+m[0]||0,+m[1]||0,+m[2]||0,m[3]===undefined?1:+m[3]]},lin=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4},Y=c=>.2126*lin(c[0])+.7152*lin(c[1])+.0722*lin(c[2]),out=new Map();
+for(const e of document.querySelectorAll('#app *')){const r=e.getBoundingClientRect();if(r.width<4||r.height<4||r.right<0||r.bottom<0||r.left>innerWidth||r.top>innerHeight)continue;const c=getComputedStyle(e);if(c.visibility==='hidden'||+c.opacity===0||!e.checkVisibility())continue;
+ const b=P(c.backgroundColor),n=(e.id?'#'+e.id:e.tagName.toLowerCase()+'.'+[...e.classList].join('.'));if(b[3]>.5&&Y(b)<.12&&r.width*r.height>300)out.set('DARK '+n+' '+c.backgroundColor,1);if(/gradient/.test(c.backgroundImage)&&/rgba?\(1\d, 1\d, 2\d/.test(c.backgroundImage))out.set('GRAD '+n,1);
+ if(![...e.childNodes].some(t=>t.nodeType===3&&t.data.trim()))continue;let a=e,bg=null,im=0;while(a&&a.id!=='app'){const k=getComputedStyle(a),q=P(k.backgroundColor);if(q[3]>.75){bg=q;break}if(k.backgroundImage!=='none')im=1;a=a.parentElement}
+ const f=P(c.color),L=Y(f),B=bg?Y(bg):.85,ct=(Math.max(L,B)+.05)/(Math.min(L,B)+.05);if(ct<3.6)out.set((bg?'TEXT ':'text ')+n+' '+ct.toFixed(1)+' "'+e.textContent.trim().slice(0,14)+'" '+c.color,1)}return[...out.keys()]};

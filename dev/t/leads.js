@@ -1,0 +1,5 @@
+// same team, different commander skill on each side, both seats; win% per skill. args: seed, games, rain heal, rain threshold
+const fs=require('fs'),path=require('path'),M=require('module');const file=path.resolve(__dirname,'../../site/chess.js');let src=fs.readFileSync(file,'utf8').replace('u.max * .45 * q','u.max * '+process.argv[4]+' * q');const m=new M(file);m.filename=file;m.paths=module.paths;m._compile(src,file);const X=m.exports;
+const S=+process.argv[2],N=+process.argv[3],K=Object.keys(X.LEAD),w=Object.fromEntries(K.map(k=>[k,[0,0]]));
+for(let g=0;g<N;g++){const G=new X.Game(X.seeded(S+g));G.P[0].bot=true;G.bot(G.P[0]);while(!G.over&&G.round<60){if([6,10,14,20].includes(G.round))for(const p of G.alive()){const s=G.side(p);for(const a of K)for(const b of K)if(a!==b){const f=new X.Fight({...s,lead:a},{...s,lead:b},X.seeded(S*31+g*97+p.i));while(!f.over){f.step(.05);f.ev.length=0}w[a][1]++;w[b][1]++;if(f.over==='A')w[a][0]++;else if(f.over==='B')w[b][0]++;}}G.resolve();if(!G.over)G.start();}}
+console.log(process.argv[4],K.map(k=>k+' '+(100*w[k][0]/w[k][1]).toFixed(1)).join('  '),'n',w.rain[1]);

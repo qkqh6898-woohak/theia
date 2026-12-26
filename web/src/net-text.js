@@ -1,0 +1,20 @@
+// Words for the website version, written by Codex (codex/a31.txt).
+const NET_TX = {
+  invite: "초대 보내기",
+  share: "테이아 한 판 해요! 링크를 열고 휴대폰을 가로로 돌린 뒤 ‘입장’을 눌러 주세요.",
+  copied: "초대 링크를 복사했어요.",
+  manual: "아래 링크를 직접 복사해 주세요.",
+  makingD: "초대를 보낸 뒤 이 화면으로 돌아와 주세요.",
+  openedTitle: "친구가 링크를 열었어요",
+  openedD: "이 화면을 열어 두세요. 친구가 입장하면 시작해요.",
+  reinvite: "초대 다시 보내기",
+  inTitle: "친구가 방을 열었어요",
+  inD: "친구가 기다리고 있어요. ‘입장’을 누르면 함께 시작해요.",
+  awayTitle: "친구가 돌아오길 기다려요",
+  awayD: "친구가 돌아오면 입장 버튼이 저절로 나타나요.",
+  joinWait: "입장 대기 중",
+  hostInstead: "내가 방 열기",
+  merged: "친구와 같은 방에 모였어요",
+  none: "아직 열린 방이 없어요. 방을 만들고 초대 링크를 보내세요.",
+  off: "서버에 연결할 수 없어요.",
+};

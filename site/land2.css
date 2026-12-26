@@ -1,0 +1,1910 @@
+/* Remaining landscape screens, by Codex (codex/a30.txt). */
+/* land.css 끝에 추가 */
+#view:has(> :is(.roster,.quest,.clob)) {
+width:auto; max-width:none; margin:0; overflow:hidden;
+}
+:is(#view .roster,#view .quest,#view .clob,#modal,#fight,#chess #cov,#chess #cinfo) {
+color:var(--ivory); font:500 13px/1.3 'Noto Sans KR',sans-serif;
+text-shadow:var(--text-shadow);
+}
+:is(#view .roster,#view .quest,#view .clob,#modal,#fight,#chess #cov,#chess #cinfo) small {
+font-size:11px;
+}
+:is(#view .roster,#view .quest,#view .clob,#modal,#fight,#chess #cov,#chess #cinfo) button:active {
+filter:none;
+}
+:is(#view .roster,#view .quest,#view .clob) {
+position:absolute; inset:0; isolation:isolate; overflow:hidden;
+padding:50px var(--sr) calc(10px + var(--sb,0px)) var(--sl);
+}
+:is(#modal,#fight,#view .clob,#chess #cov,#chess #cinfo) .btn,
+#fight .res #r3 {
+display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+gap:2px; min-width:40px; min-height:40px; height:auto; margin:0; padding:3px 6px;
+border:0; border-top:1px solid var(--hairline); border-radius:0; clip-path:none;
+background:none; box-shadow:none; color:var(--ivory); text-shadow:var(--text-shadow);
+font:800 13px/1.2 'Noto Sans KR',sans-serif; white-space:normal; text-align:left;
+}
+:is(#modal,#fight,#chess #cov,#chess #cinfo) .btn small {
+display:block; margin:0; color:var(--muted); font-size:11px; line-height:1.2;
+}
+:is(#modal,#fight,#view .clob,#chess #cov,#chess #cinfo) .btn:disabled {
+opacity:.52; filter:none;
+}
+:is(#modal,#fight,#chess #cov,#chess #cinfo) .dim {color:var(--muted); font-size:12px}
+/* 기사 카드 */
+:is(#view .roster,#modal,#fight) .card {
+--tier:var(--muted);
+position:relative; display:block; isolation:isolate; overflow:hidden;
+box-sizing:border-box; width:100%; height:100%; min-width:0; min-height:40px;
+aspect-ratio:auto; margin:0; padding:0;
+border:0; border-bottom:2px solid var(--tier); border-radius:0; clip-path:none;
+background:#211b19; box-shadow:none; color:var(--ivory); text-align:left;
+}
+:is(#view .roster,#modal,#fight) .card.r2 {--tier:#94bbc9}
+:is(#view .roster,#modal,#fight) .card.r3 {--tier:var(--ember)}
+:is(#view .roster,#modal,#fight) .card::before {
+content:""; position:absolute; z-index:1; inset:0; pointer-events:none;
+background:linear-gradient(#101115bb,transparent 34%,transparent 69%,#10111558);
+}
+:is(#view .roster,#modal,#fight) .card::after {content:none}
+:is(#view .roster,#modal,#fight) .card .im {
+position:absolute; inset:0; border-radius:0; box-shadow:none; background-repeat:no-repeat;
+}
+#view .roster .card .im {background-size:cover!important}
+:is(#view .roster,#modal,#fight) .card .ft {
+position:absolute; z-index:2; inset:auto 0 0; margin:0; padding:16px 4px 3px;
+border-radius:0; background:linear-gradient(transparent,#101115e8 42%,#101115f7);
+color:var(--ivory); font-size:clamp(11px,1.45cqw,13px); font-weight:850;
+line-height:1.18; white-space:normal; overflow-wrap:anywhere; text-align:left;
+text-shadow:var(--text-shadow);
+}
+:is(#view .roster,#modal,#fight) .card .ft span {
+display:flex; flex-wrap:wrap; justify-content:flex-start; gap:1px 4px;
+margin-top:2px; color:var(--muted); font-size:11px; font-weight:600;
+}
+:is(#view .roster,#modal,#fight) .card .ft i {font-style:normal; white-space:nowrap}
+:is(#view .roster,#modal,#fight) .card :is(.el,.rr,.tag) {
+position:absolute; z-index:2; display:block; width:auto; height:auto;
+margin:0; padding:0; border:0; border-radius:0; background:none; box-shadow:none;
+font:850 11px/1.2 'Noto Sans KR',sans-serif; text-shadow:var(--text-shadow);
+}
+:is(#view .roster,#modal,#fight) .card .el {inset:4px auto auto 4px; color:var(--ivory)}
+:is(#view .roster,#modal,#fight) .card .rr {inset:4px 4px auto auto; color:var(--tier)}
+:is(#view .roster,#modal,#fight) .card .tag {
+inset:19px auto auto 4px; transform:none; color:var(--pale-ember); white-space:nowrap;
+}
+#view .roster .card.off .im {filter:grayscale(.8) brightness(.55)}
+#view .roster .card.off .ft {color:var(--muted)}
+:is(#view .roster,#modal,#fight) button.card:focus-visible {outline-offset:-3px}
+/* 기사단 */
+#view .roster {
+display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);
+gap:clamp(12px,2.3cqw,24px);
+background:radial-gradient(ellipse at 20% 42%,#39262272,transparent 75%),var(--ink);
+}
+#view .roster .party {display:grid; grid-template-rows:auto auto minmax(0,1fr); align-items:start; gap:8px}
+#view .roster .book {display:grid; grid-template-rows:auto minmax(0,1fr); gap:8px; min-height:0}
+#view .roster h3 {
+display:flex; justify-content:space-between; align-items:baseline; gap:6px;
+min-height:26px; margin:0; padding-bottom:5px; border-bottom:1px solid var(--hairline);
+font-size:16px; font-weight:900;
+}
+#view .roster h3 span {color:var(--muted); font-size:11px; font-weight:750; white-space:nowrap}
+#view .roster h3 b {color:var(--pale-ember); font-variant-numeric:tabular-nums}
+#view .roster :is(.team,.grid) {
+display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+align-content:start; gap:clamp(4px,.7cqw,7px); margin:0;
+}
+#view .roster .team {grid-auto-rows:clamp(118px,39cqh,168px)}
+#view .roster .team .slot {
+display:grid; place-items:center; aspect-ratio:auto;
+border:0; border-bottom:1px dashed var(--hairline); border-radius:0;
+background:#fff5e806; color:var(--muted); font-size:11px;
+}
+#view .roster .book .grid {
+grid-auto-rows:clamp(112px,33cqh,142px); min-height:0; padding:1px 2px 2px 0;
+overflow:hidden auto; overscroll-behavior:contain; touch-action:pan-x pan-y;
+scrollbar-width:thin; scrollbar-color:var(--hairline) transparent;
+}
+#view .roster #auto {
+align-self:end; width:min(100%,170px); margin:0;
+border:0; border-radius:0; background:none; clip-path:none; box-shadow:none;
+}
+/* 모험 */
+#view .quest {
+display:grid; grid-template-columns:clamp(104px,16cqw,145px) minmax(0,1fr) clamp(145px,25cqw,200px);
+grid-template-rows:minmax(0,1fr) auto; grid-template-areas:"chap route route" "power power launch";
+gap:6px clamp(10px,2cqw,20px); align-items:center; background:var(--ink);
+}
+#view .quest .quest-art {
+position:absolute; z-index:-2; inset:0; background-position:center;
+background-size:cover; background-repeat:no-repeat; pointer-events:none;
+}
+#view .quest::after {
+content:""; position:absolute; z-index:-1; inset:0; pointer-events:none;
+background:linear-gradient(90deg,#101115e8, #10111533 56%,#10111568),
+linear-gradient(0deg,#101115f5 1%,#101115d0 15%,transparent 60%,#101115e8);
+}
+#view .quest .chaps {grid-area:chap; display:grid; gap:2px}
+#view .quest .chaps button {
+justify-content:flex-start; gap:7px; width:100%; min-height:48px;
+color:var(--muted); text-align:left; white-space:normal; line-height:1.2;
+}
+#view .quest .chaps button > span:last-child {display:grid; gap:2px}
+#view .quest .chaps b {font-size:12px; font-weight:850}
+#view .quest .chaps [aria-current=true] {color:var(--ivory)}
+#view .quest .chaps [aria-current=true] small {color:var(--pale-ember)}
+#view .quest .chaps [aria-current=true] .bim {filter:none}
+#view .quest .chaps [aria-current=true]::after {
+content:""; position:absolute; inset:auto 0 0; height:1px;
+background:linear-gradient(90deg,var(--ember) 38%,#ff806751 79%,transparent);
+}
+#view .quest .path {
+--monster-h:clamp(49px,22cqh,91px);
+position:relative; grid-area:route; display:grid;
+grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px;
+}
+#view .quest .path::before {
+content:""; position:absolute; left:9%; right:9%; top:calc(var(--monster-h) + 7px); height:1px;
+background:linear-gradient(90deg,var(--hairline),var(--pale-ember) 48%,var(--hairline));
+}
+#view .quest .st {
+--node:var(--muted);
+position:relative; display:grid; justify-items:center; align-items:center;
+grid-template:var(--monster-h) 15px minmax(28px,auto) auto / minmax(0,1fr);
+gap:0; width:100%; min-height:40px; margin:0; padding:0 2px 3px;
+border:0; border-radius:0; clip-path:none; background:none; box-shadow:none;
+color:var(--ivory); text-align:center; white-space:normal;
+}
+#view .quest .st::before {
+content:""; grid-area:2/1; box-sizing:border-box; width:7px; height:7px;
+border:1px solid var(--node); background:var(--ink); transform:rotate(45deg);
+}
+#view .quest .st .mo {grid-area:1/1; display:block; width:100%; height:100%}
+#view .quest .mo img {
+display:block; width:100%; height:100%; object-fit:contain; object-position:center bottom;
+filter:drop-shadow(0 3px 3px #080809d9);
+}
+#view .quest .st b {grid-area:3/1; font-size:12px; line-height:1.2; font-weight:850}
+#view .quest .st em {
+grid-area:4/1; margin:0; padding:0; border-radius:0; background:none;
+color:var(--node); font-size:11px; font-style:normal; font-weight:750;
+}
+#view .quest .st.won {--node:var(--ally)}
+#view .quest .st.now {--node:var(--pale-ember)}
+#view .quest .st.now::before {
+width:9px; height:9px; background:var(--ember); box-shadow:0 0 10px #ff80678c;
+}
+#view .quest .st.now b {color:var(--pale-ember)}
+#view .quest .st:disabled {opacity:.55; background:none}
+#view .quest .qp {grid-area:power; align-self:end; margin:0 0 3px; color:var(--muted); font-size:12px}
+#view .quest .qp b {color:var(--ivory); font-size:17px; font-variant-numeric:tabular-nums}
+#view .quest .qp small {display:block; margin-top:3px}
+#view .quest #go {grid-area:launch; position:static; width:100%; min-height:54px; align-self:end}
+#view .quest #go strong {font-size:clamp(25px,4cqw,34px)}
+#view .quest #go small {font-size:11px; white-space:normal}
+/* 체스 로비 */
+#view .clob {
+--start-w:clamp(148px,26cqw,224px);
+display:grid; grid-template-columns:minmax(0,1fr) var(--start-w);
+grid-template-rows:40px minmax(0,1fr) auto; column-gap:14px; row-gap:5px;
+background:linear-gradient(117deg,#101115f8 5%,#171c1ee8 49%,#1f171b91),
+url(assets/bg/board.webp) center/cover, var(--ink);
+}
+#view .clob .cart {
+position:absolute; z-index:-3; inset:0 0 0 42%;
+background-size:cover; background-position:50% 22%; background-repeat:no-repeat;
+clip-path:polygon(23% 0,100% 0,100% 100%,0 100%); pointer-events:none;
+}
+#view .clob::before,#view .clob::after {
+content:""; position:absolute; inset:0; pointer-events:none;
+}
+#view .clob::before {
+z-index:-2; clip-path:polygon(55.34% 0,55.52% 0,42.18% 100%,42% 100%);
+background:linear-gradient(#ff9b807e,#d451404a 67%,transparent 97%);
+}
+#view .clob::after {
+z-index:-1;
+background:linear-gradient(0deg,#101115f5,#101115bd 15%,transparent 52%),
+linear-gradient(90deg,#101115a8 32%,#10111575 55%,transparent 74%),
+radial-gradient(ellipse at 95% 0,#100c0ac9,transparent 48%);
+}
+#view .clob .ctabs {
+grid-area:1/1/2/3; justify-self:start; display:flex; gap:clamp(8px,2cqw,19px);
+}
+#view .clob .ctabs button,#view .clob .seg button {
+position:relative; gap:4px; min-height:40px; padding:0 3px; border:0; border-radius:0;
+background:none; box-shadow:none; color:var(--muted); font-size:12px; font-weight:800;
+}
+#view .clob .ctabs .icon {width:13px; height:13px}
+#view .clob :is(.ctabs,.seg) [aria-pressed=true] {
+color:var(--ivory);
+background:linear-gradient(90deg,var(--ember),#ff806745,transparent) bottom/100% 1px no-repeat;
+}
+#view .clob .ctabs .dot::after {
+content:""; position:absolute; right:-3px; top:8px; width:5px; height:5px;
+border-radius:50%; background:var(--ember);
+}
+#view .clob :is(.solo,.duo) {grid-area:2/1; min-height:0; max-width:450px}
+#view .clob .solo h3 {margin:0; color:var(--muted); font-size:12px; font-weight:800}
+#view .clob .seg {
+display:flex; justify-self:start; gap:4px; width:min(100%,236px); margin:0; padding:0;
+overflow:visible; border:0; border-radius:0; background:none; box-shadow:none;
+}
+#view .clob .seg button {flex:1}
+#view .clob :is(.lobr,.dd,.dnone,.lno) {
+margin:0; padding:0; border:0; background:none; color:var(--muted);
+font-size:11px; line-height:1.35; text-align:left;
+}
+#view .clob .lobr {margin-top:5px}
+#view .clob .lobr b {color:var(--pale-ember)}
+#view .clob .duo {
+display:grid; grid-template:"mode resume" 40px "desc desc" auto "rooms rooms" minmax(0,1fr)
+/ minmax(0,1fr) minmax(0,1fr);
+gap:4px 6px;
+}
+#view .clob .duo .seg {grid-area:mode; width:100%}
+#view .clob .dd {grid-area:desc; min-height:0; max-width:39ch}
+#view .clob :is(.drooms,.dnone) {grid-area:rooms}
+#view .clob .drooms {
+display:grid; align-content:start; align-self:stretch; min-height:0; padding-right:3px;
+overflow:hidden auto; scrollbar-width:thin; touch-action:pan-x pan-y; overscroll-behavior:contain;
+}
+#view .clob :is(.dnone,.drooms):empty {display:none}
+#view .clob .droom {
+display:flex; justify-content:space-between; gap:5px; width:100%; min-height:40px;
+margin:0; padding:2px 5px; border:0; border-top:1px solid var(--hairline);
+border-radius:0; background:none; box-shadow:none; color:var(--ivory);
+font-size:12px; font-weight:800; white-space:normal; text-align:left;
+}
+#view .clob #dback {grid-area:resume; flex-direction:column; gap:1px; justify-content:center}
+#view .clob .droom :is(span,small) {color:var(--pale-ember); font-size:11px}
+#view .clob #ldr {grid-area:3/1; min-width:0; width:100%; margin:0; align-self:end}
+#view .clob .lwho {
+display:flex; flex-wrap:wrap; align-items:baseline; column-gap:6px;
+padding-left:7px; border-left:2px solid var(--ember); background:none;
+}
+#view .clob .lwho small {color:var(--pale-ember); font-weight:800}
+#view .clob .lwho b {font-size:16px; font-weight:900}
+#view .clob .lwho i {flex-basis:100%; color:var(--muted); font-size:11px; font-style:normal}
+#view .clob #ldr .llist {
+display:flex; align-items:center; gap:5px; width:100%; margin:4px 0 0; padding:2px 2px 3px;
+overflow:auto hidden; overscroll-behavior-inline:contain; touch-action:pan-x pan-y;
+scrollbar-width:thin; scrollbar-color:var(--hairline) transparent;
+}
+#view .clob #ldr .llist button {
+flex:0 0 42px; display:block; position:relative; box-sizing:border-box;
+width:42px; height:44px; min-height:40px; margin:0; padding:0;
+overflow:hidden; border:0; border-bottom:1px solid var(--hairline);
+border-radius:0; background:#211b19; box-shadow:none;
+}
+#view .clob #ldr .llist .lpic {
+display:block; width:100%; height:100%; aspect-ratio:auto;
+border-radius:0; background-repeat:no-repeat; background-color:transparent;
+box-shadow:none; filter:brightness(.73);
+}
+#view .clob #ldr .llist .on {border-bottom:2px solid var(--ember)}
+#view .clob #ldr .llist .on .lpic {filter:none}
+#view .clob #ldr .llist .on::after {content:none}
+#view .clob #ldr .llist button:focus-visible {outline-offset:-2px}
+#view .clob .lno {margin-top:4px}
+#view .clob .cstart {
+grid-area:3/2; display:flex; flex-direction:column; align-items:flex-start;
+align-self:end; gap:0; margin:0; padding:0;
+}
+#view .clob .cstart2 {
+position:absolute; right:var(--sr); bottom:calc(10px + var(--sb,0px)); width:var(--start-w);
+}
+#view .clob .cstart > .cta {
+order:1; border:0; border-radius:0; background:none; box-shadow:none;
+color:var(--ivory); clip-path:none; text-shadow:var(--text-shadow);
+}
+#view .clob .cstart .again {
+justify-content:flex-start; width:100%; min-height:40px; padding:0;
+border:0; border-radius:0; background:none; box-shadow:none; color:var(--muted);
+font-size:11px; font-weight:750; line-height:1.2; text-align:left;
+text-shadow:var(--text-shadow); white-space:normal; text-wrap:balance;
+}
+#view .clob[data-seat=solo] > .duo,
+#view .clob[data-seat=duo] > :is(.solo,.cstart) {display:none}
+:is(#view .clob,#chess #cov) .cbox.dwait {
+width:min(100%,400px); max-width:none; margin:0; padding:12px 10px;
+border:0; border-radius:0; background:none; box-shadow:none; color:var(--ivory); text-align:center;
+}
+#view .clob > .dwait {grid-area:1/1/-1/-1; place-self:center}
+:is(#view .clob,#chess #cov) .dwait .dpulse {height:18px; margin:0 0 8px}
+:is(#view .clob,#chess #cov) .dwait .dpulse i {
+width:8px; height:8px; border:1px solid var(--ember); border-radius:0;
+background:transparent; animation:none;
+}
+:is(#view .clob,#chess #cov) .dwait .dpulse i:first-child {background:var(--ember)}
+:is(#view .clob,#chess #cov) .dwait h2 {margin:0 0 6px; color:var(--ivory); font-size:22px}
+:is(#view .clob,#chess #cov) .dwait p {margin:0 0 8px; color:var(--muted); font-size:12px}
+:is(#view .clob,#chess #cov) .dwait .btn {
+display:inline-flex; align-items:center; width:auto; margin:0 3px; padding-inline:8px;
+background:none; border-color:var(--hairline); color:var(--ivory);
+}
+/* 왕성, 상세, 도움말 */
+#modal {
+position:absolute; inset:0; z-index:20; display:grid; place-items:center;
+grid-template:minmax(0,1fr)/minmax(0,1fr); isolation:isolate; overflow:hidden;
+padding:12px var(--sr) calc(12px + var(--sb,0px)) var(--sl);
+background:radial-gradient(ellipse at 47% 46%,#251d20f5,#101115f7 72%);
+}
+#modal[hidden],#fight[hidden],#chess :is(#cov,#cinfo,#cm,#cduo,#ctip)[hidden] {display:none}
+#modal h2,#chess #cov h2,#fight .res h2 {
+color:var(--ivory); font:900 clamp(20px,3.1cqw,28px)/1.12 'Noto Sans KR',sans-serif;
+letter-spacing:-.045em; margin:0;
+}
+#modal .sheet {width:min(100%,430px); min-width:0; margin:0; padding:0; border:0; background:none}
+#modal .sheet > p {margin:8px 0; color:var(--muted); line-height:1.5}
+#modal .sheet > p b {color:var(--pale-ember); font-variant-numeric:tabular-nums}
+#modal .acts,#fight .res .row {
+display:flex; justify-content:space-between; align-items:end; gap:12px; margin-top:8px;
+}
+#modal .acts .cta,#fight .res .row .cta {width:min(62%,190px)}
+#modal .sheet.wide,#chess #cov .cbox:has(> ol) {
+display:grid; grid-template-rows:auto minmax(0,1fr) auto auto; align-items:start; gap:6px;
+width:min(100%,550px); height:100%; min-height:0; max-height:100%; overflow:hidden;
+padding-block:6px; text-align:left;
+}
+:is(#modal .sheet.wide,#chess #cov .cbox) > ol {
+min-height:0; margin:0; padding:2px 8px 2px 22px; list-style:decimal;
+color:var(--ivory); font-size:13px; line-height:1.4;
+overflow:hidden auto; overscroll-behavior:contain; touch-action:pan-x pan-y; scrollbar-width:thin;
+}
+:is(#modal .sheet.wide,#chess #cov .cbox) > ol li {margin:0 0 6px}
+:is(#modal .sheet.wide,#chess #cov .cbox) > ol li::marker {color:var(--ember)}
+:is(#modal .sheet.wide,#chess #cov .cbox) > #cok {justify-self:start}
+#modal .sheet.wide > p,#chess #cov .cbox:has(> ol) > p {margin:0; font-size:12px}
+#modal:has(> .info) {
+grid-template-columns:clamp(150px,26cqw,224px) minmax(0,432px);
+justify-content:center; gap:clamp(12px,2.7cqw,26px);
+padding-inline:var(--sl) calc(var(--sr) + 28px);
+}
+#modal > .big {
+width:100%; height:min(76cqh,100%); min-width:0; max-width:none; margin:0; padding:0;
+}
+#modal > .info {
+width:100%; min-width:0; max-width:none; margin:0; padding:0;
+display:grid; align-content:center; gap:4px; line-height:1.28;
+}
+#modal > .info h2 {font-size:clamp(18px,2.6cqw,24px)}
+#modal > .info p {margin:3px 0!important; font-size:12px; line-height:1.35}
+#modal > .info p > b {display:inline; font-size:12px; color:var(--pale-ember)}
+#modal > .info .row {display:flex; align-items:stretch; gap:7px; margin:0; min-width:0}
+#modal > .info .row > .btn {flex:1 1 0; min-width:40px}
+#modal > .info #b3 {justify-self:start; color:var(--pale-ember)}
+#modal .x {
+position:absolute; z-index:6; inset:7px var(--sr) auto auto; display:grid; place-items:center;
+width:44px; height:44px; min-width:40px; min-height:40px; margin:0; padding:0;
+border:0; border-radius:0; background:none; box-shadow:none; color:var(--ivory); font-size:19px;
+}
+#modal > .full {
+min-height:0; background-color:var(--ink)!important; background-position:center;
+background-size:contain; background-repeat:no-repeat; cursor:zoom-out;
+}
+/* 소환과 진화 */
+#modal .reveal {
+position:relative; z-index:1; display:grid; justify-items:center; align-content:center; gap:5px;
+width:min(100%,526px); max-width:none; min-width:0; margin:0; padding:0; text-align:center;
+}
+#modal .reveal:has(> .grid) > h2 {margin:0 0 2px!important}
+#modal .reveal > .dim {margin:3px 0 0}
+#modal .reveal .big,#modal .reveal .grid:not(.ten) {
+--pull-height:clamp(174px,58cqh,247px);
+width:calc(var(--pull-height) * .75); height:var(--pull-height);
+min-width:0; max-width:100%; margin:0;
+}
+#modal .reveal .grid {display:grid; grid-template-columns:minmax(0,1fr); gap:5px}
+#modal .reveal .grid.ten {
+grid-template-columns:repeat(5,minmax(0,1fr)); grid-template-rows:repeat(2,clamp(94px,calc((100cqh - 124px) / 2),150px));
+width:100%; margin:0;
+}
+#modal .c3,#modal .c3i {height:100%; min-width:0}
+#modal .c3.r3 .card,#modal .card.pop {box-shadow:none}
+#modal .grid.ten .card .ft {text-align:center}
+#modal .grid.ten .card .im {background-size:cover!important}
+#modal .grid.ten .card .tag {inset:19px auto auto 4px; transform:none}
+#modal #ok {justify-self:center; width:min(100%,134px); min-height:44px; margin:1px 0 0}
+#modal #et {font-size:clamp(19px,3.3cqw,25px); margin-top:6px!important; min-height:0!important}
+#modal .rays {z-index:0; background:radial-gradient(ellipse at center,#ff80672a,transparent 65%)}
+#modal .rays::before {
+width:min(92cqw,150cqh); height:auto; aspect-ratio:1; top:50%; left:50%; margin:0;
+transform:translate(-50%,-50%);
+background:repeating-conic-gradient(#ff806733 0deg 2deg,transparent 3deg 18deg);
+}
+#modal .s3 {
+--rc:var(--muted);
+position:absolute; inset:0; overflow:hidden; isolation:isolate;
+background:radial-gradient(ellipse at 50% 62%,#432722,#20191b 38%,var(--ink) 72%);
+}
+#modal :is(.b2,.c3.r2) {--rc:#94bbc9}
+#modal :is(.b3,.c3.r3) {--rc:var(--ember)}
+#modal .s3 :is(.flo,.pil,.ob .bk) {--rc:inherit}
+#modal .flo {
+top:73%; width:min(63cqw,112cqh); height:auto; aspect-ratio:1;
+margin:0; translate:-50% -50%;
+}
+#modal .flo i {border-width:1px}
+#modal .pil {width:min(32cqw,220px); bottom:27%}
+#modal .ob {
+--orbit-r:clamp(96px,33cqh,142px);
+width:62px; height:88px; margin:-44px -31px;
+transform:rotateY(calc(360deg / var(--n) * var(--i))) translateZ(var(--orbit-r));
+}
+#modal .orb:has(.ob:only-child) .ob {transform:none; scale:1.45}
+#modal .bk {
+background:radial-gradient(ellipse,#583027,transparent 74%),#1a161b;
+box-shadow:inset 0 0 0 1px var(--rc,var(--muted)),inset 0 0 0 4px #101115,
+inset 0 0 0 5px var(--hairline);
+}
+#modal .bk::after {
+width:26%; background:none; border:1px solid var(--rc,var(--muted)); box-shadow:none;
+}
+#modal .s3 > p {bottom:calc(12px + var(--sb,0px)); color:var(--muted); font-size:11px}
+#modal .in3 .flo {top:77%; width:min(60cqw,100cqh)}
+#modal .in3 > h2 {inset:12px var(--sr) auto var(--sl); font-size:24px}
+#modal .in3 > .fig {position:absolute; inset:0; width:100%; height:100%; z-index:2; touch-action:none}
+/* 모험 전투 */
+#fight {
+position:absolute; inset:0; z-index:10; isolation:isolate;
+display:grid; grid-template:46px minmax(0,1fr) auto / minmax(0,1fr);
+padding:0 var(--sr) calc(10px + var(--sb,0px)) var(--sl);
+row-gap:5px; overflow:hidden; background-size:cover; background-position:center;
+}
+#fight::before {
+content:""; position:absolute; z-index:-1; inset:0; pointer-events:none;
+background:linear-gradient(#101115e8,transparent 29%,#10111527 59%,#101115ed),
+linear-gradient(90deg,#1011157a,transparent 64%,#10111555);
+}
+#fight .hud {
+display:flex; align-items:center; gap:7px; margin:0; padding:0;
+background:linear-gradient(90deg,var(--hairline),#ff806781 50%,var(--hairline)) bottom/100% 1px no-repeat;
+}
+#fight .hud b {flex:1; font-size:clamp(13px,2.3cqw,18px); text-shadow:var(--text-shadow)}
+#fight .chip {
+gap:4px; min-width:44px; min-height:40px; padding:0 4px;
+border:0; border-radius:0; background:none; box-shadow:none;
+color:var(--ivory); font-size:12px; font-weight:800;
+}
+#fight #quit {padding-left:0}
+#fight #quit .icon {width:14px; height:14px; color:var(--muted)}
+#fight #au {min-width:44px}
+#fight .chip.on {color:var(--pale-ember); box-shadow:inset 0 -1px var(--ember)}
+#fight .foes {
+position:relative; justify-self:end; display:flex; justify-content:flex-end; align-items:center;
+gap:clamp(6px,1.6cqw,16px); width:min(83%,600px); min-height:0; margin:0; padding:0;
+}
+#fight .foe {flex:1 1 0; min-width:0; max-width:32%; padding:0; background:none}
+#fight .foe.boss {flex:2 1 0; max-width:68%}
+#fight .foe img {
+display:block; width:100%; height:clamp(68px,29cqh,125px); max-height:none; margin:0;
+object-fit:contain; object-position:center bottom; filter:drop-shadow(0 5px 4px #080809b9);
+}
+#fight .foe.boss img {height:clamp(84px,36cqh,153px)}
+#fight .foe .nm {
+display:flex; align-items:center; justify-content:center; gap:4px; max-width:100%;
+margin:1px auto 3px; padding:0; border-radius:0; background:none;
+color:var(--ivory); font-size:11px; line-height:1.2; white-space:normal;
+}
+#fight .foe .nm u {
+display:inline; width:auto; height:auto; border-radius:0; background:none;
+color:var(--pale-ember); font-size:11px;
+}
+#fight .units {
+align-self:end; justify-self:center; width:min(100%,570px);
+display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:clamp(5px,1cqw,10px);
+margin:0; padding:8px 0 0; background:none;
+}
+#fight .unit {
+display:block; position:relative; width:100%; min-height:40px; margin:0; padding:0;
+border:0; border-radius:0; background:none; box-shadow:none; text-align:left;
+}
+#fight .unit .card {height:clamp(64px,22cqh,94px); border-radius:0}
+#fight .unit .card .ft {text-align:center}
+#fight .bar {
+height:4px; margin:3px 0 0; overflow:hidden; border:0; border-radius:0;
+background:#141315e8; box-shadow:none;
+}
+#fight .foe .bar {margin-inline:12%; border-radius:0; background:#141315e8; box-shadow:none}
+#fight :is(.foe,.unit) .bar.g {height:3px; margin-top:2px}
+#fight :is(.foe,.unit) .bar i {
+width:100%; height:100%; transform-origin:left center; transition:transform 150ms linear;
+background:var(--ally);
+}
+#fight .foe .bar:not(.g) i {background:var(--ember)}
+#fight :is(.foe,.unit) .bar.g i {background:var(--mana)}
+#fight .unit.rdy .card {border-bottom-color:var(--ember); box-shadow:0 0 0 1px var(--ember)}
+#fight .unit.rdy::before {
+top:-11px; z-index:4; padding:0; border-radius:0; background:none;
+color:var(--pale-ember); font-size:11px; text-shadow:var(--text-shadow);
+}
+#fight .unit.sh .card {outline:1px solid var(--mana); outline-offset:-2px}
+#fight .num.c {color:var(--pale-ember)}
+#fight .num.h {color:var(--ally)}
+#fight .num.e {color:var(--ember)}
+#fight .num.w {color:var(--muted)}
+#fight .wv {
+inset:49px auto auto var(--sl); display:block; width:auto; height:auto; padding-top:6px;
+color:var(--ivory); font-size:23px; font-style:italic; text-shadow:var(--text-shadow);
+}
+#fight .cut,#chess #cb > .lcut {
+position:absolute; top:78px; right:auto; bottom:auto; left:var(--sl);
+display:flex; align-items:center; gap:7px; width:clamp(165px,25cqw,211px); height:48px;
+padding:0 6px 0 0; border:0; border-radius:0; box-shadow:none; clip-path:none;
+background:linear-gradient(90deg,var(--ember),#ff80673d 79%,transparent) bottom/100% 1px no-repeat,
+linear-gradient(90deg,#421b19f2,#2a1615f0 70%,#24151300);
+color:var(--ivory); pointer-events:none; overflow:hidden;
+}
+#fight .cut > div,#chess #cb > .lcut > span {
+position:static; inset:auto; display:block; flex:0 0 56px; height:100%;
+background-color:#392220; background-repeat:no-repeat;
+clip-path:polygon(0 0,100% 0,87% 100%,0 100%);
+}
+#fight .cut p,#chess #cb > .lcut p {
+position:static; inset:auto; flex:1; margin:0; padding:0; min-width:0;
+font:900 15px/1.12 'Noto Sans KR',sans-serif;
+color:var(--ivory); text-shadow:var(--text-shadow); text-align:left; white-space:normal;
+}
+#fight .cut p small,#chess #cb > .lcut p small {
+display:block; margin-bottom:2px; color:var(--pale-ember); font-size:11px; line-height:1.1;
+}
+#fight .res {
+position:absolute; inset:0; padding:12px var(--sr) calc(12px + var(--sb,0px)) var(--sl);
+display:grid; place-items:center; background:radial-gradient(ellipse,#251d20f5,#101115f0 74%);
+}
+#fight .res .panel {
+width:min(100%,420px); max-width:none; margin:0; padding:0; border:0; border-radius:0;
+background:none; box-shadow:none; color:var(--ivory); text-align:left;
+}
+#fight .res h2 {font-size:clamp(25px,4.5cqw,38px); color:var(--ally)}
+#fight .res.fx-loss h2 {color:var(--pale-ember)}
+#fight .res p {margin:7px 0; line-height:1.4}
+#fight .res #r3 {padding-left:0; border:0; color:var(--muted)}
+/* 체스 오버레이 */
+#chess #cov {
+position:absolute; inset:0; z-index:30; display:grid; place-items:center;
+grid-template:minmax(0,1fr)/minmax(0,1fr); overflow:hidden;
+padding:12px var(--sr) calc(12px + var(--sb,0px)) var(--sl);
+background:radial-gradient(ellipse at center,#241d20f7,#101115f3 72%); touch-action:auto;
+}
+#chess #cov > .cbox {
+box-sizing:border-box; width:min(100%,560px); min-width:0; max-width:none; max-height:100%;
+margin:0; padding:6px 0; border:0; border-radius:0; background:none; box-shadow:none;
+color:var(--ivory); text-align:left; overflow:hidden auto; touch-action:pan-x pan-y;
+overscroll-behavior:contain; scrollbar-width:thin;
+}
+#chess #cov .cbox > p {margin:4px 0; color:var(--muted); font-size:12px; line-height:1.35}
+#chess #cov .cbox > p:empty {display:none}
+#chess #cov .cbox > .hot {color:var(--pale-ember); font-weight:850}
+#chess #cov .cbox > .btn {display:inline-flex; width:auto; margin:4px 8px 0 0; text-align:left}
+#chess #cov .cbox:has(> .bl) {
+display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch;
+gap:5px clamp(8px,1.7cqw,16px);
+}
+#chess #cov .cbox:has(> .bl) > :is(h2,p) {grid-column:1/-1}
+#chess #cov .cbox > p.dim:has(+ .bl) {
+margin:0 0 5px; padding:0 0 0 7px; border:0; border-left:1px solid var(--ember);
+border-radius:0; background:none; color:var(--muted); white-space:pre-line;
+}
+#chess #cov .bl {
+display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start;
+gap:4px; width:100%; min-height:74px; margin:0; padding:7px 3px;
+border:0; border-radius:0; border-top:1px solid var(--ember); clip-path:none;
+background:none; box-shadow:none; color:var(--muted); white-space:normal;
+font-size:12px; font-weight:500; line-height:1.35; text-align:left;
+}
+#chess #cov .bl > b {margin:0; color:var(--pale-ember); font-size:16px; font-weight:900}
+#chess #cov .bl:active {background:#ff80671a; box-shadow:none}
+#chess #cov .mem {
+display:grid; grid-template-columns:repeat(auto-fill,minmax(62px,1fr));
+justify-content:start; gap:4px; max-height:35cqh; margin:6px 0;
+overflow:hidden auto; overscroll-behavior:contain; touch-action:pan-x pan-y; scrollbar-width:thin;
+}
+#chess #cov .mem > div {
+width:auto; padding:2px 1px 4px; border-bottom:1px solid var(--hairline);
+color:var(--muted); font-size:11px; text-align:center; opacity:.7;
+}
+#chess #cov .mem > .has {color:var(--ivory); border-color:var(--ember); opacity:1}
+#chess #cov .mem img {width:100%; height:clamp(32px,10cqh,45px); object-fit:contain; margin:auto}
+#chess #cov .mem em {color:var(--pale-ember); font-size:11px}
+#chess #cov .cbox > .pl {color:var(--pale-ember); font-size:clamp(30px,6cqw,49px); font-style:italic}
+#chess #cov .rv {
+display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start;
+gap:clamp(8px,2cqw,18px); margin-top:5px; max-height:calc(100cqh - 142px);
+overflow:hidden auto; overscroll-behavior:contain; touch-action:pan-x pan-y;
+}
+#chess #cov .rvs {width:100%; max-width:none; margin:0; background:none; --rv-bar:var(--ally)}
+#chess #cov .rvs.foe {--rv-bar:var(--ember)}
+#chess #cov .rvs > h3 {
+padding:3px 1px; border-bottom:1px solid var(--hairline);
+background:var(--ink); box-shadow:none; color:var(--rv-bar); font-size:12px;
+}
+#chess #cov .rvr {
+grid-template-columns:20px max-content 28px minmax(0,1fr) auto;
+grid-template-rows:21px; grid-template-areas:"pic name star bar dmg";
+gap:3px; padding:0; background:none; box-shadow:inset 0 -1px var(--hairline);
+}
+#chess #cov .rvr > :is(b,em,small) {color:var(--ivory); font-size:11px}
+#chess #cov .rvr > em {color:var(--pale-ember)}
+#chess #cov .rvr.dead > b {color:var(--muted)}
+#chess #cov .rvr > i {height:3px; background:#fff5e82b}
+/* 선택한 기사. 상점과 같은 그리드 칸 */
+#chess:has(> #cinfo:not([hidden],.bench-info)) > #cshop {visibility:hidden; pointer-events:none}
+#chess #cinfo {
+grid-area:shop; position:relative; inset:auto; z-index:5; align-self:end;
+display:flex; align-items:center; flex-wrap:nowrap; gap:5px;
+width:100%; height:74px; min-height:74px; margin:0; padding:3px 0;
+border:0; border-top:1px solid var(--hairline); border-radius:0; clip-path:none;
+background:linear-gradient(90deg,#231a1be8,transparent); box-shadow:none;
+}
+#chess #cinfo .ia {
+flex:0 0 clamp(42px,6cqw,54px); align-self:stretch; height:auto;
+border-radius:0; border-bottom:1px solid var(--ember); background-repeat:no-repeat;
+}
+#chess #cinfo > div {
+flex:1 1 auto; min-width:0; max-height:100%; padding-right:3px;
+overflow:hidden auto; touch-action:pan-x pan-y; overscroll-behavior:contain; scrollbar-width:thin;
+font-size:11px; line-height:1.18; overflow-wrap:anywhere;
+}
+#chess #cinfo > div > b {font-size:13px}
+#chess #cinfo :is(p,p b,em) {margin:1px 0; font-size:11px; color:var(--muted)}
+#chess #cinfo :is(p b,em) {color:var(--pale-ember)}
+#chess #cinfo :is(#csell,#csend) {
+flex:0 0 auto; align-items:center; width:auto; min-width:40px;
+padding:2px 3px; font-size:11px; color:var(--pale-ember);
+white-space:nowrap; transition:transform 125ms ease-out;
+}
+#chess #cinfo #csell small {font-size:11px}
+/* 승급, 전투 알림 */
+#chess > .crev:is(.s2,.s3) {
+--art-h:clamp(108px,40cqh,168px);
+--award:#94bbc9; --award-soft:#d8f0f5; --award-light:#94bbc988;
+--plate:min(95%,252px);
+inset:0; grid-template-rows:var(--art-h) 25px 30px 35px;
+color:var(--ivory); text-shadow:var(--text-shadow);
+}
+#chess > .crev.s3 {--award:var(--ember); --award-soft:var(--pale-ember); --award-light:#ff8067b3}
+#chess .crev::before {background:radial-gradient(ellipse closest-side,#140c10f2 26%,#101115c9 63%,transparent)}
+#chess .crev.s3 > .rl::before {background:repeating-conic-gradient(var(--award-light) 0deg 2deg,transparent 3deg 14deg)}
+#chess .crev.s3 > .rl::after {border:1px solid var(--award-soft); box-shadow:0 0 16px var(--award)}
+#chess .crev:is(.s2,.s3) > span {
+border:1px solid var(--award-soft); border-bottom:2px solid var(--award); border-radius:0;
+box-shadow:0 0 24px var(--award-light);
+}
+#chess .crev.s3 > span {box-shadow:0 0 38px 5px var(--award-light)}
+#chess .crev > .src > i {border:1px solid var(--award-soft); border-radius:0}
+#chess .crev > .src > i::after {color:var(--award-soft); background:#101115b9; font-size:11px}
+#chess .crev > h3 {
+clip-path:none; border-bottom:1px solid var(--award);
+background:linear-gradient(90deg,transparent,#101115d9,transparent);
+color:var(--award-soft); text-shadow:var(--text-shadow);
+}
+#chess .crev > :is(b,p) {
+border:0; border-radius:0; background:none; box-shadow:none; color:var(--ivory);
+text-shadow:var(--text-shadow);
+}
+#chess .crev > b > em,#chess .crev.s3 > b > em > q {color:var(--award-soft); text-shadow:0 0 8px var(--award)}
+#chess #cm {
+max-width:94%; padding:4px 8px; border:0; border-radius:0;
+background:radial-gradient(ellipse,#101115ea 15%,#101115ab 60%,transparent);
+box-shadow:none; color:var(--ivory); font-size:12px; text-shadow:var(--text-shadow);
+}
+#chess #cm:not(.w):not(.l) {top:32px; padding:3px 6px; font-size:11px}
+#chess #cm > b {color:var(--ally); font-size:clamp(23px,6.8cqh,31px)}
+#chess #cm.l > b {color:var(--pale-ember)}
+#chess #cb > .lcut {inset:5px 4px auto auto}
+#chess #cb > .lcut p b {color:var(--ivory); font-size:15px; line-height:1.15}
+#chess #cb > #cduo {
+--duo-state:var(--muted);
+inset:5px auto auto 5px; height:auto; min-height:22px; max-height:none; padding:2px 5px 2px 0;
+border:0; border-radius:0; background:linear-gradient(90deg,#101115d9,transparent);
+color:var(--ivory); font-size:11px; text-shadow:var(--text-shadow);
+}
+#chess #cduo.ready {--duo-state:var(--ally)}
+#chess #cduo.fight {--duo-state:var(--mana)}
+#chess #cduo.lost {--duo-state:var(--pale-ember)}
+#chess #cduo .dot,#chess #cduo span {transition:none}
+#chess #cduo :is(b,u) {color:var(--ivory); font-size:11px}
+#chess #cduo u {border-color:var(--hairline)}
+#chess #cduo u.low {color:var(--ember); animation:none}
+#chess #ctip,#chess #ctip.no {
+padding:3px 7px; border:0; border-bottom:1px solid var(--hairline); border-radius:0;
+background:linear-gradient(90deg,transparent,#101115ef 12% 88%,transparent);
+color:var(--ivory); font-size:11px; text-shadow:var(--text-shadow);
+}
+#chess #ctip.no {color:var(--muted)}
+#app #toast,#app #fight:not([hidden]) ~ #toast {
+--toast-y:calc(8px + var(--sb,0px));
+inset:auto var(--sr) var(--toast-y) var(--sl); width:fit-content; max-width:none; margin-inline:auto;
+transform:none; padding:3px 9px; border:0; border-radius:0; box-shadow:none;
+background:radial-gradient(ellipse,#101115e8 15%,#101115a0 66%,transparent 82%);
+color:var(--ivory); font:750 12px/1.25 'Noto Sans KR',sans-serif;
+text-shadow:var(--text-shadow); transition:opacity 180ms ease-out;
+}
+#app:has(> #fight:not([hidden])) #fight:not([hidden]) ~ #toast {--toast-y:calc(114px + var(--sb,0px))}
+#app:has(> #chess:not([hidden])) #toast {--toast-y:calc(86px + var(--sb,0px))}
+@container (max-width:720px) {
+#view .roster .book .grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+#view .clob .duo {grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+#view .quest .st b {font-size:11px}
+}
+@media (prefers-reduced-motion:reduce) {
+:is(#view .roster,#view .quest,#view .clob,#modal,#fight,#chess #cov,#chess #cinfo,
+#chess .crev,#chess .lcut,#chess #cm,#chess #cduo,#chess #ctip,#toast),
+:is(#view .roster,#view .quest,#view .clob,#modal,#fight,#chess #cov,#chess #cinfo,
+#chess .crev,#chess .lcut,#chess #cm,#chess #cduo,#chess #ctip) *,
+:is(#modal,#fight,#chess .crev) *::before,
+:is(#modal,#fight,#chess .crev) *::after {
+animation:none; transition:none; scroll-behavior:auto;
+}
+:is(#view .roster,#view .quest,#view .clob,#modal,#fight,#chess #cov,#chess #cinfo) button:active {
+transform:none; translate:none;
+}
+#modal .orb {
+width:min(72cqw,400px); display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+gap:5px; transform:translate(-50%,-50%); place-items:center;
+}
+#modal .orb:has(.ob:only-child) {grid-template-columns:1fr}
+#modal .orb .ob {
+position:relative; width:min(100%,48px); height:auto; aspect-ratio:3/4;
+margin:0; transform:none; scale:none;
+}
+#modal .orb .ob:only-child {width:76px}
+#modal :is(.pil,.ob .in),#chess .crev > .src {display:none}
+#modal .c3.fly .c3i {transform:none}
+}
+#chess #cov{z-index:40}
+#view .clob .drooms {max-width:min(290px,40cqw)}
+#view .clob .droom {min-height:44px; align-items:center}
+#view .clob .droom:not(#dback) > span {font-size:19px; font-weight:900; color:var(--pale-ember); border-bottom:2px solid currentColor; line-height:1.3}
+#app, #app * {-webkit-user-select:none; user-select:none; -webkit-touch-callout:none}
+#app :is(input,textarea) {-webkit-user-select:text; user-select:text}
+#app img {-webkit-user-drag:none}
+#view .dwait #dinv {
+  width: min(100%, 180px);
+  min-height: 44px;
+  margin: 0 auto 6px;
+  align-items: center;
+  text-align: center;
+}
+
+/* codex a32: leave window, choice window, shop cards */
+#chess .hud #cx,
+#chess #cov .choose #cxx {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 clamp(8px, 1.25cqw, 12px);
+  border: 1px solid #c49586;
+  border-radius: 5px;
+  background: #332423;
+  color: var(--ivory);
+  font-size: clamp(12px, 1.5cqw, 14px);
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+#chess .hud #cx .icon,
+#chess #cov .choose #cxx .icon {
+  width: 14px;
+  height: 14px;
+  color: var(--pale-ember);
+}
+
+#chess .hud #cx:active,
+#chess #cov .choose #cxx:active {
+  translate: none;
+  filter: none;
+  background: #50302a;
+}
+
+#chess #cov > .cbox.choose,
+#chess #cov > .cbox.leave {
+  width: min(100%, 620px);
+  padding: 10px 4px 8px;
+}
+
+#chess #cov > :is(.cbox.choose, .cbox.leave) > h2 {
+  color: var(--ivory);
+  font-size: clamp(20px, 6cqh, 26px);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+#chess #cov > :is(.cbox.choose, .cbox.leave) > p {
+  margin: 2px 0 4px;
+  font-size: clamp(12px, 1.6cqw, 14px);
+  word-break: keep-all;
+}
+
+#chess #cov .leave > .lvs {
+  display: flex;
+  gap: clamp(8px, 1.5cqw, 14px);
+  margin-top: 12px;
+}
+
+#chess #cov .leave .lvs > .lv {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 5px;
+  min-height: clamp(68px, 22cqh, 90px);
+  padding: 10px clamp(8px, 1.5cqw, 14px);
+  border: 1px solid #6c5651;
+  border-radius: 5px;
+  background: #282023;
+  color: var(--ivory);
+  text-align: left;
+  white-space: normal;
+  word-break: keep-all;
+}
+
+#chess #cov .leave .lv > b {
+  font-size: clamp(14px, 2cqw, 17px);
+  font-weight: 900;
+}
+
+#chess #cov .leave .lv > small {
+  color: var(--muted);
+  font-size: clamp(11px, 1.5cqw, 13px);
+  line-height: 1.35;
+}
+
+#chess #cov .leave .lvs > .lv.go {
+  border-color: var(--ember);
+  background: #382725;
+}
+
+#chess #cov .leave .lv.end > b {
+  color: var(--pale-ember);
+}
+
+#chess #cov > .cbox.choose {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px clamp(8px, 1.6cqw, 15px);
+}
+
+#chess #cov .choose > :is(h2, p, .cfoot) {
+  grid-column: 1 / -1;
+}
+
+#chess #cov .cbox.choose > p.dim {
+  margin: 0 0 4px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+#chess #cov .choose > .bl {
+  position: relative;
+  min-height: clamp(82px, 26cqh, 110px);
+  padding: 10px clamp(8px, 1.55cqw, 14px);
+  gap: 5px;
+  border: 1px solid #6c5651;
+  border-radius: 5px;
+  background: #282023;
+  color: var(--muted);
+  font-size: clamp(12px, 1.55cqw, 14px);
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+#chess #cov .choose > .bl > b {
+  padding-right: 24px;
+  color: var(--ivory);
+  font-size: clamp(15px, 2.2cqw, 19px);
+  line-height: 1.2;
+}
+
+#chess #cov .choose > .bl[aria-pressed="true"] {
+  border-color: var(--ember);
+  background: radial-gradient(ellipse at 85% 0%, #764033, #432b28 55%, #2c2123);
+  box-shadow: inset 0 2px var(--pale-ember), 0 3px 12px #ff80673d;
+  color: var(--ivory);
+}
+
+#chess #cov .choose > .bl:active {
+  translate: none;
+  filter: none;
+}
+
+#chess #cov .choose .bl > .mark {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  display: grid;
+  width: 19px;
+  height: 19px;
+  place-items: center;
+  border: 1px solid #a48c84;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#chess #cov .choose .bl[aria-pressed="true"] > .mark {
+  border-color: var(--pale-ember);
+  background: var(--pale-ember);
+  color: #251413;
+}
+
+#chess #cov .choose .bl[aria-pressed="true"] > .mark::after {
+  content: "";
+  width: 5px;
+  height: 9px;
+  margin-top: -2px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+#chess #cov .choose > .cfoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+#chess #cov .choose .cfoot > #cpick {
+  width: clamp(148px, 27cqw, 222px);
+  min-height: 48px;
+  white-space: normal;
+  word-break: keep-all;
+}
+
+#chess #cov .choose #cpick > strong {
+  font-size: clamp(17px, 2.9cqw, 24px);
+}
+
+#chess #cov :is(.choose, .leave) button:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 2px;
+}
+
+#chess #cshop button.sc > span {
+  background-repeat: no-repeat;
+}
+
+#chess #cshop button.sc::before {
+  inset: auto 0 0;
+  height: 34px;
+  background: linear-gradient(to bottom, transparent, #101115a8 28%, #101115ef 76%, #101115);
+  pointer-events: none;
+}
+
+#chess #cshop .sc:not(.up)::after,
+#chess #cshop .sc.no::before {
+  content: none;
+}
+
+#chess #cshop button.sc > :is(b, small) {
+  right: 4px;
+  overflow: hidden;
+  color: var(--ivory);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 3px #000, 0 0 4px #000;
+}
+
+#chess #cshop button.sc > small {
+  font-size: clamp(10px, 1.35cqw, 11px);
+}
+
+#chess #cshop button.sc > i,
+#chess #cshop button.sc:not(.up) > em,
+#chess #cshop button.sc > .syn {
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: #101115dc;
+}
+
+#chess #cshop button.sc > i {
+  top: 3px;
+  right: 3px;
+  gap: 2px;
+}
+
+#chess #cshop button.sc > em {
+  top: 3px;
+  left: 3px;
+}
+
+#chess #cshop button.sc:disabled {
+  opacity: 1;
+  filter: none;
+}
+
+#chess #cshop button.sc:disabled > span {
+  filter: brightness(.93) saturate(.78);
+}
+
+#chess #cshop button.sc:disabled > i {
+  background: #482a28;
+  color: var(--pale-ember);
+}
+
+@container (max-width: 800px) {
+  #chess #cshop button.sc > i {
+    padding-inline: 2px;
+  }
+
+  #chess #cshop button.sc > i .icon {
+    width: 10px;
+    height: 10px;
+  }
+
+  #chess #cshop button.sc.up > em {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    height: 20px;
+    padding: 0 2px;
+    clip-path: none;
+    border-radius: 3px;
+    font-size: 9px;
+    line-height: 1;
+  }
+
+  #chess #cshop button.sc.up > em > s {
+    font-size: 8px;
+    letter-spacing: -.08em;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #chess #cov .choose > .bl {
+    transition: transform 140ms ease-out, border-color 140ms ease-out, box-shadow 140ms ease-out;
+  }
+
+  #chess #cov .choose > .bl[aria-pressed="true"] {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #chess #cov .choose #cpick .blade * {
+    animation: none;
+    transition: none;
+  }
+
+  #chess #cov .choose #cpick:active .blade [data-blade-press] {
+    transform: none;
+  }
+}
+
+/* codex a33: item icons */
+#chess .it {
+  --it-size: 18px;
+  --it-icon: 14px;
+  box-sizing: border-box;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--it-size);
+  height: var(--it-size);
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid #5b626e;
+  border-radius: 4px;
+  background: linear-gradient(#333945, #171a21);
+  color: var(--it-ink, #c0cad7);
+  box-shadow: inset 0 1px #ffffff1a, 0 1px 2px #0b0d13a6;
+  outline: none;
+  line-height: 1;
+  vertical-align: -.23em;
+}
+
+#chess .it.pa { --it-ink: #f0a18b; --it-bright: #ffd0bd; }
+#chess .it.pb { --it-ink: #a7d6a5; --it-bright: #dcf5bf; }
+#chess .it.pc { --it-ink: #b9c9dc; --it-bright: #eef5ff; }
+#chess .it.pd { --it-ink: #cab0ed; --it-bright: #f0dcff; }
+
+#chess .it.full {
+  border-color: #dfb65d;
+  background: linear-gradient(#493827, #201917);
+  color: var(--it-bright, #fff0c8);
+  box-shadow: inset 0 1px #ffe7a24d, 0 1px 2px #0b0d13bf;
+}
+
+#chess .it > svg.icon {
+  display: block;
+  width: var(--it-icon);
+  height: var(--it-icon);
+  fill: currentColor;
+  pointer-events: none;
+}
+
+#chess .cu > .its {
+  left: 50%;
+  bottom: -6px;
+  display: flex;
+  flex-direction: row;
+  gap: 2px;
+  transform: translateX(-50%);
+}
+
+#chess .cu.near > .its {
+  bottom: 2px;
+}
+
+#chess .cu > .its .it {
+  --it-size: 15px;
+  --it-icon: 13px;
+  border-color: #20252d;
+  border-radius: 3px;
+  box-shadow: 0 1px 2px #10131bd9;
+}
+
+#chess .cu > .its .it.full {
+  border-color: #efc66f;
+  box-shadow: 0 0 0 1px #342516, 0 1px 2px #10131bd9;
+}
+
+#chess #ci button {
+  display: inline-grid;
+  place-items: center;
+}
+
+#chess #ci button .it {
+  --it-size: 30px;
+  --it-icon: 23px;
+  border-radius: 5px;
+}
+
+#chess #ci button.on {
+  outline: 2px solid #ffe1a0;
+  outline-offset: -2px;
+}
+
+#chess #ci button.on .it {
+  outline: none;
+}
+
+#chess #cinfo .it {
+  --it-size: 18px;
+  --it-icon: 14px;
+  vertical-align: -.23em;
+}
+
+/* codex/a36.txt */
+#chess #ci {
+  align-content: flex-start;
+  align-self: stretch;
+}
+
+#chess #ci > button {
+  flex: 0 0 calc(100% / 3);
+  min-width: 0;
+}
+
+#chess .cl,
+#chess #cdep {
+  position: relative;
+}
+
+#chess .cl:has(> #ci.more)::after,
+#chess .cl > #ct.more:not([hidden]) ~ #cdep::after {
+  content: "";
+  position: absolute;
+  left: -13px;
+  width: 9px;
+  height: 5px;
+  background: var(--pale-ember);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  pointer-events: none;
+}
+
+#chess .cl:has(> #ci.more)::after {
+  bottom: 3px;
+}
+
+#chess .cl > #ct.more:not([hidden]) ~ #cdep::after {
+  top: -11px;
+}
+
+#chess #cn .bs .bu.near > .nr {
+  inset: 2px auto auto 2px;
+  width: auto;
+  padding: 0 3px;
+}
+
+#chess #cn .bs .bu.near > em {
+  left: 0;
+  right: 0;
+  width: max-content;
+  margin-inline: auto;
+  padding-inline: 3px;
+}
+
+/* codex/a38.txt: every word on a shop card fits */
+#chess #cshop button.sc > :is(b, small) {
+  left: 2px;
+  right: 2px;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+#chess #cshop button.sc > b {
+  bottom: 24px;
+  line-height: 12px;
+}
+
+#chess #cshop button.sc > small {
+  bottom: 2px;
+  font-size: 10px;
+  line-height: 11px;
+}
+
+#chess #cshop button.sc > small > u {
+  display: block;
+}
+
+#chess #cshop button.sc > :is(.syn, .syn.full) {
+  inset: auto 2px 37px auto;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  padding: 0 2px;
+  font-size: 10px;
+  line-height: 12px;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+#chess #cshop button.sc > i {
+  top: 2px;
+  right: 2px;
+  width: max-content;
+  height: 15px;
+  gap: 1px;
+  padding: 0 2px;
+  font-size: 10px;
+  line-height: 1;
+}
+
+#chess #cshop button.sc > i .icon {
+  width: 10px;
+  height: 10px;
+}
+
+#chess #cshop button.sc.up > em {
+  top: 2px;
+  left: 2px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  width: max-content;
+  height: 20px;
+  padding: 0 1px;
+  clip-path: none;
+  font-size: 10px;
+  line-height: 10px;
+}
+
+#chess #cshop button.sc.up > em > s {
+  font-size: 10px;
+  line-height: 10px;
+  letter-spacing: -.08em;
+}
+
+#chess #cshop button.sc::before {box-shadow:none}
+
+/* the numbered help scrolls inside its own row; the note below never covers it */
+:is(#modal .sheet.wide,#chess #cov .cbox) > ol {align-self:stretch; line-height:1.32}
+:is(#modal .sheet.wide,#chess #cov .cbox) > ol li {margin:0 0 2px}
+
+/* the same small arrow for a long description on the left */
+#chess .cl:has(> #cpan:not([hidden]) > .pb.more) > #cdep::after {
+  content:""; position:absolute; left:-13px; top:-11px; width:9px; height:5px;
+  background:var(--pale-ember); clip-path:polygon(0 0,100% 0,50% 100%); pointer-events:none;
+}
+
+/* 2.3.3 reviews: design, UI, UX, genre, theme */
+/* 1. 상점 카드의 이름과 구매 상태 */
+#chess #cshop button.sc::before {
+  height: 40px;
+  background: linear-gradient(
+    to bottom, transparent, #101115db 28%, #101115 88%
+  );
+}
+
+#chess #cshop button.sc > small {
+  color: #d9cec5;
+  text-shadow: 0 1px 2px #101115;
+}
+
+#chess #cshop button.sc.own > em {
+  background: #242326f2;
+  color: #e1d6cd;
+}
+
+#chess #cshop button.sc > .syn {
+  background: #182621f0;
+}
+
+#chess #cshop button.sc > .syn.full {
+  background: #252328f2;
+}
+
+#chess #cshop button.sc.up::after {
+  border-width: 1px 1px 0;
+}
+
+#chess #cshop button.sc.up:disabled::after {
+  border-color: #a4968c;
+}
+
+#chess #cshop button.sc.up:disabled > em {
+  background: #524843;
+  color: var(--ivory);
+}
+
+/* 2. 전투 중에는 남은 시간이 먼저 읽히게 */
+#chess.fighting #cr > strong {
+  color: var(--muted);
+  font-size: clamp(24px, 3.15cqw, 28px);
+}
+
+#chess.fighting #cr > small {
+  border-left-color: var(--hairline);
+  color: var(--muted);
+}
+
+/* 3. 선택 카드의 광택과 화면 가장자리의 암막을 낮춤 */
+#chess #cov:has(> .cbox.choose) {
+  background: radial-gradient(ellipse, #101115ee 32%, #101115a8 100%);
+}
+
+#chess #cov .choose > .bl {
+  background: #232226;
+  border-color: #71625d;
+}
+
+#chess #cov .choose > .bl[aria-pressed="true"] {
+  background: #322725;
+  border-color: var(--ember);
+  box-shadow: inset 0 1px var(--pale-ember);
+}
+
+#chess #ct .tr {
+  flex: 0 0 27px;
+  min-height: 27px;
+  max-height: 27px;
+}
+
+#chess #cshop button.sc:disabled > i {
+  outline: 1px solid currentColor;
+  outline-offset: -1px;
+}
+
+#chess #cshop button.sc:disabled > i .icon {
+  color: currentColor;
+}
+
+#chess:not(.fighting, .locked):has(> #cov[hidden]):has(> #cshop .sc:enabled):not(:has(#cu > .cu:not(.foe), #cn .bu)) > #cshop {
+  outline: 2px solid var(--ember);
+  outline-offset: -2px;
+}
+
+#chess.dragging #cshop {
+  outline: none;
+}
+
+#chess .hud > .hud-side:first-child {
+  gap: clamp(4px, .9cqw, 8px);
+}
+
+#chess #clv {
+  display: grid;
+  justify-items: start;
+  gap: 1px;
+  font-size: 10px;
+  line-height: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+#chess #clv .interest-meter {
+  display: grid;
+  grid-template-columns: repeat(5, 6px);
+  gap: 2px;
+}
+
+#chess #clv .interest-meter > i {
+  height: 4px;
+  background: #695652;
+}
+
+#chess #clv .interest-meter > .filled {
+  background: var(--ember);
+}
+
+#chess #clv .streak {
+  color: var(--pale-ember);
+}
+
+#chess .cbt:has(> #codds) {
+  grid-template-rows: auto minmax(0, 1fr);
+  align-items: stretch;
+}
+
+#chess .cbt > #codds {
+  grid-row: 1;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 2px;
+  height: auto;
+  padding: 0;
+  overflow: visible;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 12px;
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+#chess #codds .odds-title {
+  grid-column: 1 / -1;
+}
+
+#chess #codds b {
+  color: var(--pale-ember);
+}
+
+#chess .cbt:has(> #codds) > button {
+  grid-row: 2;
+  height: auto;
+  min-height: 36px;
+}
+
+/* 라운드 표시 양옆에 기존 버튼과 글자 너비를 확보한다. */
+#chess .hud {
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+}
+
+#chess .hud > #cr::before,
+#chess #cov .choose .bl[aria-pressed="true"] > .mark {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at var(--theia-cover, 50%) 50%,
+      #101115 0 55%, transparent 58%),
+    conic-gradient(from 25deg,
+      var(--theia-light, #ffd3a8), #ff8067 30%, #a95546 66%,
+      var(--theia-light, #ffd3a8));
+}
+
+#chess .hud > #cr::before {
+  content: "";
+  --theia-cover: 60%;
+  flex: none;
+  align-self: center;
+  inline-size: clamp(16px, 2.5cqw, 21px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+
+#chess.fighting .hud > #cr::before {
+  --theia-cover: 50%;
+}
+
+#chess:has(#cm.w:not([hidden])) .hud > #cr::before {
+  --theia-cover: 42%;
+  --theia-light: #fff1c9;
+}
+
+#chess #cov .choose .bl[aria-pressed="true"] > .mark {
+  border-color: #ffb895;
+  color: #fff5e8;
+}
+
+
+#chess #cp button.peek {outline:1px solid var(--pale-ember); outline-offset:-1px}
+#chess #cov .tip {margin:0 0 2px; color:var(--pale-ember); font-size:12px}
+
+#cf.water {background-image:url(assets/bg/g_water.webp)}
+#cf.frost {background-image:url(assets/bg/g_frost.webp)}
+#cf.forge {background-image:url(assets/bg/g_forge.webp)}
+#cf.eclipse {background-image:url(assets/bg/g_eclipse.webp)}
+#chess:not(.fighting,.dragging) #cf:is(.water,.frost) + #cg .hx:not(.e,.t,.to,.rng,.shd,.aim,.aimc) {background:#17355a66}
+#chess:not(.fighting,.dragging) #cf:is(.water,.frost) + #cg .hx.e:not(.t,.to,.rng,.shd,.aim,.aimc) {background:#7a2f2440}
+#chess:not(.fighting,.dragging) #cf:is(.forge,.eclipse) + #cg .hx:not(.e,.t,.to,.rng,.shd,.aim,.aimc) {background:#9cc4f03d}
+#chess:not(.fighting,.dragging) #cf:is(.forge,.eclipse) + #cg .hx.e:not(.t,.to,.rng,.shd,.aim,.aimc) {background:#ff9d802b}
+#view .quest .st:disabled {opacity:1}
+#view .quest .st:disabled :is(b,em) {opacity:.72}
+#view .quest .st:disabled:not(.now) .mo img {filter:brightness(.34) saturate(.5)}
+
+/* first-game hints */
+#chess > .theia-guide {
+  position: absolute;
+  inset: 0;
+  z-index: 24;
+  pointer-events: none;
+}
+
+#chess > .theia-guide[hidden],
+#chess:is(.fighting, .locked, .dragging) > .theia-guide,
+#chess:has(> #cov:not([hidden])) > .theia-guide,
+#app:has(> #modal:not([hidden])) .theia-guide {
+  display: none;
+}
+
+.theia-guide > i {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid #ffe1a0;
+  border-radius: 4px;
+}
+
+.theia-guide > div {
+  position: absolute;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 3px 0 8px;
+  border: 1px solid #ffe1a0;
+  border-radius: 6px;
+  background: #211b19;
+  color: #fff5e8;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.theia-guide > div > button {
+  pointer-events: auto;
+  flex: none;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 4px;
+  background: #48342b;
+  color: #fff5e8;
+  font: inherit;
+  font-size: 12px;
+}
+
+/* bars of neighbours no longer run into each other */
+#chess .cu:not(.boss) .bars {left:-31%; width:62%}
+#chess .bars u:first-child {height:5px}
+#chess .bars .mn {height:3px; margin-top:1px}
+
+@font-face {font-family:"Theia Sans"; font-weight:400; font-display:swap; src:url(assets/fonts/sans-400.woff) format("woff")}
+@font-face {font-family:"Theia Sans"; font-weight:700; font-display:swap; src:url(assets/fonts/sans-700.woff) format("woff")}
+@font-face {font-family:"Theia Serif"; font-weight:700; font-display:swap; src:url(assets/fonts/serif-700.woff) format("woff")}
+/* 테이아 글자체 */
+:root {
+  --face: "Theia Sans", system-ui, sans-serif;
+  --theia-serif: "Theia Serif", serif;
+  font-synthesis: none;
+}
+
+/* 기존 font 축약 선언까지 덮고 크기와 줄 높이는 개별 규칙에서 조정 */
+html, body, #app, #app *, #app *::before, #app *::after {
+  font-family: var(--theia-family, var(--face)) !important;
+  font-weight: var(--theia-weight, 400) !important;
+  font-style: normal !important;
+}
+
+#app :where(button, h1, h2, h3, b, strong, .cost, .hx,
+            .card .ft, .card .el, .card .rr, .card .tag,
+            #fight .num, #chess #cfx .dm, #chess #cfx .nm,
+            #chess #cdep, #toast) {
+  --theia-weight: 700;
+}
+
+#app :where(button small:not(.cost), #nav button:not([aria-current]),
+            .tools button, .card .ft > span, #cp button:not(.me, .vs) > span,
+            #chess #cov .choose .bl > .d) {
+  --theia-weight: 400;
+}
+
+/* 제목과 대표 기사명 */
+#app :where(#ttl, .lobby .wordmark, .hero-id h2, .promo h3,
+            .roster h3, #modal h2, #chess #cov h2, #fight .res h2,
+            #view .clob .dwait h2, #chess > .crev > b, #chess #cm > b,
+            #fight .wv) {
+  --theia-family: var(--theia-serif);
+  --theia-weight: 700;
+  letter-spacing: -.02em;
+}
+
+#app :where(.roster h3 span, #chess > .crev > b > em, #chess #cov h2.pl) {
+  --theia-family: var(--face);
+}
+#top #ttl { font-size: clamp(18px, 2.4cqw, 21px); }
+#view .lobby .wordmark {
+  font-size: clamp(39px, 12cqh, 49px);
+  letter-spacing: .045em;
+}
+#view .lobby .hero-id h2 { font-size: 23px; }
+#view .summon .promo h3 {
+  font-size: clamp(33px, 5.6cqw, 48px);
+  line-height: 1.12;
+}
+
+/* 버튼 문구 */
+#app .cta > strong {
+  font-size: clamp(21px, 3.25cqw, 28px);
+  letter-spacing: -.015em;
+  line-height: 1.12;
+  max-inline-size: 100%;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#view .lobby .start > strong { font-size: clamp(28px, 4.1cqw, 36px); }
+#view .quest #go > strong { font-size: clamp(24px, 3.6cqw, 30px); }
+#view .summon .pull-one > strong { font-size: 16px; letter-spacing: -.015em; }
+#chess #cld > strong { font-size: clamp(21px, 3.2cqw, 26px); }
+
+/* 상점 기사명과 작은 정보 */
+#chess #cshop button.sc > b {
+  font-size: clamp(11px, 1.5cqw, 12px);
+  letter-spacing: -.035em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#chess #cshop button.sc > small { letter-spacing: -.02em; }
+@container (max-width: 720px) {
+  #view .quest .chaps b { font-size: 11px; letter-spacing: -.035em; }
+}
+
+/* 라운드와 전투 수치 */
+#chess #cr > strong {
+  font-size: clamp(26px, 3.8cqw, 32px);
+  letter-spacing: 0;
+}
+#chess #cr > small { --theia-weight: 400; }
+#app :where(.wallet, .cost, .pity, #cr, #ctime, #cgold, #clv, #cp,
+            #cdep, #codds, .quest .qp, .roster h3 span),
+#chess #cshop button.sc > :is(i, .syn),
+#chess #cov :is(.rvr, .pl),
+#chess #cfx .dm,
+#fight .num {
+  font-variant-numeric: tabular-nums;
+}
+#chess #cfx .dm, #fight .num { letter-spacing: 0; }
+
+/* 체스 로비·전투 도움말과 첫 판 안내 */
+:is(#modal .sheet.wide, #chess #cov .cbox) > ol {
+  --theia-weight: 400;
+  font-size: 13px;
+  line-height: 1.32;
+}
+#chess .theia-guide > div {
+  --theia-weight: 400;
+  font-size: 12px;
+}
+
+/* 첫 화면 메뉴 */
+#app[data-tab="home"] #nav {
+  width: min(328px, calc(100% - var(--sl) - var(--sr) - 204px));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 0;
+  background: linear-gradient(90deg, #101115f2, #101115cf);
+  box-shadow: inset 0 1px #ceb3a54a;
+}
+
+#app[data-tab="home"] #nav > button {
+  --theia-family: var(--face);
+  min-width: 0;
+  min-height: 48px;
+  gap: 3px;
+  color: #e3d7cf;
+  font-size: 12px;
+}
+
+#app[data-tab="home"] #nav > button .icon {
+  width: 21px;
+  height: 21px;
+  color: inherit;
+}
+
+#app[data-tab="home"] #nav > button[aria-current] {
+  --theia-weight: 700;
+  background: #ff806719;
+  color: var(--ivory);
+}
+
+#app[data-tab="home"] #nav > button[aria-current] .icon {
+  color: var(--ember);
+}
+
+/* 소환 배너 */
+#view .summon .banner {
+  padding-inline: 7px;
+}
+
+#view .summon .banner[aria-current="true"] {
+  background: linear-gradient(90deg, #ff80672b, #ff80670d);
+}
+
+#view .summon .banner[aria-current="true"]::after {
+  inset: 5px auto 5px 0;
+  width: 2px;
+  height: auto;
+  background: var(--ember);
+}
+
+@container (max-height: 372px) {
+  #view .summon .banner { min-height: 40px; }
+}
+
+/* 상점 가격별 틀 */
+#chess #cshop button.sc.c1 { --tier: #b8bdc3; }
+#chess #cshop button.sc.c2 { --tier: #8dc8dc; --corner: 6px; }
+#chess #cshop button.sc.c4 { --tier: #e9c77f; --corner: 12px; }
+
+#chess #cshop button.sc[data-s]::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 0;
+  opacity: 1;
+  box-shadow: inset 0 0 0 1px var(--tier);
+  background:
+    linear-gradient(var(--tier), var(--tier))
+      left top / var(--corner, 0px) 2px no-repeat,
+    linear-gradient(var(--tier), var(--tier))
+      right top / var(--corner, 0px) 2px no-repeat;
+  pointer-events: none;
+}
+
+#chess #cshop button.sc.up3:enabled > em {
+  background: var(--pale-ember);
+}
+
+#chess #cshop button.sc:disabled > span {
+  filter: brightness(.54) saturate(.55);
+}
+
+#chess #cshop button.sc[data-s] > :is(small, .syn) {
+  max-inline-size: calc(100% - 4px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 시너지 기호와 단계 */
+#chess #ct .tr:is(.l0, .l1, .l2) {
+  --theia-family: var(--face);
+  --theia-weight: 400;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 27px;
+  gap: 3px;
+  padding-inline: 3px 4px;
+  border: 1px dashed #85736a;
+  border-radius: 3px;
+  background: #211c1a;
+  color: #c6b8ae;
+  font-variant-numeric: tabular-nums;
+}
+
+#chess #ct .tr:is(.l0, .l1, .l2)::before {
+  content: none;
+}
+
+#chess #ct .tr > .trait-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+#chess #ct .tr.l1 {
+  --theia-weight: 700;
+  border: 1px solid var(--ember);
+  background: #352520;
+  color: var(--ivory);
+}
+
+#chess #ct .tr.l1 > .trait-icon {
+  color: var(--ember);
+}
+
+#chess #ct .tr.l2 {
+  --theia-weight: 700;
+  padding-inline: 1px 2px;
+  border: 3px double var(--pale-ember);
+  background: #423029;
+  color: var(--pale-ember);
+}
+
+#chess #ct .tr[data-next="1"]::after {
+  content: "+1";
+  position: static;
+  flex: none;
+  margin-inline-start: auto;
+  padding: 1px 3px;
+  border: 1px dashed #e9c77f;
+  border-radius: 3px;
+  color: #ffe4ac;
+  font-size: 10px;
+  line-height: 1;
+}
+
+/* 첫 구매 전에는 빈 대기석에 안내 표시 */
+#chess:not(:has(#cu > .cu:not(.foe), #cn .bu))
+  > .theia-guide[data-round="1"] > div {
+  top: auto !important; /* guide.js가 넣은 인라인 top을 덮음 */
+  bottom: calc(91px + var(--sb, 0px));
+  max-inline-size: min(300px, calc(100cqw - 88px));
+  height: 36px;
+  white-space: normal;
+  word-break: keep-all;
+}
+
+#chess:not(:has(#cu > .cu:not(.foe), #cn .bu))
+  > .theia-guide[data-round="1"] > div > button {
+  min-height: 34px;
+  height: 34px;
+}
+
+/* result in one line above the board */
+#chess #cm:is(.w,.l) {
+  top:4px; transform:translateX(-50%); width:max-content; max-width:96%;
+  padding:4px 12px; line-height:1.25; font-size:12px; text-align:center; pointer-events:none;
+}
+#chess #cm:is(.w,.l) > b {display:inline; font-size:17px; margin-right:10px; vertical-align:-1px}
+/* a bench unit's details sit over the board, so the shop stays usable */
+#chess > #cinfo.bench-info {
+  grid-area:board; align-self:start; justify-self:center;
+  width:min(100%,400px); height:min(62px,100%); min-height:0; padding:3px 6px;
+  z-index:23; background:#1b1615f2;
+}
+#chess.dragging > #cinfo.bench-info {visibility:hidden}
+
+/* last screen: what happened, and one more game */
+#chess #cov .fst {display:grid; grid-template-columns:1fr 1fr 1.4fr; gap:6px; margin:8px 0; max-width:none}
+#chess #cov .fst > div {min-width:0; padding:5px 8px; background:#ffffff12}
+#chess #cov .fst dt {color:var(--muted); font-size:11px}
+#chess #cov .fst dd {--theia-weight:700; margin:2px 0 0; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#chess #cov .fin {position:relative}
+#chess #cov .fin > .cta {position:absolute; right:0; bottom:0; width:200px}
+
+/* hits: size tells how hard, gold ring marks a critical */
+#chess #cfx .dm[data-tier="1"] {font-size:13px; --fx-size:1}
+#chess #cfx .dm[data-tier="2"] {font-size:17px; --fx-size:1.08}
+#chess #cfx .dm[data-tier="3"] {font-size:22px; --fx-size:1.15}
+#chess #cfx .bo.crit-impact {border:3px solid #ffd27c}
+#chess #cfx .ring.cast-fx {border-width:3px}
+#chess #cfx .nm.signature {
+  max-width:176px; overflow:hidden; text-overflow:ellipsis; padding:2px 7px;
+  border-bottom:2px solid var(--k,#ffd27c); background:#14161bd9; color:#fff; font-size:13px;
+}
+#chess #cfx .sh.trace {
+  height:2px; margin:-1px 0 0; transform-origin:left center; border-radius:0;
+  background:linear-gradient(90deg,transparent,var(--k) 80%,#fff); animation:theia-trace var(--fx-life) ease-out both;
+}
+@keyframes theia-trace {from {opacity:.9} to {opacity:0}}
+@media (prefers-reduced-motion:reduce) {
+  #chess #cfx :is(.dm,.nm.signature) {animation:none}
+  #chess #cu > .cu {transition:none}
+}
+#chess #cov:has(> .fin) {background:#0f0e10f5}
+/* trait rows: no boxes, the icon's colour tells the step */
+#chess #ct .tr:is(.l0,.l1,.l2) {border:0; border-radius:0; padding-inline:2px 4px; gap:5px; background:none; box-shadow:inset 0 -1px #ffffff12}
+#chess #ct .tr.l0 {color:#a89a90}
+#chess #ct .tr.l1 {background:linear-gradient(90deg,#ff806726,transparent 85%); color:var(--ivory)}
+#chess #ct .tr.l2 {background:linear-gradient(90deg,#e9c77f33,transparent 85%); color:var(--ivory)}
+#chess #ct .tr.l2 > .trait-icon {color:#f3cf82}
+#modal .reveal .acts {display:flex; align-items:center; justify-content:center; gap:16px; width:min(100%,300px); margin:0 auto;}

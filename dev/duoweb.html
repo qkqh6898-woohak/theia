@@ -1,0 +1,4 @@
+<!DOCTYPE html><meta charset="utf-8"><title>duo web test</title><style>body{margin:0;display:grid;gap:8px;background:#444}iframe{width:844px;height:390px;border:0}</style>
+<script>window.hub=new Map();window.store={};const R=(new URLSearchParams(location.search).get('r'))||('test'+Math.random().toString(36).slice(2,12)+'aaaaaaaa').slice(0,16);
+window.boot=i=>new Promise(r=>{const f=document.querySelectorAll('iframe')[i];f.onload=()=>r();f.src='/index.html?_t='+(i+1)+(i?'&r='+R:'&r='+R)+'&n='+Date.now();});</script>
+<iframe></iframe><iframe></iframe><script src="/_dev/drive.js"></script><script>boot(0);boot(1)</script>

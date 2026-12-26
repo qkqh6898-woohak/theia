@@ -1,0 +1,31 @@
+/* painted icons and pictures made for 2.11.0 */
+.pi,.pp{display:inline-block;flex:none;width:1em;height:1em;background:url(assets/ui/icons.webp) calc(var(--px)*100%/3) calc(var(--py)*100%/3)/400% 400% no-repeat;font-style:normal;vertical-align:middle}
+.pp{width:56px;height:56px;background-image:url(assets/ui/picks.webp)}
+#app #chess#chess .it.emb2{background:url(assets/ui/emblems.webp) calc(var(--ex)*100%/3) calc(var(--ey)*100%)/400% 200% no-repeat}
+canvas.live{display:block;touch-action:manipulation}
+#app #chess#chess #cb > #cint{margin:0;right:auto;bottom:auto;height:auto;position:absolute;display:block;z-index:0;padding:0;border:0;box-shadow:none;background:no-repeat calc((var(--n) - 1)*25%) 100%/500% 100%;aspect-ratio:160/176;transform:translate(-50%,-94%);transform-origin:50% 94%;pointer-events:none;opacity:1}
+#app #chess#chess #cb > #cint[data-n="0"]{opacity:0}
+#app #chess #cn .bu.b3 img{opacity:0}
+#app #view .summon > .promo-live,#app #view .summon .promo-live{position:absolute;left:172px;bottom:4px;width:180px;height:212px;padding:0;border:0;background:radial-gradient(ellipse at 50% 88%,#6b4a2a88,transparent 62%);box-shadow:none;clip-path:none;z-index:3;overflow:visible}
+#modal > .big > .live3{background-image:var(--art)!important}
+#app #view .summon .promo{align-self:start;align-content:start;justify-content:start;min-height:0;margin-top:0;transform:translateY(-6px)}
+#app #view .summon .pity{width:165px}
+#app #chess#chess #cn#cn{background:linear-gradient(#0000,#0000 55%,#2a1e1799);border-image:none;box-shadow:none}
+#app #chess#chess #cn#cn > .bs{--control-surface:linear-gradient(#e9c98a10,#1a120e80);background:linear-gradient(#e9c98a10,#1a120e80);overflow:visible}
+#app #chess#chess #cn#cn > .bs::before{opacity:0}
+#app #chess#chess #cn .bu .rk{top:auto;bottom:1px}
+#app #chess#chess #cint.grow{animation:cint-up .6s ease-out}
+@keyframes cint-up{0%{scale:.9 .3}55%{scale:1.04 1.12}100%{scale:1}}
+#app #chess#chess #ct .tr > span{margin-left:8px}
+#app #chess#chess #cshop > .sc > .left.left{position:absolute;inset:auto 4px 21px auto;width:auto;height:auto;margin:0;padding:0;background:none;border:0;color:#d9cdbb;font-size:9px;font-weight:600;line-height:13px;text-decoration:none;text-shadow:0 1px 2px #000}
+#app #chess#chess #cpan{width:172px}
+#app #chess#chess #cpan .what{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:start}
+#app #chess#chess #cpan .what > .it{width:34px;height:34px}
+#app #chess#chess #cpan .what small{color:#d9a566;font-size:10px}
+#app #chess#chess #cpan .what p{margin:2px 0 0}
+#app #chess#chess #cpan .to{margin:6px 0 0;color:#cfc8bd}
+#app #chess#chess #cpan .to b{color:#d9a566;font-weight:600;margin-right:3px}
+#app #chess#chess .cbt > :is(#cxp,#cre) > small > .pi,#app #chess#chess .cbt > :is(#cxp,#cre) > .pi{font-size:24px;opacity:1;filter:none}
+#app #chess#chess #cset > .pi{font-size:24px;opacity:1;filter:brightness(1.35)}
+#app #nav > button > .pi{font-size:23px;margin-top:3px}
+#app .gearb .pi{font-size:26px;filter:brightness(1.3)}

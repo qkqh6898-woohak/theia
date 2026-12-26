@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset="utf-8"><title>duo test</title><style>body{margin:0;display:grid;gap:8px;background:#444}iframe{width:844px;height:390px;border:0}</style>
+<script>
+// two phones on one page: fake room with delay, separate storage per phone
+const LAG=+(new URLSearchParams(location.search).get('lag')||120), hub=new Map(); let n=0; window.hub=hub;
+window.makeRoom=w=>{ const id='peer'+(++n), subs=[], cons=[]; let on=true; const self={peer:id,pres:{},w};
+ hub.set(id,self); const views=new Map(); // what this phone sees
+ const snap=()=>[...views.entries()].map(([p,v])=>({peer:p,by:null,isMe:p===id,sameTab:p===id,kind:'viewer',guest:false,presence:v,updatedAt:Date.now()}));
+ self.see=(p,v)=>{ if(v) views.set(p,JSON.parse(JSON.stringify(v))); else views.delete(p); const c={peers:snap(),joined:[],left:[],updated:[]}; subs.forEach(f=>f(c)); };
+ let t=0; const cast=()=>{ if(t) return; t=setTimeout(()=>{t=0; if(!self.on())return; const v=JSON.parse(JSON.stringify(self.pres)); const size=new Blob([JSON.stringify(v)]).size; self.max=Math.max(self.max||0,size); self.sent=(self.sent||0)+1; for(const o of hub.values()) if(o!==self&&o.on()) setTimeout(()=>o.see(id,v),LAG*(.6+Math.random()*.8)); },33); };
+ self.on=()=>on; self.net=v=>{ on=v; for(const o of hub.values()) if(o!==self) setTimeout(()=>{ o.see(id,v?self.pres:null); self.see(o.peer,v&&o.on()?o.pres:null); },LAG); cons.forEach(f=>f(v)); };
+ self.kill=()=>{ on=false; hub.delete(id); for(const o of hub.values()) o.see(id,null); };
+ for(const o of hub.values()) if(o!==self) setTimeout(()=>{ self.see(o.peer,o.pres); o.see(id,self.pres); },LAG); self.see(id,{});
+ return { presence:async p=>{ for(const k in p) if(p[k]===null) delete self.pres[k]; else self.pres[k]=p[k]; if(new Blob([JSON.stringify(self.pres)]).size>4096) { self.over=1; throw {code:'invalid_argument'}; } self.see(id,self.pres); cast(); }, peers:snap, onPeers:f=>{subs.push(f);setTimeout(()=>f({peers:snap(),joined:[],left:[],updated:[]}))}, onConnection:f=>{cons.push(f);setTimeout(()=>f(on))}, connected:()=>on, _id:id };
+};
+const store=[{},{}]; window.store=store;
+window.boot=async i=>{ const f=document.querySelectorAll('iframe')[i]; if(f.room) hub.get(f.room._id)?.kill(); const h=await (await fetch('/site/index.html',{cache:'reload'})).text(); const w=f.contentWindow, S=store[i];
+ f.srcdoc=h.replace('<head>',`<head><base href="/site/"><script>{const S=parent.store[${i}];Object.defineProperty(window,'localStorage',{value:{getItem:k=>k in S?S[k]:null,setItem:(k,v)=>{S[k]=String(v)},removeItem:k=>{delete S[k]}}});window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),16);window.cancelAnimationFrame=clearTimeout;window.errs=[];addEventListener('error',e=>errs.push(e.message+' '+e.lineno));addEventListener('unhandledrejection',e=>errs.push('rej '+(e.reason&&(e.reason.message||e.reason.code))));const ce=console.error;console.error=(...a)=>{errs.push(a.join(' '));ce(...a)};window.claude={use:async n=>{ if(n!=='room')return null; const r=parent.makeRoom(window); frameElement.room=r; return r; }};}<\/script>`); await new Promise(r=>f.onload=r); };
+</script><iframe></iframe><iframe></iframe><script src="drive.js"></script><script>boot(0);boot(1)</script>
