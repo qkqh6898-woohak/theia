@@ -81,6 +81,7 @@
   const MONSTER = { 1: ['slime', 'slime'], 2: ['slime', 'wolf', 'slime'], 3: ['wolf', 'grif', 'golem'], 9: ['gold'], 15: ['knight', 'mimic', 'knight', 'golem'], 21: ['ecl'] };
   const hpMax = mode => mode === 'co' ? 170 : 100; // shared by two in co-op
   const BLESS_AT = [4, 10, 16];
+  const OPENING_CARDS = ['power', 'stone', 'haste'];
   const NAMES = ['은하의 레온', '달빛의 유나', '숲지기 하루', '폭풍의 카이', '서리의 이브', '거상 테오', '홍련의 루안'];
   const seeded = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const ipow = (b, n) => { let x = 1; while (n-- > 0) x *= b; return x; }; // same bits in every browser (two-phone fights must match)
@@ -279,8 +280,15 @@
       for (const p of this.alive()) {
         if (this.round > 1) { const g = this.income(p); p.gold = Math.max(0, p.gold + g.base + g.interest + g.streak + (p.bot ? this.bias : 0)); this.addXp(p, 2); }
         if (!p.lock || p.shop.every(x => !x)) this.roll(p); p.lock = false; p.free = p.bless.includes('lucky') ? 1 : 0;
-        p.pickLead = this.round === 1 ? shuffle(this.rnd, Object.keys(LEAD)).slice(0, 3) : this.round === 14 && p.lead && !p.bot ? [p.lead, ...shuffle(this.rnd, Object.keys(LEAD).filter(k => k !== p.lead)).slice(0, 2)] : p.pickLead; // one late change; the first choice keeps the skill
-        p.offer = BLESS_AT.includes(this.round) ? shuffle(this.rnd, Object.keys(BLESS).filter(b => !p.bless.includes(b) && !(b === 'life' && p.hp >= this.max) && !(b === 'wise' && p.lv >= MAXLV))).slice(0, 3) : null;
+        // Only games started before the opening-card change have a commander skill.
+        if (this.round === 14 && p.lead && !p.bot) {
+          p.pickLead = [p.lead, ...shuffle(this.rnd, Object.keys(LEAD).filter(k => k !== p.lead)).slice(0, 2)];
+        }
+        p.offer = this.round === 1
+          ? OPENING_CARDS.slice()
+          : BLESS_AT.includes(this.round)
+            ? shuffle(this.rnd, Object.keys(BLESS).filter(b => !p.bless.includes(b) && !(b === 'life' && p.hp >= this.max) && !(b === 'wise' && p.lv >= MAXLV))).slice(0, 3)
+            : null;
         if (p.bot) this.bot(p);
       }
       this.pair();

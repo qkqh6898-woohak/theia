@@ -1,7 +1,7 @@
 // Screens, animation, saving. Rules live in core.js.
 {
   const C = Core, $ = s => document.querySelector(s), view = $('#view'), modal = $('#modal'), fight = $('#fight');
-  const KEY = 'starlight-knights-v1', VER = '2.11.0';
+  const KEY = 'starlight-knights-v1', VER = '2.12.0';
   let S, tab = 'home', B = null, timer = 0, busy = false, picking = [], prefs = { snd: 1, speed: 1, auto: 1, vAll: .8, vFx: .8, vBgm: .7 };
   const art = (id, evo) => `assets/cards/${id}${evo || NEWART[id] ? 2 : 1}.webp`;
   const fmt = n => n >= 1e5 ? (n / 1e4).toFixed(1) + '만' : n.toLocaleString('ko-KR');

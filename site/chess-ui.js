@@ -6,7 +6,7 @@ const ChessUI = (() => {
   const PRIZE = [[300, 900], [180, 700], [130, 500], [90, 400], [60, 300], [40, 200], [30, 150], [20, 100]], LV = [['쉬움', -2], ['보통', 0], ['어려움', 2]];
   const EMI = { wing: 'star', spark: 'flame', veil: 'shield', road: 'orb' }, tico = k => EMI[k] || 't-' + k; // unique traits borrow an icon
   const IT = Object.keys(X.ITEMS).filter(k => !k.includes('g')), badge = i => { if (i.includes('g')) return `<b class="it emb2 ${i.length > 1 ? 'full' : ''}" style="--ex:${['g', 'ag', 'bg', 'cg', 'dg', 'eg', 'fg', 'gg'].indexOf(i) % 4};--ey:${['g', 'ag', 'bg', 'cg', 'dg', 'eg', 'fg', 'gg'].indexOf(i) >> 2}"></b>`; const n = IT.indexOf(i); return `<b class="it ${i.length > 1 ? 'full' : ''}" style="--ix:${n % 7};--iy:${Math.floor(n / 7)}"></b>`; };
-  const TX = {"boom": "해빙 폭발", "up": "승급", "upStat": "공격력 {} → {}", "upHp": "체력 {} → {}", "ldr": "지휘관", "ldrD": "전술 스킬을 쓰면 {} 속성 아군의 스킬 게이지가 25% 차요.", "ldrBtn": "변경", "ldrNone": "기사를 소환하면 지휘관을 바꿀 수 있어요.", "ldGrow": "7라운드부터 Lv.2 · 효과 1.2배\n14라운드부터 Lv.3 · 효과 1.4배", "ldLv": "효과 {}배", "ldUp": "전술 스킬 강화 · {} Lv.{}", "synAria": "배치하면 {} 시너지가 발동하거나 강화돼요.", "foldOpen": "상점 열기", "foldClose": "상점 접기", "aimHint": "드래그하면 범위가 보여요. 손을 떼면 발동해요.", "aimBtn": "조준 중", "tipFoe": "적×{}", "tipAlly": "아군×{}", "tipNone": "없음", "rngTip": "사거리 {}칸", "shdTip": "보호막 {}명", "capTip": "배치 한도에 도달했어요.", "lastWin": "지난 전투 · 승리", "lastLose": "지난 전투 · 패배", "rvTitle": "{}라운드 전투 기록", "rvMe": "나", "rvFoe": "상대", "rvDmg": "막대가 길수록 더 많은 피해를 입혔어요.", "rvLead": "전술 스킬로 입힌 피해는 제외했어요.", "rvClose": "닫기", "rvFinal": "마지막 전투 기록", "mixHint":"가진 재료끼리 바로 합칠 수 있어요.","mixBtn":"합치기","mixNeed":"재료 부족","mixDone":"{} 완성","magUsed":"장착한 아이템을 모두 돌려받았어요.","magNone":"장착한 아이템이 없어요.","gearNext":"둘이 하기에서는 다음 전투부터 적용돼요.","dmgTitle":"피해량","dmgMe":"나","dmgFoe":"상대","dmgClose":"닫기","dmgMore":"전투 기록","help1": "상점 카드에는 배치 시 발동하거나 강화되는 시너지가 표시돼요.", "help2": "전술 스킬은 알맞은 때에 자동으로 나가요. 직접 쓰려면 스킬을 누른 뒤 원하는 위치를 터치하세요."};
+  const TX = {"boom": "해빙 폭발", "up": "승급", "upStat": "공격력 {} → {}", "upHp": "체력 {} → {}", "ldr": "지휘관", "ldrD": "내 이름과 초상으로 전장에 표시돼요.", "ldrBtn": "변경", "ldrNone": "기사를 소환하면 지휘관을 바꿀 수 있어요.", "ldGrow": "7라운드부터 Lv.2 · 효과 1.2배\n14라운드부터 Lv.3 · 효과 1.4배", "ldLv": "효과 {}배", "ldUp": "전술 스킬 강화 · {} Lv.{}", "synAria": "배치하면 {} 시너지가 발동하거나 강화돼요.", "foldOpen": "상점 열기", "foldClose": "상점 접기", "aimHint": "드래그하면 범위가 보여요. 손을 떼면 발동해요.", "aimBtn": "조준 중", "tipFoe": "적×{}", "tipAlly": "아군×{}", "tipNone": "없음", "rngTip": "사거리 {}칸", "shdTip": "보호막 {}명", "capTip": "배치 한도에 도달했어요.", "lastWin": "지난 전투 · 승리", "lastLose": "지난 전투 · 패배", "rvTitle": "{}라운드 전투 기록", "rvMe": "나", "rvFoe": "상대", "rvDmg": "막대가 길수록 더 많은 피해를 입혔어요.", "rvLead": "전술 스킬로 입힌 피해는 제외했어요.", "rvClose": "닫기", "rvFinal": "마지막 전투 기록", "mixHint":"가진 재료끼리 바로 합칠 수 있어요.","mixBtn":"합치기","mixNeed":"재료 부족","mixDone":"{} 완성","magUsed":"장착한 아이템을 모두 돌려받았어요.","magNone":"장착한 아이템이 없어요.","gearNext":"둘이 하기에서는 다음 전투부터 적용돼요.","dmgTitle":"피해량","dmgMe":"나","dmgFoe":"상대","dmgClose":"닫기","dmgMore":"전투 기록","help1": "상점 카드에는 배치 시 발동하거나 강화되는 시너지가 표시돼요.", "help2": "전술 스킬은 알맞은 때에 자동으로 나가요. 직접 쓰려면 스킬을 누른 뒤 원하는 위치를 터치하세요."};
   Object.assign(TX, { kindItem: '아이템', kindPart: '아이템 재료', kindTrait: '시너지', kindLead: '전술 스킬', remain: '{}장' });
   Object.assign(TX, DUO_TX, window.Net ? NET_TX : null); // words for two players (duo-text.js); the website version has its own (net-text.js)
   const say = (k, ...a) => a.reduce((s, x) => s.replace('{}', x), TX[k]);
@@ -39,25 +39,26 @@ const ChessUI = (() => {
   }
   function manual(end) { const m = document.querySelector('#modal'); m.hidden = false; m.innerHTML = `<div class="sheet wide">${HELP()}</div>`; m.querySelector('#cok').onclick = () => { m.hidden = true; m.innerHTML = ''; end?.(); }; }
   function fresh() { put(KEY + '-l', null); last = null; D = null; G = new X.Game(Math.random, LV[rec.lv][1]); open(); }
-  // the commander: one owned card leads; its element answers the tactical skill
+  // The selected portrait identifies the player. Legacy games still use its element for commander skills.
   const mine = () => C.CARDS.filter(c => Shell.S.cards[c.id]).sort((a, b) => b.r - a.r), cmdr = () => { if (!rec) loadRec(); const L = mine(); return (L.find(c => c.id === rec.cmd) || L[0] || C.BY.eng).id; };
   const por = (id, z = 1.6, a = 1) => { const e = Shell.S.cards[id]?.evo; return `background-image:url(${face(id, e ? 2 : 1)});${faceCss(id, e ? 1 : 0, z, a)}`; };
   function ldrWire(view) {
     const b = view.querySelector('#ldr'), id = cmdr(), c = C.BY[id], L = mine(), e = Shell.S.cards[id]?.evo; view.querySelector('.cart').style.backgroundImage = `url(${face(id, e ? 2 : 1)})`;
-    b.innerHTML = `<div class="lwho ${c.el}"><small>${TX.ldr}</small><b>${c.name}</b><i>${say('ldrD', C.ELN[c.el])}</i></div>${L.length ? `<div class="llist">${L.map(x => `<button class="${x.el} ${x.id === id ? 'on' : ''}" data-c="${x.id}" aria-label="${x.name}" aria-pressed="${x.id === id}"><span class="lpic" style="${por(x.id)}"></span></button>`).join('')}</div>` : `<p class="lno">${TX.ldrNone}</p>`}`;
+    b.innerHTML = `<div class="lwho ${c.el}"><small>대표 기사</small><b>${c.name}</b></div>${L.length ? `<div class="llist" role="group" aria-label="대표 기사 선택">${L.map(x => `<button class="${x.el} ${x.id === id ? 'on' : ''}" data-c="${x.id}" aria-label="${x.name}" aria-pressed="${x.id === id}"><span class="lpic" style="${por(x.id)}"></span></button>`).join('')}</div>` : '<p class="lno">기사를 소환하면 대표 기사를 바꿀 수 있어요.</p>'}`;
     b.querySelectorAll('[data-c]').forEach(e => e.onclick = () => { const x = b.querySelector('.llist').scrollLeft; rec.cmd = e.dataset.c; put(KEY + '-r', rec); Sound.play('click'); ldrWire(view); b.querySelector('.llist').scrollLeft = x; });
   }
   const speed = () => f && D && D.pvp ? 1 : Shell.prefs.cs || 1;
   function open() {
     Sound.music('prep', tune(G.mon));
     me = G.P[mi()]; names(); f = null; flip = false; aimAt = aimPid = null; last = readLast(); sel = eye = item = peek = look = drag = hov = hovI = null; dmgOn = 0; aim = false; grew = 0; root.classList.remove('aiming', 'dragging'); els.clear(); root.hidden = false; const md = document.querySelector('#modal'); md.hidden = true; md.innerHTML = '';
-    root.innerHTML = `<header class="hud"><div class="hud-side"><button id="cx" aria-label="나가기">${ico('back')}</button></div><div class="hc"><h2 id="cr" class="round"></h2><span id="ctime"></span></div><div class="hud-side hud-tools"><button id="cset" aria-label="설정">${pi('gear')}</button></div></header>
-      <aside class="cl"><div id="ct" class="ct"></div><div id="cpan" hidden></div><div id="ci" class="ci"></div></aside>
+    root.innerHTML = `<header class="hud"><div class="hud-side"><button id="cx" aria-label="나가기">${ico('back')}</button><button id="ccards" type="button" aria-haspopup="dialog">${ico('t-sage')}<span>서약 카드</span><b>0</b></button></div><div class="hc"><span id="cphase"></span><h2 id="cr" class="round"></h2><span id="ctime"></span></div><div class="hud-side hud-tools"><button id="cset" aria-label="설정">${pi('gear')}</button></div></header>
+      <aside class="cl" aria-label="시너지와 장비"><div id="ct" class="ct"></div><div id="cpan" hidden></div><div id="ci" class="ci"></div></aside>
       <div id="cb" class="cb"><div id="cf"></div><div id="cint" role="img"></div><div id="cg"></div><p id="cdep"></p><canvas id="c3"></canvas><div id="cduo" hidden><i class="dot"></i><b></b><span></span><u></u><button id="cthx" type="button" hidden>${TX.thanks}</button></div><div id="cu"></div><div id="cfx"></div><div id="ctip" hidden></div><div id="cm" hidden></div></div>
-      <div id="cn" class="cn"></div><div id="cp" class="cp"></div><section id="cdmg" hidden></section>
+      <div id="cn" class="cn" role="group" aria-label="대기석"></div><div id="cp" class="cp" role="group" aria-label="순위와 정찰"></div><section id="cdmg" hidden></section>
       <div class="cplate"><button id="cxl" type="button"></button><div id="codds" role="group"></div><button id="cgold" type="button"></button><span id="clv"></span><button id="clock"></button><span id="cinterestCue" aria-hidden="true"></span></div><div class="cbt"><button id="cxp"></button><button id="cre"></button></div><div id="cshop" class="cshop"></div><div id="cinfo" class="cinfo" hidden></div>
       <div class="cgo">${cta('cgo2', '전투 시작', ' ')}</div><div class="cside"><div id="ckey"></div><button id="cld" class="cld" hidden></button></div><div id="cov" class="cov" hidden></div>`;
     $('#cthx').onclick = () => { if (!D || !D.thx) return; D.thx = 0; $('#cthx').hidden = true; Duo.send({ k: 'P' }); Sound.play('click'); Shell.toast(TX.thanked); };
+    $('#ccards').onclick = cardAlbum;
     $('#cx').onclick = leaveAsk; $('#cld').onclick = useLead; $('#cset').onclick = () => { Sound.play('click'); Shell.settings(() => f && D && D.pvp ? TX.speed : ''); }; $('#ct').addEventListener('scroll', () => { if (rec && !rec.n && G.round === 4) window.Guide?.step({ G, me, f, root, duo: linked() }); });
     $('#cxp').onclick = () => { const l = me.lv; if (G.buyXp(me)) { Sound.play('xp', { levelUp: me.lv > l }); if (me.lv > l) { Shell.toast(`${me.lv}레벨 달성 · 배치 한도 ${G.cap(me)}명`); } done(); } };
     $('#cgold').onclick = () => { const g = G.income(me); Shell.toast(`다음 라운드 골드 +${g.base + g.interest + g.streak} · 기본 ${g.base} · 이자 ${g.interest}${g.streak ? ` · ${me.streak > 0 ? '연승' : '연패'} ${g.streak}` : ''}`); };
@@ -90,7 +91,7 @@ const ChessUI = (() => {
   function done() { if (me.hp > 0 && !G.over) save(); later(); draw(); } // also in battle: what was bought stays bought, the round is simply fought again
 
   // geometry
-  function size() { const b = $('#cb'); if (!b) return; root.classList.add('snap'); clearTimeout(size.t); size.t = setTimeout(() => root.classList.remove('snap'), 60); W = b.clientWidth; H = b.clientHeight; const R = View.box(b), h = View.box($('.hud')), n = View.box($('#cn')), l = View.box($('.cl')), p = View.box($('#cp')); Stage.fit(W, H, [Math.max(0, h.bottom - R.top - 3), Math.max(0, R.right - p.left), Math.max(0, R.bottom - n.top - 9), Math.max(0, l.right - R.left)]); Stage.ground($('#cf')); spot(); if (me) bench3(); cw = Stage.project(0, 0)[2]; root.style.setProperty('--cw', cw / 56); grid(); }
+  function size() { const b = $('#cb'); if (!b) return; root.classList.add('snap'); clearTimeout(size.t); size.t = setTimeout(() => root.classList.remove('snap'), 60); W = b.clientWidth; H = b.clientHeight; const R = View.box(b), h = View.box($('.hud')), n = View.box($('#cn')), l = View.box($('.cl')), p = View.box($('#cp')); Stage.fit(W, H, [Math.max(0, h.bottom - R.top - 3), Math.max(0, R.right - p.left), Math.max(0, R.bottom - n.top - 9), Math.max(0, l.right - R.left)]); Stage.ground($('#cf')); spot(); cw = Stage.project(0, 0)[2]; root.style.setProperty('--cw', cw / 56); grid(); }
   const w0 = (r, c) => [c + (r & 1) * .5 - 2.75, (r - 2.5) * .87], wp = (r, c) => flip ? w0(5 - r, 5 - c) : w0(r, c), row = r => flip ? 5 - r : r, sd = s => flip ? 1 - s : s, ms = () => flip ? 1 : 0, pos = (r, c) => Stage.project(...wp(r, c));
   function grid() {
     let h = ''; for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) { const [x, z] = w0(r, c), q = [0, 1, 2, 3, 4, 5].map(i => Stage.project(x + Math.sin(i * Math.PI / 3) * .54, z + Math.cos(i * Math.PI / 3) * .54)), X0 = Math.min(...q.map(p => p[0])), Y0 = Math.min(...q.map(p => p[1])), w = Math.max(...q.map(p => p[0])) - X0, e = Math.max(...q.map(p => p[1])) - Y0; h += `<i class="hx ${r < 3 ? 'e' : ''}" data-cell="${r},${c}" style="left:${X0 + w / 2}px;top:${Y0 + e / 2}px;width:${w}px;height:${e}px;clip-path:polygon(${q.map(p => `${p[0] - X0}px ${p[1] - Y0}px`).join()})"></i>`; } $('#cg').innerHTML = h;
@@ -108,11 +109,21 @@ const ChessUI = (() => {
   }
   function paint() { $('#cg').querySelectorAll('.hx').forEach(h => { const [r, c] = h.dataset.cell.split(',').map(Number), t = !f && G.tiles.find(t => r > 2 ? t.r === r - 3 && t.c === c : t.r === 2 - r && t.c === 5 - c && !G.mon), k = 'hx ' + (r < 3 ? 'e ' : '') + (t ? 't ' + t.k + ((r > 2 ? me : peek || (G.foe(me) || {}).p || me).units.some(u => u.r === t.r && u.c === t.c) ? ' on' : '') : ''); if (h.className !== k) { h.className = k; h.textContent = t ? { power: '맹공', guard: '수호', focus: '집중' }[t.k] : ''; if (k.endsWith(' on')) h.textContent = ''; } }); }
   const arena = n => n > 20 ? 'eclipse' : n > 15 ? 'forge' : n > 9 ? 'frost' : n > 3 ? 'water' : ''; // the ground changes as the game goes on
+  function benchCard(u) {
+    const knight = X.U[u.id];
+    return `<div class="bu c${knight.cost}${near(u.id, u.star) ? ' near' : ''}" data-u="${u.uid}" aria-label="${knight.name} ${u.star}등급">
+      <img src="${face(u.id, u.star)}" alt="" draggable="false">
+      <b>${knight.name}</b>${stars(u.star)}<span class="bi">${u.items.map(badge).join('')}</span>
+    </div>`;
+  }
   function draw() {
     if (!root.innerHTML) return; if (D && D.later && !f && !locked() && me.hp > 0 && wearLater()) return; const vs = (G.foe(me) || {}).p, foe = peek || vs, prep = !f, live = f && linked() && D.pvp;
     for (const r of [G.round, G.round + 1]) (X.MONSTER[r] || []).forEach(Stage.load);
     root.classList.toggle('fighting', !prep); $('#cf').className = arena(f ? f.rn : G.round); hint();
-    $('#cr').innerHTML = `<strong aria-label="${f ? f.rn : G.round}라운드">${f ? f.rn : G.round}</strong><span class="rds" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => { const n = (f ? f.rn : G.round) + i, m = X.MONSTER[n]; return `<i class="${i ? '' : 'on'}">${X.BLESS_AT.includes(n) ? '<em>축복</em>' : ico(m ? m.some(k => C.MON[k]?.boss) ? 'r-boss' : 'r-mon' : 'r-duel')}</i>`; }).join('')}</span><small>${live ? TX.duel : f && f.done && last ? last.foe : G.mon && !peek ? '몬스터' : foe ? foe.name : ''}</small>`;
+    $('#cphase').textContent = prep ? '편성' : f.done ? '결과' : '전투';
+    $('#ccards b').textContent = me.bless.length;
+    $('#ccards').disabled = !prep;
+    $('#cr').innerHTML = `<strong aria-label="${f ? f.rn : G.round}라운드">${f ? f.rn : G.round}</strong><span class="rds" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => { const n = (f ? f.rn : G.round) + i, m = X.MONSTER[n]; return `<i class="${i ? '' : 'on'}">${X.BLESS_AT.includes(n) ? '<em>서약</em>' : ico(m ? m.some(k => C.MON[k]?.boss) ? 'r-boss' : 'r-mon' : 'r-duel')}</i>`; }).join('')}</span><small>${live ? TX.duel : f && f.done && last ? last.foe : G.mon && !peek ? '몬스터' : foe ? foe.name : ''}</small>`;
     $('#cp').innerHTML = G.P.slice().sort((a, b) => b.hp - a.hp || a.place - b.place).map(p => `<button data-p="${p.i}" class="${p === me ? 'me' : D && p === pal() && !D.solo ? 'pal' : ''} ${G.mode === 'co' ? 't' + p.t : ''} ${p.hp <= 0 ? 'out' : ''} ${vs === p && !G.mon ? 'vs' : ''} ${peek === p ? 'peek' : ''}" aria-label="${p.name} 체력 ${p.hp}${peek === p ? ' · 정찰 중' : ''}"><span>${p.name.split(' ').pop()}</span><b>${p.hp > 0 ? p.hp : p.place + '위'}</b><i class="pic" style="--h:${100 * p.hp / G.max}%"><s style="${por(p.cmd || C.CARDS[p.i].id, 1.5)}"></s></i></button>`).join('');
     $('#cp').querySelectorAll('button').forEach(b => { const p = G.P[+b.dataset.p]; if (peek && !f && p === me) { b.querySelector('span').textContent = '복귀'; b.classList.add('home'); b.setAttribute('aria-label', '내 판으로 돌아가기'); } b.onclick = () => { if (f || (p === me ? !peek : p.hp <= 0)) return; peek = p === me || peek === p ? null : p; draw(); }; });
     const T = X.traits(G.board(me));
@@ -120,10 +131,11 @@ const ChessUI = (() => {
     const row = t => {
       const d = X.TRAITS[t.k], top = d.at[d.at.length - 1], nx = d.at.find(a => a > t.v) || top, near = d.at[t.lv] === t.v + 1;
       const label = `${d.n} ${t.v}/${nx}, ${t.lv ? `${t.lv}단계 켜짐` : '꺼짐'}${near ? ', 다음 단계까지 1명' : ''}`;
-      return `<button class="tr ${t.lv ? `act s${t.lv}${t.v >= top ? ' max' : ''}` : 'off'}${near ? ' near' : ''}" data-t="${t.k}" aria-label="${label}"><i class="hex">${ico(tico(t.k), 'trait-icon')}</i><b>${t.v}<s>/${nx}</s></b><span>${d.n}</span></button>`;
+      const steps = d.at.map(a => `<i class="${t.v >= a ? 'filled' : ''}"></i>`).join('');
+      return `<button class="tr ${t.lv ? `act s${t.lv}${t.v >= top ? ' max' : ''}` : 'off'}${near ? ' near' : ''}" data-t="${t.k}" aria-label="${label}"><i class="hex">${ico(tico(t.k), 'trait-icon')}</i><b>${t.v}<s>/${nx}</s></b><span>${d.n}</span><span class="trait-meter" aria-hidden="true">${steps}</span></button>`;
     }, offs = T.filter(t => !t.lv);
     // live traits get a row each, the rest share a grid of icons
-    $('#ct').innerHTML = ld + (T.length ? T.filter(t => t.lv).map(row).join('') + (offs.length ? `<div class="offs">${offs.map(row).join('')}</div>` : '') : '<span class="dim">기사를 배치하면 속성·직업·진영 시너지가 보여요.</span>');
+    $('#ct').innerHTML = '<h3 class="trait-title">시너지</h3>' + ld + (T.length ? T.filter(t => t.lv).map(row).join('') + (offs.length ? `<div class="offs">${offs.map(row).join('')}</div>` : '') : '<span class="dim">기사마다 속성·직업·진영이 있어요.</span>');
     $('#ct').querySelectorAll('button').forEach(b => b.onclick = () => trait(b.dataset.t)); panel();
     paint();
     lead();
@@ -134,8 +146,10 @@ const ChessUI = (() => {
       $('#cm').hidden = true;
     }
     const B = G.board(me), n = B.length, cap = G.cap(me), bn = G.bench(me);
-    $('#cn').innerHTML = [...Array(X.BENCH)].map((_, i) => { const u = bn.find(x => x.b === i); return `<div class="bs ${sel === u && u ? 'sel' : ''}" data-b="${i}">${u ? `<div class="bu ${near(u.id, u.star) ? 'near' : ''}" data-u="${u.uid}"><img src="${chibi(u.id)}" alt="${X.U[u.id].name}" draggable="false">${stars(u.star)}<span class="bi">${u.items.map(badge).join('')}</span></div>` : ''}</div>`; }).join('');
-    bench3();
+    $('#cn').innerHTML = Array.from({ length: X.BENCH }, (_, i) => {
+      const u = bn.find(knight => knight.b === i);
+      return `<div class="bs ${u && sel === u ? 'sel' : ''}" data-b="${i}">${u ? benchCard(u) : ''}</div>`;
+    }).join('');
     $('#ci').innerHTML = (me.items.length && rec && rec.n < 3 ? '<em>아이템</em>' : '') + me.items.map((i, k) => { const m = i === 'x' ? me.items.filter(t => t === 'x').length : 1; if (i === 'x' && me.items.indexOf('x') !== k) return ''; return `<button class="${item === k ? 'on' : ''}" data-i="${k}" aria-label="${X.ITEMS[i].n}${m > 1 ? ` ${m}개` : ''}">${badge(i)}${m > 1 ? `<u class="cnt">${m}</u>` : ''}</button>`; }).join('') + (item != null ? '' : me.items.length ? '<small>같은 기사에게 재료 2개를 장착하면 아이템이 완성돼요.</small>' : '<small>몬스터 라운드에서 재료를 얻어요.</small>');
     $('#ci').querySelectorAll('button').forEach(b => b.onclick = () => { if (performance.now() < quiet) return; item = item === +b.dataset.i ? null : +b.dataset.i; sel = look = hovI = null; draw(); });
     more($('#ci')); more($('#ct'));
@@ -164,7 +178,7 @@ const ChessUI = (() => {
     oddsBox.setAttribute('aria-label', `등장 확률 · ${odds.map(({ cost, pct }) => `${cost}골드 ${pct}%`).join(' · ')}`);
     oddsBox.innerHTML = `${odds.map(({ cost, pct }) => `<span class="o${cost}${pct ? '' : ' nil'}" aria-hidden="true"><i>${cost}</i>${pct}%</span>`).join('')}`;
     $('#cxp').innerHTML = me.lv >= X.MAXLV ? '최대 레벨' : `<span>경험치 구매</span><small>${ico('coin', 'coin')}4</small>${pi('up')}`; $('#cxp').disabled = me.gold < 4 || me.lv >= X.MAXLV;
-    $('#cre').innerHTML = `<span>새로고침</span><small>${me.free ? `무료 ${me.free}회` : ico('coin', 'coin') + 2}</small>${pi('reroll')}`; $('#cre').disabled = !me.free && me.gold < 2; $('#cgo2').disabled = !n || !!f || locked(); $('#cgo2').querySelector('strong').textContent = linked() && D.ready[mi()] ? TX.waitPal : prep && !n ? bn.length ? '배치 먼저' : '구매 먼저' : linked() ? TX.meReady : '전투 시작'; { const k = prep && n && !locked() ? Math.min(cap - n, bn.length) : 0; $('#cgo2 small').textContent = k > 0 ? `${k}명 더 배치 가능` : ''; } root.classList.toggle('locked', locked()); pulseDuo();
+    $('#cre').innerHTML = `<span>새로고침</span><small>${me.free ? `무료 ${me.free}회` : ico('coin', 'coin') + 2}</small>${pi('reroll')}`; $('#cre').disabled = !me.free && me.gold < 2; $('#cgo2').disabled = !n || !!f || locked(); $('#cgo2').querySelector('strong').textContent = linked() && D.ready[mi()] ? TX.waitPal : f ? f.done ? '전투 결과' : '자동 전투 중' : !n ? bn.length ? '배치 먼저' : '구매 먼저' : linked() ? TX.meReady : '전투 시작'; { const k = prep && n && !locked() ? Math.min(cap - n, bn.length) : 0; $('#cgo2 small').textContent = k > 0 ? `${k}명 더 배치 가능` : ''; } root.classList.toggle('locked', locked()); pulseDuo();
     if ($('#cb').clientHeight !== H || $('#cb').clientWidth !== W) { size(); if (prep) return draw(); paint(); f.U.forEach(put1); }
     if (prep && (G.round === 7 || G.round === 14) && grew !== G.round) { grew = G.round; if (me.lead && !me.pickLead) Shell.toast(say('ldUp', X.LEAD[me.lead].n, X.leadLv(G.round))); }
     dmg(); if (prep) prepHud(g); FX.board(me, T, G.round, prep, els, circle); info(); { const t = $('#ctip'), i = $('#cinfo'); if (prep && sel && !drag && t && i && !t.hidden && !i.hidden && View.box(t).top < View.box(i).bottom) t.hidden = true; } if (prep && me.pickLead) pick(); else if (prep && me.offer) offer(); if (rec && !rec.n) window.Guide?.step({ G, me, f, root, duo: linked() }); if (drag?.on && drag.last) itemMove(drag.last);
@@ -177,19 +191,29 @@ const ChessUI = (() => {
   function useLead() { if (!f) return Shell.toast(`${X.LEAD[me.lead].n} Lv.${X.leadLv(G.round)} · ${X.LEAD[me.lead].d}${X.leadLv(G.round) > 1 ? ' · ' + say('ldLv', X.LM[X.leadLv(G.round)]) : ''}`); if (f.over || f.uses[ms()] < 1) return; if (f.t < 1.5) { f.early = !f.early; return lead(); } if (me.lead === 'horn') { command(0, 0); play(); } else { aim = !aim; aimAt = null; hint(); if (aim) Shell.toast(TX.aimHint); } lead(); }
   // one of three: tapping moves the highlight, the big button confirms
   const PP = ['meteor!', 'ice!', 'rain!', 'horn!', 'wall!', 'rich', 'wise', 'life', 'power', 'stone', 'haste', 'room', 'gift', 'lucky', 'blood'];
+  const CARD_TYPES = {
+    power: '공격 강화', stone: '체력 강화', haste: '스킬 가속', blood: '피해 흡혈',
+    lucky: '매 라운드', room: '배치 한도',
+  };
+  const cardType = k => CARD_TYPES[k] || '즉시 보상';
+  const cardSeal = k => {
+    const n = PP.indexOf(k);
+    return `<i class="pp" style="--px:${n % 4};--py:${n >> 2}" aria-hidden="true"></i>`;
+  };
   function choose(h, L, T, word, cue, take) {
     const o = $('#cov'), key = L.join(); if (!o.hidden && (o.firstChild?.dataset.key === key || !o.querySelector('.bl'))) return; let at = choose.key === key ? choose.at : 0; choose.key = key;
-    const prefix = T === X.LEAD ? 'l-' : 'b-';
+    const oath = T === X.BLESS;
     const cards = L.map(k => `
       <button type="button" class="bl" data-o="${k}" aria-pressed="false">
-        ${((n => `<i class="pp" style="--px:${n % 4};--py:${n >> 2}" aria-hidden="true"></i>`))(PP.indexOf(k + (prefix === 'l-' ? '!' : '')))}
+        ${oath ? `<small class="card-kind">${cardType(k)}</small>` : ''}
+        ${cardSeal(oath ? k : k + '!')}
         <b>${T[k].n}${T === X.LEAD && k === me.lead ? ' · 사용 중' : ''}</b>
         <span class="d">${T[k].d}</span>
       </button>`).join('');
 
     over(`${h}${cards}<div class="cfoot">
       <button class="lvx" id="cxx">${ico('back')}게임 나가기</button>
-      ${cta('cpick', '')}</div>`, T === X.BLESS ? 'choose supply' : 'choose');
+      ${cta('cpick', '')}</div>`, oath ? 'choose oath-draft' : 'choose');
     o.firstChild.dataset.key = key;
     const B = [...o.querySelectorAll('.bl')], mark = () => { choose.at = at; B.forEach((b, i) => b.setAttribute('aria-pressed', i === at)); $('#cpick strong').textContent = T === X.LEAD && me.lead ? `${T[L[at]].n} ${L[at] === me.lead ? '유지' : '적용'}` : say2(word, T[L[at]].n); }; mark();
     B.forEach((b, i) => b.onclick = () => { at = i; Sound.play('click'); mark(); }); $('#cxx').onclick = leaveAsk;
@@ -246,11 +270,29 @@ if (up) {
     if (a === hov && i === hovI) return; hov = a; hovI = i; if (a && a !== 'lead' && G.round === 4) window.Guide?.viewedTrait(); panel();
   }
   root.addEventListener('pointerover', hover); root.addEventListener('pointerleave', hover);
-  const HELP = () => `<h2>체스 도움말</h2><ol><li>상점에서 기사를 누르면 사요. 준비 중에 자리가 있으면 바로 올라가요.</li><li>기사를 누른 채 끌어서 옮겨요. 누르기만 하면 기사 정보가 나와요. 방패기사는 앞에, 장궁병과 마도사는 뒤에 놓아요.</li><li>이름과 등급이 같은 기사 3명을 모으면 자동으로 한 등급 올라요.</li><li>골드로 경험치를 사요. 레벨이 오르면 기사를 더 놓을 수 있어요.</li><li>재료를 기사에게 끌어다 놓아요. 재료 2개가 모이면 아이템이 돼요. 재료를 누르면 창에서 바로 합칠 수 있어요.</li><li>회수 자석을 기사에게 쓰면 장착한 아이템이 돌아와요. 아이템은 전투 중에도 장착할 수 있어요.</li><li>라운드마다 가진 골드 10개당 1골드를 더 받아요(최대 5골드).</li><li>공통점이 있는 서로 다른 기사를 놓으면 시너지가 켜져요. 카멜롯은 10명, 델포이는 8명까지 커져요. 5골드 기사는 혼자서도 고유 시너지가 켜져요.</li><li>위그드라실 가지를 다른 재료와 합치면, 낀 기사가 시너지 하나에 더 들어가요.</li><li>전술 스킬은 자동으로 나가요. 직접 쓰려면 스킬과 쓸 곳을 차례로 눌러요.</li><li>전투에서 지면 내 체력이 줄어요. 0이 되면 이번 판이 끝나요.</li></ol><p>불은 바람에, 바람은 물에, 물은 불에 강해요. 빛과 어둠은 서로에게 강해요.</p><button class="btn" id="cok">확인</button>`;
+  const HELP = () => `<h2>체스 도움말</h2><ol><li>상점에서 기사를 누르면 사요. 준비 중에 자리가 있으면 바로 올라가요.</li><li>기사를 누른 채 끌어서 옮겨요. 누르기만 하면 기사 정보가 나와요. 방패기사는 앞에, 장궁병과 마도사는 뒤에 놓아요.</li><li>이름과 등급이 같은 기사 3명을 모으면 자동으로 한 등급 올라요.</li><li>골드로 경험치를 사요. 레벨이 오르면 기사를 더 놓을 수 있어요.</li><li>재료를 기사에게 끌어다 놓아요. 재료 2개가 모이면 아이템이 돼요. 재료를 누르면 창에서 바로 합칠 수 있어요.</li><li>회수 자석을 기사에게 쓰면 장착한 아이템이 돌아와요. 아이템은 전투 중에도 장착할 수 있어요.</li><li>라운드마다 가진 골드 10개당 1골드를 더 받아요(최대 5골드).</li><li>공통점이 있는 서로 다른 기사를 놓으면 시너지가 켜져요. 카멜롯은 10명, 델포이는 8명까지 커져요. 5골드 기사는 혼자서도 고유 시너지가 켜져요.</li><li>위그드라실 가지를 다른 재료와 합치면, 낀 기사가 시너지 하나에 더 들어가요.</li><li>서약 카드는 고른 즉시 또는 정해진 때에 자동으로 적용돼요. 왼쪽 위에서 고른 카드를 다시 볼 수 있어요.</li><li>전투에서 지면 내 체력이 줄어요. 0이 되면 이번 판이 끝나요.</li></ol><p>불은 바람에, 바람은 물에, 물은 불에 강해요. 빛과 어둠은 서로에게 강해요.</p><button class="btn" id="cok">확인</button>`;
   function help() {
     over(HELP()); $('#cok').onclick = () => { $('#cov').hidden = true; if (!f) draw(); };
   }
-  function offer() { choose(`<h2>축복 선택</h2><p>이번 판이 끝날 때까지 이어질 효과를 하나 골라요.</p>`, me.offer, X.BLESS, LV_TX.pickBless, 'item', k => G.choose(me, k)); }
+  function offer() {
+    const title = G.round === 1 ? '첫 서약 카드' : '서약 카드 선택';
+    const copy = G.round === 1 ? '이번 판의 첫 전략을 골라요. 카드 효과는 자동으로 적용돼요.' : '지금 필요한 보상이나 아군을 강화할 효과를 하나 골라요.';
+    choose(`<h2>${title}${linked() ? ' <small id="cpt"></small>' : ''}</h2><p>${copy}</p>`, me.offer, X.BLESS, '{} 채택', 'item', k => G.choose(me, k));
+  }
+  function cardAlbum() {
+    const trigger = $('#ccards');
+    const cards = me.bless.map(k => `<li>${cardSeal(k)}<div><b>${X.BLESS[k].n}</b><span>${X.BLESS[k].d}</span></div><small>${cardType(k)}</small></li>`).join('');
+    const box = over(`<h2 id="card-album-title">내 서약 카드</h2>${cards ? `<ul>${cards}</ul>` : '<p>이번 판에서 고른 카드가 여기에 모여요.</p>'}
+      <button type="button" id="card-album-close" class="btn alt">닫기</button>`, 'card-album').firstElementChild;
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-labelledby', 'card-album-title');
+    const closeButton = $('#card-album-close');
+    const close = () => { $('#cov').hidden = true; draw(); trigger.focus(); };
+    closeButton.onclick = close;
+    box.onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+    closeButton.focus();
+  }
 
   // tap or drag
   const undrag = () => { if (drag) { drag.g?.remove(); drag = null; root.classList.remove('dragging'); root.querySelectorAll('.hx.to').forEach(x => x.classList.remove('to')); } if (aimPid != null) aimPid = aimAt = null; hint(); };
@@ -351,20 +393,6 @@ if (up) {
   // // start, end in the clip; playback speed
   function act(p, st) { if (st === 'attack' && p.st === 'attack' && p.t < ATK(p)[0] + .35) return; p.old = [p.st, p.t, p.st !== 'die']; p.k = 0; p.st = st; p.t = st === 'attack' ? ATK(p)[0] : 0; p.dead = 0; }
   const face3 = (p, w) => { const x = w[0] - p.x, z = w[1] - p.z; if (x || z) p.ty = Math.atan2(x, z); };
-  // knights on the bench stand on the same ground, each under its own cell
-  const BN = new Map(); let bnL = [];
-  function bench3() {
-    const o = View.box($('#cb')), use = new Set(); bnL = [];
-    $('#cn').querySelectorAll('.bu').forEach(b => { const u = uAt(+b.dataset.u); if (!u) return; Stage.load(u.id); use.add(u.uid); const r = View.box(b.parentNode), x = r.left + r.width / 2 - o.left, y = r.bottom - o.top - 13, [gx, gz] = Stage.unproject(x, y), h1 = y - Stage.project(gx, gz, 1.6)[1], p = BN.get(u.uid) || { t: Math.random() * 3, k: 1, st: 'idle', nx: 2 + Math.random() * 7 }; BN.set(u.uid, Object.assign(p, { id: u.id, uid: u.uid, x: gx, z: gz, b, size: Math.min(.95, r.height * 1.45 / h1) * (u.star === 3 ? 1.12 : u.star === 2 ? 1.05 : 1) })); bnL.push(p); });
-    for (const k of BN.keys()) if (!use.has(k)) BN.delete(k);
-  }
-  function benchRun(L, dt) {
-    for (const p of bnL) {
-      const on = Stage.has(p.id); p.b.classList.toggle('b3', on); if (!on || (drag?.on && drag.u?.uid === p.uid)) continue;
-      const T = Stage.TIME[Stage.HAS[p.id]]; if (!FX.reduced) { p.t += dt * (p.st === 'attack' ? 1.1 : 1); p.k = Math.min(1, p.k + dt * 5); p.nx -= dt; if (p.nx < 0) { p.nx = 7 + Math.random() * 9; p.old = [p.st, p.t, true]; p.st = 'attack'; p.t = T[3]; p.k = 0; } else if (p.st === 'attack' && p.t > T[4]) { p.old = ['attack', p.t, false]; p.st = 'idle'; p.t = 0; p.k = 0; } } // now and then each one tries its weapon
-      const s = p.b.parentNode.classList.contains('sel'); L.push({ id: p.id, x: p.x, z: p.z, yaw: -.25, y: 0, size: p.size, hs: 1.2, wide: .8, dir: -1, a: [p.st, p.t, p.st === 'idle'], b: p.old, k: p.k, alpha: 1, tint: null, ring: s ? [1, .82, .4] : null });
-    }
-  }
   function stage(t) {
     raf3 = requestAnimationFrame(stage); const dt = last3 ? Math.max(0, Math.min(.1, (t - last3) / 1000)) : 0; last3 = t; const L = [], sp = f ? speed() : 1;
     if (f && dt && !document.hidden) { slow += (dt - slow) * .03; if (slow > .037 && t > slowT) { slowT = t + 4000; slow = .016; Stage.relax(); } } // an old phone gets a lighter picture instead of a jerky one
@@ -384,7 +412,7 @@ if (up) {
       for (const q of [p.lunge, p.kick]) if (q && t < q.end) { const k = Math.min(1, (q.end - t) / q.ms) ** 2, o = L[L.length - 1]; o.x += q.x * k; o.z += q.z * k; }
       if (f) { const o = L[L.length - 1], [bx, by] = Stage.project(o.x, o.z); e.style.transform = `translate(${bx}px,${by}px)`; e.style.setProperty('--bt', by - Math.max(38, Stage.project(o.x, o.z, tall(p.id) * p.big * grow())[1]) + 'px'); }
     }
-    benchRun(L, dt); L.sort((a, b) => b.alpha - a.alpha); Stage.draw(L);
+    L.sort((a, b) => b.alpha - a.alpha); Stage.draw(L);
   }
 
   // battle playback
@@ -471,7 +499,7 @@ if (up) {
     M.innerHTML = `<b>${x.win ? '승리' : '패배'}</b>${moment ? `<em${x.win && (run || f.clutch[ms()] || bothWon(x)) ? ' class="result-moment"' : ''}>${moment}</em>` : ''}<span>${more || [x.dmg ? `체력 -${x.dmg}${x.half ? ` · ${x.win ? TX.halfMe : TX.halfPal}` : ''}` : '', it.length ? `획득 ${it.map(i => X.ITEMS[i].n).join(', ')}` : '', `보유 골드 ${me.gold}`].filter(Boolean).join(' · ')}</span>${why ? `<i class="why">${why}</i>` : ''}`;
   }
   function result(x) {
-    const mine = f, end = () => { if (f !== mine || root.hidden) return; f = null; flip = false; if (D) D.thx = !!x && linked() && G.mode === 'co' && ((x.got || []).length > 0 || (x.half && !x.win)); const M = $('#cm'); M.className = ''; M.hidden = true; for (const e of els.values()) e.remove(); els.clear(); if (D) { D.fin = null; D.wait = 0; clock(); if (!D.solo && (G.over || me.hp <= 0)) D.end = 1; else if (!D.solo && pal().hp <= 0) alone(TX.out); else if (!D.solo && D.bye) alone(TX.left); } if (me.hp <= 0 || G.over) return final(); Sound.music('prep', tune(G.mon)); done(); if (x) (x.got || []).forEach(([id, sold]) => { Shell.toast(say(['got', 'gotSold', 'gotSoldI'][sold], X.U[id].name)); if (sold) return; const u = me.units.filter(u => u.id === id && u.r == null).pop(), b = u && root.querySelector(`.bs[data-b="${u.b}"]`); if (b) b.classList.add('gift'); }); if (D && !D.solo && G.mode === 'vs' && (G.foe(me) || {}).p === pal() && !G.foe(me).ghost) Shell.toast(TX.meet); };
+    const mine = f, end = () => { if (f !== mine || root.hidden) return; f = null; flip = false; if (D) D.thx = !!x && linked() && G.mode === 'co' && ((x.got || []).length > 0 || (x.half && !x.win)); const M = $('#cm'); M.className = ''; M.hidden = true; for (const e of els.values()) e.remove(); els.clear(); if (D) { D.fin = null; D.wait = 0; clock(); if (!D.solo && (G.over || me.hp <= 0)) D.end = 1; else if (!D.solo && pal().hp <= 0) alone(TX.out); else if (!D.solo && D.bye) alone(TX.left); } if (me.hp <= 0 || G.over) return final(); dmgOn = 0; Sound.music('prep', tune(G.mon)); done(); if (x) (x.got || []).forEach(([id, sold]) => { Shell.toast(say(['got', 'gotSold', 'gotSoldI'][sold], X.U[id].name)); if (sold) return; const u = me.units.filter(u => u.id === id && u.r == null).pop(), b = u && root.querySelector(`.bs[data-b="${u.b}"]`); if (b) b.classList.add('gift'); }); if (D && !D.solo && G.mode === 'vs' && (G.foe(me) || {}).p === pal() && !G.foe(me).ghost) Shell.toast(TX.meet); };
     if (!mine || !x) return end(); Sound.music('none'); if (!linked() && !G.over && me.hp > 0) Sound.play(x.win ? [3, 5, 8].includes(me.streak) ? 'streak' : 'win' : 'lose'); D && (D.wait = 1); f.done = 1; draw(); banner(x); if (linked() && x.win && !G.over && [3, 5, 8].includes(me.streak)) setTimeout(() => { const b = $('#cm > .result-moment'); if (f === mine && b) { nudge(b, 'prep-streak', 220); Sound.play('streak', { volume: .65 }); } }, 850); // the shop and gold on screen are already the next round's
     setTimeout(end, linked() || x.dmg || (x.items || []).length || feat(x) ? banner.why ? 2800 : 1700 : 1000);
   }
