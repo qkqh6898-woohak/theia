@@ -1,0 +1,305 @@
+/* 오토체스 UI 가독성 개선: 발동 시너지, 전투 역할·진영, 비용·가격 */
+
+/* 1. 왼쪽 시너지 패널: 발동/비발동 대비와 단계 게이지 강화 */
+#app #chess#chess #ct {
+  gap: 3px;
+  padding: 2px 3px 4px;
+}
+
+#app #chess#chess #ct .trait-title {
+  color: #f0c988;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 4px #0b0d14, 0 0 8px #0b0d14;
+}
+
+#app #chess#chess#chess#chess #ct .tr:not(.ld) {
+  grid-template: "sigil label count" 15px ". meter meter" 3px / 15px minmax(0, 1fr) 26px;
+  gap: 2px 4px;
+  flex: 0 0 25px;
+  height: 25px;
+  min-height: 25px;
+  max-height: 25px;
+  padding: 0 5px 0 4px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+}
+
+#app #chess#chess#chess#chess #ct .tr.act {
+  --ink: #ffd19e;
+  background: linear-gradient(90deg, rgba(28, 25, 34, 0.92), rgba(16, 18, 26, 0.84));
+  border-color: rgba(232, 186, 118, 0.36);
+  border-left: 3px solid var(--ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
+}
+
+#app #chess#chess #ct .tr.act.s1 { --plate: #8a5634; --ink: #ffb978; }
+#app #chess#chess #ct .tr.act.s2 { --plate: #426485; --ink: #9dd4ff; }
+#app #chess#chess #ct .tr.act.s3 { --plate: #8f6517; --ink: #ffe07d; }
+#app #chess#chess #ct .tr.act.s4 { --plate: #5b4899; --ink: #d9beff; }
+
+#app #chess#chess #ct .tr.act > span:not(.trait-meter) {
+  padding-inline: 0;
+  background: transparent;
+  color: #fff8ec;
+  font-weight: 800;
+  font-size: 11px;
+  text-shadow: 0 1px 2px #000;
+}
+
+#app #chess#chess #ct .tr.act > b {
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+#app #chess#chess #ct .tr.act > b > s {
+  color: rgba(245, 236, 222, 0.65);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+#app #chess#chess#chess#chess #ct .tr.off {
+  background: rgba(14, 17, 25, 0.66);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+#app #chess#chess#chess#chess #ct .tr.off.near {
+  background: rgba(28, 24, 22, 0.78);
+  border-color: rgba(240, 186, 102, 0.44);
+}
+
+#app #chess#chess #ct .tr.off > span:not(.trait-meter) {
+  color: #d6dbe6;
+  font-size: 10.5px;
+  font-weight: 650;
+}
+
+#app #chess#chess #ct .tr.off > b {
+  color: #c5ccd8;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+#app #chess#chess #ct .tr.off > b > s {
+  color: rgba(197, 204, 216, 0.62);
+  text-decoration: none;
+}
+
+#app #chess#chess#chess#chess #ct .tr:not(.ld) > .trait-meter {
+  height: 3px;
+  gap: 2px;
+}
+
+#app #chess#chess #ct .trait-meter i {
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+#app #chess#chess #ct .tr.act .trait-meter .filled {
+  background: var(--ink);
+  box-shadow: 0 0 5px var(--ink);
+}
+
+/* 2. 상점 카드: 전투 역할 / 진영 태그 구분 + 시너지 매칭 강조 + 비용 가격 배지 */
+#app #chess#chess #cshop > button.sc::before {
+  inset: 0 0 19px;
+  background: linear-gradient(12deg, rgba(12, 14, 22, 0.92) 8%, rgba(14, 17, 26, 0.56) 48%, rgba(14, 17, 26, 0.12) 100%);
+}
+
+#app #chess#chess #cshop > button.sc > small {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  left: 3px;
+  bottom: 21px;
+  line-height: 1;
+}
+
+#app #chess#chess #cshop > button.sc > small > u {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1.5px 4.5px;
+  border-radius: 3px;
+  font-size: 9.5px;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+#app #chess#chess #cshop > button.sc > small > u.tag-role {
+  background: rgba(26, 39, 58, 0.88);
+  border: 1px solid rgba(132, 176, 232, 0.36);
+  color: #d7eaff;
+}
+
+#app #chess#chess #cshop > button.sc > small > u.tag-grp {
+  background: rgba(34, 27, 25, 0.86);
+  border: 1px solid rgba(217, 176, 114, 0.32);
+  color: #f3e0c2;
+}
+
+#app #chess#chess #cshop > button.sc > small > u.on {
+  background: linear-gradient(90deg, rgba(112, 74, 24, 0.96), rgba(66, 44, 18, 0.94));
+  border-color: #ffd57a;
+  color: #fff6dc;
+  box-shadow: 0 0 6px rgba(255, 213, 122, 0.45);
+}
+
+#app #chess#chess #cshop > button.sc > b {
+  border-top: 1.5px solid var(--court-tier);
+  background: #141822;
+  color: #f8f2e7;
+  font-weight: 800;
+}
+
+#app #chess#chess #cshop > button.sc > i {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(32, 24, 15, 0.92);
+  border: 1px solid rgba(240, 184, 75, 0.5);
+  color: #ffde87;
+  font-size: 11px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+
+#app #chess#chess #cshop > button.sc:disabled > i {
+  background: rgba(30, 22, 26, 0.92);
+  border-color: rgba(185, 118, 118, 0.42);
+  color: #cfa0a0;
+}
+
+#app #chess#chess #cshop > button.sc:disabled > i .icon {
+  color: #cfa0a0;
+}
+
+/* 3. 경제 바 (.cplate): 골드, 등장 확률, 비활성 경험치/새로고침 구분 */
+#app #chess#chess #cgold {
+  gap: 5px;
+  padding: 0 8px 0 5px;
+  border: 1px solid rgba(240, 184, 75, 0.42);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(38, 30, 20, 0.9), rgba(20, 17, 16, 0.92));
+  color: #ffe399;
+  font-variant-numeric: tabular-nums;
+}
+
+#app #chess#chess #cgold > .cur-ic {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+#app #chess#chess #codds > span {
+  font-size: 10.5px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  color: #eef2fa;
+}
+
+#app #chess#chess #codds > span.nil {
+  opacity: 0.36;
+}
+
+#app #chess#chess .cbt > :is(#cxp, #cre):disabled {
+  border-color: rgba(113, 131, 154, 0.3);
+  background: #141a24;
+  color: #828c9c;
+  opacity: 0.52;
+}
+
+#app #chess#chess .cbt > :is(#cxp, #cre):disabled > small {
+  color: #8e98a8;
+}
+
+/* 4. 유닛 정보 창 (#cinfo): 전투 역할·시너지 배지 + 깔끔한 능력치 줄 (내부 스크롤 방지) */
+#app #chess#chess #cinfo .info-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.5px;
+  margin: 2px 0;
+}
+
+#app #chess#chess #cinfo .info-tags > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 750;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+#app #chess#chess #cinfo .info-tags > span .icon {
+  width: 9px;
+  height: 9px;
+}
+
+#app #chess#chess #cinfo .info-tags > .tag-role {
+  background: rgba(34, 58, 92, 0.9);
+  border: 1px solid rgba(132, 186, 248, 0.45);
+  color: #e0f0ff;
+}
+
+#app #chess#chess #cinfo .info-tags > .tag-cls {
+  background: rgba(36, 40, 54, 0.9);
+  border: 1px solid rgba(182, 194, 218, 0.34);
+  color: #e8ecf5;
+}
+
+#app #chess#chess #cinfo .info-tags > .tag-grp,
+#app #chess#chess #cinfo .info-tags > .tag-uq {
+  background: rgba(54, 39, 28, 0.9);
+  border: 1px solid rgba(226, 180, 114, 0.42);
+  color: #fae5c3;
+}
+
+#app #chess#chess #cinfo .info-stats {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  margin: 0 0 2px;
+  font-size: 9.5px;
+  color: #b7c0d0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#app #chess#chess #cinfo .info-stats b {
+  color: #fff4df;
+  font-weight: 800;
+}
+
+@container (max-width: 720px) {
+  #app #chess#chess#chess#chess #ct .tr:not(.ld) {
+    grid-template: "sigil label count" 14px ". meter meter" 3px / 13px minmax(0, 1fr) 22px;
+    gap: 1px 2px;
+    padding: 0 3px;
+  }
+
+  #app #chess#chess #ct .tr > span:not(.trait-meter),
+  #app #chess#chess #ct .tr > b {
+    font-size: 9.5px;
+  }
+
+  #app #chess#chess #cshop > button.sc > small > u {
+    padding: 1px 3.5px;
+    font-size: 8.5px;
+  }
+
+  #app #chess#chess #cshop > button.sc > i {
+    padding: 1px 4px;
+    font-size: 10px;
+  }
+}

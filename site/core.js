@@ -43,7 +43,14 @@
   ];
   const GONE = ['fw', 'sea', 'sky', 'pri', 'puppet']; // resting knights: art kept, not in play
   for (let i = CARDS.length; i--;) if (GONE.includes(CARDS[i].id)) CARDS.splice(i, 1);
-  const BY = Object.fromEntries(CARDS.map(c => [c.id, c]));
+  const ADV_CARDS = [
+    { id: 'astraea', name: '아스트라이아', el: 'dark', r: 3, advTier: 5, atk: 1.06, hp: 0.96, t1: '별밤의 마녀', t2: '성좌를 엮는 대마녀', sk: '성좌의 속삭임', k: 'cosmos', p: 1.45, x: 22, d: '적 전체 공격 · 다른 아군의 스킬 게이지 충전' },
+    { id: 'freya', name: '프레이야', el: 'water', r: 3, advTier: 4, atk: 0.92, hp: 1.38, t1: '서리 숲의 영애', t2: '빙설의 여왕', sk: '만년설의 가호', k: 'shield', p: 0.32, d: '아군 전체에 보호막 부여' },
+    { id: 'calypso', name: '칼립소', el: 'water', r: 2, advTier: 3, atk: 0.88, hp: 1.08, t1: '해안 성채의 수호자', t2: '푸른 파도의 영애', sk: '파도의 선율', k: 'heal', p: 0.3, d: '아군 전체 체력 회복' },
+    { id: 'persephone', name: '페르세포네', el: 'fire', r: 2, advTier: 3, atk: 1.12, hp: 0.92, t1: '단풍 숲의 영애', t2: '홍엽의 여군주', sk: '홍엽의 불꽃', k: 'aoe', p: 1.65, d: '적 전체에 강력한 불 속성 피해' }
+  ];
+  const ALL_CARDS = [...CARDS, ...ADV_CARDS];
+  const BY = Object.fromEntries(ALL_CARDS.map(c => [c.id, c]));
   const MON = {
     slime: { n: '물빛 슬라임', el: 'water', atk: .8, hp: .9 }, wolf: { n: '잿불 늑대', el: 'fire', atk: 1.15, hp: .85 },
     golem: { n: '수정 골렘', el: 'water', atk: .85, hp: 1.4 }, grif: { n: '창공의 그리핀', el: 'wind', atk: 1.1, hp: 1 },
@@ -124,7 +131,7 @@
   function draw(s, st, tier, odds, rnd) {
     const o = odds[drawLv(st)], out = [];
     while (out.length < 5) {
-      let q = rnd(), t = o.findIndex(x => (q -= x) < 0) + 1 || o.length; const L = CARDS.filter(c => tier[c.id] === t && !out.includes(c.id));
+      let q = rnd(), t = o.findIndex(x => (q -= x) < 0) + 1 || o.length; const L = ALL_CARDS.filter(c => (tier[c.id] || c.advTier || 3) === t && !out.includes(c.id));
       if (L.length) out.push(L[Math.floor(rnd() * L.length)].id);
     }
     const cards = {}; for (const id of out) { const c = s.cards[id]; cards[id] = { lv: baseLv(st) + (c ? c.lv >> 1 : 0), evo: c ? c.evo : 0, plus: c ? c.plus : 0, copies: 0 }; }
@@ -192,6 +199,6 @@
       else if (!this.alive(this.B).length) { if (this.wave + 1 < this.stage.w.length) this.next(); else { this.over = 'win'; this.ev.push({ t: 'end', win: true }); } }
     }
   }
-  const api = { EL, ELN, BEATS, CARDS, BY, MON, STAGES, RN, maxLv, lvCost, EVO_LV, EVO_COPY, EVO_GOLD, SOUL, soulNeed, stats, power, idleRate, castleCost, IDLE_MAX, newSave, retire, addCard, pull, levelUp, canEvolve, evolve, reward, idle, draw, drawLv, baseLv, BASE, Battle };
+  const api = { EL, ELN, BEATS, CARDS, ADV_CARDS, ALL_CARDS, BY, MON, STAGES, RN, maxLv, lvCost, EVO_LV, EVO_COPY, EVO_GOLD, SOUL, soulNeed, stats, power, idleRate, castleCost, IDLE_MAX, newSave, retire, addCard, pull, levelUp, canEvolve, evolve, reward, idle, draw, drawLv, baseLv, BASE, Battle };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Core = api;
 })(typeof self !== 'undefined' ? self : this);
