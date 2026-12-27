@@ -1,0 +1,161 @@
+/* Keep the board visible behind the trait list and player standings. */
+#app #chess#chess #ct,
+#app #chess#chess #ct .trait-title {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  text-shadow: var(--lift);
+}
+
+#app #chess#chess#chess#chess #ct .tr:is(.act, .off),
+#app #chess#chess #ct > .tr.ld {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+#app #chess#chess #ct .tr.on:not(:focus-visible) {
+  outline: none;
+}
+
+#app #chess#chess #ct .tr.off .hex {
+  background: transparent;
+  color: #d0d7e1;
+}
+
+#app #chess#chess #ct .tr.act > span:not(.trait-meter) {
+  justify-self: start;
+  max-inline-size: 100%;
+  padding-inline: 3px;
+  border-radius: 3px;
+  background: #5e6775b8;
+  color: #fff;
+}
+
+#app #chess#chess #ct .tr.act.on > span:not(.trait-meter) {
+  box-shadow: inset 0 0 0 1px #ffffff8c;
+}
+
+#app #chess#chess #ct .tr.act.s1 { --plate: #795037; --ink: #ffcea4; }
+#app #chess#chess #ct .tr.act.s2 { --plate: #475e74; --ink: #e6f2ff; }
+#app #chess#chess #ct .tr.act.s3 { --plate: #735119; --ink: #ffe494; }
+#app #chess#chess #ct .tr.act.s4 { --plate: #45447a; --ink: #d8e6ff; }
+
+#app #chess#chess #ct .tr.act .trait-meter .filled {
+  background: var(--ink);
+}
+
+#app #chess#chess #cp,
+#app #chess#chess #cp > button,
+#app #chess#chess #cp > button > b {
+  background: transparent;
+  box-shadow: none;
+}
+
+#app #chess#chess #cp > button {
+  border-color: transparent;
+  color: #f6ecdc;
+  text-shadow: 0 1px 2px #10131a, 0 0 5px #10131a;
+}
+
+#app #chess#chess #cp > button.me,
+#app #chess#chess #cp > button.vs {
+  border-color: transparent;
+}
+
+#app #chess#chess #cp > button > b {
+  color: #fff;
+  text-shadow: inherit;
+}
+
+#app #chess#chess #cp > .me > :is(span, b) { color: #ffe099; }
+#app #chess#chess #cp > .vs > b { color: #ffc0ad; }
+
+/* Reserve space for the entire interest label. Only the odds can shrink. */
+#app #chess#chess .cplate {
+  grid-template-columns: max-content minmax(0, 1fr) max-content max-content 30px;
+}
+
+#app #chess#chess .cplate > #codds {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+#app #chess#chess .cplate > #clv {
+  flex-wrap: nowrap;
+  align-items: center;
+  max-inline-size: none;
+  min-inline-size: max-content;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+#app #chess#chess #clv::before { content: none; }
+#app #chess#chess #clv > span:first-child { flex: none; }
+
+/* Same button frame, with one clear action symbol and a separate price. */
+#app #chess#chess .cbt > :is(#cxp, #cre) {
+  display: grid;
+  grid-template: 13px 12px / minmax(0, 1fr) 21px;
+  align-content: center;
+  column-gap: 4px;
+  padding-inline: 6px;
+  border-color: #899cba80;
+  border-radius: 5px;
+  background: linear-gradient(160deg, #2a3950, #192434);
+  box-shadow: inset 0 1px #c4d6eb22;
+  color: #f1f5fc;
+  text-shadow: 0 1px #111722;
+}
+
+#app #chess#chess .cbt > :is(#cxp, #cre) > span {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 13px;
+}
+
+#app #chess#chess .cbt > :is(#cxp, #cre) > small {
+  grid-area: 2 / 1;
+  align-self: center;
+  gap: 3px;
+  color: #ffdfa6;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  line-height: 12px;
+  white-space: nowrap;
+}
+
+#app #chess#chess .cbt > :is(#cxp, #cre) > :is(.icon, .pi) {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+  justify-self: center;
+  width: 19px;
+  height: 19px;
+  color: #d9ecff;
+  font-size: 19px;
+  filter: drop-shadow(0 1px 1px #111722);
+}
+
+#app #chess#chess .cbt > :is(#cxp, #cre) > small > :is(.icon, .pi) {
+  width: 10px;
+  height: 10px;
+  font-size: 10px;
+}
+
+#app #chess#chess .cbt > :is(#cxp, #cre):disabled {
+  border-color: #71839a65;
+  background: #192331;
+  color: #c2c9d5;
+  box-shadow: none;
+  opacity: 1;
+  filter: none;
+}
+
+#app #chess#chess .cbt > :is(#cxp, #cre):disabled > :is(.icon, .pi) {
+  opacity: .6;
+}

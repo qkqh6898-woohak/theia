@@ -1,0 +1,92 @@
+/* The reserve tray shares the board's stage. Keep all shading transparent over the canvas. */
+#app #chess#chess #cb::after {
+  background:
+    linear-gradient(90deg, #11141bd9, #11141b78 13%, transparent 30%, transparent 72%, #11141b72 88%, #11141bdd),
+    linear-gradient(180deg, #10121b70, transparent 22%, transparent 67%, #10121b9e 76%, #10121b 93%);
+}
+
+#app #chess#chess #cn#cn {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+#app #chess#chess #cn#cn::before,
+#app #chess#chess #cn#cn::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+}
+
+#app #chess#chess #cn#cn::before {
+  inset: 40% -3px 5px;
+  clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(#c8b0915e 0 1px, transparent 1px calc(100% - 1px), #cfb9986d calc(100% - 1px)),
+    linear-gradient(180deg, #74685936, #2f2b3266);
+}
+
+#app #chess#chess #cn#cn::after {
+  inset: auto -3px 0;
+  height: 5px;
+  clip-path: polygon(0 0, 100% 0, 99% 100%, 1% 100%);
+  background: linear-gradient(180deg, #776a59c4, #2b272e);
+}
+
+#app #chess#chess #cn#cn > .bs {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+#app #chess#chess #cn#cn > .bs::before {
+  width: min(78%, 34px);
+  height: 9px;
+  bottom: 7px;
+  border: 1px solid #bca58656;
+  border-radius: 50%;
+  background: #211e275e;
+  opacity: 1;
+  pointer-events: none;
+}
+
+#app #chess#chess #cn#cn > .bs:is(.sel, .to)::before {
+  border-color: #f6ca8a;
+  background: #d59c5540;
+  box-shadow: 0 0 7px #f4bb6766;
+}
+
+#app #chess#chess #cn#cn > .bs > .bu {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+#app #chess#chess #cn#cn .bu > img {
+  inset: auto auto 9px 50%;
+  translate: -50% 0;
+  width: min(100%, 48px);
+  height: 43px;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+}
+
+#app #chess#chess #cn#cn .bu.b3 > img { opacity: 0; }
+
+#app #chess#chess #cn#cn .bu > b {
+  padding: 1px 2px;
+  background: none;
+  color: #f5ebdb;
+  text-shadow: 0 1px 3px #06070b, 0 0 3px #06070b;
+  pointer-events: none;
+}

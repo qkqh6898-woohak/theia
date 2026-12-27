@@ -1,0 +1,640 @@
+/* 로비 첫 화면 개편: 아이콘, 재화 표시, 오른쪽 일러스트 경계, 대표 기사 안내 */
+#app {
+  --lb-ink: #0f1116;
+  --lb-glass: rgba(16, 17, 23, 0.78);
+  --lb-glass-hi: rgba(34, 29, 25, 0.88);
+  --lb-gold: #d9b072;
+  --lb-gold-dim: rgba(217, 176, 114, 0.38);
+  --lb-gold-soft: rgba(217, 176, 114, 0.14);
+}
+
+/* 상단 재화 표시: 어두운 반투명 캡슐 + 벡터 아이콘 + 숫자 정렬 */
+#top {
+  inset: 7px var(--sr) auto var(--sl);
+  height: 36px;
+}
+
+#top .wallet {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-shadow: none;
+}
+
+#top .wallet > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 2px 11px 2px 6px;
+  border: 1px solid var(--lb-gold-dim);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(28, 25, 30, 0.84), rgba(14, 15, 20, 0.88));
+  box-shadow: inset 0 1px 0 rgba(255, 238, 204, 0.12), 0 3px 10px rgba(0, 0, 0, 0.42);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+#top .wallet > #gold {
+  border-color: rgba(240, 184, 75, 0.45);
+}
+
+#top .wallet > #gems {
+  border-color: rgba(95, 208, 255, 0.42);
+}
+
+#top .wallet > #souls {
+  border-color: rgba(183, 136, 255, 0.45);
+}
+
+#top .wallet > span > .cur-ic {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+
+#top .wallet > span > b {
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #f6efe4;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+/* 오른쪽 일러스트: 더 넓은 시야, 부드러운 경계 전환 */
+#view .lobby {
+  background: linear-gradient(115deg, #0d0f14 0%, #14171f 42%, #1d171c 100%), url(assets/bg/home.webp) center 46%/cover;
+}
+
+#view .lobby > canvas.live,
+#view .lobby > video.live {
+  position: absolute;
+  z-index: -3;
+  inset: 0 0 auto auto;
+  display: block;
+  width: 78%;
+  height: 100%;
+  clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+  object-fit: cover;
+  object-position: 56% 18%;
+  background: url(assets/bg/lobby.webp) 56% 18% / cover no-repeat;
+  pointer-events: none;
+}
+
+#view .summon > video.live {
+  position: absolute;
+  z-index: -3;
+  inset: 0 0 auto auto;
+  display: block;
+  width: 66%;
+  height: 100%;
+  clip-path: polygon(23% 0, 100% 0, 100% 100%, 0 100%);
+  object-fit: cover;
+  object-position: 50% 16%;
+  background: 50% 16% / cover no-repeat;
+  pointer-events: none;
+}
+
+#view .lobby::before {
+  background: linear-gradient(180deg, rgba(245, 190, 128, 0.48) 0%, rgba(212, 114, 76, 0.24) 62%, transparent 96%);
+  clip-path: polygon(34.48% 0, 34.68% 0, 22.2% 100%, 22% 100%);
+}
+
+#view .lobby::after {
+  background:
+    linear-gradient(90deg, rgba(13, 15, 20, 0.94) 0%, rgba(13, 15, 20, 0.86) 24%, rgba(13, 15, 20, 0.45) 36%, transparent 50%),
+    radial-gradient(ellipse 230px 76px at calc(100% - 76px) 4px, rgba(11, 12, 17, 0.56) 0%, transparent 72%),
+    radial-gradient(ellipse 250px 145px at calc(100% - 76px) calc(100% - 10px), rgba(11, 10, 15, 0.82) 10%, rgba(12, 11, 16, 0.45) 55%, transparent 100%),
+    linear-gradient(0deg, rgba(11, 12, 17, 0.88) 0%, rgba(11, 12, 17, 0.42) 14%, transparent 36%);
+}
+
+/* 왼쪽 바로가기: 현대적인 다크-브론즈 벡터 버튼 */
+#view .lobby > .tools {
+  top: clamp(66px, 18cqh, 76px);
+  left: var(--sl);
+  display: grid;
+  grid-auto-rows: auto;
+  gap: 6px;
+}
+
+#app #view .lobby > .tools > button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  width: 112px;
+  min-height: 36px;
+  margin: 0;
+  padding: 4px 10px 4px 4px;
+  border: 1px solid rgba(217, 176, 114, 0.24);
+  border-radius: 9px;
+  background: linear-gradient(90deg, rgba(24, 24, 31, 0.84), rgba(16, 17, 22, 0.62));
+  box-shadow: inset 0 1px 0 rgba(255, 240, 210, 0.08), 0 3px 10px rgba(0, 0, 0, 0.3);
+  color: #efe6d9;
+  font-family: var(--face);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 140ms ease;
+}
+
+#app #view .lobby > .tools > button > .tool-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  background: none;
+  color: #efd093;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.72));
+}
+
+#app #view .lobby > .tools > button > .tool-badge > .tool-ic {
+  width: 20px;
+  height: 20px;
+}
+
+#app #view .lobby > .tools > button > .tool-lbl {
+  position: relative;
+}
+
+#app #view .lobby > .tools > button > .tool-lbl::after {
+  content: none;
+}
+
+#app #view .lobby > .tools > button:is(:hover, :focus-visible) {
+  border-color: rgba(235, 194, 128, 0.72);
+  background: linear-gradient(90deg, rgba(48, 38, 28, 0.92), rgba(22, 22, 28, 0.76));
+  color: #fff6e6;
+}
+
+#app #view .lobby > .tools > button:is(:hover, :focus-visible) > .tool-badge {
+  border-color: #f0cb8b;
+  color: #fff2d1;
+}
+
+#app #view .lobby > .tools > #claim.unread::after {
+  content: "";
+  position: absolute;
+  inset: 5px 7px auto auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff7a4f;
+  box-shadow: 0 0 0 2px #15141a, 0 0 8px rgba(255, 122, 79, 0.8);
+}
+
+/* 영웅 이름 / 버전 라벨 */
+#app #view .lobby > .hero-id {
+  left: var(--sl);
+  bottom: clamp(68px, 19.5cqh, 78px);
+  padding: 2px 0 2px 10px;
+  border-left: 2px solid #e0a762;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.78);
+}
+
+#app #view .lobby > .hero-id > h2 {
+  display: block;
+  font-size: clamp(16px, 4.9cqh, 20px);
+  font-weight: 850;
+  color: #f8f0e2;
+  letter-spacing: -0.03em;
+}
+
+#app #view .lobby > .hero-id > .ver {
+  display: block;
+  margin-top: 2px;
+  font-size: 10.5px;
+  color: rgba(222, 208, 189, 0.82);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 시작 버튼 */
+#app .lobby > #goc.start {
+  right: var(--sr);
+  bottom: calc(14px + var(--sb));
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: clamp(152px, 22cqw, 190px);
+  min-height: 68px;
+  padding: 10px 14px;
+  border: 1px solid #d7aa6c;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(61, 43, 28, 0.94), rgba(22, 19, 22, 0.96));
+  box-shadow: inset 0 1px 0 rgba(255, 232, 186, 0.28), inset 0 0 0 2px rgba(18, 12, 10, 0.7), 0 8px 20px rgba(0, 0, 0, 0.52);
+  text-align: center;
+}
+
+#app .lobby > #goc.start > strong {
+  font-size: clamp(24px, 3.6cqw, 31px);
+  letter-spacing: -0.04em;
+  color: #fff6e6;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+#app .lobby > #goc.start:is(:hover, :focus-visible) {
+  border-color: #f3cc90;
+  background: linear-gradient(180deg, rgba(84, 58, 35, 0.96), rgba(28, 22, 24, 0.96));
+}
+
+/* 하단 내비게이션 독 */
+#app[data-tab="home"] #nav {
+  left: var(--sl);
+  bottom: calc(10px + var(--sb));
+  width: min(352px, calc(100% - var(--sl) - var(--sr) - 196px));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  column-gap: 2px;
+  padding: 4px;
+  border: 1px solid rgba(217, 176, 114, 0.26);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(22, 21, 28, 0.9), rgba(12, 13, 18, 0.94));
+  box-shadow: inset 0 1px 0 rgba(255, 238, 204, 0.1), 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+#app[data-tab="home"] #nav > button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 44px;
+  gap: 3px;
+  padding: 4px 2px;
+  border-radius: 8px;
+  color: #b9ad9f;
+  font-family: var(--face);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.05;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+#app[data-tab="home"] #nav > button > .nav-ic {
+  width: 21px;
+  height: 21px;
+  color: #c9b79c;
+  flex: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
+}
+
+#app[data-tab="home"] #nav > button[aria-current] {
+  min-height: 44px;
+  background: linear-gradient(180deg, rgba(217, 176, 114, 0.22), rgba(217, 176, 114, 0.08));
+  color: #fff2d6;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: inset 0 0 0 1px rgba(217, 176, 114, 0.34);
+}
+
+#app[data-tab="home"] #nav > button[aria-current]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: #f0c27b;
+}
+
+#app[data-tab="home"] #nav > button[aria-current] > .nav-ic {
+  width: 21px;
+  height: 21px;
+  color: #f6cf84;
+  filter: drop-shadow(0 0 6px rgba(246, 207, 132, 0.42));
+}
+
+#app[data-tab="home"] #nav > button:is(:hover, :focus-visible):not([aria-current]) {
+  color: #f4eadb;
+  background: rgba(255, 232, 194, 0.07);
+}
+
+#app[data-tab="home"] #nav > button.dot::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 11px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff7a4f;
+  box-shadow: 0 0 0 1.5px #14131a;
+}
+
+/* 체스 로비: 대표 기사 안내 문구와 목록 스크롤 정리 */
+#view .clob .lwho {
+  row-gap: 1px;
+  padding-left: 8px;
+  border-left: 2px solid var(--lb-gold);
+}
+
+#view .clob .lwho i {
+  font-size: 10.5px;
+  color: #cbbba6;
+  line-height: 1.25;
+}
+
+#view .clob #ldr .llist {
+  scrollbar-width: none;
+  padding-right: 18px;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
+}
+
+#view .clob #ldr .llist::-webkit-scrollbar {
+  display: none;
+}
+
+/* 640x340 등 낮은 가로 화면 대응 */
+@container (max-height: 372px) {
+  #view .lobby > .tools {
+    top: 58px;
+    gap: 4px;
+  }
+
+  #app #view .lobby > .tools > button {
+    width: 102px;
+    min-height: 32px;
+    padding: 3px 8px 3px 3px;
+    font-size: 12px;
+  }
+
+  #app #view .lobby > .tools > button > .tool-badge {
+    width: 22px;
+    height: 22px;
+  }
+
+  #app #view .lobby > .tools > button > .tool-badge > .tool-ic {
+    width: 17px;
+    height: 17px;
+  }
+
+  #app #view .lobby > .hero-id {
+    display: block;
+    bottom: 62px;
+  }
+
+  #app #view .lobby > .hero-id > h2 {
+    font-size: 15px;
+  }
+
+  #app[data-tab="home"] #nav {
+    bottom: calc(6px + var(--sb));
+    width: min(322px, calc(100% - var(--sl) - var(--sr) - 168px));
+    padding: 3px;
+  }
+
+  #app[data-tab="home"] #nav > button,
+  #app[data-tab="home"] #nav > button[aria-current] {
+    min-height: 40px;
+    font-size: 10.5px;
+  }
+
+  #app .lobby > #goc.start {
+    width: 148px;
+    min-height: 58px;
+    bottom: calc(10px + var(--sb));
+  }
+}
+
+/* 설정 창 오디오 상태 표시 & 소리 확인 버튼 + 세로 넘침 방지 */
+#app #modal > .sheet.set {
+  box-sizing: border-box;
+  gap: 4px;
+  padding: 6px 14px 8px;
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+#modal .set > header {
+  min-height: 30px;
+  padding-bottom: 3px;
+}
+
+#modal .set > header > .rw-x {
+  min-width: 30px;
+  min-height: 28px;
+  height: 28px;
+  line-height: 1;
+}
+
+#modal .set > .set-row {
+  min-height: 28px;
+  font-size: 12.5px;
+}
+
+#modal .set input[type="range"] {
+  height: 24px;
+}
+
+#modal .set .seg {
+  margin: 0;
+  border-radius: 6px;
+  box-shadow: none;
+  overflow: visible;
+}
+
+#modal .set > .set-audio-state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 28px;
+  padding: 2px 9px;
+  border: 1px solid rgba(217, 176, 114, 0.24);
+  border-radius: 6px;
+  background: rgba(20, 21, 27, 0.72);
+  font-size: 11.5px;
+  color: #cbbda9;
+}
+
+#modal .set > .set-audio-state > span[data-on="1"] {
+  color: #f5d292;
+  font-weight: 700;
+}
+
+#modal .set > .set-audio-state > #stest {
+  flex: none;
+  height: 24px;
+  min-height: 0;
+  padding: 0 10px;
+  border: 1px solid rgba(217, 176, 114, 0.45);
+  border-radius: 5px;
+  background: #2f2620;
+  color: #f6e0b7;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+#modal .set > .set-audio-state > #stest:is(:hover, :focus-visible) {
+  border-color: #f3cc90;
+  background: #3f3126;
+}
+
+#modal .set :is(.seg, .set-foot) > button,
+#app #modal .set .set-foot > .btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  min-height: 0;
+  padding: 0 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  background: #21242b;
+  color: var(--ivory);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+#app #modal .set .set-foot > #sok {
+  border-color: rgba(217, 176, 114, 0.55);
+  background: linear-gradient(180deg, #4b3826, #2d231b);
+  color: #fff2d6;
+}
+
+#modal .set > .set-foot {
+  padding-top: 5px;
+}
+
+@container (max-height: 372px) {
+  #app #modal > .sheet.set {
+    gap: 3px;
+    padding: 4px 12px 6px;
+  }
+
+  #modal .set > header {
+    min-height: 26px;
+    padding-bottom: 2px;
+  }
+
+  #modal .set > header > .rw-x {
+    min-width: 26px;
+    min-height: 24px;
+    height: 24px;
+  }
+
+  #modal .set > .set-row {
+    min-height: 24px;
+    font-size: 12px;
+  }
+
+  #modal .set input[type="range"] {
+    height: 20px;
+  }
+
+  #modal .set > .set-audio-state {
+    min-height: 24px;
+    padding: 1px 8px;
+    font-size: 11px;
+  }
+
+  #modal .set > .set-audio-state > #stest {
+    height: 20px;
+    padding: 0 8px;
+  }
+
+  #modal .set :is(.seg, .set-foot) > button,
+  #app #modal .set .set-foot > .btn {
+    height: 28px;
+    min-height: 0;
+    font-size: 11.5px;
+  }
+}
+
+/* 초반 로비 레이어별 등장 애니메이션 + 아이콘 미세 반응 (동작 줄이기 존중) */
+@media (prefers-reduced-motion: no-preference) {
+  #view .lobby > canvas.live,
+  #view .lobby > video.live {
+    animation: lb-bg-in 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  #view .lobby::before {
+    animation: lb-slash-in 540ms cubic-bezier(0.22, 1, 0.36, 1) 70ms both;
+  }
+
+  #view .lobby > .wordmark {
+    animation: lb-left-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+  }
+
+  #app[data-tab="home"] #top .wallet > span {
+    animation: lb-top-in 380ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+  }
+
+  #app[data-tab="home"] #top .wallet > #gems {
+    animation-delay: 175ms;
+  }
+
+  #app #view .lobby > .tools > button {
+    animation: lb-left-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  #app #view .lobby > .tools > button:nth-child(1) { animation-delay: 145ms; }
+  #app #view .lobby > .tools > button:nth-child(2) { animation-delay: 195ms; }
+  #app #view .lobby > .tools > button:nth-child(3) { animation-delay: 245ms; }
+  #app #view .lobby > .tools > button:nth-child(4) { animation-delay: 295ms; }
+
+  #app #view .lobby > .hero-id {
+    animation: lb-left-in 400ms cubic-bezier(0.22, 1, 0.36, 1) 270ms both;
+  }
+
+  #app[data-tab="home"] #nav {
+    animation: lb-bottom-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 310ms both;
+  }
+
+  #app .lobby > #goc.start {
+    animation: lb-cta-in 440ms cubic-bezier(0.22, 1, 0.36, 1) 360ms both;
+  }
+
+  #app #view .lobby > .tools > button:is(:hover, :focus-visible) > .tool-badge > .tool-ic {
+    transform: scale(1.1);
+    transition: transform 150ms ease;
+  }
+
+  #app #view .lobby > .tools > #gear:is(:hover, :focus-visible) > .tool-badge > .tool-ic {
+    transform: rotate(60deg);
+    transition: transform 280ms ease;
+  }
+}
+
+@keyframes lb-bg-in {
+  from { opacity: 0; transform: scale(1.03); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes lb-slash-in {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes lb-left-in {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes lb-top-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lb-bottom-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes lb-cta-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

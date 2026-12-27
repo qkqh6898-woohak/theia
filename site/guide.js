@@ -1,14 +1,14 @@
-// First-game hints, one thing per round (written by Codex).
+// Optional preparation hints, one thing per round.
 (() => {
   const key = 'theia-guide';
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
-  const seen = new Set(Array.isArray(saved.done) ? saved.done : []);
-  let off = saved.off === true, finished = saved.finished === true, lesson;
+  const seen = new Set();
+  let enabled = saved.enabled === true, lesson, sessionBoard;
 
   function save() {
     try {
-      localStorage.setItem(key, JSON.stringify({ done: [...seen], off, finished }));
+      localStorage.setItem(key, JSON.stringify({ enabled }));
     } catch {}
   }
 
@@ -108,21 +108,25 @@
     layer.innerHTML =
       '<i aria-hidden="true"></i><div><span aria-live="polite"></span>' +
       '<button type="button">안내 끄기</button></div>';
-    layer.querySelector('button').onclick = () => {
-      off = true;
-      save();
-      layer.hidden = true;
-    };
+    layer.querySelector('button').onclick = () => setEnabled(false);
     root.append(layer);
 
     return layer;
   }
 
+  function setEnabled(value) {
+    enabled = !!value;
+    save();
+    if (!enabled) document.querySelector('#chess .theia-guide')?.remove();
+  }
+
   window.Guide = {
-    get off() { return off; },
+    get off() { return !enabled; },
+    get enabled() { return enabled; },
+    setEnabled,
     viewedTrait() {
-      if (lesson?.round !== 4 || lesson.done) return;
-      lesson.done = true; seen.add(4); save();
+      if (!enabled || lesson?.round !== 4 || lesson.done) return;
+      lesson.done = true; seen.add(4);
     },
     step({ G, me, f, root, duo }) {
       if (!G || !me || !root || root.hidden) return;
@@ -130,17 +134,15 @@
       const round = G.round, board = q('#cb');
       let layer = q('.theia-guide');
 
-      if (!finished && (round > 5 || G.over || me.hp <= 0)) {
-        finished = true;
-        save();
-      }
-      if (f || finished || !board || (layer && +layer.dataset.round !== round)) {
+      if (sessionBoard !== board) { sessionBoard = board; lesson = null; seen.clear(); }
+      const active = enabled && !f && board && round >= 1 && round <= 5 && !G.over && me.hp > 0;
+      if (!active || (layer && +layer.dataset.round !== round)) {
         if (layer) {
           layer.remove();
           layer = null;
         }
       }
-      if (off || finished || f || !board || round < 1) return;
+      if (!active) return;
 
       if (!lesson || lesson.board !== board || lesson.round !== round || lesson.player !== me.i) {
         lesson = {
@@ -158,7 +160,7 @@
         if (!lesson.cells.has(u.uid)) lesson.cells.set(u.uid, cell(u));
       }
       const next = hint(q, G, me, duo);
-      if (next === null) { lesson.done = true; seen.add(round); save(); }
+      if (next === null) { lesson.done = true; seen.add(round); }
       const [target, copy] = next || [];
       if (!rect(target)) {
         if (layer) layer.hidden = true;

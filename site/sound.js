@@ -90,13 +90,13 @@
     const s = stalled; stalled = null; if (!s || ctx !== s.c || (ctx.state === 'running' && ctx.currentTime > s.t)) return;
     halt(); s.c.onstatechange = null; for (const v of [...voices]) v.cut(); for (const k of Object.keys(last)) delete last[k]; for (const a of tracks) quiet(a); ctx = null; wanted = false; s.c.close().catch(() => {});
   }
-  function unlock(e) {
-    if (!e.isTrusted || !allowed()) return;
+  function ensureAudio() {
+    if (!allowed()) return false;
     renew();
     if (!ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      try { ctx = new AC(); } catch { return; }
+      if (!AC) return false;
+      try { ctx = new AC(); } catch { return false; }
       master = ctx.createGain(); master.gain.value = 0;
       mix = ctx.createDynamicsCompressor(); mix.threshold.value = -17; mix.ratio.value = 5;
       mix.connect(master).connect(ctx.destination);
@@ -106,6 +106,23 @@
       ctx.onstatechange = wake;
     }
     sync(true);
+    return true;
+  }
+  function unlock(e) {
+    if (!e.isTrusted) return;
+    ensureAudio();
+  }
+  function resume() { return ensureAudio(); }
+  function status() {
+    return {
+      state: ctx ? ctx.state : 'locked',
+      mode,
+      song,
+      playing: !!(ctx && ctx.state === 'running' && tracks && tracks.some(a => a.to > 0 && a.on.size > 0)),
+      vAll: vol('vAll'),
+      vBgm: vol('vBgm'),
+      vFx: vol('vFx'),
+    };
   }
   function init(getPrefs) { if (typeof getPrefs === 'function') read = getPrefs; sync(); }
   for (const e of ['mousedown','pointerup','touchend','keydown'])
@@ -123,5 +140,5 @@
     for (const v of voices) v.cut();
     music('none');
   }
-  window.Sound = { init, play, music, stop };
+  window.Sound = { init, play, music, stop, resume, status };
 })();

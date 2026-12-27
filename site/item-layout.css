@@ -1,0 +1,178 @@
+#app #chess#chess > .cl > #cpan:not([hidden]):has(> .pb > .what) {
+  --item-panel-line: #a4b6cf29;
+  --item-panel-muted: #a9b8cd;
+  width: 200px;
+  max-height: min(20rem, calc(100cqh - 147px - var(--sb, 0px)));
+  padding: 0 6px 5px;
+  border: 1px solid #536580;
+  border-image: none;
+  border-radius: 8px;
+  background: #141e2df5;
+  box-shadow: 0 7px 22px #05091072;
+  color: #edf3ff;
+}
+
+#app #chess#chess #cpan:has(> .pb > .what) > .px {
+  min-height: 27px;
+  padding-inline: 2px;
+  border-bottom-color: var(--item-panel-line);
+}
+
+#app #chess#chess #cpan:has(> .pb > .what) > .px > b {
+  color: #f0f5ff;
+  font-size: 12px;
+}
+
+#app #chess#chess #cpan:has(> .pb > .what) > .pb {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #6b7f9b transparent;
+}
+
+#app #chess #cpan:has(> .pb > .what) > .pb > * {
+  flex: none;
+}
+
+#app #chess#chess #cpan .what {
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border: 1px solid var(--item-panel-line);
+  border-radius: 5px;
+  background: #243248;
+}
+
+#app #chess#chess #cpan .what > .it {
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+}
+
+#app #chess#chess #cpan .what small {
+  display: block;
+  color: #c2ddf8;
+  font-weight: 700;
+}
+
+#app #chess#chess #cpan .what .hot {
+  margin: 1px 0 0;
+  color: #edf3ff;
+}
+
+#app #chess#chess #cpan .pb > .to {
+  display: block;
+  margin: 0;
+  padding-inline: 2px;
+  color: var(--item-panel-muted);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+#app #chess#chess #cpan .to > b {
+  color: #c2ddf8;
+}
+
+#app #chess#chess #cpan .mh2 {
+  order: 1;
+  padding: 4px 2px 0;
+  border-top: 1px solid var(--item-panel-line);
+  color: var(--item-panel-muted);
+  white-space: normal;
+}
+
+#app #chess#chess #cpan .mix {
+  gap: 2px;
+}
+
+#app #chess#chess #cpan .mix > li > button:first-child {
+  grid-template-columns: 19px 7px 19px minmax(0, 1fr) auto;
+  gap: 3px;
+  min-height: 26px;
+  padding: 2px 4px;
+  border: 1px solid var(--item-panel-line);
+  border-radius: 5px;
+  background: #1b293d;
+}
+
+#app #chess#chess #cpan .mix .it {
+  --it-size: 19px;
+  border-radius: 3px;
+}
+
+#app #chess#chess #cpan .mix > li > button::before {
+  content: "";
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  width: 4px;
+  height: 4px;
+  border: solid currentColor;
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+
+#app #chess#chess #cpan .mix .it:first-child {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+#app #chess#chess #cpan .mix .it:nth-child(2) {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+#app #chess#chess #cpan .mix > li > button:disabled {
+  color: #b9c8dc;
+}
+
+#app #chess#chess #cpan .mix > li > button:disabled > .it {
+  opacity: .74;
+}
+
+#app #chess#chess #cpan .mix > li > button.can {
+  border-color: #64c0ae;
+  background: #224640;
+  color: #eefdf9;
+}
+
+#app #chess#chess #cpan .mix > li > button.can:hover {
+  background: #2b574e;
+}
+
+#app #chess#chess #cpan .mix > li > button.can:focus-visible {
+  outline: 2px solid #a4f2de;
+  outline-offset: -2px;
+}
+
+#app #chess#chess #cpan .mix > li > button > em {
+  padding: 1px 3px;
+  border-radius: 3px;
+  background: #a4f2de;
+  color: #122f2c;
+  font-weight: 700;
+}
+
+@container (max-height: 375px) {
+  #app #chess#chess #cpan:has(.mix) .what {
+    display: flow-root;
+  }
+
+  #app #chess#chess #cpan:has(.mix) .what > .it {
+    float: inline-start;
+    width: 26px;
+    height: 26px;
+    margin-inline-end: 6px;
+  }
+
+  #app #chess#chess #cpan:has(.mix) .what :is(small, .hot) {
+    line-height: 1.25;
+  }
+
+  #app #chess#chess #cpan:has(.mix) .pb > .to {
+    order: 1;
+  }
+}

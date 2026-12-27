@@ -6,7 +6,7 @@ const ChessUI = (() => {
   const PRIZE = [[300, 900], [180, 700], [130, 500], [90, 400], [60, 300], [40, 200], [30, 150], [20, 100]], LV = [['쉬움', -2], ['보통', 0], ['어려움', 2]];
   const EMI = { wing: 'star', spark: 'flame', veil: 'shield', road: 'orb' }, tico = k => EMI[k] || 't-' + k; // unique traits borrow an icon
   const IT = Object.keys(X.ITEMS).filter(k => !k.includes('g')), badge = i => { if (i.includes('g')) return `<b class="it emb2 ${i.length > 1 ? 'full' : ''}" style="--ex:${['g', 'ag', 'bg', 'cg', 'dg', 'eg', 'fg', 'gg'].indexOf(i) % 4};--ey:${['g', 'ag', 'bg', 'cg', 'dg', 'eg', 'fg', 'gg'].indexOf(i) >> 2}"></b>`; const n = IT.indexOf(i); return `<b class="it ${i.length > 1 ? 'full' : ''}" style="--ix:${n % 7};--iy:${Math.floor(n / 7)}"></b>`; };
-  const TX = {"boom": "해빙 폭발", "up": "승급", "upStat": "공격력 {} → {}", "upHp": "체력 {} → {}", "ldr": "지휘관", "ldrD": "전술 스킬을 쓰면 {} 속성 아군의 스킬 게이지가 25% 차요.", "ldrBtn": "변경", "ldrNone": "기사를 소환하면 지휘관을 바꿀 수 있어요.", "ldGrow": "7라운드부터 Lv.2 · 효과 1.2배\n14라운드부터 Lv.3 · 효과 1.4배", "ldLv": "효과 {}배", "ldUp": "전술 스킬 강화 · {} Lv.{}", "synAria": "배치하면 {} 시너지가 발동하거나 강화돼요.", "foldOpen": "상점 열기", "foldClose": "상점 접기", "aimHint": "드래그하면 범위가 보여요. 손을 떼면 발동해요.", "aimBtn": "조준 중", "tipFoe": "적×{}", "tipAlly": "아군×{}", "tipNone": "없음", "rngTip": "사거리 {}칸", "shdTip": "보호막 {}명", "capTip": "배치 한도에 도달했어요.", "lastWin": "지난 전투 · 승리", "lastLose": "지난 전투 · 패배", "rvTitle": "{}라운드 전투 기록", "rvMe": "나", "rvFoe": "상대", "rvDmg": "막대가 길수록 더 많은 피해를 입혔어요.", "rvLead": "전술 스킬로 입힌 피해는 제외했어요.", "rvClose": "닫기", "rvFinal": "마지막 전투 기록", "mixHint":"가진 재료끼리 바로 합칠 수 있어요.","mixBtn":"합치기","mixNeed":"재료 부족","mixDone":"{} 완성","magUsed":"장착한 아이템을 모두 돌려받았어요.","magNone":"장착한 아이템이 없어요.","gearNext":"둘이 하기에서는 다음 전투부터 적용돼요.","dmgTitle":"피해량","dmgMe":"나","dmgFoe":"상대","dmgClose":"닫기","dmgMore":"전투 기록","help1": "상점 카드에는 배치 시 발동하거나 강화되는 시너지가 표시돼요.", "help2": "전술 스킬은 알맞은 때에 자동으로 나가요. 직접 쓰려면 스킬을 누른 뒤 원하는 위치를 터치하세요."};
+  const TX = {"boom": "해빙 폭발", "up": "승급", "upStat": "공격력 {} → {}", "upHp": "체력 {} → {}", "ldr": "지휘관", "ldrD": "내 이름과 초상으로 전장에 표시돼요.", "ldrBtn": "변경", "ldrNone": "기사를 소환하면 지휘관을 바꿀 수 있어요.", "ldGrow": "7라운드부터 Lv.2 · 효과 1.2배\n14라운드부터 Lv.3 · 효과 1.4배", "ldLv": "효과 {}배", "ldUp": "전술 스킬 강화 · {} Lv.{}", "synAria": "배치하면 {} 시너지가 발동하거나 강화돼요.", "foldOpen": "상점 열기", "foldClose": "상점 접기", "aimHint": "드래그하면 범위가 보여요. 손을 떼면 발동해요.", "aimBtn": "조준 중", "tipFoe": "적×{}", "tipAlly": "아군×{}", "tipNone": "없음", "rngTip": "사거리 {}칸", "shdTip": "보호막 {}명", "capTip": "배치 한도에 도달했어요.", "lastWin": "지난 전투 · 승리", "lastLose": "지난 전투 · 패배", "rvTitle": "{}라운드 전투 기록", "rvMe": "나", "rvFoe": "상대", "rvDmg": "막대가 길수록 더 많은 피해를 입혔어요.", "rvLead": "전술 스킬로 입힌 피해는 제외했어요.", "rvClose": "닫기", "rvFinal": "마지막 전투 기록", "mixHint":"가진 재료끼리 바로 합칠 수 있어요.","mixBtn":"합치기","mixNeed":"재료 부족","mixDone":"{} 완성","magUsed":"장착한 아이템을 모두 돌려받았어요.","magNone":"장착한 아이템이 없어요.","gearNext":"둘이 하기에서는 다음 전투부터 적용돼요.","dmgTitle":"피해량","dmgMe":"나","dmgFoe":"상대","dmgClose":"닫기","dmgMore":"전투 기록","help1": "상점 카드에는 배치 시 발동하거나 강화되는 시너지가 표시돼요.", "help2": "전술 스킬은 알맞은 때에 자동으로 나가요. 직접 쓰려면 스킬을 누른 뒤 원하는 위치를 터치하세요."};
   Object.assign(TX, { kindItem: '아이템', kindPart: '아이템 재료', kindTrait: '시너지', kindLead: '전술 스킬', remain: '{}장' });
   Object.assign(TX, DUO_TX, window.Net ? NET_TX : null); // words for two players (duo-text.js); the website version has its own (net-text.js)
   const say = (k, ...a) => a.reduce((s, x) => s.replace('{}', x), TX[k]);
@@ -39,26 +39,28 @@ const ChessUI = (() => {
   }
   function manual(end) { const m = document.querySelector('#modal'); m.hidden = false; m.innerHTML = `<div class="sheet wide">${HELP()}</div>`; m.querySelector('#cok').onclick = () => { m.hidden = true; m.innerHTML = ''; end?.(); }; }
   function fresh() { put(KEY + '-l', null); last = null; D = null; G = new X.Game(Math.random, LV[rec.lv][1]); open(); }
-  // the commander: one owned card leads; its element answers the tactical skill
+  // The selected portrait identifies the player. Legacy games still use its element for commander skills.
   const mine = () => C.CARDS.filter(c => Shell.S.cards[c.id]).sort((a, b) => b.r - a.r), cmdr = () => { if (!rec) loadRec(); const L = mine(); return (L.find(c => c.id === rec.cmd) || L[0] || C.BY.eng).id; };
   const por = (id, z = 1.6, a = 1) => { const e = Shell.S.cards[id]?.evo; return `background-image:url(${face(id, e ? 2 : 1)});${faceCss(id, e ? 1 : 0, z, a)}`; };
   function ldrWire(view) {
     const b = view.querySelector('#ldr'), id = cmdr(), c = C.BY[id], L = mine(), e = Shell.S.cards[id]?.evo; view.querySelector('.cart').style.backgroundImage = `url(${face(id, e ? 2 : 1)})`;
-    b.innerHTML = `<div class="lwho ${c.el}"><small>${TX.ldr}</small><b>${c.name}</b><i>${say('ldrD', C.ELN[c.el])}</i></div>${L.length ? `<div class="llist">${L.map(x => `<button class="${x.el} ${x.id === id ? 'on' : ''}" data-c="${x.id}" aria-label="${x.name}" aria-pressed="${x.id === id}"><span class="lpic" style="${por(x.id)}"></span></button>`).join('')}</div>` : `<p class="lno">${TX.ldrNone}</p>`}`;
+    b.innerHTML = `<div class="lwho ${c.el}"><small>대표 기사</small><b>${c.name}</b><i>전장 초상화 · 지휘관으로 표시</i></div>${L.length ? `<div class="llist" role="group" aria-label="대표 기사 선택">${L.map(x => `<button class="${x.el} ${x.id === id ? 'on' : ''}" data-c="${x.id}" aria-label="${x.name}" aria-pressed="${x.id === id}"><span class="lpic" style="${por(x.id)}"></span></button>`).join('')}</div>` : '<p class="lno">기사를 소환하면 대표 기사를 바꿀 수 있어요.</p>'}`;
     b.querySelectorAll('[data-c]').forEach(e => e.onclick = () => { const x = b.querySelector('.llist').scrollLeft; rec.cmd = e.dataset.c; put(KEY + '-r', rec); Sound.play('click'); ldrWire(view); b.querySelector('.llist').scrollLeft = x; });
   }
   const speed = () => f && D && D.pvp ? 1 : Shell.prefs.cs || 1;
   function open() {
     Sound.music('prep', tune(G.mon));
     me = G.P[mi()]; names(); f = null; flip = false; aimAt = aimPid = null; last = readLast(); sel = eye = item = peek = look = drag = hov = hovI = null; dmgOn = 0; aim = false; grew = 0; root.classList.remove('aiming', 'dragging'); els.clear(); root.hidden = false; const md = document.querySelector('#modal'); md.hidden = true; md.innerHTML = '';
-    root.innerHTML = `<header class="hud"><div class="hud-side"><button id="cx" aria-label="나가기">${ico('back')}</button></div><div class="hc"><h2 id="cr" class="round"></h2><span id="ctime"></span></div><div class="hud-side hud-tools"><button id="cset" aria-label="설정">${pi('gear')}</button></div></header>
-      <aside class="cl"><div id="ct" class="ct"></div><div id="cpan" hidden></div><div id="ci" class="ci"></div></aside>
+    root.innerHTML = `<header class="hud"><div class="hud-side"><button id="cx" aria-label="나가기">${ico('back')}</button></div><div class="hc"><button id="cphase" type="button" aria-haspopup="dialog"></button><h2 id="cr" class="round"></h2><span id="ctime"></span></div><div class="hud-side hud-tools"><button id="cset" aria-label="설정">${ico('adjust')}</button></div></header>
+      <aside class="cl" aria-label="시너지와 장비"><div id="ct" class="ct"></div><div id="cpan" hidden></div><div id="ci" class="ci"></div></aside>
       <div id="cb" class="cb"><div id="cf"></div><div id="cint" role="img"></div><div id="cg"></div><p id="cdep"></p><canvas id="c3"></canvas><div id="cduo" hidden><i class="dot"></i><b></b><span></span><u></u><button id="cthx" type="button" hidden>${TX.thanks}</button></div><div id="cu"></div><div id="cfx"></div><div id="ctip" hidden></div><div id="cm" hidden></div></div>
-      <div id="cn" class="cn"></div><div id="cp" class="cp"></div><section id="cdmg" hidden></section>
+      <div id="cn" class="cn" role="group" aria-label="대기석"></div><div id="cp" class="cp" role="group" aria-label="순위와 정찰"></div><section id="cdmg" hidden></section><section id="cround-detail" hidden role="dialog" aria-labelledby="cround-title"></section>
       <div class="cplate"><button id="cxl" type="button"></button><div id="codds" role="group"></div><button id="cgold" type="button"></button><span id="clv"></span><button id="clock"></button><span id="cinterestCue" aria-hidden="true"></span></div><div class="cbt"><button id="cxp"></button><button id="cre"></button></div><div id="cshop" class="cshop"></div><div id="cinfo" class="cinfo" hidden></div>
       <div class="cgo">${cta('cgo2', '전투 시작', ' ')}</div><div class="cside"><div id="ckey"></div><button id="cld" class="cld" hidden></button></div><div id="cov" class="cov" hidden></div>`;
     $('#cthx').onclick = () => { if (!D || !D.thx) return; D.thx = 0; $('#cthx').hidden = true; Duo.send({ k: 'P' }); Sound.play('click'); Shell.toast(TX.thanked); };
-    $('#cx').onclick = leaveAsk; $('#cld').onclick = useLead; $('#cset').onclick = () => { Sound.play('click'); Shell.settings(() => f && D && D.pvp ? TX.speed : ''); }; $('#ct').addEventListener('scroll', () => { if (rec && !rec.n && G.round === 4) window.Guide?.step({ G, me, f, root, duo: linked() }); });
+    $('#cphase').onclick = () => roundInfo(f?.rn || G.round, '#cphase', true);
+    $('#cr').onclick = e => { const b = e.target.closest('[data-round]'); if (b) roundInfo(+b.dataset.round, `#cr [data-round="${b.dataset.round}"]`); };
+    $('#cx').onclick = leaveAsk; $('#cld').onclick = useLead; $('#cset').onclick = () => { Sound.play('click'); Shell.settings(() => f && D && D.pvp ? TX.speed : ''); }; $('#ct').addEventListener('scroll', () => { if (G.round === 4) refreshGuide(); });
     $('#cxp').onclick = () => { const l = me.lv; if (G.buyXp(me)) { Sound.play('xp', { levelUp: me.lv > l }); if (me.lv > l) { Shell.toast(`${me.lv}레벨 달성 · 배치 한도 ${G.cap(me)}명`); } done(); } };
     $('#cgold').onclick = () => { const g = G.income(me); Shell.toast(`다음 라운드 골드 +${g.base + g.interest + g.streak} · 기본 ${g.base} · 이자 ${g.interest}${g.streak ? ` · ${me.streak > 0 ? '연승' : '연패'} ${g.streak}` : ''}`); };
     $('#cxl').onclick = () => { const q = X.XPNEED[me.lv] - me.xp; Shell.toast(me.lv >= X.MAXLV ? '최대 레벨이에요' : `${me.lv + 1}레벨까지 경험치 ${q} · 구매 ${Math.ceil(q / 4)}번(${4 * Math.ceil(q / 4)}골드)`); };
@@ -104,7 +106,7 @@ const ChessUI = (() => {
     let e = els.get(k); const key = id + star + (items || []).join();
     if (!e) { e = document.createElement('div'); $('#cu').append(e); els.set(k, e); e.dataset.k = ''; }
     e.u = { id, star, items: items || [] }; Stage.load(id); if (e.dataset.k !== key) { e.dataset.k = key; e.gk = ''; e.className = `cu ${side ? 'foe' : ''} ${C.MON[id]?.boss ? 'boss' : ''}`; e.innerHTML = `<div class="bars"><u><s></s><q></q></u><u class="mn"><s style="transform:scaleX(0)"></s></u>${stars(C.MON[id] ? 0 : star)}<span class="its">${(items || []).map(badge).join('')}</span></div><img src="${chibi(id)}" alt="" draggable="false">`; }
-    const [x, y, wd] = pos(r, c), big = star === 3 ? 1.16 : star === 2 ? 1.07 : 1; e.p = Object.assign(e.p || { st: 'idle', t: Math.random() * 3 }, { id, side, w: wp(r, c), big }); e.style.width = wd * 1.32 * big + 'px'; e.style.setProperty('--bt', Math.min(y - 38, y - Stage.project(...e.p.w, tall(id) * big * grow())[1]) + 'px'); e.style.transform = `translate(${x}px,${y}px)`; e.style.zIndex = row(r) * 2 + 2; e.classList.toggle('sel', !!on); e.classList.toggle('near', !side && !f && near(id, star)); return e;
+    const [x, y, wd] = pos(r, c), big = star === 3 ? 1.16 : star === 2 ? 1.07 : 1; e.p = Object.assign(e.p || { st: 'idle', t: Math.random() * 3 }, { id, side, w: wp(r, c), big }); e.style.width = wd * 1.18 * big + 'px'; e.style.setProperty('--bt', Math.min(y - 38, y - Stage.project(...e.p.w, tall(id) * big * grow())[1]) + 'px'); e.style.transform = `translate(${x}px,${y}px)`; e.style.zIndex = row(r) * 2 + 2; e.classList.toggle('sel', !!on); e.classList.toggle('near', !side && !f && near(id, star)); return e;
   }
   function paint() { $('#cg').querySelectorAll('.hx').forEach(h => { const [r, c] = h.dataset.cell.split(',').map(Number), t = !f && G.tiles.find(t => r > 2 ? t.r === r - 3 && t.c === c : t.r === 2 - r && t.c === 5 - c && !G.mon), k = 'hx ' + (r < 3 ? 'e ' : '') + (t ? 't ' + t.k + ((r > 2 ? me : peek || (G.foe(me) || {}).p || me).units.some(u => u.r === t.r && u.c === t.c) ? ' on' : '') : ''); if (h.className !== k) { h.className = k; h.textContent = t ? { power: '맹공', guard: '수호', focus: '집중' }[t.k] : ''; if (k.endsWith(' on')) h.textContent = ''; } }); }
   const arena = n => n > 20 ? 'eclipse' : n > 15 ? 'forge' : n > 9 ? 'frost' : n > 3 ? 'water' : ''; // the ground changes as the game goes on
@@ -112,18 +114,22 @@ const ChessUI = (() => {
     if (!root.innerHTML) return; if (D && D.later && !f && !locked() && me.hp > 0 && wearLater()) return; const vs = (G.foe(me) || {}).p, foe = peek || vs, prep = !f, live = f && linked() && D.pvp;
     for (const r of [G.round, G.round + 1]) (X.MONSTER[r] || []).forEach(Stage.load);
     root.classList.toggle('fighting', !prep); $('#cf').className = arena(f ? f.rn : G.round); hint();
-    $('#cr').innerHTML = `<strong aria-label="${f ? f.rn : G.round}라운드">${f ? f.rn : G.round}</strong><span class="rds" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => { const n = (f ? f.rn : G.round) + i, m = X.MONSTER[n]; return `<i class="${i ? '' : 'on'}">${X.BLESS_AT.includes(n) ? '<em>축복</em>' : ico(m ? m.some(k => C.MON[k]?.boss) ? 'r-boss' : 'r-mon' : 'r-duel')}</i>`; }).join('')}</span><small>${live ? TX.duel : f && f.done && last ? last.foe : G.mon && !peek ? '몬스터' : foe ? foe.name : ''}</small>`;
+    $('#cphase').textContent = prep ? '편성' : f.done ? '결과' : '전투';
+    const round = f?.rn || G.round;
+    const rounds = Array.from({ length: 5 }, (_, i) => Math.max(1, round - 2) + i);
+    $('#cr').innerHTML = `<strong aria-label="${round}라운드">${round}</strong><span class="rds">${rounds.map(n => roundMarker(n, round)).join('')}</span><small>${live ? TX.duel : f && f.done && last ? last.foe : G.mon && !peek ? '몬스터' : foe ? foe.name : ''}</small>`;
     $('#cp').innerHTML = G.P.slice().sort((a, b) => b.hp - a.hp || a.place - b.place).map(p => `<button data-p="${p.i}" class="${p === me ? 'me' : D && p === pal() && !D.solo ? 'pal' : ''} ${G.mode === 'co' ? 't' + p.t : ''} ${p.hp <= 0 ? 'out' : ''} ${vs === p && !G.mon ? 'vs' : ''} ${peek === p ? 'peek' : ''}" aria-label="${p.name} 체력 ${p.hp}${peek === p ? ' · 정찰 중' : ''}"><span>${p.name.split(' ').pop()}</span><b>${p.hp > 0 ? p.hp : p.place + '위'}</b><i class="pic" style="--h:${100 * p.hp / G.max}%"><s style="${por(p.cmd || C.CARDS[p.i].id, 1.5)}"></s></i></button>`).join('');
     $('#cp').querySelectorAll('button').forEach(b => { const p = G.P[+b.dataset.p]; if (peek && !f && p === me) { b.querySelector('span').textContent = '복귀'; b.classList.add('home'); b.setAttribute('aria-label', '내 판으로 돌아가기'); } b.onclick = () => { if (f || (p === me ? !peek : p.hp <= 0)) return; peek = p === me || peek === p ? null : p; draw(); }; });
-    const T = X.traits(G.board(me));
+    const T = X.traits(G.board(me)), visibleTraits = T.filter(t => !Object.hasOwn(C.ELN, t.k));
     const ld = me.lead ? `<button class="tr ld" data-t="lead">${ico('l-' + me.lead)}${X.LEAD[me.lead].n}</button>` : '';
     const row = t => {
       const d = X.TRAITS[t.k], top = d.at[d.at.length - 1], nx = d.at.find(a => a > t.v) || top, near = d.at[t.lv] === t.v + 1;
-      const label = `${d.n} ${t.v}/${nx}, ${t.lv ? `${t.lv}단계 켜짐` : '꺼짐'}${near ? ', 다음 단계까지 1명' : ''}`;
-      return `<button class="tr ${t.lv ? `act s${t.lv}${t.v >= top ? ' max' : ''}` : 'off'}${near ? ' near' : ''}" data-t="${t.k}" aria-label="${label}"><i class="hex">${ico(tico(t.k), 'trait-icon')}</i><b>${t.v}<s>/${nx}</s></b><span>${d.n}</span></button>`;
-    }, offs = T.filter(t => !t.lv);
+      const label = `${d.n} ${t.v}/${nx}, ${t.lv ? `${['브론즈', '실버', '골드', '최상위'][Math.min(3, t.lv - 1)]} 켜짐` : '꺼짐'}${near ? ', 다음 단계까지 1명' : ''}`;
+      const steps = d.at.map(a => `<i class="${t.v >= a ? 'filled' : ''}"></i>`).join('');
+      return `<button class="tr ${t.lv ? `act s${t.lv}${t.v >= top ? ' max' : ''}` : 'off'}${near ? ' near' : ''}" data-t="${t.k}" aria-label="${label}"><i class="hex">${ico(tico(t.k), 'trait-icon')}</i><b>${t.v}<s>/${nx}</s></b><span>${d.n}</span><span class="trait-meter" aria-hidden="true">${steps}</span></button>`;
+    }, offs = visibleTraits.filter(t => !t.lv);
     // live traits get a row each, the rest share a grid of icons
-    $('#ct').innerHTML = ld + (T.length ? T.filter(t => t.lv).map(row).join('') + (offs.length ? `<div class="offs">${offs.map(row).join('')}</div>` : '') : '<span class="dim">기사를 배치하면 속성·직업·진영 시너지가 보여요.</span>');
+    $('#ct').innerHTML = '<h3 class="trait-title">시너지</h3>' + ld + (visibleTraits.length ? visibleTraits.filter(t => t.lv).map(row).join('') + (offs.length ? `<div class="offs">${offs.map(row).join('')}</div>` : '') : '<span class="dim">같은 직업이나 진영을 모으면 시너지가 켜져요.</span>');
     $('#ct').querySelectorAll('button').forEach(b => b.onclick = () => trait(b.dataset.t)); panel();
     paint();
     lead();
@@ -134,7 +140,10 @@ const ChessUI = (() => {
       $('#cm').hidden = true;
     }
     const B = G.board(me), n = B.length, cap = G.cap(me), bn = G.bench(me);
-    $('#cn').innerHTML = [...Array(X.BENCH)].map((_, i) => { const u = bn.find(x => x.b === i); return `<div class="bs ${sel === u && u ? 'sel' : ''}" data-b="${i}">${u ? `<div class="bu ${near(u.id, u.star) ? 'near' : ''}" data-u="${u.uid}"><img src="${chibi(u.id)}" alt="${X.U[u.id].name}" draggable="false">${stars(u.star)}<span class="bi">${u.items.map(badge).join('')}</span></div>` : ''}</div>`; }).join('');
+    $('#cn').innerHTML = Array.from({ length: X.BENCH }, (_, i) => {
+      const u = bn.find(knight => knight.b === i);
+      return `<div class="bs ${u && sel === u ? 'sel' : ''}" data-b="${i}">${u ? `<div class="bu ${near(u.id, u.star) ? 'near' : ''}" data-u="${u.uid}" aria-label="${X.U[u.id].name} ${u.star}등급"><img src="${chibi(u.id)}" alt="" draggable="false">${stars(u.star)}<b class="bench-name">${X.U[u.id].name}</b><span class="bi">${u.items.map(badge).join('')}</span></div>` : ''}</div>`;
+    }).join('');
     bench3();
     $('#ci').innerHTML = (me.items.length && rec && rec.n < 3 ? '<em>아이템</em>' : '') + me.items.map((i, k) => { const m = i === 'x' ? me.items.filter(t => t === 'x').length : 1; if (i === 'x' && me.items.indexOf('x') !== k) return ''; return `<button class="${item === k ? 'on' : ''}" data-i="${k}" aria-label="${X.ITEMS[i].n}${m > 1 ? ` ${m}개` : ''}">${badge(i)}${m > 1 ? `<u class="cnt">${m}</u>` : ''}</button>`; }).join('') + (item != null ? '' : me.items.length ? '<small>같은 기사에게 재료 2개를 장착하면 아이템이 완성돼요.</small>' : '<small>몬스터 라운드에서 재료를 얻어요.</small>');
     $('#ci').querySelectorAll('button').forEach(b => b.onclick = () => { if (performance.now() < quiet) return; item = item === +b.dataset.i ? null : +b.dataset.i; sel = look = hovI = null; draw(); });
@@ -143,13 +152,13 @@ const ChessUI = (() => {
     const interestMarks = Array.from({ length: 5 }, (_, i) =>
       `<i class="${i < g.interest ? 'filled' : ''}"></i>`).join('');
     const streak = Math.abs(me.streak) > 1 || g.streak ? `<span class="streak">${Math.abs(me.streak)}${me.streak > 0 ? '연승' : '연패'}${g.streak ? ` +${g.streak}` : ''}</span>` : '';
-    $('#cgold').innerHTML = `${pi('coin')}<b>${me.gold}</b>`;
+    $('#cgold').innerHTML = `<svg class="icon cur-ic cur-gold" aria-hidden="true"><use href="#i-cur-gold"/></svg><b>${me.gold}</b>`;
     $('#cgold').setAttribute('aria-label', `골드 ${me.gold}`);
     $('#clv').innerHTML = `<span>이자 +${g.interest}</span><span class="interest-meter" aria-hidden="true">${interestMarks}</span>${streak}`;
     coins(g.interest);
     $('#cdep').innerHTML = `${ico('knight')}<b>${n}/${cap}</b>`; $('#cdep').classList.toggle('lack', n < cap); $('#cdep').setAttribute('aria-label', `배치 ${n}/${cap}`); { const x = me.lv >= X.MAXLV; $('#cxl').innerHTML = `<b>${me.lv}레벨</b><small>${x ? '최대' : me.xp + '/' + X.XPNEED[me.lv]}</small><i style="--x:${x ? 100 : 100 * me.xp / X.XPNEED[me.lv]}%"></i>`; }
     $('#clock').innerHTML = ico(me.lock ? 'lock' : 'unlock'); $('#clock').setAttribute('aria-label', me.lock ? '상점 잠금 해제' : '상점 잠금'); $('#clock').classList.toggle('on', me.lock);
-    $('#cshop').innerHTML = me.shop.map((id, i) => { if (!id) return '<div class="sc no"></div>'; const u = X.U[id], own = me.units.filter(x => x.id === id && x.star === 1).length, any = me.units.some(x => x.id === id), syn = X.gains(B, id), sn = syn.map(t => `${X.TRAITS[t.k].n} ${t.need}`); return `<button class="sc c${u.cost} ${own >= 2 ? (me.units.filter(x => x.id === id && x.star === 2).length >= 2 ? 'up up3' : 'up') : any ? 'own' : ''}" data-s="${i}" ${me.gold < u.cost ? 'disabled' : ''} aria-label="${u.name} 골드 ${u.cost}${own >= 2 ? ' · 사면 ' + (me.units.filter(x => x.id === id && x.star === 2).length >= 2 ? 3 : 2) + '등급으로 승급' : ''}${sn.length ? ' · ' + say('synAria', sn.join(', ')) : ''}"><span style="background-image:url(${face(id, 1)});${faceCss(id, 0, 1.4, .80, .34)}"></span><small>${[u.el, u.cls, u.grp].map(k => `<u class="${syn.some(t => t.k === k) ? 'on' : ''}">${ico('t-' + k)}${X.TRAITS[k].n}</u>`).join('')}</small><b>${u.name}</b><i>${ico('coin', 'coin')}${u.cost}</i><u class="left">${say('remain', G.pool[id] + me.shop.filter(x => x === id).length)}</u>${own >= 2 ? `<em>${TX.up}${ico('rank' + (me.units.filter(x => x.id === id && x.star === 2).length >= 2 ? 3 : 2))}</em>` : any ? `<em>${own ? own + '/3' : '보유'}</em>` : ''}</button>`; }).join('');
+    $('#cshop').innerHTML = me.shop.map((id, i) => { if (!id) return '<div class="sc no"></div>'; const u = X.U[id], own = me.units.filter(x => x.id === id && x.star === 1).length, any = me.units.some(x => x.id === id), syn = X.gains(B, id).filter(t => !Object.hasOwn(C.ELN, t.k)), sn = syn.map(t => `${X.TRAITS[t.k].n} ${t.need}`); return `<button class="sc c${u.cost} ${own >= 2 ? (me.units.filter(x => x.id === id && x.star === 2).length >= 2 ? 'up up3' : 'up') : any ? 'own' : ''}" data-s="${i}" ${me.gold < u.cost ? 'disabled' : ''} aria-label="${u.name} 골드 ${u.cost}${own >= 2 ? ' · 사면 ' + (me.units.filter(x => x.id === id && x.star === 2).length >= 2 ? 3 : 2) + '등급으로 승급' : ''}${sn.length ? ' · ' + say('synAria', sn.join(', ')) : ''}"><span style="background-image:url(${face(id, 1)});${faceCss(id, 0, 1.4, .80, .34)}"></span><small><u class="tag-role${syn.some(t => t.k === u.cls) ? ' on' : ''}">${ico('t-' + u.cls)}${X.TRAITS[u.cls].n}</u><u class="tag-grp${syn.some(t => t.k === u.grp) ? ' on' : ''}">${ico('t-' + u.grp)}${X.TRAITS[u.grp].n}</u></small><b>${u.name}</b><i>${ico('coin', 'coin')}${u.cost}</i><u class="left">${say('remain', G.pool[id] + me.shop.filter(x => x === id).length)}</u>${own >= 2 ? `<em>${TX.up}${ico('rank' + (me.units.filter(x => x.id === id && x.star === 2).length >= 2 ? 3 : 2))}</em>` : any ? `<em>${own ? own + '/3' : '보유'}</em>` : ''}</button>`; }).join('');
     $('#cshop').querySelectorAll('[data-s]').forEach(b => {
   b.onclick = () => buy(+b.dataset.s);
   if (!b.disabled) return;
@@ -163,12 +172,42 @@ const ChessUI = (() => {
     const oddsBox = $('#codds');
     oddsBox.setAttribute('aria-label', `등장 확률 · ${odds.map(({ cost, pct }) => `${cost}골드 ${pct}%`).join(' · ')}`);
     oddsBox.innerHTML = `${odds.map(({ cost, pct }) => `<span class="o${cost}${pct ? '' : ' nil'}" aria-hidden="true"><i>${cost}</i>${pct}%</span>`).join('')}`;
-    $('#cxp').innerHTML = me.lv >= X.MAXLV ? '최대 레벨' : `<span>경험치 구매</span><small>${ico('coin', 'coin')}4</small>${pi('up')}`; $('#cxp').disabled = me.gold < 4 || me.lv >= X.MAXLV;
-    $('#cre').innerHTML = `<span>새로고침</span><small>${me.free ? `무료 ${me.free}회` : ico('coin', 'coin') + 2}</small>${pi('reroll')}`; $('#cre').disabled = !me.free && me.gold < 2; $('#cgo2').disabled = !n || !!f || locked(); $('#cgo2').querySelector('strong').textContent = linked() && D.ready[mi()] ? TX.waitPal : prep && !n ? bn.length ? '배치 먼저' : '구매 먼저' : linked() ? TX.meReady : '전투 시작'; { const k = prep && n && !locked() ? Math.min(cap - n, bn.length) : 0; $('#cgo2 small').textContent = k > 0 ? `${k}명 더 배치 가능` : ''; } root.classList.toggle('locked', locked()); pulseDuo();
+    $('#cxp').innerHTML = me.lv >= X.MAXLV ? '최대 레벨' : `<span>경험치 구매</span><small>${ico('coin', 'coin')}4</small>${ico('up')}`; $('#cxp').disabled = me.gold < 4 || me.lv >= X.MAXLV;
+    $('#cre').innerHTML = `<span>새로고침</span><small>${me.free ? `무료 ${me.free}회` : ico('coin', 'coin') + 2}</small>${ico('reroll')}`; $('#cre').disabled = !me.free && me.gold < 2; $('#cgo2').disabled = !n || !!f || locked(); $('#cgo2').querySelector('strong').textContent = linked() && D.ready[mi()] ? TX.waitPal : f ? f.done ? '전투 결과' : '자동 전투 중' : !n ? bn.length ? '배치 먼저' : '구매 먼저' : linked() ? TX.meReady : '전투 시작'; { const k = prep && n && !locked() ? Math.min(cap - n, bn.length) : 0; $('#cgo2 small').textContent = k > 0 ? `${k}명 더 배치 가능` : ''; } root.classList.toggle('locked', locked()); pulseDuo();
     if ($('#cb').clientHeight !== H || $('#cb').clientWidth !== W) { size(); if (prep) return draw(); paint(); f.U.forEach(put1); }
     if (prep && (G.round === 7 || G.round === 14) && grew !== G.round) { grew = G.round; if (me.lead && !me.pickLead) Shell.toast(say('ldUp', X.LEAD[me.lead].n, X.leadLv(G.round))); }
-    dmg(); if (prep) prepHud(g); FX.board(me, T, G.round, prep, els, circle); info(); { const t = $('#ctip'), i = $('#cinfo'); if (prep && sel && !drag && t && i && !t.hidden && !i.hidden && View.box(t).top < View.box(i).bottom) t.hidden = true; } if (prep && me.pickLead) pick(); else if (prep && me.offer) offer(); if (rec && !rec.n) window.Guide?.step({ G, me, f, root, duo: linked() }); if (drag?.on && drag.last) itemMove(drag.last);
+    dmg(); if (prep) prepHud(g); FX.board(me, T, G.round, prep, els, circle); info(); { const t = $('#ctip'), i = $('#cinfo'); if (prep && sel && !drag && t && i && !t.hidden && !i.hidden && View.box(t).top < View.box(i).bottom) t.hidden = true; } if (prep && me.pickLead) pick(); else if (prep && me.offer) offer(); refreshGuide(); if (drag?.on && drag.last) itemMove(drag.last);
   }
+  function refreshGuide() { window.Guide?.step({ G, me, f, root, duo: linked() }); }
+  function roundMarker(n, round) {
+    const event = X.AUGMENTS[n], mon = X.MONSTER[n];
+    const icon = mon ? mon.some(k => C.MON[k]?.boss) ? 'r-boss' : 'r-mon' : 'r-duel';
+    const label = event ? event.label + ' 증강' : mon ? '몬스터' : '상대전';
+    return `<button type="button" class="round-step ${event?.tier || ''}" data-round="${n}" aria-haspopup="dialog" aria-label="${n}라운드 ${label}" ${round === n ? 'aria-current="step"' : ''}>${event ? ico('gem') : ico(icon)}<span>${n}</span></button>`;
+  }
+  function roundInfo(n, trigger, overview = false) {
+    const box = $('#cround-detail'), stage = X.AUGMENTS[n], mon = X.MONSTER[n];
+    const already = !box.hidden && box.dataset.trigger === trigger;
+    const close = () => { box.hidden = true; $(trigger)?.focus(); };
+    if (already) return close();
+    const selected = me.augments?.[n];
+    const title = overview ? `${n}라운드 ${$('#cphase').textContent}` : `${n}라운드 · ${stage ? stage.label + ' 증강' : mon ? '몬스터' : '상대전'}`;
+    const selection = selected ? `<p><b>${X.BLESS[selected].n}</b><br>${X.BLESS[selected].d}</p>` :
+      stage ? '<p>이 라운드 준비 단계에서 증강 하나를 골라요.</p>' :
+      mon ? `<p>${[...new Set(mon)].map(k => C.MON[k].n).join(' · ')}</p>` : '<p>다른 플레이어의 기사단과 싸워요.</p>';
+    const history = overview && me.bless.length ? `<h3>고른 증강</h3><ul>${me.bless.map(k => `<li><b>${X.BLESS[k].n}</b><br>${X.BLESS[k].d}</li>`).join('')}</ul>` : '';
+    box.innerHTML = `<button type="button" id="cround-close" aria-label="닫기">×</button><h2 id="cround-title">${title}</h2>${selection}${history}`;
+    box.dataset.trigger = trigger;
+    box.hidden = false;
+    $('#cround-close').onclick = close;
+    box.onkeydown = e => { if (e.key === 'Escape') close(); };
+    $('#cround-close').focus();
+  }
+  root.addEventListener('pointerdown', e => {
+    if (!e.target.closest('#cphase, #cr [data-round], #cround-detail')) {
+      const box = $('#cround-detail'); if (box) box.hidden = true;
+    }
+  }, true);
   function cutin(k) { const c = C.BY[me.cmd], d = document.createElement('div'); d.className = 'lcut ' + c.el; d.innerHTML = `<span style="${por(c.id, 1.15, .62)}"></span><p><small>${c.name}</small><b>${X.LEAD[k].n}</b></p>`; root.querySelectorAll('.lcut').forEach(x => x.remove()); $('#cb').append(d); setTimeout(() => d.remove(), 1000); }
   const REC = { ice: ['ee', 'ce'], mage: ['dd', 'bb'], eng: ['aa', 'bb'], ass: ['ce', 'cf'], adm: ['ce', 'ee'], flo: ['cc', 'aa'], star: ['dd', 'aa'], flame: ['ce', 'cc'], elf: ['aa', 'bb'], seraph: ['ae', 'bd'] }; // items that win most for each knight (dev/t/items.js)
   const RECC = { knight: ['ce', 'cc'], raider: ['ce', 'ad'], mage: ['dd', 'df'], archer: ['bb', 'aa'], healer: ['dd', 'ce'] }, recOf = id => REC[id] || RECC[X.U[id].cls];
@@ -177,22 +216,36 @@ const ChessUI = (() => {
   function useLead() { if (!f) return Shell.toast(`${X.LEAD[me.lead].n} Lv.${X.leadLv(G.round)} · ${X.LEAD[me.lead].d}${X.leadLv(G.round) > 1 ? ' · ' + say('ldLv', X.LM[X.leadLv(G.round)]) : ''}`); if (f.over || f.uses[ms()] < 1) return; if (f.t < 1.5) { f.early = !f.early; return lead(); } if (me.lead === 'horn') { command(0, 0); play(); } else { aim = !aim; aimAt = null; hint(); if (aim) Shell.toast(TX.aimHint); } lead(); }
   // one of three: tapping moves the highlight, the big button confirms
   const PP = ['meteor!', 'ice!', 'rain!', 'horn!', 'wall!', 'rich', 'wise', 'life', 'power', 'stone', 'haste', 'room', 'gift', 'lucky', 'blood'];
+  const AUGMENT_ICONS = {
+    power: 'sword', stone: 'shield', haste: 'clock', blood: 'flame', lucky: 'reroll', room: 'knight',
+    rich: 'coin', wise: 'up', life: 'b-life', gift: 'b-gift', stock: 'b-gift', patron: 'coin',
+    forge: 'b-power', momentum: 'b-stone', vanguard: 'shield', reserves: 'coin', tempo: 'clock',
+  };
+  const cardSeal = k => {
+    const n = PP.indexOf(k);
+    return `<i class="pp" style="--px:${n % 4};--py:${n >> 2}" aria-hidden="true"></i>`;
+  };
   function choose(h, L, T, word, cue, take) {
     const o = $('#cov'), key = L.join(); if (!o.hidden && (o.firstChild?.dataset.key === key || !o.querySelector('.bl'))) return; let at = choose.key === key ? choose.at : 0; choose.key = key;
-    const prefix = T === X.LEAD ? 'l-' : 'b-';
+    const oath = T === X.BLESS, rarity = X.AUGMENTS[G.round] || X.AUGMENTS[4];
     const cards = L.map(k => `
-      <button type="button" class="bl" data-o="${k}" aria-pressed="false">
-        ${((n => `<i class="pp" style="--px:${n % 4};--py:${n >> 2}" aria-hidden="true"></i>`))(PP.indexOf(k + (prefix === 'l-' ? '!' : '')))}
+      <button type="button" class="bl${oath ? ' augment-card ' + rarity.tier : ''}" data-o="${k}" aria-pressed="false">
+        ${oath ? `<span class="augment-tier">${rarity.label}</span><span class="augment-emblem">${ico(AUGMENT_ICONS[k])}</span>` : cardSeal(k + '!')}
         <b>${T[k].n}${T === X.LEAD && k === me.lead ? ' · 사용 중' : ''}</b>
         <span class="d">${T[k].d}</span>
       </button>`).join('');
 
     over(`${h}${cards}<div class="cfoot">
-      <button class="lvx" id="cxx">${ico('back')}게임 나가기</button>
-      ${cta('cpick', '')}</div>`, T === X.BLESS ? 'choose supply' : 'choose');
+      ${oath ? '' : `<button class="lvx" id="cxx">${ico('back')}게임 나가기</button>`}
+      ${cta('cpick', '')}</div>`, oath ? 'choose augment-draft' : 'choose');
     o.firstChild.dataset.key = key;
     const B = [...o.querySelectorAll('.bl')], mark = () => { choose.at = at; B.forEach((b, i) => b.setAttribute('aria-pressed', i === at)); $('#cpick strong').textContent = T === X.LEAD && me.lead ? `${T[L[at]].n} ${L[at] === me.lead ? '유지' : '적용'}` : say2(word, T[L[at]].n); }; mark();
-    B.forEach((b, i) => b.onclick = () => { at = i; Sound.play('click'); mark(); }); $('#cxx').onclick = leaveAsk;
+    B.forEach((b, i) => b.onclick = () => { at = i; Sound.play('click'); mark(); }); if ($('#cxx')) $('#cxx').onclick = leaveAsk;
+    if (oath) {
+      o.firstChild.setAttribute('role', 'dialog');
+      o.firstChild.setAttribute('aria-labelledby', 'augment-title');
+      o.firstChild.onkeydown = e => { if (e.key === 'Escape') leaveAsk(); };
+    }
     $('#cpick').onclick = () => { choose.key = null; take(L[at]); o.hidden = true; Sound.play(cue); done(); };
   }
   const say2 = (t, x) => t.replace('{}', x);
@@ -205,13 +258,26 @@ const ChessUI = (() => {
     choose(`<h2>전술 스킬${linked() ? ' <small id="cpt"></small>' : ''}</h2><p>${intro}</p>${levels}${!late && linked() && G.mode === 'co' ? `<p>${TX.coFirst}</p>` : ''}`,
       me.pickLead, X.LEAD, LV_TX.pick, 'click', k => G.lead(me, k));
   }
+  const ROLE = { knight: '근접 탱커', raider: '근접 딜러', archer: '원거리 딜러', mage: '원거리 마법사', healer: '원거리 치유사' };
   function info() {
     const b = $('#cinfo'), u = sel && me.units.includes(sel) ? sel : eye; b.hidden = !u; if (b.hidden) return; b.classList.add('bench-info'); const d = X.U[u.id], own = u === sel; b.classList.toggle('foe', !own);
-    if (!d) { const m = C.MON[u.id]; b.innerHTML = `<span class="ia mon" style="background-image:url(${chibi(u.id)})"></span><div><b>${m.n}</b><p>${C.ELN[m.el]} 속성${m.boss ? ' · 보스' : ''}</p></div>`; return; }
+    if (!d) { const m = C.MON[u.id]; b.innerHTML = `<span class="ia mon" style="background-image:url(${chibi(u.id)})"></span><div><b>${m.n}</b><p>${m.boss ? '보스 몬스터' : '몬스터'}</p></div>`; positionInfo(b, u); return; }
     const s = X.base(u.id, u.star), gear = u.items.length ? `<ul class="gear">${u.items.map(i => `<li>${badge(i)}<span><b>${X.ITEMS[i].n}</b>${X.ITEMS[i].d}</span></li>`).join('')}</ul>` : '';
-    b.innerHTML = `<span class="ia" style="background-image:url(${face(u.id, u.star)});${faceCss(u.id, u.star > 1, 1.5, 1.45)}"></span><div><b>${d.name} ${stars(u.star)}</b><p>${C.ELN[d.el]} · ${X.CN[d.cls]} · ${X.TRAITS[d.grp].n}${d.uq ? ' · ' + X.TRAITS[d.uq].n : ''} · 사거리 ${X.CM[d.cls].rg} · 공격력 ${s.atk} · 체력 ${s.hp}</p><p><b>${d.sk}</b> ${SK[d.k]}</p>${gear}${own && u.items.length < 2 ? `<small class="rec">추천 ${recOf(u.id).map(i => badge(i) + X.ITEMS[i].n).join(' ')}</small>` : ''}</div>${own && !(f && u.r != null) ? `<button class="btn alt" id="csell">판매<small>골드 ${G.value(u)}</small></button>` : ''}${own && !f && D && !D.solo && G.mode === 'co' ? `<button class="btn alt" id="csend">${TX.send}<small>${u.r == null ? TX.sendNext : TX.sendBoard}</small></button>` : ''}`;
+    b.innerHTML = `<span class="ia" style="background-image:url(${face(u.id, u.star)});${faceCss(u.id, u.star > 1, 1.5, 1.45)}"></span><div><b class="unit-name">${stars(u.star)} ${d.name}</b><div class="info-tags"><span class="tag-role">${ROLE[d.cls]}</span><span class="tag-cls">${ico('t-' + d.cls)}${X.TRAITS[d.cls].n}</span><span class="tag-grp">${ico('t-' + d.grp)}${X.TRAITS[d.grp].n}</span>${d.uq ? `<span class="tag-uq">${X.TRAITS[d.uq].n}</span>` : ''}</div><div class="info-stats"><span>공격 <b>${s.atk}</b></span><span>체력 <b>${s.hp}</b></span><span>사거리 <b>${X.CM[d.cls].rg}</b></span><span>비용 <b>${d.cost}G</b></span></div><p><b>${d.sk}</b> ${SK[d.k]}</p>${gear}${own && u.items.length < 2 ? `<div class="rec"><b>추천 장비</b><span>${recOf(u.id).map(i => `<span>${badge(i)}${X.ITEMS[i].n}</span>`).join('')}</span></div>` : ''}</div>${own && !(f && u.r != null) ? `<button class="btn alt" id="csell">판매<small>골드 ${G.value(u)}</small></button>` : ''}${own && !f && D && !D.solo && G.mode === 'co' ? `<button class="btn alt" id="csend">${TX.send}<small>${u.r == null ? TX.sendNext : TX.sendBoard}</small></button>` : ''}`;
+    positionInfo(b, u);
     if ($('#csend')) $('#csend').onclick = () => { if (me.out) return Shell.toast(TX.sendNo); const o = pal(); if (G.slot(o) < 0 && (u.star === 3 || o.units.filter(v => v.id === u.id && v.star === u.star).length < 2)) return Shell.toast(TX.sendFull); if (G.gift(me, u)) { sel = null; Sound.play('item'); Shell.toast(say('sent', X.U[u.id].name)); done(); } };
     if ($('#csell')) $('#csell').onclick = () => { if (f && u.r != null) return; G.sell(me, u); sel = null; Sound.play('sell'); done(); };
+  }
+  function positionInfo(box, u) {
+    const unit = u === sel ? u.r == null ? $(`#cn .bu[data-u="${u.uid}"]`) : els.get('m' + u.uid) : els.get(u.k);
+    if (!unit) return;
+    const view = View.box(root), p = View.box(unit), tip = View.box(box);
+    const hud = View.box($('.hud')), shop = View.box($('#cshop'));
+    const left = Math.max(4, Math.min(view.width - tip.width - 4, p.left + (p.width - tip.width) / 2 - view.left));
+    const below = p.bottom + 7, above = p.top - tip.height - 7;
+    const top = below + tip.height <= shop.top ? below : Math.max(hud.bottom + 3, above);
+    box.style.setProperty('--tip-left', left + 'px');
+    box.style.setProperty('--tip-top', (top - view.top) + 'px');
   }
   function buy(i) {
     const id = me.shop[i], had = new Map(me.units.map(u => [u.uid, u.star])); if (!G.buy(me, i)) { Sound.play('error'); if (!id) return; Shell.toast(me.gold < X.U[id].cost ? '골드가 부족해요.' : '대기석이 꽉 찼어요. 기사를 배치하거나 판매하세요.'); return; }
@@ -246,11 +312,15 @@ if (up) {
     if (a === hov && i === hovI) return; hov = a; hovI = i; if (a && a !== 'lead' && G.round === 4) window.Guide?.viewedTrait(); panel();
   }
   root.addEventListener('pointerover', hover); root.addEventListener('pointerleave', hover);
-  const HELP = () => `<h2>체스 도움말</h2><ol><li>상점에서 기사를 누르면 사요. 준비 중에 자리가 있으면 바로 올라가요.</li><li>기사를 누른 채 끌어서 옮겨요. 누르기만 하면 기사 정보가 나와요. 방패기사는 앞에, 장궁병과 마도사는 뒤에 놓아요.</li><li>이름과 등급이 같은 기사 3명을 모으면 자동으로 한 등급 올라요.</li><li>골드로 경험치를 사요. 레벨이 오르면 기사를 더 놓을 수 있어요.</li><li>재료를 기사에게 끌어다 놓아요. 재료 2개가 모이면 아이템이 돼요. 재료를 누르면 창에서 바로 합칠 수 있어요.</li><li>회수 자석을 기사에게 쓰면 장착한 아이템이 돌아와요. 아이템은 전투 중에도 장착할 수 있어요.</li><li>라운드마다 가진 골드 10개당 1골드를 더 받아요(최대 5골드).</li><li>공통점이 있는 서로 다른 기사를 놓으면 시너지가 켜져요. 카멜롯은 10명, 델포이는 8명까지 커져요. 5골드 기사는 혼자서도 고유 시너지가 켜져요.</li><li>위그드라실 가지를 다른 재료와 합치면, 낀 기사가 시너지 하나에 더 들어가요.</li><li>전술 스킬은 자동으로 나가요. 직접 쓰려면 스킬과 쓸 곳을 차례로 눌러요.</li><li>전투에서 지면 내 체력이 줄어요. 0이 되면 이번 판이 끝나요.</li></ol><p>불은 바람에, 바람은 물에, 물은 불에 강해요. 빛과 어둠은 서로에게 강해요.</p><button class="btn" id="cok">확인</button>`;
+  const HELP = () => `<h2>체스 도움말</h2><ol><li>상점에서 기사를 누르면 사요. 준비 중에 자리가 있으면 바로 올라가요.</li><li>기사를 누른 채 끌어서 옮겨요. 누르기만 하면 기사 정보가 나와요. 방패기사는 앞에, 장궁병과 마도사는 뒤에 놓아요.</li><li>이름과 등급이 같은 기사 3명을 모으면 자동으로 한 등급 올라요.</li><li>골드로 경험치를 사요. 레벨이 오르면 기사를 더 놓을 수 있어요.</li><li>재료를 기사에게 끌어다 놓아요. 재료 2개가 모이면 아이템이 돼요. 재료를 누르면 창에서 바로 합칠 수 있어요.</li><li>회수 자석을 기사에게 쓰면 장착한 아이템이 돌아와요. 아이템은 전투 중에도 장착할 수 있어요.</li><li>라운드마다 가진 골드 10개당 1골드를 더 받아요(최대 5골드).</li><li>공통점이 있는 서로 다른 기사를 놓으면 시너지가 켜져요. 카멜롯은 10명, 기사 진영은 8명까지 커져요. 5골드 기사는 혼자서도 고유 시너지가 켜져요.</li><li>위그드라실 가지를 다른 재료와 합치면, 낀 기사가 시너지 하나에 더 들어가요.</li><li>서약 카드는 고른 즉시 또는 정해진 때에 자동으로 적용돼요. 왼쪽 위에서 고른 카드를 다시 볼 수 있어요.</li><li>전투에서 지면 내 체력이 줄어요. 0이 되면 이번 판이 끝나요.</li></ol><p>불은 바람에, 바람은 물에, 물은 불에 강해요. 빛과 어둠은 서로에게 강해요.</p><button class="btn" id="cok">확인</button>`;
   function help() {
     over(HELP()); $('#cok').onclick = () => { $('#cov').hidden = true; if (!f) draw(); };
   }
-  function offer() { choose(`<h2>축복 선택</h2><p>이번 판이 끝날 때까지 이어질 효과를 하나 골라요.</p>`, me.offer, X.BLESS, LV_TX.pickBless, 'item', k => G.choose(me, k)); }
+  function offer() {
+    $('#cround-detail').hidden = true;
+    const title = X.AUGMENTS[G.round] ? X.AUGMENTS[G.round].label + ' 증강 선택' : '증강 선택';
+    choose(`<h2 id="augment-title">${title}${linked() ? ' <small id="cpt"></small>' : ''}</h2>`, me.offer, X.BLESS, '{} 선택', 'item', k => G.choose(me, k));
+  }
 
   // tap or drag
   const undrag = () => { if (drag) { drag.g?.remove(); drag = null; root.classList.remove('dragging'); root.querySelectorAll('.hx.to').forEach(x => x.classList.remove('to')); } if (aimPid != null) aimPid = aimAt = null; hint(); };
@@ -339,7 +409,13 @@ if (up) {
     }
     if (eye) { eye = null; if (!d.u) draw(); }
     if (d.on && !d.u) return done(); if (f) { if (t && t.b == null && !t.sell) t = null; if (d.u && d.u.r != null) return; if (sel && sel.r != null) sel = null; }
-    if (d.on) { if (t && t.sell && G.round < 4 && !f) { sel = d.u; Shell.toast('이 기사를 팔려면 ‘판매’를 눌러요.'); return done(); } if (t && t.sell) { G.sell(me, d.u); Sound.play('sell'); Shell.toast('기사를 판매했어요.'); } else tryMove(d.u, t); sel = null; return done(); }
+    if (d.on) {
+      if (t && t.sell) {
+        const gold = G.sell(me, d.u);
+        if (gold) { Sound.play('sell'); Shell.toast(`기사 판매 · 골드 +${gold}`); }
+      } else tryMove(d.u, t);
+      sel = null; return done();
+    }
     if (item != null && d.u) return wear(item, d.u);
     const was = sel; sel = d.u && d.u !== sel ? d.u : null; if (was || sel) draw();
   };
@@ -375,12 +451,17 @@ if (up) {
       if (f && D > .12 && !p.leap) { if (p.st === 'idle') act(p, 'run'); } else if (p.st === 'run') act(p, 'idle');
       const pdt = !FX.reduced && p.st !== 'die' && t < (p.critAt ?? -1e9) + 42 / Math.sqrt(sp) ? 0 : dt; // a critical hit holds the pose for a blink
       p.t += pdt * (p.st === 'attack' ? ATK(p)[2] * Math.max(1, sp * .8) : p.st === 'run' ? 1.2 * sp : p.st === 'die' ? 5.6 * Math.sqrt(sp) : 1); if (p.st === 'attack' && p.t > ATK(p)[1]) act(p, 'idle'); p.k = Math.min(1, (p.k ?? 1) + pdt * (p.st === 'attack' ? 20 * sp : 7));
-      if (!f) p.ty = p.side ? 0 : -.3; else if (p.ty == null || (p.ty === -.3 && !p.side)) p.ty = p.side ? 0 : Math.PI; let a = ((p.ty - p.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI; p.yaw += a * Math.min(1, dt * 9);
+      if (!f) p.ty = p.side ? 0 : Math.PI; else if (p.ty == null || (p.ty === -.3 && !p.side)) p.ty = p.side ? 0 : Math.PI; let a = ((p.ty - p.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI; p.yaw += a * Math.min(1, dt * 9);
       if (FX.reduced) { FX.rest(e, L, f); continue; } const hurt = Math.max(0, p.hurt || 0); let land = 1, y = 0, spin = 0, al = 1, tint = hurt ? [.3,.1,.08,hurt] : null; if (hurt) p.hurt = Math.max(0, hurt - dt * Math.sqrt(sp)); if (e.classList.contains('stun')) tint = [.6, .85, 1, .45];
       if (p.leap) { p.leap += dt * 2; if (p.leap >= 1) p.leap = 0; else { y = Math.sin(p.leap * Math.PI) * .65; spin = y * .18; } }
       if (p.born) { const b = Math.min(1, p.born + dt * 5.5); y += .27 * Math.max(0, 1 - b / .62) ** 2; land -= .055 * Math.max(0, 1 - Math.abs(b - .7) / .3); p.born = b < 1 ? b : 0; }
       if (p.st === 'die') { p.dead += dt * Math.sqrt(sp); al = Math.max(0, Math.min(1, (.58 - p.dead) / .3)); if (!al) continue; }
-      L.push({ id: p.id, x: p.x, z: p.z, y, yaw: p.yaw + spin, size: .98 * slim(p.id) * p.big * grow() * land, hs: Stage.HT[p.id] ? 1 : 1.32, wide: C.MON[p.id]?.boss ? 1.8 : 1, dir: p.dir = Math.abs(Math.sin(p.yaw)) > .3 ? Math.sign(Math.sin(p.yaw)) : p.dir || -1, a: [p.st, p.t, p.st === 'idle' || p.st === 'run'], b: p.old, k: p.k, alpha: al, tint, ring: e.classList.contains('sel') ? [1, .82, .18] : p.side ? [.95, .25, .2] : [.25, .6, 1] });
+      if (!f && C.MON[p.id]) {
+        const idle = Math.sin(p.t * (p.id === 'golem' ? 1.6 : 3.2));
+        y += p.id === 'grif' ? .16 + idle * .13 : p.id === 'wolf' ? idle * .055 : idle * .028;
+        land += idle * (p.id === 'wolf' ? .035 : .015);
+      }
+      L.push({ id: p.id, x: p.x, z: p.z, y, yaw: p.yaw + spin, size: .84 * slim(p.id) * p.big * grow() * land, hs: Stage.HT[p.id] ? 1 : 1.32, wide: C.MON[p.id]?.boss ? 1.8 : 1, dir: p.dir = Math.abs(Math.sin(p.yaw)) > .3 ? Math.sign(Math.sin(p.yaw)) : p.dir || -1, a: [p.st, p.t, p.st === 'idle' || p.st === 'run'], b: p.old, k: p.k, alpha: al, tint, ring: e.classList.contains('sel') ? [1, .82, .18] : p.side ? [.95, .25, .2] : [.25, .6, 1] });
       for (const q of [p.lunge, p.kick]) if (q && t < q.end) { const k = Math.min(1, (q.end - t) / q.ms) ** 2, o = L[L.length - 1]; o.x += q.x * k; o.z += q.z * k; }
       if (f) { const o = L[L.length - 1], [bx, by] = Stage.project(o.x, o.z); e.style.transform = `translate(${bx}px,${by}px)`; e.style.setProperty('--bt', by - Math.max(38, Stage.project(o.x, o.z, tall(p.id) * p.big * grow())[1]) + 'px'); }
     }
@@ -471,7 +552,7 @@ if (up) {
     M.innerHTML = `<b>${x.win ? '승리' : '패배'}</b>${moment ? `<em${x.win && (run || f.clutch[ms()] || bothWon(x)) ? ' class="result-moment"' : ''}>${moment}</em>` : ''}<span>${more || [x.dmg ? `체력 -${x.dmg}${x.half ? ` · ${x.win ? TX.halfMe : TX.halfPal}` : ''}` : '', it.length ? `획득 ${it.map(i => X.ITEMS[i].n).join(', ')}` : '', `보유 골드 ${me.gold}`].filter(Boolean).join(' · ')}</span>${why ? `<i class="why">${why}</i>` : ''}`;
   }
   function result(x) {
-    const mine = f, end = () => { if (f !== mine || root.hidden) return; f = null; flip = false; if (D) D.thx = !!x && linked() && G.mode === 'co' && ((x.got || []).length > 0 || (x.half && !x.win)); const M = $('#cm'); M.className = ''; M.hidden = true; for (const e of els.values()) e.remove(); els.clear(); if (D) { D.fin = null; D.wait = 0; clock(); if (!D.solo && (G.over || me.hp <= 0)) D.end = 1; else if (!D.solo && pal().hp <= 0) alone(TX.out); else if (!D.solo && D.bye) alone(TX.left); } if (me.hp <= 0 || G.over) return final(); Sound.music('prep', tune(G.mon)); done(); if (x) (x.got || []).forEach(([id, sold]) => { Shell.toast(say(['got', 'gotSold', 'gotSoldI'][sold], X.U[id].name)); if (sold) return; const u = me.units.filter(u => u.id === id && u.r == null).pop(), b = u && root.querySelector(`.bs[data-b="${u.b}"]`); if (b) b.classList.add('gift'); }); if (D && !D.solo && G.mode === 'vs' && (G.foe(me) || {}).p === pal() && !G.foe(me).ghost) Shell.toast(TX.meet); };
+    const mine = f, end = () => { if (f !== mine || root.hidden) return; f = null; flip = false; if (D) D.thx = !!x && linked() && G.mode === 'co' && ((x.got || []).length > 0 || (x.half && !x.win)); const M = $('#cm'); M.className = ''; M.hidden = true; for (const e of els.values()) e.remove(); els.clear(); if (D) { D.fin = null; D.wait = 0; clock(); if (!D.solo && (G.over || me.hp <= 0)) D.end = 1; else if (!D.solo && pal().hp <= 0) alone(TX.out); else if (!D.solo && D.bye) alone(TX.left); } if (me.hp <= 0 || G.over) return final(); dmgOn = 0; Sound.music('prep', tune(G.mon)); done(); if (x) (x.got || []).forEach(([id, sold]) => { Shell.toast(say(['got', 'gotSold', 'gotSoldI'][sold], X.U[id].name)); if (sold) return; const u = me.units.filter(u => u.id === id && u.r == null).pop(), b = u && root.querySelector(`.bs[data-b="${u.b}"]`); if (b) b.classList.add('gift'); }); if (D && !D.solo && G.mode === 'vs' && (G.foe(me) || {}).p === pal() && !G.foe(me).ghost) Shell.toast(TX.meet); };
     if (!mine || !x) return end(); Sound.music('none'); if (!linked() && !G.over && me.hp > 0) Sound.play(x.win ? [3, 5, 8].includes(me.streak) ? 'streak' : 'win' : 'lose'); D && (D.wait = 1); f.done = 1; draw(); banner(x); if (linked() && x.win && !G.over && [3, 5, 8].includes(me.streak)) setTimeout(() => { const b = $('#cm > .result-moment'); if (f === mine && b) { nudge(b, 'prep-streak', 220); Sound.play('streak', { volume: .65 }); } }, 850); // the shop and gold on screen are already the next round's
     setTimeout(end, linked() || x.dmg || (x.items || []).length || feat(x) ? banner.why ? 2800 : 1700 : 1000);
   }
@@ -484,10 +565,16 @@ if (up) {
     if (o.dataset.h === h) return; const kind = `${!!live}${dmgSide}`; if (o.dataset.kind === kind && o.dataset.h !== 'x' && o.querySelector('ol')) { o.dataset.h = h; o.querySelector('ol').innerHTML = h.slice(h.indexOf('<ol>') + 4, h.indexOf('</ol>')); return; } // the buttons stay the same ones, so a finger on them still counts
     o.dataset.h = h; o.dataset.kind = kind; o.innerHTML = h; o.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { dmgSide = +b.dataset.s; Sound.play('click'); dmg(); }); o.querySelector('.dx').onclick = () => { dmgOn = 0; Sound.play('click'); dmg(); }; const m = o.querySelector('.dm2'); if (m) m.onclick = () => review();
   }
-  // interest: each 10 gold builds one more stage of something on this arena's ground
+  // Five pedestals stay in place; each earns a stone stack at its interest threshold.
   function coins(n) {
-    const o = $('#cint'), was = o.dataset.n == null ? n : +o.dataset.n, a = arena(f ? f.rn : G.round) || 'ruins'; o.className = a; o.style.backgroundImage = `url(assets/ui/gold_${a}.webp)`; o.style.setProperty('--n', n);
-    o.dataset.n = n; o.setAttribute('aria-label', `이자 ${n}`); if (n > was) nudge(o, 'grow', 700);
+    const o = $('#cint'), was = o.dataset.n === undefined ? n : Number(o.dataset.n);
+    if (!o.childElementCount) o.innerHTML = '<i aria-hidden="true"><u></u></i>'.repeat(5);
+    Array.from(o.children).forEach((slot, i) => {
+      slot.classList.toggle('stacked', i < n);
+      if (i >= was && i < n) nudge(slot, 'rising', 280);
+    });
+    o.dataset.n = n;
+    o.setAttribute('aria-label', `이자 ${n}골드, 최대 5골드`);
   }
   function spot() { const o = $('#cint'); if (!o) return; const [x, y, w] = Stage.project(-4.35, 2.1); o.style.left = Math.max(x, View.box($('#ct')).right - View.box($('#cb')).left + w + 2) + 'px'; o.style.top = y + 'px'; o.style.width = w * 1.9 + 'px'; }
   function review(back) {
@@ -620,10 +707,10 @@ if (up) {
   const locked = () => !!(f && f.done && (me.hp <= 0 || G.over)) || linked() && !!((!f && D.ready[mi()]) || D.fin || D.sync || D.wait);
   function names() { me.cmd = cmdr(); if (!D) return; me.name = '나'; pal().name = TX.friend; }
   // compact form for the air; everything that comes in is checked, since it ends up in the page
-  const encU = u => [u.uid, u.id, u.star, u.items.join('.'), u.r, u.c, u.b], encP = p => [p.hp, p.gold, p.lv, p.xp, p.units.map(encU), p.items.join('.'), p.bless.join('.'), p.lead, p.shop.map(x => x || '').join('.'), p.streak, p.lock ? 1 : 0, p.place, p.free, (p.pickLead || []).join('.'), (p.offer || []).join('.'), p.last ?? -1, p.out ? [p.out.id, p.out.star, p.out.items.join('.')] : 0, p.bot ? 1 : 0, p.style.eco, p.style.love, Math.round(p.style.roll * 100) / 100, p.cmd];
+  const encU = u => [u.uid, u.id, u.star, u.items.join('.'), u.r, u.c, u.b], encP = p => [p.hp, p.gold, p.lv, p.xp, p.units.map(encU), p.items.join('.'), p.bless.join('.'), p.lead, p.shop.map(x => x || '').join('.'), p.streak, p.lock ? 1 : 0, p.place, p.free, (p.pickLead || []).join('.'), (p.offer || []).join('.'), p.last ?? -1, p.out ? [p.out.id, p.out.star, p.out.items.join('.')] : 0, p.bot ? 1 : 0, p.style.eco, p.style.love, Math.round(p.style.roll * 100) / 100, p.cmd, Object.entries(p.augments || {})];
   const no = () => { throw new Error('bad data'); }, num = (x, a = -1e4, b = 1e6) => int(x, a, b) ? x : no(), own = (o, k) => typeof k === 'string' && Object.hasOwn(o, k) ? k : no(), list = (t, o) => typeof t !== 'string' ? no() : t ? t.split('.').map(k => own(o, k)) : [];
   const decU = L => L.slice(0, 40).map(u => ({ uid: num(u[0], 1, 1e9), id: own(X.U, u[1]), star: num(u[2], 1, 3), items: list(u[3], X.ITEMS).slice(0, 2), r: u[4] == null ? null : num(u[4], 0, 2), c: u[5] == null ? null : num(u[5], 0, 5), b: u[6] == null ? null : num(u[6], 0, 99) }));
-  const decP = (a, i, mode) => ({ i, t: mode === 'co' ? i >> 1 : i, name: i ? ['', TX.friend, '달빛의 유나', '숲지기 하루', '폭풍의 카이', '서리의 이브', '거상 테오', '홍련의 루안'][i] : '나', hp: num(a[0], 0, 999), gold: num(a[1], 0), lv: num(a[2], 1, X.MAXLV), xp: num(a[3], 0), units: decU(a[4]), items: list(a[5], X.ITEMS), bless: list(a[6], X.BLESS), lead: a[7] == null ? null : own(X.LEAD, a[7]), shop: a[8] ? a[8].split('.').map(k => k ? own(X.U, k) : null) : [], streak: num(a[9], -99, 99), lock: !!a[10], place: num(a[11], 0, 8), free: num(a[12], 0, 9), pickLead: a[13] ? list(a[13], X.LEAD) : null, offer: a[14] ? list(a[14], X.BLESS) : null, last: a[15] < 0 ? undefined : num(a[15], 0, 7), out: a[16] ? { id: own(X.U, a[16][0]), star: num(a[16][1], 1, 3), items: list(a[16][2], X.ITEMS) } : null, bot: !!a[17], style: { eco: num(a[18], 0, 99), love: own(X.TRAITS, a[19]), roll: +a[20] || .5 }, cmd: a[21] ? own(X.U, a[21]) : null });
+  const decP = (a, i, mode) => ({ i, t: mode === 'co' ? i >> 1 : i, name: i ? ['', TX.friend, '달빛의 유나', '숲지기 하루', '폭풍의 카이', '서리의 이브', '거상 테오', '홍련의 루안'][i] : '나', hp: num(a[0], 0, 999), gold: num(a[1], 0), lv: num(a[2], 1, X.MAXLV), xp: num(a[3], 0), units: decU(a[4]), items: list(a[5], X.ITEMS), bless: list(a[6], X.BLESS), lead: a[7] == null ? null : own(X.LEAD, a[7]), shop: a[8] ? a[8].split('.').map(k => k ? own(X.U, k) : null) : [], streak: num(a[9], -99, 99), lock: !!a[10], place: num(a[11], 0, 8), free: num(a[12], 0, 9), pickLead: a[13] ? list(a[13], X.LEAD) : null, offer: a[14] ? list(a[14], X.BLESS) : null, last: a[15] < 0 ? undefined : num(a[15], 0, 7), out: a[16] ? { id: own(X.U, a[16][0]), star: num(a[16][1], 1, 3), items: list(a[16][2], X.ITEMS) } : null, bot: !!a[17], style: { eco: num(a[18], 0, 99), love: own(X.TRAITS, a[19]), roll: +a[20] || .5 }, cmd: a[21] ? own(X.U, a[21]) : null, augments: Object.fromEntries((Array.isArray(a[22]) ? a[22].slice(0, 8) : []).map(([round, key]) => [num(+round, 1, 200), own(X.BLESS, key)])) });
   const encG = () => { const o = G.pack(); return { r: o.round, b: o.bias, m: o.mode, l: C.CARDS.map(c => o.pool[c.id]), P: o.P.map(encP), t: o.tiles.map(t => [t.k, t.r, t.c]), M: o.M }; };
   const decG = o => { if (o.m !== 'vs' && o.m !== 'co') no(); if (o.P.length !== 8) no(); const round = num(o.r, 1, 200); return X.Game.load({ mode: o.m, max: X.hpMax(o.m), round, bias: num(o.b, -9, 9), pool: Object.fromEntries(C.CARDS.map((c, i) => [c.id, num(o.l[i])])), mon: X.MONSTER[round] || null, P: o.P.map((p, i) => decP(p, i, o.m)), tiles: o.t.map(t => ({ k: own(X.TILE, t[0]), r: num(t[1], 0, 2), c: num(t[2], 0, 5) })), M: o.M.map(m => [num(m[0], 0, 7), num(m[1], -1, 7), m[2] ? 1 : 0]) }, Math.random); };
 
@@ -745,5 +832,5 @@ if (up) {
     view.querySelector('#dcan').onclick = () => { holdWait(); Duo.leave(); D = null; lobby(view); };
     if (D.rematch) { const mine = D, box = view.firstChild; setTimeout(() => { if (D !== mine || G || !box.isConnected) return; box.querySelector('#dcan').click(); Shell.toast(TX.gone); }, 15000); }
   }
-  return { lobby, saved, manual, set tab(v) { seat = v; }, get waiting() { return waiting(); }, leave() { if (!root.hidden) return; holdWait(); if (D) { Duo.leave(); D = null; } }, get D() { return D; }, get G() { return G; }, get f() { return f; } };
+  return { lobby, saved, manual, refreshGuide, set tab(v) { seat = v; }, get waiting() { return waiting(); }, leave() { if (!root.hidden) return; holdWait(); if (D) { Duo.leave(); D = null; } }, get D() { return D; }, get G() { return G; }, get f() { return f; } };
 })();

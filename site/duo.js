@@ -3,7 +3,7 @@
 // ag [finished game id, friend's device] wants one more game together,
 // s [seq, part, parts, text] (one part at a time), a [epoch, seq, part] ack, st status word, k battle ticks from the host, b heartbeat.
 const Duo = (() => {
-  const V = 11, PART = 2600; let room = null, state = 'linking', me = {}, link = null, onChange = () => { }, asked = false, beat = 0;
+  const V = 12, PART = 2600; let room = null, state = 'linking', me = {}, link = null, onChange = () => { }, asked = false, beat = 0;
   const ls = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const rid = () => Math.random().toString(36).slice(2, 10); let dev = ls('starlight-dev'); if (!dev) { dev = rid(); try { localStorage.setItem('starlight-dev', dev); } catch (e) { } }
   const E0 = Date.now(), str = (x, n = 40) => typeof x === 'string' && x.length <= n;

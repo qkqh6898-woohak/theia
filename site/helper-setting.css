@@ -1,0 +1,10 @@
+#modal .set .guide-setting > span {
+  white-space: nowrap;
+}
+
+#modal .set .guide-setting > .seg {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
