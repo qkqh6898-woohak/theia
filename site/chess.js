@@ -26,7 +26,7 @@
     merc: { n: '발할라', at: [2, 3], c: '승리 시 골드 · 연패를 끊으면 패배당 1골드', d: ['승리 골드 +1 · 연패 보너스 최대 3', '승리 골드 +2 · 연패 보너스 최대 6'] },
     court: { n: '카멜롯', at: [3, 5, 7, 10], c: '전투 시작 시 카멜롯과 그 옆 아군 보호막', d: ['최대 체력의 10%', '최대 체력의 18%', '최대 체력의 32%', '최대 체력의 60% · 카멜롯 공격력 +40%'] },
     sage: { n: '성좌회', at: [2, 4], c: '4초마다 아군 전체 스킬 게이지 충전', d: ['게이지 15%', '게이지 40%'] },
-    temple: { n: '델포이', at: [2, 4, 6, 8], c: '델포이 기사 사망 시 생존 아군 회복', d: ['체력 7%', '체력 14%', '체력 24%', '체력 45% · 델포이 최대 체력 +35%'] },
+    temple: { n: '기사', at: [2, 4, 6, 8], c: '이 진영의 기사가 쓰러지면 살아 있는 아군이 체력을 회복해요.', d: ['체력 7%', '체력 14%', '체력 24%', '체력 45% · 이 진영 최대 체력 +35%'] },
     forge: { n: '키클롭스', at: [3, 5], c: '아군 장착 아이템마다 공격력·체력 증가', d: ['아이템당 +4%', '아이템당 +10%'] },
     fire: { n: '불', at: [2, 4, 6], c: '불 기사 강화 · 맞은 적 3초 화상', d: ['공격력 +15% · 1초마다 최대 체력 1% 피해', '공격력 +40% · 1초마다 최대 체력 1.5% 피해', '공격력 +75% · 1초마다 최대 체력 2.5% 피해'] },
     water: { n: '물', at: [3, 6], c: '아군 전체가 받는 피해 감소', d: ['-12%', '-28%'] },
@@ -51,7 +51,7 @@
     cc: { n: '불굴의 갑주', d: '받는 피해 -35%' }, cd: { n: '불사조의 깃털', d: '사망 시 체력 45%로 1회 부활' }, ce: { n: '수정 방패', d: '받는 피해 -12% · 체력 +20% · 체력이 절반 밑이면 보호막 20% (1회)' }, cf: { n: '은빛 망토', d: '받는 피해 -12% · 치명타 확률 +15% · 일반 공격을 20% 확률로 피함' },
     dd: { n: '별빛 마도서', d: '스킬 효과 +60% · 전투 시작 시 스킬 게이지 50% 충전' }, de: { n: '생명의 서', d: '스킬 효과 +20% · 체력 +20% · 스킬을 쓸 때 체력 15% 회복' }, df: { n: '자수정 건틀릿', d: '스킬 효과 +20% · 치명타 확률 +15% · 스킬에 맞은 적의 공격력 25% 감소(3초)' },
     ee: { n: '심장의 허리띠', d: '체력 +50% · 1초마다 체력 1.5% 회복' }, ef: { n: '도전자의 투구', d: '체력 +20% · 치명타 확률 +15% · 전투 시작 후 8초간 공격력 +25%' }, ff: { n: '승부사의 장갑', d: '치명타 확률 +40% · 치명타 피해 +25%' },
-    g: { n: '위그드라실 가지', d: '체력 +10% · 다른 재료와 조합해 시너지 상징 제작' }, ag: { n: '카른웨난', d: '공격력 +15% · 착용자도 그림자에 포함' }, bg: { n: '간디바', d: '공격 속도 +15% · 착용자도 장궁병에 포함' }, cg: { n: '아이기스', d: '받는 피해 -12% · 착용자도 방패기사에 포함' }, dg: { n: '토트의 서', d: '스킬 효과 +20% · 착용자도 성좌회에 포함' }, eg: { n: '성배', d: '체력 +20% · 착용자도 델포이에 포함' }, fg: { n: '솔로몬의 인장', d: '치명타 확률 +15% · 착용자도 카멜롯에 포함' }, gg: { n: '올림포스의 관', d: '체력 +15% · 착용자도 카멜롯과 델포이 모두에 포함' },
+    g: { n: '위그드라실 가지', d: '체력 +10% · 다른 재료와 조합해 시너지 상징 제작' }, ag: { n: '카른웨난', d: '공격력 +15% · 착용자도 그림자에 포함' }, bg: { n: '간디바', d: '공격 속도 +15% · 착용자도 장궁병에 포함' }, cg: { n: '아이기스', d: '받는 피해 -12% · 착용자도 방패기사에 포함' }, dg: { n: '토트의 서', d: '스킬 효과 +20% · 착용자도 성좌회에 포함' }, eg: { n: '성배', d: '체력 +20% · 착용자도 기사 시너지에 포함' }, fg: { n: '솔로몬의 인장', d: '치명타 확률 +15% · 착용자도 카멜롯에 포함' }, gg: { n: '올림포스의 관', d: '체력 +15% · 착용자도 카멜롯과 기사 시너지에 포함' },
     x: { n: '회수 자석', d: '기사에게 쓰면 장착한 아이템을 모두 돌려받아요.' } // used up, never worn
   };
   const PARTS = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
@@ -74,14 +74,26 @@
     room: { n: '비상 소집', d: '아군 1명 더 배치 · 체력 -25(팀전은 팀 체력)' },
     gift: { n: '보급 상자', d: '아이템 재료 2개 받기' },
     lucky: { n: '행운의 상점', d: '매 라운드 무료 새로고침 1회' },
-    blood: { n: '붉은 달', d: '준 피해의 16%만큼 체력 회복' }
+    blood: { n: '붉은 달', d: '아군이 준 피해의 16%만큼 자신을 회복해요.' },
+    stock: { n: '마차 보급', d: '골드 6과 무작위 아이템 재료 2개를 즉시 받아요.' },
+    patron: { n: '후원 계약', d: '골드 10과 경험치 4를 즉시 받아요.' },
+    forge: { n: '대장간 의뢰', d: '무작위 완성 아이템 2개를 즉시 받아요.' },
+    momentum: { n: '승전 준비', d: '골드 8과 무작위 완성 아이템 1개를 즉시 받아요.' },
+    vanguard: { n: '선봉의 맹세', d: '모든 아군이 공격력과 최대 체력을 각각 20% 더 얻어요.' },
+    reserves: { n: '왕실 예비금', d: '골드 20과 경험치 32를 즉시 받아요.' },
+    tempo: { n: '별빛 개전', d: '전투 시작 시 아군의 스킬 게이지를 60% 추가로 채워요.' }
   };
   const ODDS = { 1: [1, 0, 0, 0, 0], 2: [.8, .2, 0, 0, 0], 3: [.65, .3, .05, 0, 0], 4: [.5, .33, .15, .02, 0], 5: [.45, .33, .2, .02, 0], 6: [.3, .4, .25, .05, 0], 7: [.19, .3, .4, .1, .01], 8: [.15, .2, .32, .3, .03], 9: [.1, .17, .25, .33, .15], 10: [.05, .1, .2, .4, .25] };
   const XPNEED = { 1: 2, 2: 2, 3: 6, 4: 10, 5: 18, 6: 28, 7: 40, 8: 52, 9: 68 };
   const MONSTER = { 1: ['slime', 'slime'], 2: ['slime', 'wolf', 'slime'], 3: ['wolf', 'grif', 'golem'], 9: ['gold'], 15: ['knight', 'mimic', 'knight', 'golem'], 21: ['ecl'] };
   const hpMax = mode => mode === 'co' ? 170 : 100; // shared by two in co-op
-  const BLESS_AT = [4, 10, 16];
-  const OPENING_CARDS = ['power', 'stone', 'haste'];
+  const AUGMENTS = {
+    4: { tier: 'silver', label: '실버', cards: ['power', 'stone', 'haste', 'gift'] },
+    8: { tier: 'gold', label: '골드', cards: ['rich', 'wise', 'life', 'stock', 'patron'] },
+    12: { tier: 'platinum', label: '플래티넘', cards: ['blood', 'lucky', 'forge', 'momentum'] },
+    16: { tier: 'prism', label: '프리즘', cards: ['room', 'vanguard', 'reserves', 'tempo'] }
+  };
+  const BLESS_AT = Object.keys(AUGMENTS).map(Number);
   const NAMES = ['은하의 레온', '달빛의 유나', '숲지기 하루', '폭풍의 카이', '서리의 이브', '거상 테오', '홍련의 루안'];
   const seeded = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const ipow = (b, n) => { let x = 1; while (n-- > 0) x *= b; return x; }; // same bits in every browser (two-phone fights must match)
@@ -141,12 +153,14 @@
           const p = (...k) => k.reduce((n, x) => n + has(x), 0), on = S.tiles && S.tiles.find(t => t.r === q.r && t.c === q.c), tk = on && on.k, made = 1 + v([0, .04, .1], T.forge) * (q.items || []).length; u.tk = tk;
           u.atk *= (1 + .15 * p('a', 'ab', 'ac', 'ad', 'ae', 'af', 'ag') + .3 * has('aa')) * (tk === 'power' ? 1.3 : 1) * (bl.includes('power') ? 1.12 : 1) * (d.el === 'fire' ? v([1, 1.15, 1.4, 1.75], T.fire) : 1) * (on1('raider') ? v([1, 1.12, 1.25, 1.5], T.raider) : 1) * (on1('court') && T.court > 3 ? 1.4 : 1) * made;
           u.max *= (1 + .4 * has('ac') + .1 * has('g') + .2 * p('e', 'ae', 'be', 'ce', 'de', 'ef', 'eg') + .15 * has('gg') + .5 * has('ee')) * (bl.includes('stone') ? 1.15 : 1) * (on1('temple') && T.temple > 3 ? 1.35 : 1) * made;
+          if (bl.includes('vanguard')) { u.atk *= 1.2; u.max *= 1.2; }
           u.iv /= (1 + .15 * p('b', 'ab', 'bd', 'be', 'bg') + .25 * has('bf') + .45 * has('bb')) * (d.el === 'wind' ? v([1, 1.25, 1.55, 2], T.wind) : 1) * (on1('archer') ? v([1, 1.25, 1.65, 2.2], T.archer) : 1); if (on1('archer') && T.archer > 1) u.rg++;
           u.crit += (d.el === 'dark' ? v([0, .2, .4, .65], T.dark) : 0) + .15 * p('f', 'af', 'cf', 'df', 'ef', 'fg') + .25 * has('bf') + .4 * has('ff');
         }
         u.max = Math.round(u.max); u.dr = (1 - v([0, .12, .28], T.water)) * (on1('knight') ? v([1, .82, .7, .55], T.knight) : 1) * ipow(.88, has('c') + has('ce') + has('cf') + has('cg')) * ipow(.85, has('bc')) * ipow(.65, has('cc')) * (u.tk === 'guard' ? .75 : 1);
         u.sk = (1 + .2 * (has('d') + has('de') + has('df') + has('dg')) + .6 * has('dd')) * (d && d.cls === 'mage' ? v([1, 1.4, 1.85, 2.5], T.mage) : 1); u.mg = 1; u.ls = .3 * has('ad') + (bl.includes('blood') ? .16 : 0);
         u.iv0 = u.iv; u.sh = Math.round(u.max * (v([0, .1, .23, .42], T.light))); u.mana = (bl.includes('haste') ? u.m * .3 : 0) + (has('dd') ? u.m * .5 : 0) + (u.tk === 'focus' ? u.m * .6 : 0); u.rgn = v([0, .02, .04], T.healer) + .015 * has('ee'); u.cd2 = 1.6 + .4 * has('af') + .25 * has('ff'); u.bulk = .02 * has('ae'); u.reap = .25 * has('be'); u.ward = has('ce') + (q.id === 'nyx'); u.burn = d && d.el === 'fire' ? v([0, .01, .015, .025], T.fire) : 0; u.ex = d && d.el === 'dark' ? v([0, .08, .13, .2], T.dark) : 0; u.wound = has('bb'); u.brk = has('bf'); u.dodge = has('cf') ? .2 : 0; u.book = .15 * has('de'); u.sap = has('df'); u.rg += has('bb'); u.giant = .03 * has('aa'); u.chain = has('ab'); u.thorn = .3 * has('bc'); u.storm = has('bd'); u.rev = has('cd'); u.n = 0;
+      if (bl.includes('tempo')) u.mana = Math.min(u.m, u.mana + u.m * .6);
       u.helm = has('ef') ? 8 : 0; return u;
     }
     // items changed while the fight goes on (only in a fight played on one phone)
@@ -277,6 +291,7 @@
     income(p) { return { base: Math.min(5, 2 + this.round), interest: Math.min(5, Math.floor(p.gold / 10)), streak: Math.abs(p.streak) >= 5 ? 3 : Math.abs(p.streak) >= 3 ? 2 : Math.abs(p.streak) >= 2 ? 1 : 0 }; }
     start() {
       this.round++; this.mon = MONSTER[this.round] || null; this.phase = 'prep'; this.tiles = []; // special cells are off (user, 12/26); makeTiles() brings them back
+      const augment = AUGMENTS[this.round];
       for (const p of this.alive()) {
         if (this.round > 1) { const g = this.income(p); p.gold = Math.max(0, p.gold + g.base + g.interest + g.streak + (p.bot ? this.bias : 0)); this.addXp(p, 2); }
         if (!p.lock || p.shop.every(x => !x)) this.roll(p); p.lock = false; p.free = p.bless.includes('lucky') ? 1 : 0;
@@ -284,11 +299,9 @@
         if (this.round === 14 && p.lead && !p.bot) {
           p.pickLead = [p.lead, ...shuffle(this.rnd, Object.keys(LEAD).filter(k => k !== p.lead)).slice(0, 2)];
         }
-        p.offer = this.round === 1
-          ? OPENING_CARDS.slice()
-          : BLESS_AT.includes(this.round)
-            ? shuffle(this.rnd, Object.keys(BLESS).filter(b => !p.bless.includes(b) && !(b === 'life' && p.hp >= this.max) && !(b === 'wise' && p.lv >= MAXLV))).slice(0, 3)
-            : null;
+        const choices = augment?.cards.filter(k => !p.bless.includes(k) &&
+          !(k === 'life' && p.hp >= this.max) && !(k === 'wise' && p.lv >= MAXLV));
+        p.offer = choices?.length ? shuffle(this.rnd, choices).slice(0, 3) : null;
         if (p.bot) this.bot(p);
       }
       this.pair();
@@ -310,7 +323,18 @@
     foe(p) { const m = this.M.find(m => m[0] === p || (m[1] === p && !m[2])); return m ? { p: m[0] === p ? m[1] : m[0], ghost: !!m[2] } : null; }
     choose(p, b) {
       if (!p.offer || !p.offer.includes(b)) return false; p.offer = null; p.bless.push(b);
-      if (b === 'rich') p.gold += 12; if (b === 'wise') this.addXp(p, 16); if (b === 'life') this.setHp(p, p.hp + 20); if (b === 'gift') { this.drop(p); this.drop(p); } if (b === 'room') this.setHp(p, Math.max(1, p.hp - 25)); if (b === 'lucky') p.free = 1; return true;
+      (p.augments ||= {})[this.round] = b;
+      if (b === 'rich') p.gold += 12; if (b === 'wise') this.addXp(p, 16); if (b === 'life') this.setHp(p, p.hp + 20); if (b === 'gift') { this.drop(p); this.drop(p); } if (b === 'room') this.setHp(p, Math.max(1, p.hp - 25)); if (b === 'lucky') p.free = 1;
+      if (b === 'stock') { p.gold += 6; this.drop(p); this.drop(p); }
+      if (b === 'patron') { p.gold += 10; this.addXp(p, 4); }
+      if (b === 'forge' || b === 'momentum') {
+        const parts = PARTS.slice(0, 6), item = () => fuse(pick(this.rnd, parts), pick(this.rnd, parts));
+        p.items.push(item());
+        if (b === 'forge') p.items.push(item());
+        else p.gold += 8;
+      }
+      if (b === 'reserves') { p.gold += 20; this.addXp(p, 32); }
+      return true;
     }
     drop(p) { const i = this.rnd() < .09 ? 'g' : pick(this.rnd, PARTS.slice(0, 6)); p.items.push(i); return i; }
     addXp(p, n) { if (p.lv >= MAXLV) return; p.xp += n; while (p.lv < MAXLV && p.xp >= XPNEED[p.lv]) { p.xp -= XPNEED[p.lv]; p.lv++; } if (p.lv >= MAXLV) p.xp = 0; }
@@ -393,6 +417,6 @@
       this.over = this.teams() <= 1; if (this.over) for (const p of this.alive()) p.place = 1; if (!this.over && this.mode === 'co') log.got = this.deliver(); log.lost = this.P.map((p, i) => before[i] - p.hp); log.halved = halved; return log;
     }
   }
-  const api = { COLS, ROWS, BENCH, MAXLV, PARTS, U, CN, TRAITS, ITEMS, LEAD, leadLv, LM, TILE, BLESS_AT, fuse, dist, BLESS, ODDS, POOL, XPNEED, MONSTER, CM, traits, gains, guarded, is, EMB, base, Fight, Game, seeded, hpMax };
+  const api = { COLS, ROWS, BENCH, MAXLV, PARTS, U, CN, TRAITS, ITEMS, LEAD, leadLv, LM, TILE, BLESS_AT, AUGMENTS, fuse, dist, BLESS, ODDS, POOL, XPNEED, MONSTER, CM, traits, gains, guarded, is, EMB, base, Fight, Game, seeded, hpMax };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Chess = api;
 })(typeof self !== 'undefined' ? self : this);

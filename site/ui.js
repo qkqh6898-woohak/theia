@@ -1,7 +1,7 @@
 // Screens, animation, saving. Rules live in core.js.
 {
   const C = Core, $ = s => document.querySelector(s), view = $('#view'), modal = $('#modal'), fight = $('#fight');
-  const KEY = 'starlight-knights-v1', VER = '2.12.0';
+  const KEY = 'starlight-knights-v1', VER = '2.13.0';
   let S, tab = 'home', B = null, timer = 0, busy = false, picking = [], prefs = { snd: 1, speed: 1, auto: 1, vAll: .8, vFx: .8, vBgm: .7 };
   const art = (id, evo) => `assets/cards/${id}${evo || NEWART[id] ? 2 : 1}.webp`;
   const fmt = n => n >= 1e5 ? (n / 1e4).toFixed(1) + '만' : n.toLocaleString('ko-KR');
@@ -28,7 +28,7 @@
     const c = C.BY[id], evo = opt.evo ?? (o ? o.evo : 0), owned = !!o || opt.show;
     const crop = opt.crop ?? (opt.cls === 'face' ? [1.7, 4 / 3] : null);
     const framing = crop ? faceCss(id, evo, ...crop) : '';
-    return `<${opt.tag || 'button'} class="card r${c.r} ${opt.cls || ''} ${owned ? '' : 'off'}" ${opt.attr || ''} aria-label="${c.name}"><span class="im" style="background-image:url(${art(id, evo)});${framing}"></span><span class="el ${c.el}">${ico('t-' + c.el)}</span><span class="rr">${C.RN[c.r]}</span>${opt.cost ? `<span class="cost">${X.U[id].cost}</span>` : ''}${opt.tagText ? `<span class="tag">${opt.tagText}</span>` : ''}<span class="ft">${owned ? c.name : '미보유'}${o && !opt.plain ? `<span><i>Lv ${o.lv}</i><i>${o.evo ? '진화' + (o.plus ? ' +' + o.plus : '') : o.copies ? '중복 ' + o.copies + '장' : ''}</i></span>` : ''}</span></${opt.tag || 'button'}>`;
+    return `<${opt.tag || 'button'} class="card r${c.r} ${opt.cls || ''} ${owned ? '' : 'off'}" ${opt.attr || ''} aria-label="${opt.label || c.name}"><span class="im" style="background-image:url(${art(id, evo)});${framing}"></span><span class="el ${c.el}">${ico('t-' + c.el)}</span><span class="rr">${C.RN[c.r]}</span>${opt.cost ? `<span class="cost">${X.U[id].cost}</span>` : ''}${opt.tagText ? `<span class="tag">${opt.tagText}</span>` : ''}<span class="ft">${owned ? c.name : '미보유'}${o && !opt.plain ? `<span><i>Lv ${o.lv}</i><i>${o.evo ? '진화' + (o.plus ? ' +' + o.plus : '') : o.copies ? '중복 ' + o.copies + '장' : ''}</i></span>` : ''}</span></${opt.tag || 'button'}>`;
   }
   // no party: every knight comes out by the shop's odds, in chess and in the adventure
   const X = Chess, TIER = Object.fromEntries(Object.values(X.U).map(u => [u.id, u.r])), owned = () => Object.keys(S.cards).length, pct = x => Math.round(x * 100) + '%';
@@ -63,7 +63,9 @@
     },
     map() {
       const now = Math.min(S.cleared, 14); let ch = C.STAGES[now].bg;
-      view.innerHTML = `<div class="quest"><div class="quest-art" aria-hidden="true"></div><div class="chaps" role="group" aria-label="지역">${[1, 2, 3].map(k => `<button data-ch="${k}"><span class="bim" style="background-image:url(assets/bg/bg${k}.webp)"></span><span><small>${k}장</small><b>${CH[k - 1]}</b></span></button>`).join('')}</div><div class="path"></div><p class="qp"><span id="qodds"></span><small>${AT.adv}</small></p>${cta('go', '도전', ' ', 'start')}</div>`;
+      view.innerHTML = `<div class="quest"><div class="quest-art" aria-hidden="true"></div><div class="chaps" role="group" aria-label="지역">${[1, 2, 3].map(k => `<button data-ch="${k}"><span class="bim" style="background-image:url(assets/bg/bg${k}.webp)"></span><span><small>${k}장</small><b>${CH[k - 1]}</b></span></button>`).join('')}</div><div class="path"></div><div class="qp adventure-actions"><button type="button" id="adventure-cards" aria-haspopup="dialog">${pi('knight')}보유 기사</button><div><span id="qodds"></span><small>${AT.adv}</small></div></div>${cta('go', '도전', ' ', 'start')}</div>`;
+      const collection = $('#adventure-cards');
+      collection.onclick = () => adventureCollection(collection, ch);
       const show = () => { view.querySelector('.quest-art').style.backgroundImage = `url(assets/bg/bg${ch}.webp)`; view.querySelectorAll('[data-ch]').forEach(b => b.setAttribute('aria-current', +b.dataset.ch === ch)); view.querySelector('.path').innerHTML = C.STAGES.map((s, i) => s.bg !== ch ? '' : `<button class="st ${i === S.cleared ? 'now' : i < S.cleared ? 'won' : ''}" data-st="${i}" ${i > S.cleared ? 'disabled' : ''}><span class="mo"><img src="assets/monsters/m_${s.w.flat().sort((x, y) => (x === 'slime') - (y === 'slime') || C.MON[y].hp - C.MON[x].hp)[0]}.webp" alt=""></span><b>${i + 1}. ${s.n}</b><em>${i < S.cleared ? '클리어' : i === S.cleared ? '도전 가능' : '잠김'}</em></button>`).join(''); view.querySelectorAll('[data-st]').forEach(b => b.onclick = () => start(+b.dataset.st)); };
       view.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { ch = +b.dataset.ch; Sound.play('click'); draw(); });
       const draw = () => { // the big button fights where the map is looking
@@ -123,10 +125,23 @@
   // one window for sound, speed and help; opened from the first screen, chess and the adventure
   function settings(from) {
     modal.hidden = false; const say = v => Math.round(v * 100), spd = () => from ? prefs.cs || 1 : B ? prefs.speed : prefs.cs || 1;
-    modal.innerHTML = `<div class="sheet set" role="dialog" aria-modal="true" aria-label="설정"><header><h2>설정</h2><button type="button" class="rw-x" aria-label="닫기">×</button></header>${[['vAll', '전체 소리'], ['vFx', '효과음'], ['vBgm', '배경음']].map(([k, n]) => `<div class="set-row"><label for="${k}">${n}</label><input type="range" id="${k}" min="0" max="100" step="5" value="${say(prefs[k])}" style="--v:${say(prefs[k])}%"><output>${say(prefs[k])}</output></div>`).join('')}<div class="set-row speed"><span>전투 속도</span><div class="seg">${[1, 2, 3].map(n => `<button type="button" data-n="${n}" aria-pressed="${spd() === n}">${n}배속</button>`).join('')}</div></div><div class="set-foot"><button type="button" class="btn alt" id="shelp">도움말</button><button type="button" class="btn" id="sok">닫기</button></div></div>`;
-    const end = () => { modal.hidden = true; modal.innerHTML = ''; save(); };
+    const guide = window.Guide;
+    modal.innerHTML = `<div class="sheet set" role="dialog" aria-modal="true" aria-label="설정"><header><h2>설정</h2><button type="button" class="rw-x" aria-label="닫기">×</button></header>${[['vAll', '전체 소리'], ['vFx', '효과음'], ['vBgm', '배경음']].map(([k, n]) => `<div class="set-row"><label for="${k}">${n}</label><input type="range" id="${k}" min="0" max="100" step="5" value="${say(prefs[k])}" style="--v:${say(prefs[k])}%"><output>${say(prefs[k])}</output></div>`).join('')}<div class="set-row speed"><span>전투 속도</span><div class="seg">${[1, 2, 3].map(n => `<button type="button" data-n="${n}" aria-pressed="${spd() === n}">${n}배속</button>`).join('')}</div></div>
+      ${guide ? `<div class="set-row guide-setting"><span id="sguide-label">플레이 도우미</span><div class="seg" role="group" aria-labelledby="sguide-label">
+        <button type="button" data-guide="off" aria-pressed="${!guide.enabled}">끔</button>
+        <button type="button" data-guide="on" aria-pressed="${guide.enabled}">켬</button>
+      </div></div>` : ''}
+      <div class="set-foot"><button type="button" class="btn alt" id="shelp">도움말</button><button type="button" class="btn" id="sok">닫기</button></div></div>`;
+    ChessUI.refreshGuide?.();
+    const end = () => { modal.hidden = true; modal.innerHTML = ''; save(); ChessUI.refreshGuide?.(); };
     modal.querySelectorAll('input').forEach(e => { e.oninput = () => { prefs[e.id] = e.value / 100; e.style.setProperty('--v', e.value + '%'); e.nextElementSibling.textContent = e.value; Sound.init(); }; e.onchange = () => { save(); if (e.id !== 'vBgm') Sound.play('click'); }; });
     modal.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { if (from && from()) return toast(from()); prefs.cs = prefs.speed = +b.dataset.n; save(); Sound.play('click'); modal.querySelectorAll('[data-n]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+    const guideButtons = modal.querySelectorAll('[data-guide]');
+    guideButtons.forEach(button => button.onclick = () => {
+      guide.setEnabled(button.dataset.guide === 'on');
+      guideButtons.forEach(option => option.setAttribute('aria-pressed', option === button));
+      Sound.play('click');
+    });
     modal.querySelector('.rw-x').onclick = $('#sok').onclick = () => { Sound.play('click'); end(); }; $('#shelp').onclick = () => { Sound.play('click'); ChessUI.manual(end); };
   }
   V.chess = () => ChessUI.lobby(view);
@@ -137,6 +152,74 @@
 
   const wait = ms => new Promise(r => setTimeout(r, ms));
   function close() { modal.hidden = true; modal.innerHTML = ''; go(tab); }
+
+  function adventureCollection(trigger, region) {
+    const roster = C.CARDS.filter(c => S.cards[c.id]);
+    let scrollTop = 0, selected = '';
+    function dismiss() {
+      modal.onkeydown = null;
+      modal.removeAttribute('role');
+      modal.removeAttribute('aria-modal');
+      modal.removeAttribute('aria-label');
+      modal.hidden = true;
+      modal.innerHTML = '';
+      shade(false);
+      trigger.focus();
+    }
+    function show() {
+      modal.setAttribute('aria-label', '보유 기사');
+      const sections = [3, 2, 1].map(rank => {
+        const group = roster.filter(c => c.r === rank);
+        if (!group.length) return '';
+        const cards = group.map(c => {
+          const data = S.cards[c.id];
+          return card(c.id, data, {
+            cls: 'face adventure-knight', attr: `type="button" data-adventure-card="${c.id}"`,
+            label: `${c.name}, ${C.RN[rank]}, 레벨 ${data.lv}`,
+          });
+        }).join('');
+        return `<section class="adventure-rarity"><h3>${C.RN[rank]}</h3><div class="adventure-grid">${cards}</div></section>`;
+      }).join('');
+      modal.innerHTML = `<section class="adventure-collection" data-region="${region}"><header><h2>보유 기사 <small>${roster.length}명</small></h2><button type="button" class="adventure-collection-close" aria-label="닫기">${ico('back')}</button></header><div class="adventure-cards-list">${sections}</div></section>`;
+      const list = modal.querySelector('.adventure-cards-list'), exit = modal.querySelector('.adventure-collection-close');
+      list.scrollTop = scrollTop;
+      exit.onclick = dismiss;
+      for (const button of list.querySelectorAll('[data-adventure-card]')) {
+        button.onclick = () => {
+          selected = button.dataset.adventureCard;
+          scrollTop = list.scrollTop;
+          modal.setAttribute('aria-label', `${C.BY[selected].name} 상세`);
+          detail(selected, show);
+        };
+      }
+      (list.querySelector(`[data-adventure-card="${selected}"]`) || exit).focus({ preventScroll: true });
+    }
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.onkeydown = e => {
+      if (e.key === 'Escape') {
+        const artwork = modal.querySelector(':scope > .full');
+        const back = modal.querySelector('#x');
+        if (artwork) artwork.remove();
+        else if (back) back.click();
+        else if (modal.querySelector('.adventure-collection')) dismiss();
+        e.preventDefault();
+      }
+      if (e.key === 'Tab') {
+        const buttons = [...modal.querySelectorAll('button:not(:disabled)')];
+        const next = e.shiftKey ? buttons.at(-1) : buttons[0];
+        const edge = e.shiftKey ? buttons[0] : buttons.at(-1);
+        if (!edge || document.activeElement === edge || !modal.contains(document.activeElement)) {
+          next?.focus();
+          e.preventDefault();
+        }
+      }
+    };
+    shade(true);
+    modal.hidden = false;
+    show();
+  }
+
   async function summon(n) {
     if (busy) return; const out = C.pull(S, n, Math.random); if (!out) { Sound.play('error'); return toast('보석이 부족해요.'); } busy = true; save();
     const best = Math.max(...out.map(o => o.r)); modal.hidden = false;
@@ -158,21 +241,22 @@
   // the revealed card leans toward the finger
   modal.addEventListener('pointermove', e => { const c = modal.querySelector('.fly'); if (!c) return; if (FX.reduced) return; const r = View.box(c), [mx, my] = View.at(e), k = v => Math.max(-1, Math.min(1, v)); c.style.setProperty('--ry', k((mx - r.left) / r.width * 2 - 1) * 22 + 'deg'); c.style.setProperty('--rx', k((my - r.top) / r.height * 2 - 1) * -16 + 'deg'); });
 
-  function detail(id) {
+  function detail(id, backToCollection) {
     const c = C.BY[id], o = S.cards[id]; let show = o ? o.evo : 0; modal.hidden = false;
-    const draw = () => {
+    const draw = (focus = '#x') => {
       const q = C.stats(id, o || { lv: 1 }), can = C.canEvolve(S, id), mx = o && o.lv >= C.maxLv(o), need = o ? C.soulNeed(o) : 0;
-      modal.innerHTML = `<button class="x" id="x" aria-label="닫기">X</button><div class="big">${Stage.solid(id) ? `<div class="live3" style="--art:url(${art(id, show)})"></div>` : card(id, o, { evo: show, show: 1, attr: 'id="zoom"' })}</div>
-      <div class="info"><div class="row"><div><h2>${show ? c.t2 : c.t1} ${c.name}</h2><div class="dim">${C.ELN[c.el]} 속성 · 공격력 ${fmt(q.atk)} · 체력 ${fmt(q.hp)}</div></div></div>
+      modal.innerHTML = `<button class="x" id="x" aria-label="${backToCollection ? '보유 기사로 돌아가기' : '닫기'}">${backToCollection ? ico('back') : 'X'}</button><div class="big${backToCollection ? ' adventure-preview r' + c.r : ''}">${Stage.solid(id) ? `<div class="live3" style="--art:url(${art(id, show)})"></div>` : card(id, o, { evo: show, show: 1, attr: 'id="zoom"' })}</div>
+      <div class="info"><div class="row"><div><h2>${show ? c.t2 : c.t1} ${c.name}</h2>${backToCollection ? `<p class="adventure-card-meta r${c.r}"><b>${C.RN[c.r]}</b> · Lv ${o.lv}</p>` : ''}<div class="dim">${C.ELN[c.el]} 속성 · 공격력 ${fmt(q.atk)} · 체력 ${fmt(q.hp)}</div></div></div>
       <p style="margin:8px 0"><b style="color:var(--gold)">${c.sk}</b> ${c.d}</p><p class="dim">${AT.detail.replace('{c}', X.U[id].cost).replace('{n}', X.POOL[TIER[id]])}</p>
       ${!o ? '<p class="dim">아직 없는 기사예요. 소환으로 얻을 수 있어요.</p>' : `<div class="row"><button class="btn alt" id="lv" ${mx || S.gold < C.lvCost(o.lv) ? 'disabled' : ''}>${mx ? '최대 레벨' : '레벨업'}<small>${mx ? (o.evo ? 'Lv 40' : '진화 시 최대 레벨 증가') : '골드 ' + fmt(C.lvCost(o.lv))}</small></button><button class="btn alt" id="lv5" ${mx || S.gold < C.lvCost(o.lv) ? 'disabled' : ''}>일괄 레벨업<small>보유 골드로 최대 +5레벨</small></button></div>
       <div class="row mt">${o.evo ? `<button class="btn alt" id="swap">${show ? '진화 전 보기' : '진화 후 보기'}</button>` : `<button class="btn" id="evo" ${can ? '' : 'disabled'}>진화<small>${o.lv < C.EVO_LV ? `Lv${C.EVO_LV} · ` : ''}골드 ${C.EVO_GOLD}${need ? ` · 영혼석 ${S.souls}/${need}` : ' · 동일 카드×2'}</small></button>`}</div>`}</div>`;
-      $('#x').onclick = close;
+      $('#x').onclick = backToCollection || close;
+      if (backToCollection) (modal.querySelector(`${focus}:not(:disabled)`) || $('#x')).focus({ preventScroll: true });
       { const l = modal.querySelector('.live3'); if (l) Stage.figure(l, id); }
       if ($('#zoom')) $('#zoom').onclick = () => { const f = document.createElement('div'); f.className = 'full'; f.style.cssText = `position:absolute;inset:0;z-index:8;background-color:#0b0820;background-image:url(${art(id, show)})`; f.onclick = () => f.remove(); modal.append(f); };
       if (!o) return;
-      const up = n => { if (C.levelUp(S, id, n)) { Sound.play('xp'); save(); draw(); } }; $('#lv').onclick = () => up(1); $('#lv5').onclick = () => up(5);
-      if ($('#swap')) $('#swap').onclick = () => { show = show ? 0 : 1; draw(); };
+      const up = n => { if (C.levelUp(S, id, n)) { Sound.play('xp'); save(); draw(n === 1 ? '#lv' : '#lv5'); } }; $('#lv').onclick = () => up(1); $('#lv5').onclick = () => up(5);
+      if ($('#swap')) $('#swap').onclick = () => { show = show ? 0 : 1; draw('#swap'); };
       if ($('#evo')) $('#evo').onclick = evolve;
     };
     async function evolve() {
