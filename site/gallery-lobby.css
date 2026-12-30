@@ -158,7 +158,7 @@
 
 /* ---------- castle ---------- */
 .dlg-castle { grid-template-columns: 250px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; height: min(100%, 340px); }
-.cs-art { display: flex; align-items: flex-end; min-height: 0; padding: 12px; border: 1px solid var(--g-line-2); background: linear-gradient(0deg, rgba(6, 9, 18, .88), transparent 55%), url(assets/gallery/tile-chess.webp) center / cover no-repeat; }
+.cs-art { display: flex; align-items: flex-end; min-height: 0; padding: 12px; border: 1px solid var(--g-line-2); background: linear-gradient(0deg, rgba(6, 9, 18, .88), transparent 55%), url(assets/bg/bg1.webp) 54% 30% / auto 118%; } /* the castle, as before: the royal castle dialog shows the castle */
 .cs-info { display: flex; flex-direction: column; min-height: 0; }
 .cs-cols { display: grid; grid-template-columns: 1fr 70px 14px 70px; column-gap: 8px; padding: 0 8px 6px; font-size: 11px; color: var(--g-ink-3); text-align: right; }
 .cs-cols > :first-child { grid-column: 1 / 3; }

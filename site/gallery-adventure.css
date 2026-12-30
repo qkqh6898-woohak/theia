@@ -317,7 +317,7 @@
 
 /* ---------- result (celebratory golden victory vs crimson-slate defeat) ---------- */
 #app #fight .adv-result {
-  --adv-accent: var(--g-gold-hi); position: relative; overflow: hidden;
+  --adv-accent: var(--g-gold-hi); overflow: hidden; /* stays position:absolute from .res, so it covers the fight */
   background: radial-gradient(ellipse 60% 70% at 32% 42%, rgba(223, 192, 122, .16), transparent 68%), linear-gradient(90deg, rgba(6, 9, 18, .94), rgba(6, 9, 18, .84));
   text-shadow: none;
 }
@@ -325,7 +325,8 @@
   content: ""; position: absolute; z-index: 0; inset: -30%; pointer-events: none; opacity: .2;
   background: repeating-conic-gradient(from 0deg at 34% 48%, rgba(255, 240, 196, .35) 0deg 3deg, transparent 4deg 22deg);
 }
-#app #fight .adv-result > * { position: relative; z-index: 1; }
+#app #fight .adv-result > :not(.adv-hero) { position: relative; z-index: 1; }
+#app #fight .adv-result > .adv-hero { z-index: 0; } /* keeps position:absolute from arena.css; sits over the rays, under the copy */
 #app #fight .adv-loss {
   --adv-accent: var(--g-down); justify-items: center;
   background: radial-gradient(ellipse 55% 65% at 50% 45%, rgba(185, 58, 66, .18), transparent 72%), linear-gradient(90deg, rgba(6, 9, 18, .96), rgba(10, 12, 20, .92));
