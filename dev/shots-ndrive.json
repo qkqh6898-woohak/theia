@@ -1,0 +1,23 @@
+[
+ {
+  "name": "n0",
+  "shot": false,
+  "wait": 300,
+  "eval": "window.z=ms=>new Promise(r=>setTimeout(r,ms)); window.q=s=>document.querySelector(s); window.qa=s=>[...document.querySelectorAll(s)]; return 'ok'"
+ },
+ {
+  "name": "n1-picker",
+  "wait": 1500,
+  "eval": "Shell.S.cleared=7; Shell.save(); q('#nav [data-v=map]').click(); await z(400); q('#adventure-cards').click(); await z(700); for(const i of ['asset_naia_0092','asset_naia_0181','asset_naia_0121','asset_naia_0033','asset_naia_0495']){const b=q('[data-adventure-card=\"'+i+'\"]'); b&&b.click(); await z(120);} const l=q('.adventure-cards-list'); const t=q('[data-adventure-card=\"asset_naia_0092\"]'); l.scrollTop=Math.max(0,t.offsetTop-l.offsetTop-40); await z(900); return Shell.S.adventureTeam.join()+' / '+qa('[data-adventure-card]').length"
+ },
+ {
+  "name": "n2-list",
+  "wait": 1200,
+  "eval": "const l=q('.adventure-cards-list'); l.scrollTop+=230; await z(900); return l.scrollTop"
+ },
+ {
+  "name": "n3-battle",
+  "wait": 1500,
+  "eval": "const m=()=>q('#nav [data-v=map]')||q('.lb-map'); if(!q('#go')){ q('#bk')&&q('#bk').click(); await z(500); } if(!q('#go')){ m()&&m().click(); await z(600); } q('#go').click(); await z(3200); return q('#fight')&&!q('#fight').hidden?'fight on '+qa('#fight .unit').length+' units, moving '+qa('#fight .unit img').filter(i=>/idle/.test(i.currentSrc||i.src)).length:'no fight: '+q('#view').innerText.slice(0,80)"
+ }
+]

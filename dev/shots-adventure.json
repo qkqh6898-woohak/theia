@@ -1,0 +1,159 @@
+[
+ {
+  "name": "00",
+  "shot": false,
+  "wait": 100,
+  "eval": "window.z=ms=>new Promise(r=>setTimeout(r,ms)); window.q=s=>document.querySelector(s); window.qa=s=>[...document.querySelectorAll(s)]; return 'ok'"
+ },
+ {
+  "name": "10-map",
+  "wait": 1500,
+  "eval": "q('#nav [data-v=map]').click(); return q('#go').innerText"
+ },
+ {
+  "name": "11-map-locked",
+  "wait": 900,
+  "eval": "q('[data-ch=\"3\"]').click(); return q('#go').innerText+q('#go').disabled"
+ },
+ {
+  "name": "12-map-progress",
+  "wait": 900,
+  "eval": "Shell.S.cleared=7; Shell.save(); q('#nav [data-v=map]').click(); await z(300); q('[data-st=\"5\"]').click(); await z(100); return q('#go').innerText+' / '+q('.adv-info').innerText.replace(/\\s+/g,' ')+' fight hidden '+q('#fight').hidden"
+ },
+ {
+  "name": "20-picker-empty",
+  "wait": 1500,
+  "eval": "q('#adventure-cards').click(); return document.activeElement.className"
+ },
+ {
+  "name": "21-picker-full",
+  "wait": 1500,
+  "eval": "for(const i of [0,1,3,9,30]){qa('[data-adventure-card]')[i].click(); await z(80);} q('.adventure-cards-list').scrollTop=0; qa('[data-adventure-card]')[12].click(); return Shell.S.adventureTeam.join()+' toast:'+q('#toast').textContent"
+ },
+ {
+  "name": "22-picker-search",
+  "wait": 900,
+  "eval": "const s=q('.adv-roster-search'); s.value='불'; s.oninput(); const n=qa('[data-adventure-card]').length; q('[data-unpick]').click(); return n+' team '+Shell.S.adventureTeam.length+' focus '+document.activeElement.outerHTML.slice(0,60)"
+ },
+ {
+  "name": "23-picker-none",
+  "wait": 500,
+  "eval": "const s=q('.adv-roster-search'); s.value='zzz'; s.oninput(); return q('.adventure-cards-list').innerText"
+ },
+ {
+  "name": "24-picker-detail",
+  "wait": 1200,
+  "eval": "const s=q('.adv-roster-search'); s.value=''; s.oninput(); q('[data-adv-mode=detail]').click(); q('.adventure-cards-list').scrollTop=300; await z(50); qa('[data-adventure-card]')[14].click(); return q('#modal').getAttribute('aria-label')"
+ },
+ {
+  "name": "25-picker-back",
+  "wait": 900,
+  "eval": "q('#x').click(); await z(100); const r=q('.adventure-cards-list').scrollTop+' '+q('[data-adv-mode=detail]').getAttribute('aria-pressed'); return r"
+ },
+ {
+  "name": "26-map-party",
+  "wait": 900,
+  "eval": "q('.adventure-collection-close').click(); return q('#modal').hidden+' '+document.activeElement.id+' '+q('#view').inert"
+ },
+ {
+  "name": "30-forge",
+  "wait": 900,
+  "eval": "q('#adventure-forge').click(); return document.fonts.size+getComputedStyle(q('.card-forge')).fontFamily"
+ },
+ {
+  "name": "31-forge-file",
+  "wait": 900,
+  "eval": "const b=await (await fetch('assets/cards/seraph2.webp')).blob(); const dt=new DataTransfer(); dt.items.add(new File([b],'은빛 수호자.webp',{type:'image/webp'})); const i=q('.card-forge input[name=art]'); i.files=dt.files; i.dispatchEvent(new Event('change')); return q('.forge-status').textContent"
+ },
+ {
+  "name": "32-forge-stats",
+  "wait": 6000,
+  "eval": "q('.card-forge input[name=title]').value='은빛 수호자 아우렐리아'; q('.card-forge [data-analyze]').click(); return 1"
+ },
+ {
+  "name": "33-forge-saved",
+  "wait": 2500,
+  "eval": "const s=q('.forge-status').textContent; q('.card-forge [data-save]').click(); await z(1500); return s+' -> '+q('.forge-status').textContent"
+ },
+ {
+  "name": "40-fight-start",
+  "wait": 2400,
+  "eval": "q('.card-forge [data-close]').click(); await z(200); Shell.S.cleared=2; Shell.save(); q('#nav [data-v=map]').click(); await z(300); q('#go').click(); return !!q('.card-forge')"
+ },
+ {
+  "name": "41-fight-mid",
+  "wait": 3000,
+  "eval": "return q('.foes').innerText"
+ },
+ {
+  "name": "42-fight-ready",
+  "wait": 200,
+  "eval": "for(let i=0;i<200&&qa('.unit.rdy').length<2;i++) await z(100); return qa('.unit.rdy').length+' '+q('.unit.rdy')?.getAttribute('aria-label')"
+ },
+ {
+  "name": "43-fight-skill",
+  "wait": 300,
+  "eval": "for(let i=0;i<40&&!q('.unit.rdy[aria-disabled=false]');i++) await z(50); q('.unit.rdy').click(); return q('.adv-cut')?.innerText"
+ },
+ {
+  "name": "44-fight-toggles",
+  "wait": 300,
+  "eval": "q('#adv-automatic').click(); q('[data-speed=\"3\"]').click(); await z(200); return q('#adv-automatic').innerText+Shell.prefs.speed+qa('[data-speed]').map(b=>b.getAttribute('aria-pressed'))"
+ },
+ {
+  "name": "45-result",
+  "wait": 900,
+  "eval": "for(let i=0;i<900&&!q('.adv-result');i++) await z(100); return q('.adv-result')?.innerText"
+ },
+ {
+  "name": "46-next",
+  "wait": 2500,
+  "eval": "q('#r2').click(); await z(500); return q('.adv-hud-title')?.innerText"
+ },
+ {
+  "name": "47-loss",
+  "wait": 900,
+  "eval": "q('#quit').click(); await z(200); Shell.S.cleared=14; Shell.save(); q('#nav [data-v=map]').click(); await z(200); q('#go').click(); await z(1500); return q('.foes').innerText"
+ },
+ {
+  "name": "48-boss",
+  "wait": 500,
+  "eval": "for(let i=0;i<900&&!q('.foe.boss')&&!q('.adv-result');i++) await z(100); return q('.foes').innerText"
+ },
+ {
+  "name": "49-result2",
+  "wait": 900,
+  "eval": "for(let i=0;i<900&&!q('.adv-result');i++) await z(100); return q('.adv-result')?.innerText"
+ },
+ {
+  "name": "50-back",
+  "wait": 900,
+  "eval": "q('#r4').click(); return q('#fight').hidden+' '+q('#app').dataset.tab+' '+q('#view').inert"
+ },
+ {
+  "name": "51-loss",
+  "wait": 900,
+  "eval": "const d=Core.draw; Core.draw=(...a)=>{const r=d(...a); for(const o of Object.values(r.cards)) o.lv=1; return r;}; await z(200); q('#go').click(); for(let i=0;i<900&&!q('.adv-result');i++) await z(100); Core.draw=d; return q('.adv-result')?.innerText"
+ },
+ {
+  "name": "52-loss-train",
+  "wait": 900,
+  "eval": "q('#r2').click(); await z(200); return q('.adventure-squad')&&q('[data-adv-mode=detail]').getAttribute('aria-pressed')"
+ },
+ {
+  "name": "53-three-foes",
+  "wait": 500,
+  "eval": "q('.adventure-collection-close').click(); q('[data-ch=\"3\"]').click(); q('[data-st=\"12\"]').click(); await z(100); q('#go').click(); await z(2500); return q('.foes').innerText"
+ },
+ {
+  "name": "54-cut",
+  "wait": 250,
+  "eval": "for(let i=0;i<300&&!q('.adv-cut');i++) await z(30); return 1"
+ },
+ {
+  "name": "99-small",
+  "shot": false,
+  "wait": 10,
+  "eval": "q('#quit').click(); q('#nav [data-v=map]').click(); q('#adventure-cards').click(); await z(500); const out=[]; const s=View.scale; const chk=(r,t)=>qa(r+' button,'+r+' input').forEach(b=>{const x=View.box(b); if(x.width&&(x.height<37.5||x.width<37.5)) out.push(t+(b.id||b.className||b.textContent)+Math.round(x.width)+'x'+Math.round(x.height));}); const txt=r=>qa(r+' *').forEach(e=>{if([...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())&&parseFloat(getComputedStyle(e).fontSize)<11) out.push('font '+e.className+getComputedStyle(e).fontSize)}); chk('#view .quest','map '); chk('.adventure-squad','sq '); txt('.quest'); txt('.adventure-squad'); return [...new Set(out)].join(' | ')"
+ }
+]

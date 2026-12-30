@@ -44,13 +44,50 @@
   const GONE = ['fw', 'sea', 'sky', 'pri', 'puppet']; // resting knights: art kept, not in play
   for (let i = CARDS.length; i--;) if (GONE.includes(CARDS[i].id)) CARDS.splice(i, 1);
   const ADV_CARDS = [
-    { id: 'astraea', name: '아스트라이아', el: 'dark', r: 3, advTier: 5, atk: 1.06, hp: 0.96, t1: '별밤의 마녀', t2: '성좌를 엮는 대마녀', sk: '성좌의 속삭임', k: 'cosmos', p: 1.45, x: 22, d: '적 전체 공격 · 다른 아군의 스킬 게이지 충전' },
-    { id: 'freya', name: '프레이야', el: 'water', r: 3, advTier: 4, atk: 0.92, hp: 1.38, t1: '서리 숲의 영애', t2: '빙설의 여왕', sk: '만년설의 가호', k: 'shield', p: 0.32, d: '아군 전체에 보호막 부여' },
-    { id: 'calypso', name: '칼립소', el: 'water', r: 2, advTier: 3, atk: 0.88, hp: 1.08, t1: '해안 성채의 수호자', t2: '푸른 파도의 영애', sk: '파도의 선율', k: 'heal', p: 0.3, d: '아군 전체 체력 회복' },
+    { id: 'astraea', name: '아스트라이아', el: 'dark', r: 5, advTier: 5, atk: 1.06, hp: 0.96, t1: '별밤의 마녀', t2: '성좌를 엮는 대마녀', sk: '성좌의 속삭임', k: 'cosmos', p: 1.45, x: 22, d: '적 전체 공격 · 다른 아군의 스킬 게이지 충전' },
+    { id: 'freya', name: '프레이야', el: 'water', r: 4, advTier: 5, atk: 0.92, hp: 1.38, t1: '서리 숲의 영애', t2: '빙설의 여왕', sk: '만년설의 가호', k: 'shield', p: 0.32, d: '아군 전체에 보호막 부여' },
+    { id: 'calypso', name: '칼립소', el: 'water', r: 3, advTier: 4, atk: 0.88, hp: 1.08, t1: '해안 성채의 수호자', t2: '푸른 파도의 영애', sk: '파도의 선율', k: 'heal', p: 0.3, d: '아군 전체 체력 회복' },
     { id: 'persephone', name: '페르세포네', el: 'fire', r: 2, advTier: 3, atk: 1.12, hp: 0.92, t1: '단풍 숲의 영애', t2: '홍엽의 여군주', sk: '홍엽의 불꽃', k: 'aoe', p: 1.65, d: '적 전체에 강력한 불 속성 피해' }
   ];
   const ALL_CARDS = [...CARDS, ...ADV_CARDS];
   const BY = Object.fromEntries(ALL_CARDS.map(c => [c.id, c]));
+  const adventureOnly = new Map();
+  const skillLimits = {
+    aoe: [1.1, 2.0, 0], nuke: [2.6, 4.0, 0], multi: [.7, 1.05, 7],
+    shield: [.15, .32, 0], heal: [.16, .32, 0], bless: [.12, .26, .35],
+    weaken: [1.9, 3.0, .35], stun: [1.9, 3.0, 3.5], exec: [1.8, 2.8, 0],
+    cosmos: [1.0, 1.6, 24],
+  };
+  const number = (v, low, high, fallback) => Number.isFinite(v) ? Math.min(high, Math.max(low, v)) : fallback;
+  function adventureStats(card) {
+    const atk = number(card.atk, .76, 1.22, 1);
+    return {
+      atk,
+      hp: Math.min(number(card.hp, .8, 1.42, 1), 2.40 - atk),
+      r: Math.round(number(card.r, 1, 3, 1)),
+    };
+  }
+  function registerAdventureCards(cards) {
+    for (const card of cards) {
+      const { id, name, el, k } = card || {};
+      if (typeof id !== 'string' || !/^[a-z0-9][a-z0-9_-]{0,79}$/.test(id) || (Object.hasOwn(BY, id) && !adventureOnly.has(id))
+        || typeof name !== 'string' || !name.trim() || !Object.hasOwn(EL, el) || !Object.hasOwn(skillLimits, k)) continue;
+      const label = (v, fallback, limit) => typeof v === 'string' && v.trim() ? v.trim().slice(0, limit) : fallback;
+      const [powerMin, powerMax, extraMax] = skillLimits[k];
+      const c = {
+        ...card, ...adventureStats(card), id, name: label(name, '별의 기사', 32), p: number(card.p, powerMin, powerMax, powerMin),
+        t1: label(card.t1, '모험가', 32), t2: label(card.t2, '별빛의 수호자', 32),
+        sk: label(card.sk, '별무리', 32), d: label(card.d, '스킬을 발동합니다.', 120),
+        x: k === 'multi' ? Math.round(number(card.x, 3, extraMax, 5))
+          : number(card.x, 0, extraMax, extraMax * .75),
+        adventure: true,
+      };
+      BY[id] = c;
+      adventureOnly.set(id, c);
+    }
+    return [...adventureOnly.values()];
+  }
+  const adventureCards = () => [...ALL_CARDS, ...adventureOnly.values()];
   const MON = {
     slime: { n: '물빛 슬라임', el: 'water', atk: .8, hp: .9 }, wolf: { n: '잿불 늑대', el: 'fire', atk: 1.15, hp: .85 },
     golem: { n: '수정 골렘', el: 'water', atk: .85, hp: 1.4 }, grif: { n: '창공의 그리핀', el: 'wind', atk: 1.1, hp: 1 },
@@ -70,26 +107,28 @@
     S('일식의 왕좌', 3, ['knight', 'knight'], ['ecl'])
   ];
   const KG = 1.05, KL = .1, KH = 1900, KA = 160; // enemy growth
-  const RB = [0, 1, 1.13, 1.28], RN = ['', 'R', 'SR', 'SSR'];
+  const RB = [0, 1, 1.13, 1.28, 1.46, 1.68], RN = ['', 'R', 'SR', 'SSR', 'UR', 'LR'];
   const maxLv = o => o.evo ? 40 : 20;
   const lvCost = lv => Math.round(40 * Math.pow(1.1, lv - 1));
   const EVO_LV = 8, EVO_COPY = 2, EVO_GOLD = 500, SOUL = 3;
   const soulNeed = o => Math.max(0, EVO_COPY - o.copies) * SOUL; // souls stand in for missing copies
-  function stats(id, o) {
-    const c = BY[id], m = RB[c.r] * (1 + .09 * (o.lv - 1)) * (o.evo ? 1.45 : 1) * (1 + .04 * (o.plus || 0));
+  function statsForCard(card, o = { lv: 1 }) {
+    const c = BY[card.id] === card ? card : adventureStats(card);
+    const m = RB[c.r] * (1 + .09 * (o.lv - 1)) * (o.evo ? 1.45 : 1) * (1 + .04 * (o.plus || 0));
     return { atk: Math.round(100 * c.atk * m), hp: Math.round(950 * c.hp * m) };
   }
+  const stats = (id, o) => statsForCard(BY[id], o);
   const power = (id, o) => { const s = stats(id, o); return Math.round(s.atk * 2 + s.hp / 4); };
   const idleRate = s => Math.round((60 + 25 * s.cleared) * (1 + .25 * (s.castle - 1))); // gold per hour
   const castleCost = lv => Math.round(300 * Math.pow(1.7, lv - 1));
   const IDLE_MAX = 12;
 
-  function newSave(now) { return { v: 1, souls: 0, gold: 300, gems: 300, cards: {}, team: [], cleared: 0, castle: 1, idleAt: now || 0, pity: 0, pulls: 0 }; }
+  function newSave(now) { return { v: 1, souls: 0, gold: 300, gems: 300, cards: {}, team: [], adventureTeam: [], adventureOwned: [], cleared: 0, castle: 1, idleAt: now || 0, pity: 0, pulls: 0 }; }
   function retire(s) { // give back what was spent on cards that left the game
     const r = { n: 0, gold: 0, gems: 0 };
-    for (const id of Object.keys(s.cards)) if (!BY[id]) { const o = s.cards[id]; r.n++; for (let l = 1; l < o.lv; l++) r.gold += lvCost(l); if (o.evo) r.gold += EVO_GOLD; r.gems += 30 * (1 + (o.copies || 0) + (o.evo ? EVO_COPY : 0) + (o.plus || 0)); delete s.cards[id]; }
+    for (const id of Object.keys(s.cards)) if (!Object.hasOwn(BY, id) && !s.adventureOwned?.includes(id)) { const o = s.cards[id]; r.n++; for (let l = 1; l < o.lv; l++) r.gold += lvCost(l); if (o.evo) r.gold += EVO_GOLD; r.gems += 30 * (1 + (o.copies || 0) + (o.evo ? EVO_COPY : 0) + (o.plus || 0)); delete s.cards[id]; }
     if (!r.n) return null; s.gold += r.gold; s.gems += r.gems; s.team = s.team.filter(id => s.cards[id]);
-    for (const id of Object.keys(s.cards).sort((a, b) => power(b, s.cards[b]) - power(a, s.cards[a]))) if (s.team.length < 5 && !s.team.includes(id)) s.team.push(id);
+    for (const id of CARDS.map(c => c.id).filter(id => s.cards[id]).sort((a, b) => power(b, s.cards[b]) - power(a, s.cards[a]))) if (s.team.length < 5 && !s.team.includes(id)) s.team.push(id);
     return r;
   }
   function addCard(s, id) {
@@ -126,13 +165,25 @@
   function idle(s, now) { const h = Math.min(IDLE_MAX, Math.max(0, (now - s.idleAt) / 36e5)); return { h, gold: Math.floor(h * idleRate(s)), gems: Math.floor(h * 2.5) }; }
   const elMul = (a, b) => BEATS[a] === b ? 1.4 : (BEATS[b] === a && a !== 'light' && a !== 'dark') ? .75 : 1;
 
-  // adventure: no party. Five knights come out by the shop's odds at the level the stage asks for; what a player raised is added on top.
   const drawLv = st => Math.min(10, 2 + Math.floor(st / 2)), baseLv = st => BASE[st], BASE = [1, 1, 1, 1, 5, 2, 6, 11, 9, 18, 12, 23, 30, 29, 43];
   function draw(s, st, tier, odds, rnd) {
-    const o = odds[drawLv(st)], out = [];
+    const o = odds[drawLv(st)], out = [...new Set(s.adventureTeam || [])]
+      .filter(id => Object.hasOwn(BY, id) && Object.hasOwn(s.cards, id)).slice(0, 5);
+    if (!out.length) {
+      const illustrated = [...adventureOnly.values()].filter(c => Object.hasOwn(s.cards, c.id));
+      const animated = illustrated.filter(c => c.motion);
+      const suggested = animated.length ? animated : illustrated;
+      if (suggested.length) out.push(suggested[Math.floor(rnd() * suggested.length)].id);
+    }
     while (out.length < 5) {
-      let q = rnd(), t = o.findIndex(x => (q -= x) < 0) + 1 || o.length; const L = ALL_CARDS.filter(c => (tier[c.id] || c.advTier || 3) === t && !out.includes(c.id));
-      if (L.length) out.push(L[Math.floor(rnd() * L.length)].id);
+      const available = ALL_CARDS.filter(c => !out.includes(c.id));
+      const cardTier = c => tier[c.id] || c.advTier || 3;
+      const weights = o.map((probability, index) => available.some(c => cardTier(c) === index + 1) ? probability : 0);
+      const sum = weights.reduce((a, b) => a + b, 0);
+      let q = rnd() * sum;
+      const selectedTier = weights.findIndex(weight => (q -= weight) < 0) + 1;
+      const pool = selectedTier ? available.filter(c => cardTier(c) === selectedTier) : available;
+      out.push(pool[Math.floor(rnd() * pool.length)].id);
     }
     const cards = {}; for (const id of out) { const c = s.cards[id]; cards[id] = { lv: baseLv(st) + (c ? c.lv >> 1 : 0), evo: c ? c.evo : 0, plus: c ? c.plus : 0, copies: 0 }; }
     return { team: out, cards };
@@ -199,6 +250,6 @@
       else if (!this.alive(this.B).length) { if (this.wave + 1 < this.stage.w.length) this.next(); else { this.over = 'win'; this.ev.push({ t: 'end', win: true }); } }
     }
   }
-  const api = { EL, ELN, BEATS, CARDS, ADV_CARDS, ALL_CARDS, BY, MON, STAGES, RN, maxLv, lvCost, EVO_LV, EVO_COPY, EVO_GOLD, SOUL, soulNeed, stats, power, idleRate, castleCost, IDLE_MAX, newSave, retire, addCard, pull, levelUp, canEvolve, evolve, reward, idle, draw, drawLv, baseLv, BASE, Battle };
+  const api = { EL, ELN, BEATS, CARDS, ADV_CARDS, ALL_CARDS, BY, adventureCards, registerAdventureCards, MON, STAGES, RN, maxLv, lvCost, EVO_LV, EVO_COPY, EVO_GOLD, SOUL, soulNeed, stats, statsForCard, power, idleRate, castleCost, IDLE_MAX, newSave, retire, addCard, pull, levelUp, canEvolve, evolve, reward, idle, draw, drawLv, baseLv, BASE, Battle };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Core = api;
 })(typeof self !== 'undefined' ? self : this);

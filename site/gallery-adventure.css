@@ -1,0 +1,360 @@
+/* gallery-adventure.css - uses the tokens and g-* parts of gallery.css. See the rules at the top of gallery.css.
+   Stage map, party picker, card forge, adventure battle and its result. */
+
+/* ========== 1. stage map ========== */
+#app #view .quest {
+  grid-template: "chap route info" minmax(0, 1fr) "power power launch" 52px / 150px minmax(0, 1fr) 204px;
+  gap: 8px 12px; align-items: stretch; text-shadow: none; font-family: var(--g-sans);
+}
+#app #view .quest::after {
+  background: linear-gradient(90deg, rgba(8, 9, 12, .82), transparent 30%, transparent 70%, rgba(8, 9, 12, .6)),
+    linear-gradient(0deg, rgba(8, 9, 12, .92), rgba(8, 9, 12, .5) 24%, transparent 46%, rgba(8, 9, 12, .66));
+}
+#app #view .quest .g-btn[hidden] { display: none; }
+
+#app #view .quest .chaps { align-self: start; gap: 6px; }
+#app #view .quest .chaps button {
+  position: relative; display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; gap: 10px;
+  min-height: 52px; padding: 4px 8px 4px 4px; border: 1px solid var(--g-line); background: rgba(12, 14, 19, .72); color: var(--g-ink-2);
+  transition: border-color var(--g-fast);
+}
+#app #view .quest .chaps .bim {
+  display: grid; place-items: center; width: 52px; height: 42px; margin: 0; clip-path: none; border: 0; box-shadow: none; border-radius: 0;
+  background-size: cover; background-position: center; filter: brightness(.7);
+}
+#app #view .quest .chaps .bim .icon { width: 16px; height: 16px; color: var(--g-ink); }
+#app #view .quest .chaps .shut .bim { filter: grayscale(.7) brightness(.6); }
+#app #view .quest .chaps button > span:last-child { gap: 5px; }
+#app #view .quest .chaps small { letter-spacing: .04em; }
+#app #view .quest .chaps b { font: 700 14px/1.1 var(--g-serif); letter-spacing: 0; white-space: nowrap; }
+#app #view .quest .chaps [aria-current=true] { color: var(--g-ink); border-color: var(--g-gold-dim); background: linear-gradient(90deg, var(--g-gold-wash), transparent), rgba(12, 14, 19, .86); }
+#app #view .quest .chaps [aria-current=true] small { color: var(--g-gold); }
+#app #view .quest .chaps [aria-current=true] .bim { filter: none; }
+
+/* one bracket mark for everything that is "picked" in this mode */
+#app #view .quest .chaps [aria-current=true]::before, #app #view .quest .chaps [aria-current=true]::after,
+#app #view .quest .st[aria-pressed=true] .mo::before, #app #view .quest .st[aria-pressed=true] .mo::after,
+#modal .adventure-squad .adventure-knight[aria-pressed="true"]::before, #modal .adventure-squad .adventure-knight[aria-pressed="true"]::after {
+  content: ""; position: absolute; z-index: 3; width: 12px; height: 12px; pointer-events: none; transform: none; box-shadow: none;
+  background: none; border: 0 solid var(--g-gold); border-radius: 0;
+}
+#app #view .quest .chaps [aria-current=true]::before, #app #view .quest .st[aria-pressed=true] .mo::before,
+#modal .adventure-squad .adventure-knight[aria-pressed="true"]::before { inset: -1px auto auto -1px; border-width: 2px 0 0 2px; }
+#app #view .quest .chaps [aria-current=true]::after, #app #view .quest .st[aria-pressed=true] .mo::after,
+#modal .adventure-squad .adventure-knight[aria-pressed="true"]::after { inset: auto -1px -1px auto; border-width: 0 2px 2px 0; }
+
+/* route */
+#app #view .quest .path {
+  --name-h: 30px; --state-h: 20px; --art: clamp(58px, 20cqh, 84px);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.5fr); gap: 0; align-items: end; align-self: center;
+}
+#app #view .quest .path::before { content: none; }
+#app #view .quest .adv-route {
+  position: absolute; left: 0; bottom: calc(var(--name-h) + var(--state-h) + 14px); width: 100%; height: 16px; overflow: visible; pointer-events: none;
+}
+#app #view .quest .adv-route polyline { fill: none; stroke: rgba(255, 255, 255, .34); stroke-width: 1.5; stroke-dasharray: 3 4; vector-effect: non-scaling-stroke; }
+#app #view .quest .adv-route .on { stroke: var(--g-gold); stroke-width: 2; stroke-dasharray: none; }
+#app #view .quest .st {
+  display: grid; grid-template: var(--art) 28px var(--name-h) var(--state-h) / minmax(0, 1fr); gap: 0; justify-items: center; align-items: center;
+  padding: 0 2px; opacity: 1; background: none; box-shadow: none;
+}
+#app #view .quest .st:nth-of-type(even) { translate: 0 -14px; }
+#app #view .quest .st:last-child { --art: clamp(100px, 32cqh, 132px); }
+#app #view .quest .st:last-child .mo { width: var(--art); margin-inline: -20px; }
+#app #view .quest .st::before, #app #view .quest .st::after { content: none; }
+#app #view .quest .st .mo { position: relative; grid-area: 1 / 1; width: min(100%, calc(var(--art) + 4px)); height: 100%; padding: 3px; }
+#app #view .quest .st .mo img { object-position: center; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .8)); }
+#app #view .quest .st:disabled .mo img { filter: grayscale(.7) brightness(.7) drop-shadow(0 0 1px rgba(255, 255, 255, .4)); }
+#app #view .quest .st .mk {
+  position: relative; grid-area: 2 / 1; display: grid; place-items: center; width: 18px; height: 18px; transform: rotate(45deg);
+  background: var(--g-panel-solid); border: 1px solid var(--g-line-2); color: var(--g-ink-2); font: 700 11px/1 var(--g-sans); font-style: normal;
+}
+#app #view .quest .st .mk > span { transform: rotate(-45deg); }
+#app #view .quest .st.won .mk { border-color: var(--g-gold); color: var(--g-gold); }
+#app #view .quest .st.now .mk { border-color: var(--g-gold-hi); background: var(--g-gold); color: #1a1308; box-shadow: 0 0 0 3px var(--g-gold-dim); }
+#app #view .quest .st b {
+  grid-area: 3 / 1; align-self: center; font: 700 13px/1.15 var(--g-sans); letter-spacing: -.02em; color: var(--g-ink); word-break: keep-all; text-wrap: balance; text-shadow: 0 1px 4px #000, 0 0 8px #000; opacity: 1;
+}
+#app #view .quest .st:last-child b { font: 700 16px/1.1 var(--g-serif); }
+#app #view .quest .st:disabled b { color: var(--g-ink-2); opacity: 1; }
+#app #view .quest .st em { grid-area: 4 / 1; padding: 3px 6px; font: 700 11px/1.1 var(--g-sans); color: var(--g-ink-2); background: rgba(8, 9, 12, .66); opacity: 1; }
+#app #view .quest .st.now em { color: var(--g-gold); }
+#app #view .quest .st.won em { color: var(--g-up); }
+
+/* stage information */
+#app #view .quest .adv-info { grid-area: info; align-self: end; padding: 10px 12px; }
+#app #view .quest .adv-info header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+#app #view .quest .adv-info .g-head { margin-bottom: 4px; white-space: nowrap; }
+#app #view .quest .adv-waves { list-style: none; margin: 0; padding: 0; }
+#app #view .quest .adv-waves li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 40px; border-bottom: 1px solid var(--g-line); color: var(--g-ink-2); }
+#app #view .quest .adv-waves li > span:first-child { font: 700 12px/1 var(--g-sans); color: var(--g-gold); }
+#app #view .quest .adv-waves .who { display: flex; gap: 4px; }
+#app #view .quest .adv-waves img { width: 34px; height: 34px; object-fit: contain; filter: brightness(1.15) drop-shadow(0 0 1px rgba(255, 255, 255, .55)); }
+#app #view .quest .adv-waves small { font: 400 11px/1 var(--g-sans); }
+#app #view .quest .adv-line { display: flex; align-items: center; justify-content: space-between; min-height: 30px; font: 400 12px/1 var(--g-sans); color: var(--g-ink-2); }
+#app #view .quest .adv-line + .adv-line { border-top: 1px solid var(--g-line); }
+#app #view .quest .adv-line > span:last-child { display: flex; align-items: center; gap: 8px; }
+#app #view .quest .adv-line b { display: inline-flex; align-items: center; gap: 3px; font: 700 13px/1 var(--g-sans); color: var(--g-ink); }
+#app #view .quest .adv-line .icon { width: 15px; height: 15px; }
+#app #view .quest .adv-els i { display: grid; }
+#app #view .quest .adv-els .icon { width: 17px; height: 17px; }
+.el-fire { color: #ff9d73; } .el-water { color: #8fcbff; } .el-wind { color: #9be2b2; } .el-light { color: #fbe7b4; } .el-dark { color: #c9a8f0; }
+
+/* party strip and actions */
+#app #view .quest .adventure-actions { display: flex; flex-wrap: nowrap; align-items: stretch; align-self: stretch; gap: 8px; margin: 0; }
+#app #view .quest #adventure-cards {
+  display: flex; align-items: center; gap: 12px; min-height: 0; height: 52px; padding: 3px 5px 3px 12px; border: 1px solid var(--g-line-2); border-radius: 0;
+  background: var(--g-panel); color: var(--g-ink);
+}
+#app #view .quest #adventure-cards:is(:hover, :focus-visible) { border-color: var(--g-gold-dim); }
+#app #view .quest .adv-party-label { display: grid; gap: 5px; justify-items: start; }
+#app #view .quest .adv-party-label b { font: 700 14px/1 var(--g-serif); }
+#app #view .quest #adventure-team-size { font: 700 12px/1 var(--g-sans); color: var(--g-gold); }
+#app #view .quest #adventure-party { display: grid; grid-template-columns: repeat(5, 40px); gap: 4px; }
+#app #view .quest #adventure-party > span { display: grid; place-items: center; width: 40px; height: 44px; overflow: hidden; border: 1px dashed var(--g-line-2); background: rgba(0, 0, 0, .35); font: 400 11px/1 var(--g-sans); color: var(--g-ink-2); }
+#app #view .quest #adventure-party > .on { border: 1px solid var(--g-gold-dim); }
+.adv-face { display: block; width: 100%; height: 100%; background-repeat: no-repeat; }
+#app #view .quest #adventure-forge { min-height: 52px; padding-inline: 14px; border: 1px solid var(--g-line-2); border-radius: 0; background: rgba(12, 14, 19, .72); color: var(--g-ink-2); font: 700 13px/1 var(--g-sans); }
+#app #view .quest .adventure-actions > small { flex: 0 1 130px; align-self: center; font: 400 11px/1.4 var(--g-sans); color: var(--g-ink-2); word-break: keep-all; }
+#app #view .quest #go { flex-direction: column; gap: 4px; height: 52px; min-height: 52px; padding: 0 12px; align-self: stretch; }
+#app #view .quest #go > strong { font: 700 20px/1 var(--g-serif); letter-spacing: 0; }
+#app #view .quest #go > small { font: 700 11px/1 var(--g-sans); }
+#app #view .quest #go > small:empty { display: none; }
+#app #view .quest #go:disabled { opacity: 1; color: var(--g-ink-2); background: var(--g-panel-solid); border-color: var(--g-line-2); box-shadow: none; }
+
+@container (max-width: 760px) {
+  #app #view .quest { grid-template-columns: 138px minmax(0, 1fr) 184px; column-gap: 8px; }
+  #app #view .quest .chaps button { grid-template-columns: 40px minmax(0, 1fr); gap: 8px; }
+  #app #view .quest .chaps .bim { width: 40px; }
+  #app #view .quest .chaps b { font-size: 13px; }
+  #app #view .quest .st b { font-size: 12px; }
+  #app #view .quest .st:last-child b { font-size: 14px; }
+}
+
+/* ========== 2. party picker ========== */
+#app #modal:has(> .adventure-squad) { background: rgba(6, 7, 10, .86); }
+#app #modal .adventure-squad {
+  display: grid; grid-template-rows: 40px 60px minmax(0, 1fr); gap: 8px; width: 100%; height: 100%; padding: 10px 12px 0; border: 1px solid var(--g-gold-dim); border-radius: 0;
+  background: var(--g-dots), linear-gradient(180deg, rgba(227, 189, 116, .07), transparent 26%), var(--g-panel-solid); text-shadow: none; font-family: var(--g-sans);
+}
+#app #modal .adventure-squad > header { display: flex; align-items: center; justify-content: flex-start; gap: 10px; padding: 0; border: 0; }
+#app #modal .adventure-squad > header h2 { font: 700 22px/1 var(--g-serif); letter-spacing: 0; white-space: nowrap; }
+#app #modal .adventure-squad > header small { margin: 0 auto 0 0; padding-top: 5px; font-size: 11px; letter-spacing: .04em; color: var(--g-ink-2); }
+#app #modal .adventure-collection-close { width: 40px; min-height: 40px; padding: 0; border: 1px solid var(--g-line-2); border-radius: 0; background: transparent; color: var(--g-ink); }
+#app #modal .adv-roster-search { width: min(30%, 220px); min-height: 40px; padding: 0 10px; border: 1px solid var(--g-line-2); border-radius: 0; background: rgba(0, 0, 0, .35); color: var(--g-ink); font: 400 13px/1 var(--g-sans); }
+#app #modal .adv-roster-search::placeholder { color: var(--g-ink-2); opacity: 1; }
+#app #modal .adv-roster-search:focus-visible { outline: 2px solid var(--g-gold); outline-offset: 1px; }
+#app #modal .adv-squad-mode { display: inline-grid; gap: 0; }
+#app #modal .adv-squad-mode > button { min-height: 40px; padding: 0 12px; border: 0; border-radius: 0; background: none; color: var(--g-ink-2); font: 700 12px/1 var(--g-sans); }
+#app #modal .adv-squad-mode > button + button { border-left: 1px solid var(--g-line); }
+#app #modal .adv-squad-mode > button[aria-pressed="true"] { background: var(--g-gold); color: #1a1308; text-shadow: none; }
+
+#app #modal .adventure-slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+#app #modal .adventure-slots > * {
+  position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr) 14px; align-items: center; gap: 8px; min-width: 0; min-height: 0; height: 60px; padding: 3px 8px 3px 3px;
+  border: 1px solid var(--g-gold-dim); border-radius: 0; background: linear-gradient(90deg, var(--g-gold-wash), transparent), rgba(0, 0, 0, .25); color: var(--g-ink); text-align: left;
+}
+#app #modal .adventure-slots > * > b { position: absolute; z-index: 1; left: 3px; top: 3px; display: grid; place-items: center; width: 17px; height: 17px; background: var(--g-gold); color: #1a1308; font: 700 11px/1 var(--g-sans); }
+#app #modal .adventure-slots .pic { width: 46px; height: 52px; overflow: hidden; }
+#app #modal .adventure-slots .who { display: grid; gap: 5px; min-width: 0; }
+#app #modal .adventure-slots strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; word-break: keep-all; overflow-wrap: anywhere; font: 700 13px/1.15 var(--g-sans); }
+#app #modal .adventure-slots small { font: 400 11px/1 var(--g-sans); color: var(--g-ink-2); }
+#app #modal .adventure-slots em { font-style: normal; font-weight: 700; }
+#app #modal .adventure-slots i { font: 400 18px/1 var(--g-sans); color: var(--g-ink-2); }
+#app #modal .adventure-slots .adv-empty-slot { grid-template-columns: minmax(0, 1fr); padding: 3px; justify-items: center; border: 1px dashed var(--g-line-2); background: rgba(0, 0, 0, .2); color: var(--g-ink-2); font: 400 13px/1 var(--g-sans); }
+#app #modal .adventure-slots .adv-empty-slot > b { background: rgba(255, 255, 255, .1); color: var(--g-ink-2); }
+
+#app #modal .adventure-squad .adventure-cards-list { display: block; padding: 0 6px 12px 0; border-top: 1px solid var(--g-line); scrollbar-color: var(--g-gold-dim) transparent; }
+#app #modal .adventure-squad .adventure-cards-list { display: flex; flex-wrap: wrap; align-content: flex-start; column-gap: 24px; }
+#app #modal .adventure-squad .adventure-rarity { display: block; flex: 0 0 100%; min-width: 0; margin: 0; }
+#app #modal .adventure-squad .adventure-rarity.few { flex: 0 0 auto; }
+#app #modal .adventure-squad .adventure-rarity.few .adventure-grid { grid-template-columns: repeat(var(--n), 96px); }
+#app #modal .adventure-squad .adventure-rarity h3 {
+  position: sticky; z-index: 5; top: 0; width: auto; height: 26px; clip-path: none; overflow: visible; display: flex; align-items: center; gap: 8px; margin: 0 0 4px;
+  background: linear-gradient(var(--g-panel-solid) 80%, transparent); font: 700 14px/1 var(--g-serif); letter-spacing: .04em; text-shadow: none;
+}
+#app #modal .adventure-squad .adventure-rarity h3::before { content: ""; width: 6px; height: 6px; transform: rotate(45deg); background: currentColor; }
+#app #modal .adventure-squad .adventure-rarity h3 small { font-size: 11px; letter-spacing: .04em; color: var(--g-ink-2); }
+#app #modal .adventure-squad .adventure-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); grid-auto-rows: 116px; gap: 8px; margin-bottom: 8px; }
+#app #modal .adventure-squad .adventure-knight {
+  overflow: visible; height: 100%; border: 1px solid var(--g-line-2); border-bottom: 2px solid var(--rank); border-radius: 0; background: var(--g-panel-solid); box-shadow: none; outline: 0;
+  content-visibility: auto;
+}
+#app #modal .adventure-squad .adventure-knight .im { inset: 0; border-radius: 0; box-shadow: none; }
+#app #modal .adventure-squad .adventure-knight:not([aria-pressed="true"])::after { content: none; animation: none; }
+#app #modal .adventure-squad .adventure-knight[aria-pressed="true"]::after { animation: none; }
+#app #modal .adventure-squad .adventure-knight .ft { inset: auto 0 0; padding: 18px 5px 4px; border-radius: 0; background: linear-gradient(transparent, rgba(8, 9, 12, .9) 44%); font: 700 12px/1.15 var(--g-sans); }
+#app #modal .adventure-squad .adventure-knight .rr { inset: 3px 3px auto auto; padding: 2px 4px; border: 0; border-radius: 2px; background: rgba(8, 9, 12, .78); color: var(--rank); box-shadow: none; text-shadow: none; font: 700 11px/1.1 var(--g-sans); }
+#app #modal .adventure-squad .adventure-knight .el { inset: 4px auto auto 4px; }
+#app #modal .adventure-squad .adventure-knight .tag { z-index: 4; inset: 3px auto auto 3px; display: grid; place-items: center; width: 22px; height: 22px; background: var(--g-gold); color: #1a1308; font: 700 13px/1 var(--g-sans); text-shadow: none; }
+#app #modal .adventure-squad .adventure-knight[aria-pressed="true"] { border-color: var(--g-gold); outline: 0; }
+#app #modal .adventure-squad .adventure-knight[aria-pressed="true"] .el { display: none; }
+#app #modal .adventure-squad .adventure-knight:focus-visible { outline: 2px solid var(--g-gold-hi); outline-offset: 2px; }
+#app #modal .adv-roster-empty { flex: 1; padding: 32px 0; color: var(--g-ink-2); font: 400 13px/1.4 var(--g-sans); }
+#modal .adventure-squad :is(.r1, [data-rank="1"]) { --rank: var(--g-r1); } #modal .adventure-squad :is(.r2, [data-rank="2"]) { --rank: var(--g-r2); }
+#modal .adventure-squad :is(.r3, [data-rank="3"]) { --rank: var(--g-r3); } #modal .adventure-squad :is(.r4, [data-rank="4"]) { --rank: var(--g-r4); }
+#modal .adventure-squad :is(.r5, [data-rank="5"]) { --rank: var(--g-r5); }
+#app #modal .adventure-squad :is(h3, em) { color: var(--rank); }
+
+/* ========== 3. card forge (a dialog outside #app) ========== */
+.card-forge {
+  width: min(756px, 94vw); height: min(366px, 94dvh); max-width: none; max-height: none; padding: 0; border: 1px solid var(--g-gold-dim); border-radius: 0; color: var(--g-ink);
+  background: var(--g-dots), linear-gradient(180deg, rgba(227, 189, 116, .07), transparent 26%), var(--g-panel-solid); font: 400 13px/1.35 var(--g-sans);
+}
+.card-forge::backdrop { background: rgba(6, 7, 10, .84); backdrop-filter: none; }
+.card-forge button { border-radius: 0; }
+.card-forge > header.g-head {
+  align-items: center; justify-content: flex-start; margin: 0 16px; padding: 6px 0; border-bottom: 1px solid var(--g-line);
+  background: linear-gradient(var(--g-gold), var(--g-gold)) left bottom / 34px 2px no-repeat;
+}
+.card-forge > header.g-head::before { transform: rotate(45deg); }
+.card-forge > header h2 { font: 700 20px/1 var(--g-serif); color: var(--g-ink); }
+.card-forge > header.g-head > small.g-micro { margin: 0 auto 0 4px; padding-top: 4px; letter-spacing: .04em; color: var(--g-ink-2); }
+.card-forge > header [data-close] { width: 40px; min-height: 40px; padding: 0; background: transparent; border: 1px solid var(--g-line-2); color: var(--g-ink); }
+.forge-workspace { flex: 1; grid-template-columns: 172px minmax(0, 1fr); gap: 16px; padding: 12px 16px; align-items: stretch; }
+.forge-workspace:has(.forge-stats:not([hidden])) { grid-template-columns: 172px minmax(0, 1fr) 208px; }
+.forge-preview { display: contents; }
+.forge-art { order: 1; width: 100%; height: 100%; min-height: 0; border: 1px solid var(--g-line-2); border-radius: 0; background: var(--g-dots), var(--g-bg); color: var(--g-ink-2); font: 400 12px/1.4 var(--g-sans); }
+.forge-art img, .forge-art video { position: absolute; inset: 0; }
+.forge-form { order: 2; gap: 8px; font-size: 13px; }
+.forge-stats { order: 3; align-content: start; gap: 8px; margin: 0; padding: 8px 10px; border: 1px solid var(--g-line); background: rgba(255, 255, 255, .02); color: var(--g-ink-2); }
+.forge-stats strong { font: 700 17px/1.15 var(--g-serif); color: var(--g-ink); overflow-wrap: anywhere; }
+.forge-stats .g-stat { grid-template-columns: 1fr auto; }
+.forge-stats p { margin: 0; font: 400 12px/1.4 var(--g-sans); word-break: keep-all; }
+.forge-stats p b { display: block; margin-bottom: 2px; color: var(--g-gold); }
+.forge-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.forge-form .forge-drop { position: relative; gap: 5px; padding: 10px 12px; border: 1px dashed var(--g-line-2); border-radius: 0; background: rgba(0, 0, 0, .28); cursor: pointer; }
+.forge-drop strong { font: 700 14px/1.1 var(--g-serif); }
+.forge-drop small { font: 400 11px/1.3 var(--g-sans); color: var(--g-ink-2); }
+.forge-form .forge-drop.dragging { border-color: var(--g-gold); background: var(--g-gold-wash); }
+.forge-form input[type=file] { min-height: 42px; font: 400 12px/1 var(--g-sans); color: var(--g-ink-2); }
+.forge-form input[type=file]::file-selector-button { min-height: 40px; padding: 0 12px; margin-right: 10px; border: 1px solid var(--g-line-2); border-radius: 0; background: rgba(255, 255, 255, .07); color: var(--g-ink); font: 700 12px/1 var(--g-sans); }
+.forge-form .forge-field { grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: 8px; color: var(--g-ink-2); }
+.forge-form input:not([type=file]) { min-height: 40px; padding: 0 10px; border: 1px solid var(--g-line-2); border-radius: 0; background: rgba(0, 0, 0, .35); color: var(--g-ink); }
+.forge-form input::placeholder { color: var(--g-ink-2); opacity: .8; }
+.card-forge :is(button, input):focus-visible { outline: 2px solid var(--g-gold); outline-offset: 1px; }
+.forge-form summary { min-height: 40px; line-height: 40px; color: var(--g-ink-2); }
+.forge-optional { padding: 0; color: var(--g-ink-2); font-size: 12px; }
+.forge-footer { flex-wrap: nowrap; margin: 0 16px; padding: 8px 0; border-top: 1px solid var(--g-line); background: none; }
+.forge-status { font: 400 12px/1.35 var(--g-sans); color: var(--g-ink-2); }
+.forge-actions { flex-wrap: nowrap; gap: 8px; }
+.card-forge .forge-actions [data-analyze] { min-height: 40px; padding: 0 16px; border: 1px solid var(--g-line-2); background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)); color: var(--g-ink); }
+.card-forge .forge-actions [data-save] { min-height: 40px; padding: 0 20px; border: 1px solid var(--g-gold-hi); background: linear-gradient(180deg, var(--g-gold-hi), var(--g-gold) 55%, #c79a50); color: #1a1308; }
+/* a phone held upright shows the game turned by 90 degrees: turn this dialog with it */
+.rot .card-forge { position: fixed; inset: 50% auto auto 50%; margin: 0; width: min(756px, 94dvh); height: min(366px, 96vw); transform: translate(-50%, -50%) rotate(90deg); }
+
+/* ========== 4. battle ========== */
+#app #fight { font-family: var(--g-sans); }
+#app #fight::before {
+  background: linear-gradient(180deg, rgba(8, 9, 12, .82), transparent 26%, transparent 52%, rgba(8, 9, 12, .9) 84%);
+}
+#app #fight .hud { gap: 8px; background: none; border-bottom: 1px solid var(--g-line); }
+#app #fight .hud .g-btn { flex: none; min-height: 40px; background: rgba(12, 14, 19, .78); }
+#app #fight .hud .g-btn .icon { width: 15px; height: 15px; color: inherit; }
+#app #fight #quit { padding: 0 12px 0 8px; }
+#app #fight .hud #adv-automatic b { flex: none; font: inherit; color: var(--g-ink-3); text-shadow: none; }
+#app #fight .hud #adv-automatic[aria-pressed="true"] { border-color: var(--g-gold); background: linear-gradient(var(--g-gold-wash), var(--g-gold-wash)), rgba(12, 14, 19, .78); color: var(--g-ink); }
+#app #fight .hud #adv-automatic[aria-pressed="true"] b { color: var(--g-gold); }
+#app #fight .adv-speed { flex: none; background: rgba(12, 14, 19, .78); }
+#app #fight .adv-speed button { min-width: 40px; min-height: 40px; padding: 0; }
+#app #fight .adv-hud-title { gap: 5px; min-width: 0; margin-left: 4px; padding-left: 10px; border-left: 2px solid var(--g-gold); text-align: left; justify-items: start; }
+#app #fight .adv-hud-title b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 18px/1.05 var(--g-serif); color: var(--g-ink); text-shadow: 0 2px 8px #000; }
+#app #fight #adventure-wave { font: 700 11px/1 var(--g-sans); letter-spacing: .08em; color: var(--g-gold); text-shadow: 0 1px 4px #000; }
+
+#app #fight .foes::before { border: 0; background: radial-gradient(ellipse, rgba(6, 7, 10, .5), transparent 65%); }
+#app #fight .foe .nm { gap: 5px; margin: 2px auto 5px; padding: 3px 8px; background: rgba(8, 9, 12, .62); font: 700 13px/1.2 var(--g-sans); text-shadow: 0 1px 3px #000, 0 0 6px #000; white-space: nowrap; }
+#app #fight .foe .adv-hp { font: 700 12px/1 var(--g-sans); color: #ffc2ad; }
+#app #fight .foe .bar { width: min(150px, 92%); height: 7px; border: 1px solid rgba(0, 0, 0, .7); border-radius: 2px; background: rgba(8, 9, 12, .8); box-shadow: 0 0 0 1px var(--g-line-2); }
+#app #fight .foe.boss .bar { width: min(280px, 92%); }
+#app #fight .foe.boss .bar:not(.g) { height: 9px; }
+#app #fight .foe .bar:not(.g) i { background: linear-gradient(90deg, #c2553a, var(--g-ember)); }
+#app #fight .foe .bar.g { height: 4px; margin-top: 3px; }
+#app #fight .foe .bar.g i { background: var(--g-gold); }
+/* enemies must read on dark stages: a thin light rim and a warm glow; bosses stand taller.
+   m_ecl keeps the upper 40% of its square canvas empty (chess needs that), so it is scaled from its feet. */
+#app #fight .foe > img { filter: brightness(1.1) drop-shadow(0 0 1px rgba(255, 238, 205, .6)) drop-shadow(0 0 14px rgba(255, 214, 150, .2)) drop-shadow(0 6px 5px rgba(8, 8, 9, .7)); }
+#app #fight .foe.boss > img { scale: 1.22; transform-origin: 50% 100%; }
+#app #fight .foe > img[src*="m_ecl"] { scale: 1.6; transform-origin: 50% 98%; }
+
+#app #fight .units { width: min(100%, 640px); gap: 10px; padding: 18px 0 max(2px, var(--sb, 0px)); border: 0; background: none; }
+#app #fight .unit .card { border: 1px solid var(--portrait-rim); border-radius: 0; background: var(--g-panel-solid); box-shadow: 0 4px 10px rgba(0, 0, 0, .6); }
+#app #fight .unit .card.r1 { --portrait-rim: var(--g-r1); } #app #fight .unit .card.r2 { --portrait-rim: var(--g-r2); } #app #fight .unit .card.r3 { --portrait-rim: var(--g-r3); }
+#app #fight .unit .card.r4 { --portrait-rim: var(--g-r4); } #app #fight .unit .card.r5 { --portrait-rim: var(--g-r5); }
+#app #fight .unit .card::after { content: none; }
+#app #fight .unit .card .im { height: min(24cqh, 112px); }
+#app #fight .unit .card .rr { color: var(--portrait-rim); text-shadow: 0 1px 3px #000, 0 0 4px #000; }
+#app #fight .unit .card .ft { background: linear-gradient(180deg, #1a1e27, var(--g-panel-solid)); color: var(--g-ink); font: 700 12px/20px var(--g-sans); }
+#app #fight .unit .adv-bars { gap: 0; margin-top: 4px; }
+#app #fight .unit .bar { height: 7px; border-radius: 2px; background: rgba(255, 255, 255, .14); }
+#app #fight .unit .bar:not(.g) i { background: linear-gradient(90deg, #4fa873, var(--g-up)); }
+#app #fight .unit.low .bar:not(.g) i { background: linear-gradient(90deg, #c2553a, var(--g-down)); }
+#app #fight .unit .bar.g { height: 5px; margin-top: 3px; background: rgba(255, 255, 255, .14); }
+#app #fight .unit .bar.g i { background: linear-gradient(90deg, var(--g-gold-lo), var(--g-gold)); }
+#app #fight .unit .g-ruler { display: block; height: 4px; margin-top: 2px; }
+#app #fight .unit.rdy .card { border-color: var(--g-gold-hi); box-shadow: 0 0 0 1px var(--g-gold-hi), 0 0 16px 3px rgba(251, 231, 180, .5); }
+#app #fight .unit.rdy::before { inset: -17px 0 auto; min-width: 0; width: fit-content; height: 17px; padding: 0 10px; border: 0; border-radius: 0; background: var(--g-gold-hi); color: #1a1308; font: 700 11px/17px var(--g-sans); box-shadow: none; }
+#app #fight .unit.rdy .bar.g i { background: var(--g-gold-hi); }
+#app #fight .unit.sh .card { outline: 2px solid var(--g-r2); outline-offset: 1px; }
+#app #fight .unit:focus-visible, #app #fight .g-btn:focus-visible { outline: 2px solid var(--g-gold); outline-offset: 2px; }
+
+/* skill cut-in: only over the enemy art, so HP bars, ready marks and the five cards stay in view */
+#app #fight .adv-cut { top: 50px; height: 26cqh; background: rgba(10, 12, 16, .93); border-color: var(--g-gold-dim); }
+#app #fight .adv-cut::before { content: ""; position: absolute; z-index: 1; inset: 0 48% 0 0; background: linear-gradient(90deg, var(--g-bg) 30%, transparent); }
+#app #fight .adv-cut-caption { z-index: 2; }
+#app #fight .adv-cut-caption small { font: 700 12px/1.1 var(--g-sans); }
+#app #fight .adv-cut-caption strong { font: 700 clamp(20px, 3.8cqw, 32px)/1.15 var(--g-serif); color: var(--g-ink); }
+#app:has(> #fight:not([hidden])) #fight:not([hidden]):not(:has(> .adv-result)) ~ #toast { --toast-y: calc(100cqh - 86px); }
+
+#app #fight .num { font: 700 18px/1.1 var(--g-sans); color: #fff; }
+#app #fight .num.c { font-size: 25px; color: var(--g-gold-hi); }
+#app #fight .num.e { color: var(--g-down); }
+#app #fight .num.h { font-size: 20px; color: var(--g-up); }
+#app #fight .num.w { font-size: 16px; color: var(--g-ink-2); }
+#app #fight .wv { font: 700 24px/1 var(--g-serif); color: var(--g-gold-hi); }
+
+/* ---------- result ---------- */
+#app #fight .adv-result { --adv-accent: var(--g-gold); background: linear-gradient(90deg, rgba(8, 9, 12, .94), rgba(8, 9, 12, .84)); text-shadow: none; }
+#app #fight .adv-loss { --adv-accent: var(--g-ink-2); justify-items: center; }
+#app #fight .adv-copy { gap: 12px; width: min(100%, 380px); margin: 4px; padding: 16px 18px; overflow: auto; max-height: calc(100% - 8px); }
+#app #fight .adv-result .adv-stage { margin: 0 0 8px; font: 700 11px/1.2 var(--g-sans); letter-spacing: .08em; color: var(--g-gold); }
+#app #fight .adv-result h2 { font: 700 clamp(30px, 10cqh, 40px)/1.08 var(--g-serif); letter-spacing: 0; color: var(--g-ink); }
+#app #fight .adv-rewards { gap: 8px; padding: 10px 0; border-block: 1px solid var(--g-line); }
+#app #fight .adv-rewards li { height: 30px; padding: 0 10px; gap: 6px; }
+#app #fight .adv-rewards b { font: 700 15px/1 var(--g-sans); color: var(--g-ink); }
+#app #fight .adv-rewards span { display: grid; }
+#app #fight .adv-rewards .icon { width: 16px; height: 16px; }
+#app #fight .adv-result .adv-first { color: var(--g-gold); font: 400 12px/1.3 var(--g-sans); }
+#app #fight .adv-result .adv-tip { color: var(--g-ink-2); font: 400 13px/1.45 var(--g-sans); word-break: keep-all; }
+#app #fight .adv-actions { display: grid; grid-template: "a a a" 48px "b c d" 40px / 1fr 1fr 1fr; gap: 8px; }
+#app #fight .adv-actions #r2 { grid-area: a; }
+#app #fight .adv-actions #r1 { grid-area: b; padding: 0; }
+#app #fight .adv-actions #r3 { grid-area: c; display: inline-flex; flex-direction: row; align-items: center; padding: 0; color: var(--g-ink); border: 1px solid var(--g-line-2); }
+#app #fight .adv-actions #r4 { grid-area: d; padding: 0; }
+#app #fight .adv-hero { background-color: transparent; }
+#app #fight .adv-hero figcaption { border-left: 2px solid var(--g-gold); padding-left: 12px; }
+#app #fight .adv-hero small { color: var(--g-gold); }
+#app #fight .adv-hero strong { font: 700 22px/1.15 var(--g-serif); }
+
+@media (prefers-reduced-motion: reduce) {
+  #app #view .quest .chaps button { transition: none; }
+}
+
+/* dark text on gold must not carry the old dark glow */
+#app :is(#view .quest, #modal .adventure-squad, #fight) :is(.g-btn, .g-seg button, .mk, .tag),
+#app #modal .adventure-slots > * > b, #app #fight .unit.rdy::before { text-shadow: none; }
+#app #view .quest #go > *, #app #fight .hud .g-btn b { text-shadow: none; }
+#app #view .quest .adv-line { white-space: nowrap; }
+@container (max-width: 760px) {
+  #app #view .quest .adv-info { padding-inline: 10px; }
+  #app #view .quest .adv-line > span:last-child { gap: 5px; }
+  #app #view .quest .adv-line b { font-size: 12px; gap: 2px; }
+  #app #modal .adventure-slots > button { grid-template-columns: 36px minmax(0, 1fr) 10px; gap: 5px; padding-right: 5px; }
+  #app #modal .adventure-slots .pic { width: 36px; }
+  #app #modal .adventure-slots strong { font-size: 12px; }
+}
+@media (max-height: 370px), (max-width: 370px) {
+  .forge-workspace { padding-block: 8px; }
+  .forge-form { gap: 6px; }
+  .forge-form .forge-drop { gap: 4px; padding: 6px 12px; }
+  .forge-form summary { min-height: 32px; line-height: 32px; }
+}

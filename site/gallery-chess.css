@@ -1,0 +1,574 @@
+/* gallery-chess.css - uses the tokens and g-* parts of gallery.css. See the rules at the top of gallery.css.
+   The chess entry screen, the in-game HUD and the chess dialogs. The repeated #chess in the selectors is on purpose:
+   arena.css, court.css and chess-readability.css already use up to four, and this file must win without !important.
+   Bold and serif text is set through --theia-weight / --theia-family because land2.css forces both. */
+
+/* =============== entry screen =============== */
+#app #view .clob.clob {
+  --start-w: clamp(190px, 27cqw, 232px); grid-template-rows: 40px minmax(0, 1fr) auto; row-gap: 8px;
+  padding-bottom: calc(12px + var(--sb, 0px)); background: linear-gradient(100deg, #0b0d12 34%, #12151b 60%, #0d0f14); color: var(--g-ink); text-shadow: none;
+}
+#app #view .clob.clob .cart { inset: 0 0 0 38%; clip-path: none; background-position: 50% 16%; }
+#app #view .clob.clob::before { content: none; }
+#app #view .clob.clob::after { z-index: -1; background:
+  linear-gradient(90deg, #0b0d12 38%, rgba(11, 13, 18, .82) 47%, rgba(11, 13, 18, .1) 66%, transparent 82%, rgba(11, 13, 18, .5)),
+  linear-gradient(0deg, rgba(11, 13, 18, .94), rgba(11, 13, 18, .3) 24%, transparent 42%), linear-gradient(180deg, rgba(11, 13, 18, .6), transparent 20%); }
+
+#app #view .clob.clob .ctabs { gap: 2px; width: min(100%, 380px); border-bottom: 1px solid var(--g-line); }
+#app #view .clob.clob .ctabs > button {
+  min-width: 84px; min-height: 40px; margin: 0 0 -1px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent;
+  background: none; color: var(--g-ink-2); font-size: 13px; text-shadow: none;
+}
+#app #view .clob.clob .ctabs > button[aria-pressed="true"] { color: var(--g-ink); border-bottom-color: var(--g-gold); background: linear-gradient(0deg, var(--g-gold-wash), transparent); }
+#app #view .clob.clob .ctabs > #chelp { margin-left: auto; color: var(--g-ink-2); }
+#app #view .clob.clob .ctabs .icon { width: 14px; height: 14px; color: var(--g-gold); }
+
+#app #view .clob.clob :is(.solo, .duo) {
+  box-sizing: border-box; align-self: start; width: min(100%, 380px); max-width: none; margin: 0; padding: 10px 12px 12px;
+  border: 1px solid var(--g-line); background: var(--g-dots), linear-gradient(180deg, rgba(255, 255, 255, .035), transparent 34%), var(--g-panel);
+}
+#app #view .clob.clob .solo h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 7px; color: var(--g-ink); font-size: 13px; line-height: 1; }
+#app #view .clob.clob .solo h3::before { content: ""; width: 6px; height: 6px; background: var(--g-gold); transform: rotate(45deg); }
+#app #view .clob.clob .solo h3 > .g-micro { margin-left: auto; }
+#app #view .clob.clob .seg.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; width: 100%; border: 1px solid var(--g-line-2); }
+#app #view .clob.clob .seg.seg > button { min-width: 0; min-height: 40px; padding: 0 8px; border: 0; background: none; color: var(--g-ink-2); font-size: 13px; text-shadow: none; }
+#app #view .clob.clob .seg.seg > button + button { border-left: 1px solid var(--g-line); }
+#app #view .clob.clob .seg.seg > button[aria-pressed="true"] { background: var(--g-gold); color: #1a1308; }
+#app #view .clob.clob :is(.lobr, .dd, .dnone, .lno) { margin: 8px 0 0; color: var(--g-ink-2); font-size: 12px; line-height: 1.4; word-break: keep-all; }
+#app #view .clob.clob .solo-record { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 9px 0 0; border-top: 1px solid var(--g-line); }
+#app #view .clob.clob .solo-record > span { display: flex; flex-direction: column; gap: 4px; padding: 8px 0 0 10px; color: var(--g-ink-3); font-size: 11px; line-height: 1; }
+#app #view .clob.clob .solo-record > span:first-child { padding-left: 0; }
+#app #view .clob.clob .solo-record > span + span { border-left: 1px solid var(--g-line); }
+#app #view .clob.clob .solo-record b { margin: 0; color: var(--g-gold); font-size: 18px; line-height: 1; font-variant-numeric: tabular-nums; }
+
+#app #view .clob.clob #ldr { min-width: 0; }
+#app #view .clob.clob .lwho { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 8px; padding: 1px 0 1px 10px; border-left: 2px solid var(--g-gold); }
+#app #view .clob.clob .lwho small { flex: none; color: var(--g-gold); font-size: 11px; }
+#app #view .clob.clob .lwho b { flex: none; color: var(--g-ink); font-size: 18px; line-height: 1.1; --theia-family: var(--theia-serif); }
+#app #view .clob.clob .lwho i { flex: 0 1 auto; min-width: 0; overflow: hidden; color: var(--g-ink-3); font-size: 11px; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+#app #view .clob.clob #ldr .llist { gap: 5px; margin: 6px 0 0; padding: 2px 18px 2px 2px; }
+#app #view .clob.clob #ldr .llist button { flex: 0 0 44px; width: 44px; height: 48px; border: 1px solid var(--g-line-2); background: var(--g-panel-solid); }
+#app #view .clob.clob #ldr .llist .lpic { filter: brightness(.62) saturate(.85); }
+#app #view .clob.clob #ldr .llist .on { overflow: visible; border: 1px solid var(--g-gold-dim); }
+#app #view .clob.clob #ldr .llist .on .lpic { filter: none; }
+#app #view .clob.clob #ldr .llist .on::before, #app #view .clob.clob #ldr .llist .on::after {
+  content: ""; position: absolute; z-index: 1; width: 11px; height: 11px; border: 0 solid var(--g-gold); background: none; transform: none; filter: none; pointer-events: none;
+}
+#app #view .clob.clob #ldr .llist .on::before { inset: -2px auto auto -2px; border-width: 2px 0 0 2px; }
+#app #view .clob.clob #ldr .llist .on::after { inset: auto -2px -2px auto; border-width: 0 2px 2px 0; }
+
+/* the one gold button: start a game, make a room, send the invitation, play again */
+#app #view .clob.clob .cta.cta, #app #chess#chess#chess#chess #cov.cov .cta.cta {
+  box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 100%; min-height: 52px; margin: 0; padding: 4px 14px;
+  border: 1px solid var(--g-gold-hi); border-radius: 0; clip-path: none; text-align: center; text-shadow: none; color: #1a1308;
+  background: linear-gradient(180deg, var(--g-gold-hi), var(--g-gold) 55%, #c79a50); box-shadow: 0 6px 18px rgba(227, 189, 116, .22), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+#app #view .clob.clob .cta.cta > .blade, #app #chess#chess#chess#chess #cov.cov .cta.cta > .blade { display: none; }
+#app #view .clob.clob .cta.cta > strong, #app #chess#chess#chess#chess #cov.cov .cta.cta > strong { color: #1a1308; font-size: 20px; line-height: 1.1; letter-spacing: 0; text-shadow: none; --theia-family: var(--theia-serif); --theia-weight: 700; }
+#app #view .clob.clob .cta.cta > small, #app #chess#chess#chess#chess #cov.cov .cta.cta > small { order: 2; color: #4b3713; font-size: 11px; line-height: 1; text-shadow: none; --theia-weight: 700; }
+#app #view .clob.clob .cta.cta:active, #app #chess#chess#chess#chess #cov.cov .cta.cta:active { transform: translateY(1px) scale(.985); }
+#app #view .clob.clob .cta.cta:disabled { opacity: 1; border-color: var(--g-line-2); background: var(--g-panel); box-shadow: none; }
+#app #view .clob.clob .cta.cta:disabled > strong { color: var(--g-ink-3); }
+#app #view .clob.clob .cstart { gap: 8px; align-items: stretch; }
+#app #view .clob.clob .cstart .again { justify-content: center; min-height: 40px; padding: 0 10px; border: 1px solid var(--g-line-2); background: rgba(10, 12, 16, .72); color: var(--g-ink-2); font-size: 12px; text-align: center; text-shadow: none; }
+#app #view .clob.clob .cstart2 { bottom: calc(12px + var(--sb, 0px)); }
+
+#app #view .clob.clob .duo { grid-template: "mode resume" 42px "desc desc" auto "rooms rooms" auto / minmax(0, 1fr) auto; gap: 0 8px; }
+#app #view .clob.clob .duo .drooms { max-width: none; max-height: 92px; margin-top: 8px; padding: 0; gap: 4px; }
+#app #view .clob.clob .duo .droom { min-height: 42px; padding: 0 12px; border: 1px solid var(--g-line-2); background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)); color: var(--g-ink); font-size: 13px; text-shadow: none; }
+#app #view .clob.clob .duo .droom:not(#dback) > span { border: 0; color: var(--g-gold); font-size: 14px; }
+#app #view .clob.clob .duo #dback { align-items: center; border-color: var(--g-gold-dim); }
+#app #view .clob.clob .duo #dback small { color: var(--g-gold); }
+#app #view .clob.clob .duo.guest .dd > i { color: var(--g-gold); }
+
+/* waiting for a friend */
+#app #view .clob.clob.invite-wait { background: linear-gradient(100deg, #0b0d12 40%, #171b22); }
+#app #view .clob.clob.invite-wait .wait-art { clip-path: none; inset: 0 0 0 40%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
+#app #view .clob.clob.invite-wait::after { z-index: 0; }
+#app #view .clob.clob .cbox.dwait { z-index: 1; padding: 16px 18px 18px; border: 1px solid var(--g-gold-dim); outline: 1px solid rgba(227, 189, 116, .16); outline-offset: 3px; background: var(--g-dots), linear-gradient(180deg, rgba(227, 189, 116, .07), transparent 26%), var(--g-panel-solid); text-shadow: none; }
+#app #view .clob.clob.invite-wait > .cbox.dwait { box-sizing: border-box; position: absolute; left: var(--sl); top: 50%; width: 370px; height: auto; max-height: calc(100% - 66px); translate: 0 -44%; text-align: left; }
+#app #view .clob.clob .dwait h2 { color: var(--g-ink); font-size: 20px; letter-spacing: 0; }
+#app #view .clob.clob .dwait p { color: var(--g-ink-2); font-size: 12px; line-height: 1.4; }
+#app #view .clob.clob .dwait .btn { min-height: 44px; padding: 0 14px; border: 1px solid var(--g-line-2); background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)); color: var(--g-ink); text-shadow: none; }
+#app #view .clob.clob .dwait .dpulse i { border-color: var(--g-gold); transform: rotate(45deg); }
+#app #view .clob.clob .dwait .dpulse i:first-child { background: var(--g-gold); }
+#app #view .clob.clob .wait-seats > li { box-sizing: border-box; min-height: 52px; border: 1px solid var(--g-line-2); background: rgba(255, 255, 255, .03); }
+#app #view .clob.clob .wait-actions, #app #view .clob.clob .wait-seats { max-width: none; }
+#app #view .clob.clob .wait-actions { gap: 8px; align-items: stretch; }
+#app #view .clob.clob.invite-wait .wait-actions #dinv { min-height: 48px; padding: 4px 14px; align-items: center; text-align: center; }
+
+/* =============== in game: frame and columns =============== */
+#app #chess#chess#chess#chess {
+  --t1: 11px; --t2: 12px; --t3: 14px; --t4: 18px; --side: 122px;
+  --lift: 0 1px 2px #000, 0 0 5px rgba(0, 0, 0, .7);
+  --box: var(--g-dots), linear-gradient(180deg, rgba(255, 255, 255, .035), transparent 34%), var(--g-panel);
+  --brk: linear-gradient(var(--g-gold), var(--g-gold)) left top / 9px 2px no-repeat, linear-gradient(var(--g-gold), var(--g-gold)) left top / 2px 9px no-repeat,
+    linear-gradient(var(--g-gold), var(--g-gold)) right bottom / 9px 2px no-repeat, linear-gradient(var(--g-gold), var(--g-gold)) right bottom / 2px 9px no-repeat;
+  grid-template: "hud hud hud" 44px "left . foes" minmax(0, 1fr) "left bench foes" 46px "util plate go" 34px "util shop go" 78px / var(--side) minmax(0, 1fr) var(--side);
+  gap: 0 6px; padding-bottom: calc(4px + var(--sb, 0px)); background: var(--g-bg); color: var(--g-ink);
+}
+.large #app #chess#chess#chess#chess { --t1: 10px; --t2: 11px; --t3: 13px; --t4: 16px; }
+#app #chess#chess#chess#chess #cb::after { background:
+  linear-gradient(90deg, rgba(8, 9, 12, .8), rgba(8, 9, 12, .34) 17%, transparent 30%, transparent 70%, rgba(8, 9, 12, .34) 83%, rgba(8, 9, 12, .8)),
+  linear-gradient(180deg, rgba(8, 9, 12, .72), transparent 21%, transparent 66%, rgba(8, 9, 12, .5) 74%, #0a0c10 88%); }
+
+/* ---------- top strip ---------- */
+#app #chess#chess#chess#chess .hud { align-items: start; padding-top: 2px; }
+#app #chess#chess#chess#chess .hud > .hud-side { height: 40px; }
+#app #chess#chess#chess#chess .hud button:is(#cx, #cset) { box-sizing: border-box; display: grid; place-items: center; width: 40px; min-width: 40px; height: 40px; min-height: 40px; margin: 0; padding: 0; border: 1px solid var(--g-line-2); border-radius: 0; background: var(--g-panel); color: var(--g-gold); box-shadow: none; }
+#app #chess#chess#chess#chess .hud button:is(#cx, #cset) .icon { width: 16px; height: 16px; filter: none; }
+#app #chess#chess#chess#chess .hc { box-sizing: border-box; height: 40px; gap: 10px; padding: 0 14px 0 4px; border: 1px solid var(--g-line); border-radius: 0; background: var(--box); text-shadow: none; }
+#app #chess#chess#chess#chess .hc #cphase { box-sizing: border-box; position: relative; min-width: 46px; height: 30px; min-height: 30px; margin: 0; padding: 0 9px; border: 1px solid var(--g-gold-dim); border-radius: 0; background: var(--g-gold-wash); color: var(--g-gold); font-size: 12px; box-shadow: none; }
+#app #chess#chess#chess#chess.fighting .hc #cphase { border-color: rgba(255, 143, 107, .5); background: var(--g-ember-wash); color: var(--g-ember); }
+#app #chess#chess#chess#chess .hc #cphase::before { content: ""; position: absolute; inset: -6px -4px; }
+#app #chess#chess#chess#chess .hc #cr { gap: 8px; height: 38px; }
+#app #chess#chess#chess#chess .hc #cr > strong { display: inline-flex; align-items: center; gap: 6px; color: var(--g-ink); font-size: 20px; --theia-family: var(--theia-serif); }
+#app #chess#chess#chess#chess .hc #cr > strong::before { content: "ROUND"; color: var(--g-ink-3); font-size: 11px; letter-spacing: .12em; --theia-family: var(--face); font-family: var(--face); }
+#app #chess#chess#chess#chess .hc #cr > .rds { display: flex; gap: 0; height: 38px; padding: 0 4px; border-inline: 1px solid var(--g-line); }
+#app #chess#chess#chess#chess .hc #cr .round-step { box-sizing: border-box; flex-direction: column; justify-content: center; gap: 2px; width: 28px; min-width: 28px; height: 38px; min-height: 38px; margin: 0; padding: 2px 0 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--g-ink-3); font-size: 11px; opacity: 1; }
+#app #chess#chess#chess#chess .hc #cr .round-step > .icon { width: 13px; height: 13px; filter: none; }
+#app #chess#chess#chess#chess .hc #cr .round-step.silver > .icon { color: #d2e4ff; }
+#app #chess#chess#chess#chess .hc #cr .round-step.gold > .icon { color: #ffcf70; }
+#app #chess#chess#chess#chess .hc #cr .round-step.platinum > .icon { color: #aaf5e9; }
+#app #chess#chess#chess#chess .hc #cr .round-step.prism > .icon { color: #e5bdff; }
+#app #chess#chess#chess#chess .hc #cr .round-step[aria-current] { color: var(--g-ink); border-bottom-color: var(--g-gold); background: linear-gradient(0deg, var(--g-gold-wash), transparent); }
+#app #chess#chess#chess#chess .hc #cr > small { max-width: 92px; overflow: hidden; color: var(--g-ink-2); font-size: 12px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+#app #chess#chess#chess#chess .hc #ctime:empty { display: none; }
+#app #chess#chess#chess#chess .hc #ctime { display: inline-flex; align-items: center; gap: 5px; margin: 0; padding-left: 10px; border-left: 1px solid var(--g-line); color: var(--g-gold); }
+#app #chess#chess#chess#chess .hc #ctime strong { color: var(--g-ink); font-size: 17px; font-variant-numeric: tabular-nums; }
+#app #chess#chess#chess#chess .hc #ctime em { color: var(--g-ember); font-size: 11px; }
+
+/* ---------- left: synergies ---------- */
+#app #chess#chess#chess#chess .cl { grid-template: minmax(0, 1fr) / minmax(0, 1fr); width: 100%; }
+#app #chess#chess#chess#chess #ct { box-sizing: border-box; align-self: start; width: 100%; max-height: 100%; gap: 0; margin: 0; padding: 0; border: 1px solid var(--g-line); border-radius: 0; background: var(--box); text-shadow: none; }
+#app #chess#chess#chess#chess #ct .trait-title { top: 0; width: 100%; display: flex; flex: 0 0 22px; align-items: center; gap: 6px; box-sizing: border-box; height: 22px; padding: 0 8px; border-bottom: 1px solid var(--g-line); background: var(--g-panel-solid); color: var(--g-ink); font-size: 12px; letter-spacing: 0; text-shadow: none; }
+#app #chess#chess#chess#chess #ct .trait-title::before { content: ""; width: 5px; height: 5px; background: var(--g-gold); transform: rotate(45deg); }
+#app #chess#chess#chess#chess #ct > .dim { padding: 7px 8px; color: var(--g-ink-2); font-size: 11px; line-height: 1.4; word-break: keep-all; }
+#app #chess#chess#chess#chess #ct > .offs { gap: 0; margin: 0; }
+#app #chess#chess#chess#chess #ct .tr.tr:not(.ld) {
+  position: relative; display: grid; grid-template: minmax(0, 1fr) / 20px minmax(0, 1fr) auto; align-items: center; align-content: stretch; gap: 0 5px; box-sizing: border-box;
+  flex: 0 0 27px; width: 100%; height: 27px; min-height: 27px; max-height: 27px; margin: 0; padding: 0 8px 2px 6px; border: 0; border-bottom: 1px solid var(--g-line); border-radius: 0; background: none; box-shadow: none; text-shadow: none; opacity: 1;
+}
+#app #chess#chess#chess#chess #ct .tr.act:not(.ld) { background: linear-gradient(90deg, rgba(227, 189, 116, .2), rgba(227, 189, 116, .03)); box-shadow: inset 2px 0 0 var(--g-gold); }
+#app #chess#chess#chess#chess #ct .tr.tr:not(.ld) > .hex { grid-area: 1 / 1; display: grid; place-items: center; width: 18px; height: 18px; margin: 0; border: 0; clip-path: none; background: none; color: var(--g-ink-3); box-shadow: none; }
+#app #chess#chess#chess#chess #ct .tr.act:not(.ld) > .hex { width: 18px; height: 18px; background: var(--g-gold); color: #1a1308; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+#app #chess#chess#chess#chess #ct .tr.act.max:not(.ld) > .hex { background: var(--g-gold-hi); }
+#app #chess#chess#chess#chess #ct .tr > .hex > .icon { width: 13px; height: 13px; filter: none; }
+#app #chess#chess#chess#chess #ct .tr.act > .hex > .icon { width: 11px; height: 11px; }
+#app #chess#chess#chess#chess #ct .tr.tr:not(.ld) > span:not(.trait-meter) { grid-area: 1 / 2; justify-self: stretch; margin: 0; padding: 0; overflow: hidden; border-radius: 0; background: none; color: var(--g-ink-3); font-size: 12px; line-height: 1.2; text-align: left; text-overflow: ellipsis; white-space: nowrap; text-shadow: none; box-shadow: none; }
+#app #chess#chess#chess#chess #ct .tr.act:not(.ld) > span:not(.trait-meter) { color: var(--g-ink); --theia-weight: 700; }
+#app #chess#chess#chess#chess #ct .tr.near.off:not(.ld) > span:not(.trait-meter) { color: var(--g-ink-2); }
+#app #chess#chess#chess#chess #ct .tr.tr:not(.ld) > b { grid-area: 1 / 3; color: var(--g-ink-3); font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; }
+#app #chess#chess#chess#chess #ct .tr.act:not(.ld) > b { color: var(--g-gold); font-size: 13px; }
+#app #chess#chess#chess#chess #ct .tr.near.off:not(.ld) > b { color: var(--g-ink-2); }
+#app #chess#chess#chess#chess #ct .tr.tr:not(.ld) > b > s { color: var(--g-ink-3); font-size: 11px; text-decoration: none; }
+#app #chess#chess#chess#chess #ct .tr.act:not(.ld) > b > s { color: var(--g-ink-2); }
+#app #chess#chess#chess#chess #ct .tr.tr:not(.ld) > .trait-meter { position: absolute; inset: auto 0 -1px 0; height: 2px; gap: 2px; margin: 0; }
+#app #chess#chess#chess#chess #ct .tr > .trait-meter > i { height: 2px; border-radius: 0; background: rgba(255, 255, 255, .1); box-shadow: none; }
+#app #chess#chess#chess#chess #ct .tr > .trait-meter > .filled { background: var(--g-gold); box-shadow: none; }
+#app #chess#chess#chess#chess #ct .tr.on { background: var(--brk), rgba(227, 189, 116, .16); }
+#app #chess#chess#chess#chess #ct .tr:focus-visible { outline: 1px solid var(--g-gold); outline-offset: -2px; }
+#app #chess#chess#chess#chess #ct > .tr.ld { position: static; display: flex; align-items: center; gap: 6px; box-sizing: border-box; flex: 0 0 27px; width: 100%; height: 27px; min-height: 27px; max-height: 27px; margin: 0; padding: 0 8px; border: 0; border-bottom: 1px solid var(--g-line); background: none; color: var(--g-gold); font-size: 12px; text-shadow: none; }
+#app #chess#chess#chess#chess #ct > .tr.ld > .icon { width: 15px; height: 15px; color: var(--g-gold); }
+
+/* ---------- items ---------- */
+#app #chess#chess#chess#chess .cl > #ci { inset: 0 auto auto calc(100% + 6px); height: calc(100% - 48px); max-height: none; gap: 3px; }
+#app #chess#chess#chess#chess .cl > #ci > button { box-sizing: border-box; width: 34px; min-width: 34px; height: 34px; min-height: 34px; padding: 0; border: 1px solid var(--g-line-2); border-radius: 0; background: var(--g-panel-solid); }
+#app #chess#chess#chess#chess .cl > #ci > button::after { content: ""; position: absolute; inset: -2px; }
+#app #chess#chess#chess#chess .cl > #ci > button > .it { --it-size: 30px; border-radius: 0; box-shadow: none; }
+#app #chess#chess#chess#chess .cl > #ci > button:has(> .it.full) { border-color: var(--g-gold-dim); }
+#app #chess#chess#chess#chess .cl > #ci > button.on { border-color: var(--g-gold); box-shadow: 0 0 0 1px var(--g-gold); }
+#app #chess#chess#chess#chess .cl > #ci > button.to { border-color: var(--g-gold-hi); outline: 2px solid var(--g-gold); outline-offset: 0; }
+#app #chess#chess#chess#chess #ci .cnt { inset: auto 1px 0 auto; padding: 1px 3px; background: rgba(8, 9, 12, .85); font-size: 12px; text-shadow: none; }
+
+/* ---------- panel beside the list: synergy, item, scouting ---------- */
+#app #chess#chess#chess#chess .cl > #cpan:not([hidden]), #app #chess#chess#chess#chess .cl > #cpan:not([hidden]):has(> .pb) {
+  box-sizing: border-box; inset: 0 auto auto calc(100% + 46px); width: 216px; max-width: none; max-height: calc(100% - 4px); padding: 0; border: 1px solid var(--g-gold-dim); border-image: none; border-radius: 0;
+  background: var(--g-dots), linear-gradient(180deg, rgba(227, 189, 116, .07), transparent 26%), var(--g-panel-solid); box-shadow: var(--g-shadow); color: var(--g-ink); text-shadow: none;
+}
+#app #chess#chess#chess#chess .cl:has(#ci > button:nth-of-type(6)) > #cpan:not([hidden]) { left: calc(100% + 83px); }
+#app #chess#chess#chess#chess .cl:has(#ci > button:nth-of-type(11)) > #cpan:not([hidden]) { left: calc(100% + 120px); }
+#app #chess#chess#chess#chess #cpan > .px { box-sizing: border-box; gap: 7px; width: 100%; height: 36px; min-height: 36px; padding: 0 10px; border: 0; border-bottom: 1px solid var(--g-line); border-radius: 0; background: none; color: var(--g-ink); text-shadow: none; }
+#app #chess#chess#chess#chess #cpan > .px > .icon { width: 13px; height: 13px; color: var(--g-gold); }
+#app #chess#chess#chess#chess #cpan > .px > b { color: var(--g-ink); font-size: 15px; --theia-family: var(--theia-serif); }
+#app #chess#chess#chess#chess #cpan > .px > .kind { order: 3; margin: 0 0 0 auto; padding: 0; border: 0; background: none; color: var(--g-gold); font-size: 11px; }
+#app #chess#chess#chess#chess #cpan > .pb { padding: 7px 10px 9px; scrollbar-width: thin; scrollbar-color: var(--g-gold-dim) transparent; }
+#app #chess#chess#chess#chess #cpan .pb :is(p, small, span, li, button, b:not(.it)) { font-size: 12px; line-height: 1.4; }
+#app #chess#chess#chess#chess #cpan .pb p { margin: 0 0 5px; color: var(--g-ink-2); word-break: keep-all; }
+#app #chess#chess#chess#chess #cpan .pb :is(.hot, p.hot) { color: var(--g-gold); }
+#app #chess#chess#chess#chess #cpan .tsteps { margin: 4px 0 8px; border-top: 1px solid var(--g-line); }
+#app #chess#chess#chess#chess #cpan .tsteps li { gap: 8px; padding: 3px 6px 3px 0; border-bottom: 1px solid var(--g-line); color: var(--g-ink-3); }
+#app #chess#chess#chess#chess #cpan .tsteps li b { flex: 0 0 20px; font-variant-numeric: tabular-nums; }
+#app #chess#chess#chess#chess #cpan .tsteps li.hot { color: var(--g-gold-hi); background: var(--g-gold-wash); box-shadow: inset 2px 0 0 var(--g-gold); }
+#app #chess#chess#chess#chess #cpan .pb > .pfs.pfs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 4px; }
+#app #chess#chess#chess#chess #cpan .pfs .pf.pf { width: auto; min-width: 0; }
+#app #chess#chess#chess#chess #cpan .pfs .pf.pf > i { box-sizing: border-box; width: 34px; height: 34px; margin-inline: auto; border: 1px solid var(--g-line-2); border-radius: 0; }
+#app #chess#chess#chess#chess #cpan .pfs .pf.pf.has > i { border-color: var(--g-gold); }
+#app #chess#chess#chess#chess #cpan .pfs .pf.pf > small { font-size: 11px; line-height: 1.2; letter-spacing: -.04em; text-align: center; white-space: nowrap; }
+#app #chess#chess#chess#chess #cpan .what { gap: 8px; padding: 6px; border: 1px solid var(--g-line); border-radius: 0; background: rgba(255, 255, 255, .03); }
+#app #chess#chess#chess#chess #cpan .what > .it { width: 32px; height: 32px; border-radius: 0; }
+#app #chess#chess#chess#chess #cpan .what small { color: var(--g-ink-3); font-size: 11px; }
+#app #chess#chess#chess#chess #cpan .what .hot { margin: 0; color: var(--g-ink); }
+#app #chess#chess#chess#chess #cpan .to > b { color: var(--g-gold); }
+#app #chess#chess#chess#chess #cpan .pb .mh2 { padding: 5px 0 0; border-color: var(--g-line); color: var(--g-ink-3); font-size: 11px; }
+#app #chess#chess#chess#chess #cpan .mix > li > button:first-child { grid-template-columns: 22px 8px 22px minmax(0, 1fr) auto; min-height: 32px; padding: 0 6px; border: 1px solid var(--g-line); border-radius: 0; background: none; color: var(--g-ink-3); box-shadow: none; text-shadow: none; }
+#app #chess#chess#chess#chess #cpan .mix > li > button.can { border-color: var(--g-gold-dim); background: var(--g-gold-wash); color: var(--g-ink); }
+#app #chess#chess#chess#chess #cpan .mix > li > button .it { --it-size: 22px; width: 22px; height: 22px; border-radius: 0; }
+#app #chess#chess#chess#chess #cpan .mix > li > button > em { padding: 3px 5px; border-radius: 0; background: var(--g-gold); color: #1a1308; font-size: 11px; line-height: 1; --theia-weight: 700; }
+
+/* ---------- right: players ---------- */
+#app #chess#chess#chess#chess #cp#cp { box-sizing: border-box; align-self: stretch; width: 100%; max-width: none; margin: 0; padding: 0; gap: 0; border: 1px solid var(--g-line); background: var(--box); }
+#app #chess#chess#chess#chess #cp > button.home, #app #chess#chess#chess#chess #cp > button {
+  position: relative; box-sizing: border-box; display: grid; grid-template: minmax(0, 1fr) 6px / 24px minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 0 6px;
+  flex: 1 1 0; width: 100%; min-height: 24px; max-height: 32px; margin: 0; padding: 2px 7px 2px 3px; border: 0; border-bottom: 1px solid var(--g-line); border-radius: 0; background: none; box-shadow: none; text-shadow: none; opacity: 1;
+}
+#app #chess#chess#chess#chess #cp > button:last-child { border-bottom: 0; }
+#app #chess#chess#chess#chess #cp > button > .pic.pic { grid-area: 1 / 1 / 3 / 2; order: 0; display: block; box-sizing: border-box; width: 24px; height: 100%; max-height: 24px; border: 1px solid var(--g-line-2); border-radius: 0; background: var(--g-panel-solid); }
+#app #chess#chess#chess#chess #cp > button > .pic.pic > s { display: block; width: 100%; height: 100%; border-radius: 0; }
+#app #chess#chess#chess#chess #cp > button > span { grid-area: 1 / 2; min-width: 0; overflow: hidden; color: var(--g-ink-2); font-size: 12px; line-height: 1.15; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
+#app #chess#chess#chess#chess #cp > button > b { grid-area: 1 / 3; margin: 0; padding: 0; background: none; color: var(--g-ink); font-size: 13px; line-height: 1; text-align: right; font-variant-numeric: tabular-nums; text-shadow: none; }
+#app #chess#chess#chess#chess #cp > button > .hpg { grid-area: 2 / 2 / 3 / 4; position: relative; display: block; height: 3px; overflow: hidden; background: rgba(255, 255, 255, .13); text-decoration: none; }
+#app #chess#chess#chess#chess #cp > button > .hpg > i { display: block; height: 100%; background: var(--g-down); }
+#app #chess#chess#chess#chess #cp > button.me { background: var(--brk), linear-gradient(90deg, rgba(227, 189, 116, .2), rgba(227, 189, 116, .05)); }
+#app #chess#chess#chess#chess #cp > button.me > :is(span, b) { color: var(--g-gold-hi); }
+#app #chess#chess#chess#chess #cp > button.me > .hpg > i { background: linear-gradient(90deg, var(--g-gold-lo), var(--g-gold-hi)); }
+#app #chess#chess#chess#chess #cp > button.me > .pic.pic { width: 24px; height: 100%; border-color: var(--g-gold-dim); }
+#app #chess#chess#chess#chess #cp > button.me > .pic.pic > s { width: 100%; height: 100%; }
+#app #chess#chess#chess#chess #cp > button.pal > :is(span, b) { color: var(--g-up); }
+#app #chess#chess#chess#chess #cp > button.pal > .hpg > i { background: var(--g-up); }
+#app #chess#chess#chess#chess #cp > button.vs { background: linear-gradient(90deg, var(--g-ember-wash), transparent); box-shadow: inset 2px 0 0 var(--g-ember); }
+#app #chess#chess#chess#chess #cp > button.vs > b { color: var(--g-ember); font-size: 13px; }
+#app #chess#chess#chess#chess #cp > button.peek { background: var(--g-panel-hi); box-shadow: inset 0 0 0 1px var(--g-gold-dim); }
+#app #chess#chess#chess#chess #cp > button.home > span { color: var(--g-gold-hi); }
+#app #chess#chess#chess#chess #cp > button.out > :is(span, b) { color: var(--g-ink-3); }
+#app #chess#chess#chess#chess #cp > button.out > b { font-size: 12px; }
+#app #chess#chess#chess#chess #cp > button.out > .pic.pic { opacity: .5; filter: grayscale(1); }
+#app #chess#chess#chess#chess #cp > button:is(.t0, .t1, .t2, .t3)::after { inset: 3px auto auto 3px; }
+
+/* ---------- damage list ---------- */
+#app #chess#chess#chess#chess #cdmg#cdmg:not(.open):not([hidden]) { grid-area: go; inset: 0 0 auto 0; z-index: 3; }
+#app #chess#chess#chess#chess #cdmg#cdmg > button.dt { box-sizing: border-box; width: 100%; height: 34px; min-height: 34px; padding: 0 10px; border: 1px solid var(--g-line-2); border-image: none; border-radius: 0; background: var(--g-panel); color: var(--g-ink-2); font-size: 12px; text-shadow: none; }
+#app #chess#chess#chess#chess #cdmg#cdmg > button.dt::after { content: ""; position: absolute; inset: -3px 0; }
+#app #chess#chess#chess#chess:has(> #cdmg:not(.open, [hidden])) > #cp#cp { margin-bottom: 0; }
+#app #chess#chess#chess#chess #cdmg#cdmg.open:not([hidden]) {
+  box-sizing: border-box; inset: 0 0 auto auto; width: 188px; max-height: 100%; padding: 8px; border: 1px solid var(--g-gold-dim); border-image: none; border-radius: 0;
+  background: var(--g-dots), linear-gradient(180deg, rgba(227, 189, 116, .07), transparent 26%), var(--g-panel-solid); box-shadow: var(--g-shadow); color: var(--g-ink);
+}
+#app #chess#chess#chess#chess #cdmg.open > header { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 36px; gap: 0; }
+#app #chess#chess#chess#chess #cdmg.open button:not(.dt) { position: relative; height: 32px; min-height: 32px; border: 1px solid var(--g-line-2); border-radius: 0; background: none; color: var(--g-ink-2); font-size: 12px; text-shadow: none; }
+#app #chess#chess#chess#chess #cdmg.open button:not(.dt)::after { content: ""; position: absolute; inset: -4px 0; }
+#app #chess#chess#chess#chess #cdmg.open > header > button + button { border-left: 0; }
+#app #chess#chess#chess#chess #cdmg.open > header > button[aria-pressed="true"] { border-color: var(--g-gold); background: var(--g-gold); color: #1a1308; }
+#app #chess#chess#chess#chess #cdmg.open > header > .dx { font-size: 17px; }
+#app #chess#chess#chess#chess #cdmg.open > ol { grid-auto-rows: 27px; margin: 6px 0; scrollbar-color: var(--g-gold-dim) transparent; }
+#app #chess#chess#chess#chess #cdmg.open li { grid-template-columns: 24px minmax(0, 1fr); gap: 7px; border-bottom: 1px solid var(--g-line); }
+#app #chess#chess#chess#chess #cdmg.open li > i { width: 23px; height: 23px; border: 1px solid var(--g-line-2); border-radius: 0; background-color: var(--g-panel-solid); box-shadow: none; }
+#app #chess#chess#chess#chess #cdmg.open li > span { gap: 8px; }
+#app #chess#chess#chess#chess #cdmg.open li > span::before { height: 5px; border-radius: 0; background: rgba(255, 255, 255, .1); box-shadow: none; }
+#app #chess#chess#chess#chess #cdmg.open li > span > b { height: 5px; border-radius: 0; background: linear-gradient(90deg, var(--g-gold-lo), var(--g-gold-hi)); }
+#app #chess#chess#chess#chess #cdmg.open li > span > em { min-width: 40px; color: var(--g-ink); font-size: 12px; --theia-weight: 700; }
+
+/* ---------- board: bars, stars, names, bench ---------- */
+#app #chess#chess#chess#chess .cu .bars > u:first-child { box-sizing: border-box; height: 8px; border: 1px solid #06070a; border-radius: 0; background: #1b1d22; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16); }
+#app #chess#chess#chess#chess .cu:not(.boss) .bars { width: 40px; }
+#app #chess#chess#chess#chess .cu .bars > .mn { box-sizing: border-box; height: 4px; margin-top: 1px; border: 1px solid #06070a; border-top: 0; background: #1b1d22; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1); }
+#app #chess#chess#chess#chess .cu .bars > .rk { inset: -2px auto auto -19px; width: 18px; height: 14px; border: 0; background: rgba(8, 9, 12, .86); filter: none; }
+#app #chess#chess#chess#chess .cu .bars > .rk > .icon { width: 14px; height: 12px; }
+#app #chess#chess#chess#chess .cu .bars > .its .it { --it-size: 15px; border-radius: 0; box-shadow: 0 0 0 1px #06070a; }
+#app #chess#chess#chess#chess #cn#cn { height: 46px; gap: 3px; padding: 0; }
+#app #chess#chess#chess#chess #cn#cn::before { content: none; }
+#app #chess#chess#chess#chess #cn#cn::after { inset: auto 0 0; z-index: -1; height: 1px; clip-path: none; background: var(--g-line-2); }
+/* the shelf is painted under the 3D knights (#cg lies below the canvas), the name strips above them */
+#app #chess#chess#chess#chess #cg::after { content: ""; position: absolute; left: calc(var(--sl) + var(--side) + 6px); right: calc(var(--sr) + var(--side) + 6px); bottom: calc(116px + var(--sb, 0px)); height: 46px; pointer-events: none;
+  background: linear-gradient(180deg, var(--g-gold-dim), var(--g-gold-dim)) top / 100% 1px no-repeat, linear-gradient(180deg, rgba(10, 12, 16, .78), rgba(10, 12, 16, .94)); }
+#app #chess#chess#chess#chess #cn#cn > .bs { height: 46px; border: 0; background: linear-gradient(90deg, var(--g-line-2), var(--g-line-2)) right bottom / 1px 100% no-repeat; }
+#app #chess#chess#chess#chess #cn#cn > .bs:last-child { background: none; }
+#app #chess#chess#chess#chess #cn#cn > .bs::before { bottom: 9px; border-color: var(--g-line-2); background: rgba(255, 255, 255, .04); }
+#app #chess#chess#chess#chess #cn#cn > .bs:is(.sel, .to)::before { border-color: var(--g-gold); background: rgba(227, 189, 116, .28); box-shadow: none; }
+#app #chess#chess#chess#chess #cn#cn > .bs:is(.sel, .to) { background: var(--brk); }
+#app #chess#chess#chess#chess #cn#cn .bu > .bench-name { inset: auto 1px 1px; padding: 1px 2px 2px 14px; background: linear-gradient(0deg, rgba(8, 9, 12, .95), rgba(8, 9, 12, .82)); color: var(--g-ink); font-size: 11px; line-height: 12px; text-align: center; text-shadow: none; }
+#app #chess#chess#chess#chess #cn#cn .bu > .rk.rk { inset: auto auto 2px 2px; width: 14px; height: 12px; }
+#app #chess#chess#chess#chess #cn#cn .bu > .rk > .icon { width: 13px; height: 11px; }
+
+/* ---------- bottom: economy strip ---------- */
+#app #chess#chess#chess#chess .cplate { box-sizing: border-box; display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 2px 0 8px; border: 1px solid var(--g-line); border-bottom: 0; background: var(--box); }
+#app #chess#chess#chess#chess .cplate > #codds { display: flex; flex: 0 1 auto; gap: 7px; width: auto; min-width: 0; height: auto; margin: 0; padding: 0; overflow: hidden; }
+#app #chess#chess#chess#chess #codds > span { gap: 4px; padding: 0; border: 0; background: none; color: var(--g-ink); font-size: 12px; font-variant-numeric: tabular-nums; }
+#app #chess#chess#chess#chess #codds > span.nil { opacity: .4; }
+#app #chess#chess#chess#chess #codds > span > i { box-sizing: border-box; display: grid; place-items: center; width: 15px; height: 15px; border: 1px solid var(--rar); border-radius: 0; background: none; color: var(--rar); font-size: 11px; line-height: 1; text-shadow: none; }
+#app #chess#chess#chess#chess :is(#codds > .o1, #cshop > .c1) { --rar: var(--g-r1); }
+#app #chess#chess#chess#chess :is(#codds > .o2, #cshop > .c2) { --rar: var(--g-r2); }
+#app #chess#chess#chess#chess :is(#codds > .o3, #cshop > .c3) { --rar: var(--g-r3); }
+#app #chess#chess#chess#chess :is(#codds > .o4, #cshop > .c4) { --rar: var(--g-r4); }
+#app #chess#chess#chess#chess :is(#codds > .o5, #cshop > .c5) { --rar: var(--g-r5); }
+#app #chess#chess#chess#chess .cplate > #cgold { box-sizing: border-box; flex: none; gap: 5px; height: 26px; min-height: 26px; margin: 0 0 0 auto; padding: 0 9px 0 6px; border: 1px solid var(--g-gold-dim); border-radius: 2px; background: var(--g-gold-wash); position: relative; }
+#app #chess#chess#chess#chess .cplate > #cgold::after { content: ""; position: absolute; inset: -5px -2px; }
+#app #chess#chess#chess#chess .cplate > #cgold b { color: var(--g-gold-hi); font-size: 16px; line-height: 1; font-variant-numeric: tabular-nums; }
+#app #chess#chess#chess#chess .cplate > #cgold .icon { width: 16px; height: 16px; filter: none; }
+#app #chess#chess#chess#chess .cplate > #clv { gap: 4px; height: 26px; padding: 0; font-size: 12px; }
+#app #chess#chess#chess#chess #clv > span:not(.interest-meter) { box-sizing: border-box; display: inline-flex; align-items: center; height: 22px; margin: 0; padding: 0 7px; border: 1px solid var(--g-line); border-radius: 2px; background: rgba(255, 255, 255, .05); color: var(--g-ink-2); font-size: 11px; line-height: 1; font-variant-numeric: tabular-nums; }
+#app #chess#chess#chess#chess .cplate > #clv > .interest-meter { display: none; }
+#app #chess#chess#chess#chess #clv > span.streak { border-color: rgba(255, 143, 107, .4); background: var(--g-ember-wash); color: #ffc0ab; }
+#app #chess#chess#chess#chess .cplate > #clock { box-sizing: border-box; flex: none; display: grid; place-items: center; width: 40px; height: 32px; min-height: 32px; padding: 0; border: 0; border-left: 1px solid var(--g-line); border-radius: 0; background: none; color: var(--g-ink-2); position: relative; }
+#app #chess#chess#chess#chess .cplate > #clock::after { content: ""; position: absolute; inset: -4px 0; }
+#app #chess#chess#chess#chess .cplate > #clock.on { background: var(--g-gold-wash); }
+#app #chess#chess#chess#chess .cplate > #clock .icon { width: 17px; height: 17px; filter: none; }
+
+/* ---------- bottom left: level, experience, reroll ---------- */
+#app #chess#chess#chess#chess .cbt { box-sizing: border-box; display: grid; grid-template-rows: 28px 40px 40px; gap: 2px; width: 100%; height: 112px; padding: 0; }
+#app #chess#chess#chess#chess .cbt > #cxl { box-sizing: border-box; position: relative; display: flex; flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 6px; width: 100%; height: 28px; min-height: 28px; margin: 0; padding: 5px 8px 0; border: 1px solid var(--g-line); border-radius: 0; background: var(--box); color: var(--g-ink); text-shadow: none; }
+#app #chess#chess#chess#chess .cbt > #cxl > b { color: var(--g-ink); font-size: 13px; line-height: 1; }
+#app #chess#chess#chess#chess .cbt > #cxl > small { margin: 0; color: var(--g-ink-2); font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; }
+#app #chess#chess#chess#chess .cbt > #cxl > i { position: absolute; inset: auto 7px 3px; width: auto; height: 4px; border-radius: 0; background: linear-gradient(90deg, var(--g-gold-lo), var(--g-gold-hi)) left / var(--x, 0%) 100% no-repeat, rgba(255, 255, 255, .13); }
+#app #chess#chess#chess#chess .cbt > #cxl > i::before, #app #chess#chess#chess#chess .cbt > #cxl > i::after { content: none; }
+#app #chess#chess#chess#chess .cbt > button:is(#cxp, #cre) { box-sizing: border-box; display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 6px; width: 100%; height: 40px; min-height: 40px; margin: 0; padding: 0 8px; border: 1px solid var(--g-line-2); border-radius: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)), var(--g-panel-solid); box-shadow: none; color: var(--g-ink); text-shadow: none; opacity: 1; }
+#app #chess#chess#chess#chess .cbt > button:is(#cxp, #cre) > span { order: 2; flex: none; align-self: center; overflow: visible; color: inherit; font-size: 12px; line-height: 1; letter-spacing: -.02em; --theia-weight: 700; }
+#app #chess#chess#chess#chess .cbt > button:is(#cxp, #cre) > small { order: 3; align-self: center; display: inline-flex; align-items: center; gap: 2px; margin-left: auto; color: var(--g-gold); font-size: 12px; line-height: 1; --theia-weight: 700; }
+#app #chess#chess#chess#chess .cbt > button:is(#cxp, #cre) > small > .icon { width: 11px; height: 11px; }
+#app #chess#chess#chess#chess .cbt > button:is(#cxp, #cre) > .icon { order: 1; flex: none; align-self: center; width: 15px; height: 15px; color: var(--g-gold); filter: none; }
+#app #chess#chess#chess#chess .cbt > button:is(#cxp, #cre):active:enabled { border-color: var(--g-gold); }
+#app #chess#chess#chess#chess .cbt > button:is(#cxp, #cre):disabled { border-color: var(--g-line); background: var(--g-panel); color: var(--g-ink-3); }
+#app #chess#chess#chess#chess .cbt > button:is(#cxp, #cre):disabled > :is(small, .icon) { color: var(--g-ink-3); opacity: 1; }
+
+/* ---------- shop ---------- */
+#app #chess#chess#chess#chess #cshop { gap: 4px; padding: 4px 0 0; box-sizing: border-box; border-top: 1px solid var(--g-line); }
+#app #chess#chess#chess#chess #cshop > button.sc.sc { box-sizing: border-box; position: relative; overflow: hidden; height: 100%; min-height: 0; padding: 0; border: 1px solid var(--g-line-2); border-top: 2px solid var(--rar); border-radius: 0; background: var(--g-panel-solid); box-shadow: none; }
+#app #chess#chess#chess#chess #cshop > button.sc.sc > span { inset: 0; }
+#app #chess#chess#chess#chess #cshop > button.sc.sc::before { inset: 0; height: auto; box-shadow: none; background: linear-gradient(0deg, rgba(8, 9, 12, .96) 18%, rgba(8, 9, 12, .3) 48%, transparent 70%), linear-gradient(90deg, rgba(8, 9, 12, .84), rgba(8, 9, 12, .42) 52%, transparent 82%); }
+#app #chess#chess#chess#chess #cshop > button.sc.sc[data-s]::after { content: none; }
+#app #chess#chess#chess#chess #cshop > button.sc.sc > small { left: 6px; bottom: 23px; gap: 2px; }
+#app #chess#chess#chess#chess #cshop > button.sc.sc > small > u { gap: 4px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--g-ink-2); font-size: 11px; line-height: 13px; letter-spacing: -.02em; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
+#app #chess#chess#chess#chess #cshop > button.sc.sc > small > u.on { background: none; box-shadow: none; color: var(--g-gold-hi); --theia-weight: 700; }
+#app #chess#chess#chess#chess #cshop > button.sc.sc > small .icon { width: 11px; height: 11px; }
+#app #chess#chess#chess#chess #cshop > button.sc.sc > b { inset: auto 0 0; height: 21px; padding: 0 34px 0 6px; border: 0; background: none; color: var(--g-ink); font-size: 13px; line-height: 20px; letter-spacing: -.02em; text-shadow: 0 1px 2px #000; }
+#app #chess#chess#chess#chess #cshop > button.sc.sc > i { inset: auto 5px 3px auto; height: 15px; min-width: 0; padding: 0; border: 0; border-radius: 0; background: none; gap: 3px; color: var(--g-gold-hi); font-size: 13px; line-height: 15px; }
+#app #chess#chess#chess#chess #cshop > button.sc.sc > i .icon { width: 12px; height: 12px; }
+#app #chess#chess#chess#chess #cshop > button.sc.sc > em { inset: 3px 3px auto auto; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 2px; width: auto; height: 17px; padding: 0 5px; border: 1px solid var(--g-line-2); border-radius: 2px; background: rgba(8, 9, 12, .84); color: var(--g-ink-2); font-size: 11px; line-height: 1; }
+#app #chess#chess#chess#chess #cshop > button.sc.up { border-color: var(--g-gold); box-shadow: inset 0 0 0 1px var(--g-gold), inset 0 0 16px rgba(227, 189, 116, .4); }
+#app #chess#chess#chess#chess #cshop > button.sc.up > em { border-color: var(--g-gold-hi); background: var(--g-gold); color: #1a1308; font-size: 11px; --theia-weight: 700; }
+#app #chess#chess#chess#chess #cshop > button.sc.up > em .icon { width: 13px; height: 11px; color: #1a1308; }
+#app #chess#chess#chess#chess #cshop > button.sc.up3 > em { background: var(--g-gold-hi); }
+#app #chess#chess#chess#chess #cshop > button.sc.sc:disabled { border-color: var(--g-line); border-top-color: color-mix(in srgb, var(--rar) 45%, #14161b); }
+#app #chess#chess#chess#chess #cshop > button.sc.sc:disabled > span { filter: grayscale(.75) brightness(.5); }
+#app #chess#chess#chess#chess #cshop > button.sc.sc:disabled > :is(b, small) { opacity: .62; }
+#app #chess#chess#chess#chess #cshop > button.sc.sc:disabled > i { color: var(--g-down); }
+#app #chess#chess#chess#chess #cshop > button.sc.sc:active:enabled { border-color: var(--g-gold); }
+#app #chess#chess#chess#chess #cshop > .sc.no { box-sizing: border-box; border: 1px dashed var(--g-line); border-radius: 0; background: rgba(255, 255, 255, .02); box-shadow: none; }
+
+/* ---------- bottom right: start, tactic ---------- */
+#app #chess#chess#chess#chess .cgo { padding: 0; align-items: end; }
+#app #chess#chess#chess#chess .cgo #cgo2 { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 74px; min-height: 74px; margin: 0; padding: 0 6px; border: 1px solid var(--g-line-2); border-radius: 0; background: var(--g-panel); box-shadow: none; text-align: center; text-shadow: none; opacity: 1; }
+#app #chess#chess#chess#chess .cgo #cgo2 > .blade { display: none; }
+#app #chess#chess#chess#chess .cgo #cgo2 > strong { order: 1; color: var(--g-ink-3); font-size: 18px; line-height: 1; letter-spacing: 0; text-shadow: none; --theia-family: var(--theia-serif); }
+#app #chess#chess#chess#chess .cgo #cgo2 > small { order: 2; color: var(--g-ink-3); font-size: 11px; line-height: 1; text-shadow: none; --theia-weight: 700; }
+#app #chess#chess#chess#chess .cgo #cgo2 > small:empty { display: none; }
+#app #chess#chess#chess#chess .cgo #cgo2:enabled { border-color: var(--g-gold-hi); background: linear-gradient(180deg, var(--g-gold-hi), var(--g-gold) 55%, #c79a50); box-shadow: 0 6px 18px rgba(227, 189, 116, .22), inset 0 1px 0 rgba(255, 255, 255, .5); }
+#app #chess#chess#chess#chess .cgo #cgo2:enabled > strong { color: #1a1308; font-size: 20px; }
+#app #chess#chess#chess#chess .cgo #cgo2:enabled > small { color: #4b3713; }
+#app #chess#chess#chess#chess #cld:not([hidden]) { box-sizing: border-box; display: grid; grid-template: "pic name" 1fr "pic state" auto / 40px minmax(0, 1fr); align-content: center; gap: 4px 8px; width: 100%; height: 72px; min-height: 72px; margin: 0; padding: 10px 8px; border: 1px solid var(--g-line-2); border-radius: 0; background: var(--box); box-shadow: none; color: var(--g-ink-3); text-shadow: none; }
+#app #chess#chess#chess#chess #cld > .blade { display: none; }
+#app #chess#chess#chess#chess #cld > .lready { display: contents; }
+#app #chess#chess#chess#chess #cld .lpic { grid-area: pic; align-self: center; width: 40px; height: 46px; border: 1px solid var(--g-line-2); border-radius: 0; }
+#app #chess#chess#chess#chess #cld > strong { grid-area: name; align-self: end; color: var(--g-ink); font-size: 14px; line-height: 1.1; text-align: left; white-space: normal; text-shadow: none; --theia-family: var(--theia-serif); }
+#app #chess#chess#chess#chess #cld small { grid-area: state; color: var(--g-ink-2); font-size: 11px; line-height: 1.2; text-align: left; white-space: normal; }
+#app #chess#chess#chess#chess #cld.ok { border-color: var(--g-gold); }
+#app #chess#chess#chess#chess #cld.ok small { color: var(--g-gold); }
+#app #chess#chess#chess#chess #cld.aim { border-color: var(--g-gold-hi); background: var(--brk), var(--g-gold-wash), var(--g-panel-solid); }
+#app #chess#chess#chess#chess #cb > .lcut { inset: auto calc(var(--sr) + var(--side) + 6px) calc(170px + var(--sb, 0px)) auto; border: 1px solid var(--g-gold-dim); background: var(--g-panel-solid); }
+
+/* ---------- unit card, tips, round note ---------- */
+#app #chess#chess#chess#chess > #cinfo.bench-info:not([hidden]) {
+  /* grid-area auto: with a grid area the box was placed from that cell, not from the screen corner the script measures */
+  grid-area: auto; box-sizing: border-box; grid-template: auto auto 1fr / 62px minmax(0, 1fr); gap: 5px 10px; width: 322px; max-height: calc(100cqh - 212px - var(--sb, 0px)); padding: 7px 10px 7px 8px; border: 1px solid var(--g-gold-dim); border-image: none; border-radius: 0;
+  background: var(--g-dots), linear-gradient(180deg, rgba(227, 189, 116, .07), transparent 26%), var(--g-panel-solid); box-shadow: var(--g-shadow); color: var(--g-ink); text-shadow: none; scrollbar-width: thin; scrollbar-color: var(--g-gold-dim) transparent;
+}
+/* low and wide, so it ends above the bench: portrait and buttons left, text right */
+#app #chess#chess#chess#chess #cinfo.bench-info > div { grid-area: 1 / 2 / 4 / 3; max-height: none; overflow: visible; padding: 0; }
+#app #chess#chess#chess#chess #cinfo.bench-info > .ia { grid-area: 1 / 1; width: 62px; height: 60px; border: 1px solid var(--g-line-2); border-radius: 0; }
+#app #chess#chess#chess#chess #cinfo.bench-info .unit-name { color: var(--g-ink); font-size: 15px; line-height: 1.1; --theia-family: var(--theia-serif); }
+#app #chess#chess#chess#chess #cinfo .info-tags { gap: 4px; margin: 4px 0; }
+#app #chess#chess#chess#chess #cinfo .info-tags > span { gap: 3px; height: 18px; padding: 0 5px; border: 1px solid var(--g-line); border-radius: 2px; background: rgba(255, 255, 255, .06); color: var(--g-ink-2); font-size: 11px; line-height: 1; }
+#app #chess#chess#chess#chess #cinfo .info-tags > .tag-role { border-color: var(--g-gold-dim); background: var(--g-gold-wash); color: var(--g-gold); }
+#app #chess#chess#chess#chess #cinfo .info-tags > span .icon { width: 11px; height: 11px; }
+#app #chess#chess#chess#chess #cinfo .info-stats { justify-content: space-between; gap: 4px; margin: 0 0 4px; padding: 4px 0; border-block: 1px solid var(--g-line); color: var(--g-ink-3); font-size: 11px; }
+#app #chess#chess#chess#chess #cinfo .info-stats b { color: var(--g-ink); font-size: 12px; }
+#app #chess#chess#chess#chess #cinfo.bench-info > div > :is(p, .rec) { margin: 4px 0 0; color: var(--g-ink-2); font-size: 12px; line-height: 1.35; word-break: keep-all; }
+#app #chess#chess#chess#chess #cinfo.bench-info > div > :is(p, .rec) > b { color: var(--g-gold); font-size: 12px; }
+#app #chess#chess#chess#chess #cinfo.bench-info .rec > span > span { font-size: 11px; color: var(--g-ink-2); }
+#app #chess#chess#chess#chess #cinfo.bench-info .gear { margin: 5px 0 0; padding: 5px 0 0; border-top: 1px solid var(--g-line); }
+#app #chess#chess#chess#chess #cinfo.bench-info .gear :is(li, span, b) { font-size: 11px; line-height: 1.35; color: var(--g-ink-2); }
+#app #chess#chess#chess#chess #cinfo.bench-info .gear b { color: var(--g-ink); font-size: 12px; }
+#app #chess#chess#chess#chess #cinfo.bench-info > .btn { grid-column: 1; box-sizing: border-box; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 100%; height: 42px; min-height: 40px; padding: 0 2px; border: 1px solid var(--g-line-2); border-radius: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)); color: var(--g-ink); font-size: 13px; text-shadow: none; }
+#app #chess#chess#chess#chess #cinfo.bench-info > .btn small { color: var(--g-gold); font-size: 11px; }
+#app #chess#chess#chess#chess #cinfo.bench-info .rec { display: flex; align-items: center; gap: 8px; }
+#app #chess#chess#chess#chess #cinfo.bench-info .rec > b { flex: none; }
+#app #chess#chess#chess#chess #ctip:not([hidden]) { padding: 5px 9px; border: 1px solid var(--g-gold-dim); border-image: none; border-radius: 0; background: var(--g-panel-solid); box-shadow: var(--g-shadow); color: var(--g-ink); font-size: 12px; line-height: 1.4; text-shadow: none; }
+#app #chess#chess#chess#chess #ctip.no:not([hidden]) { border-color: rgba(255, 143, 143, .5); color: var(--g-down); }
+#app #chess#chess#chess#chess #cround-detail#cround-detail:not([hidden]) { inset: 48px auto auto 50%; width: min(280px, 90%); padding: 12px 14px; border: 1px solid var(--g-gold-dim); border-radius: 0; background: var(--g-dots), linear-gradient(180deg, rgba(227, 189, 116, .07), transparent 26%), var(--g-panel-solid); box-shadow: var(--g-shadow); color: var(--g-ink); }
+#app #chess#chess#chess#chess #cround-detail h2 { padding-right: 34px; font-size: 16px; line-height: 1.2; --theia-family: var(--theia-serif); }
+#app #chess#chess#chess#chess #cround-detail h3 { margin-top: 9px; color: var(--g-gold); font-size: 12px; }
+#app #chess#chess#chess#chess #cround-detail :is(p, li) { color: var(--g-ink-2); font-size: 12px; }
+#app #chess#chess#chess#chess #cround-detail #cround-close { inset: 0 0 auto auto; width: 40px; height: 40px; font-size: 18px; color: var(--g-ink-2); }
+
+/* ---------- result banner ---------- */
+#app #chess#chess#chess#chess #cb > #cm:is(.w, .l):not([hidden]) {
+  box-sizing: border-box; top: 48px; display: grid; grid-template-columns: auto minmax(0, auto); align-items: center; gap: 2px 14px; left: calc(50% + 6px); width: max-content; min-width: 0; max-width: calc(100% - 2 * var(--sl) - 2 * var(--side) - 168px); padding: 8px 16px 8px 14px;
+  border: 1px solid var(--g-gold-dim); border-left: 3px solid var(--g-gold); border-radius: 0; background: var(--g-dots), linear-gradient(90deg, rgba(227, 189, 116, .16), transparent 46%), var(--g-panel-solid); box-shadow: var(--g-shadow); color: var(--g-ink); text-align: left; text-shadow: none;
+}
+#app #chess#chess#chess#chess #cb > #cm.l:not([hidden]) { border-color: rgba(255, 143, 143, .36); border-left-color: var(--g-down); background: var(--g-dots), linear-gradient(90deg, rgba(255, 143, 143, .14), transparent 46%), var(--g-panel-solid); }
+#app #chess#chess#chess#chess #cb > #cm:is(.w, .l) > b { grid-row: 1 / 4; margin: 0; color: var(--g-gold-hi); font-size: 28px; line-height: 1; vertical-align: 0; }
+#app #chess#chess#chess#chess:has(> .cl > #ci > button:nth-of-type(11)) > #cb > #cm:is(.w, .l):not([hidden]) { left: calc(50% + 24px); max-width: calc(100% - 2 * var(--sl) - 2 * var(--side) - 206px); }
+#app #chess#chess#chess#chess #cb > #cm.l > b { color: var(--g-down); }
+#app #chess#chess#chess#chess #cb > #cm > em { grid-column: 2; justify-self: start; margin: 0; border: 0; color: var(--g-gold); font-size: 14px; line-height: 1.2; }
+#app #chess#chess#chess#chess #cb > #cm > span { grid-column: 2; color: var(--g-ink-2); font-size: 12px; line-height: 1.4; word-break: keep-all; }
+#app #chess#chess#chess#chess #cb > #cm .loot { display: inline-flex; gap: 2px; margin-right: 6px; vertical-align: middle; }
+#app #chess#chess#chess#chess #cb > #cm .loot .it { --it-size: 20px; border-radius: 0; }
+#app #chess#chess#chess#chess #cb > #cm > .why { grid-column: 2; margin: 0; color: #ffc0ab; font-size: 12px; }
+
+/* =============== dialogs =============== */
+#app #chess#chess#chess#chess #cov.cov:not([hidden]) { background: rgba(6, 7, 10, .8); text-shadow: none; }
+#app #chess#chess#chess#chess #cov.cov > .cbox { box-sizing: border-box; padding: 14px 16px; border: 1px solid var(--g-gold-dim); border-image: none; border-radius: 0; outline: 1px solid rgba(227, 189, 116, .16); outline-offset: 3px; background: var(--g-dots), linear-gradient(180deg, rgba(227, 189, 116, .07), transparent 26%), var(--g-panel-solid); box-shadow: 0 18px 50px rgba(0, 0, 0, .66); color: var(--g-ink); text-shadow: none; }
+#app #chess#chess#chess#chess #cov.cov > .cbox > h2 { color: var(--g-ink); font-size: 20px; line-height: 1.15; letter-spacing: 0; }
+#app #chess#chess#chess#chess #cov.cov > .cbox > p { color: var(--g-ink-2); font-size: 12px; line-height: 1.4; }
+#app #chess#chess#chess#chess #cov.cov .btn { box-sizing: border-box; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--g-line-2); border-radius: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)), var(--g-panel-solid); color: var(--g-ink); font-size: 13px; text-shadow: none; }
+
+/* one of three */
+#app #chess#chess#chess#chess #cov.cov > .cbox.choose { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; width: min(100%, 640px); max-width: none; padding: 14px 16px; text-align: left; }
+#app #chess#chess#chess#chess #cov.cov > .choose::before, #app #chess#chess#chess#chess #cov.cov > .choose::after { content: none; }
+#app #chess#chess#chess#chess #cov.cov > .cbox.choose > h2 { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 0 0 8px; border-bottom: 1px solid var(--g-line); background: linear-gradient(var(--g-gold), var(--g-gold)) left bottom / 34px 2px no-repeat; color: var(--g-ink); font-size: 20px; text-align: left; text-shadow: none; }
+#app #chess#chess#chess#chess #cov.cov > .cbox.choose > h2 > #cpt { margin-left: auto; color: var(--g-gold); }
+#app #chess#chess#chess#chess #cov.cov > .cbox.choose > p { grid-column: 1 / -1; margin: 0; color: var(--g-ink-2); font-size: 12px; text-align: left; white-space: pre-line; }
+#app #chess#chess#chess#chess #cov.cov > .cbox.choose > button.bl.bl {
+  position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; height: auto; min-height: 142px; margin: 0; padding: 14px 10px 12px; overflow: visible;
+  border: 1px solid var(--g-line-2); border-image: none; border-radius: 0; outline: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015)); box-shadow: none; color: var(--g-ink-2); text-align: center; text-shadow: none; filter: none;
+}
+#app #chess#chess#chess#chess #cov.cov > .cbox.choose > button.bl.augment-card { border-top: 2px solid var(--tier); }
+#app #chess#chess#chess#chess #cov.cov > .cbox.choose > button.bl.bl[aria-pressed="true"] { border-color: var(--g-gold-dim); background: linear-gradient(180deg, rgba(227, 189, 116, .22), rgba(227, 189, 116, .06)); }
+#app #chess#chess#chess#chess #cov.cov > .cbox.choose > button.bl.augment-card[aria-pressed="true"] { border-top-color: var(--tier); }
+#app #chess#chess#chess#chess #cov.cov > .cbox.choose > button.bl.bl::before, #app #chess#chess#chess#chess #cov.cov > .cbox.choose > button.bl.bl::after { content: none; }
+#app #chess#chess#chess#chess #cov.cov > .cbox.choose > button.bl.bl[aria-pressed="true"]::before, #app #chess#chess#chess#chess #cov.cov > .cbox.choose > button.bl.bl[aria-pressed="true"]::after { content: ""; position: absolute; z-index: 1; width: 16px; height: 16px; border: 0 solid var(--g-gold); background: none; pointer-events: none; }
+#app #chess#chess#chess#chess #cov.cov > .cbox.choose > button.bl.bl[aria-pressed="true"]::before { inset: -3px auto auto -3px; border-width: 2px 0 0 2px; }
+#app #chess#chess#chess#chess #cov.cov > .cbox.choose > button.bl.bl[aria-pressed="true"]::after { inset: auto -3px -3px auto; border-width: 0 2px 2px 0; }
+#app #chess#chess#chess#chess #cov.cov > .cbox.choose > button.bl.bl:focus-visible { outline: 2px solid var(--g-gold); outline-offset: 4px; }
+#app #chess#chess#chess#chess #cov.cov .choose > .bl > :is(.augment-tier, .augment-emblem, b, .d) { position: static; inset: auto; }
+#app #chess#chess#chess#chess #cov.cov .choose > .bl > .pp { width: 58px; height: 58px; }
+#app #chess#chess#chess#chess #cov.cov .choose > .bl > .augment-tier { color: var(--tier); font-size: 11px; line-height: 1; letter-spacing: .06em; text-shadow: none; }
+#app #chess#chess#chess#chess #cov.cov .choose > .bl > .augment-emblem { width: 48px; margin: 2px 0; border: 1px solid var(--tier); border-radius: 0; background: rgba(8, 9, 12, .6); box-shadow: none; color: var(--tier); transform: none; }
+#app #chess#chess#chess#chess #cov.cov .choose > .bl > .augment-emblem > .icon { width: 26px; height: 26px; }
+#app #chess#chess#chess#chess #cov.cov .choose > .bl > b { color: var(--g-ink); font-size: 16px; line-height: 1.2; text-shadow: none; --theia-family: var(--theia-serif); }
+#app #chess#chess#chess#chess #cov.cov .choose > .bl[aria-pressed="true"] > b { color: var(--g-gold-hi); }
+#app #chess#chess#chess#chess #cov.cov .choose > .bl > .d { min-height: 0; color: var(--g-ink-2); font-size: 12px; line-height: 1.4; word-break: keep-all; }
+#app #chess#chess#chess#chess #cov.cov .choose > .cfoot { grid-column: 1 / -1; display: flex; align-items: stretch; justify-content: flex-end; gap: 10px; margin: 2px 0 0; padding: 0; }
+#app #chess#chess#chess#chess #cov.cov .choose > .cfoot > #cxx { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 0 auto 0 0; padding: 0 14px; border: 1px solid var(--g-line); border-radius: 0; background: none; color: var(--g-ink-2); font-size: 12px; text-shadow: none; }
+#app #chess#chess#chess#chess #cov.cov .choose > .cfoot > #cpick { flex: 0 1 260px; width: auto; min-height: 44px; }
+#app #chess#chess#chess#chess #cov.cov .choose > .cfoot > #cpick > strong { font-size: 17px; }
+
+/* leaving */
+#app #chess#chess#chess#chess #cov.cov > .cbox.leave { width: min(100%, 620px); }
+#app #chess#chess#chess#chess #cov.cov > .leave > .lvs { gap: 10px; margin-top: 12px; }
+#app #chess#chess#chess#chess #cov.cov > .leave > .lvs > .lv { min-height: 84px; padding: 12px; border: 1px solid var(--g-line-2); border-radius: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015)); color: var(--g-ink); box-shadow: none; text-shadow: none; }
+#app #chess#chess#chess#chess #cov.cov > .leave > .lvs > .lv > b { color: var(--g-ink); font-size: 16px; --theia-family: var(--theia-serif); }
+#app #chess#chess#chess#chess #cov.cov > .leave > .lvs > .lv > small { color: var(--g-ink-2); font-size: 12px; }
+#app #chess#chess#chess#chess #cov.cov > .leave > .lvs > .lv.go { border-color: var(--g-gold); background: var(--brk), linear-gradient(180deg, rgba(227, 189, 116, .22), rgba(227, 189, 116, .06)); }
+#app #chess#chess#chess#chess #cov.cov > .leave > .lvs > .lv.go > b { color: var(--g-gold-hi); }
+#app #chess#chess#chess#chess #cov.cov > .leave > .lvs > .lv.end > b { color: var(--g-down); }
+
+/* fight record and final standings */
+#app #chess#chess#chess#chess #cov.cov > .cbox.battle-review { padding: 12px var(--sr) calc(10px + var(--sb, 0px)) var(--sl); border: 0; outline: 0; background: var(--g-bg); }
+#app #chess#chess#chess#chess #cov.cov .battle-review > .br-bg { opacity: .26; }
+#app #chess#chess#chess#chess #cov.cov .battle-review > .br-head { padding: 0 0 0 12px; border-left: 2px solid var(--br-result); }
+#app #chess#chess#chess#chess #cov.cov .battle-review.br-win { --br-result: var(--g-gold); }
+#app #chess#chess#chess#chess #cov.cov .battle-review > .br-head h2 { color: var(--g-ink); font-size: 14px; line-height: 1.1; }
+#app #chess#chess#chess#chess #cov.cov .battle-review > .br-head h2 strong { margin-right: 8px; font-size: 22px; }
+#app #chess#chess#chess#chess #cov.cov .battle-review > .br-head p { color: var(--g-ink-2); font-size: 12px; }
+#app #chess#chess#chess#chess #cov.cov .br-team { box-sizing: border-box; padding: 0 10px 6px; border: 1px solid var(--g-line); background: var(--box); }
+#app #chess#chess#chess#chess #cov.cov .br-team > h3 { display: flex; align-items: center; position: static; margin: 0 -10px; padding: 0 10px; min-height: 30px; border: 0; border-bottom: 1px solid var(--g-line); background: none; font-size: 13px; color: var(--g-ink); }
+#app #chess#chess#chess#chess #cov.cov .br-team > h3 :is(b, span, strong) { font-size: 12px; }
+#app #chess#chess#chess#chess #cov.cov .br-team .br-unit { min-height: 34px; border-bottom: 1px solid var(--g-line); background: none; }
+#app #chess#chess#chess#chess #cov.cov .br-team :is(.br-name, .br-line strong) { font-size: 12px; }
+#app #chess#chess#chess#chess #cov.cov .br-team .br-face { border: 1px solid var(--g-line-2); border-radius: 0; }
+#app #chess#chess#chess#chess #cov.cov .br-foot { border-top: 1px solid var(--g-line); padding-top: 8px; background: none; }
+#app #chess#chess#chess#chess #cov.cov .br-foot small { color: var(--g-ink-3); font-size: 11px; }
+#app #chess#chess#chess#chess #cov.cov .br-foot .btn { min-width: 120px; min-height: 40px; }
+#app #chess#chess#chess#chess #cov.cov .st-list { border: 1px solid var(--g-line); background: var(--box); }
+#app #chess#chess#chess#chess #cov.cov .st-list > li { margin: 0; border: 0; border-bottom: 1px solid var(--g-line); border-radius: 0; background: none; }
+#app #chess#chess#chess#chess #cov.cov .st-list > li.k1 { background: linear-gradient(90deg, rgba(227, 189, 116, .24), transparent 70%); }
+#app #chess#chess#chess#chess #cov.cov .st-list > li.me { background: var(--brk), rgba(227, 189, 116, .1); }
+#app #chess#chess#chess#chess #cov.cov .st-list > li > strong { --theia-family: var(--theia-serif); }
+#app #chess#chess#chess#chess #cov.cov .st-list :is(small, .syn span) { font-size: 11px; }
+#app #chess#chess#chess#chess #cov.cov .st-list .who > b { font-size: 12px; }
+#app #chess#chess#chess#chess #cov.cov .st-list .team > span { border-radius: 0; }
+
+/* the end of a game */
+#app #chess#chess#chess#chess #cov.cov > .cbox.fin { --fin-accent: #cfd5de; padding: 0; border: 0; outline: 0; background: linear-gradient(100deg, #0b0d12 42%, #14171d); }
+#app #chess#chess#chess#chess #cov.cov > .fin.fin-high { --fin-accent: var(--g-gold); }
+#app #chess#chess#chess#chess #cov.cov > .fin.fin-win { --fin-accent: var(--g-gold-hi); }
+#app #chess#chess#chess#chess #cov.cov .fin-hero { inset: 0 0 0 44%; clip-path: none; background-color: #14171d; }
+#app #chess#chess#chess#chess #cov.cov .fin-hero::before { background: linear-gradient(90deg, #0d0f14, rgba(13, 15, 20, .5) 16%, transparent 36%), linear-gradient(0deg, rgba(10, 12, 16, .92), transparent 40%); }
+#app #chess#chess#chess#chess #cov.cov .fin-win .fin-hero::after { content: none; }
+#app #chess#chess#chess#chess #cov.cov .fin-hero > figcaption { border-left: 2px solid var(--g-gold); padding-left: 12px; }
+#app #chess#chess#chess#chess #cov.cov .fin-hero small { color: var(--g-gold); font-size: 11px; }
+#app #chess#chess#chess#chess #cov.cov .fin-hero b { color: var(--g-ink); font-size: 20px; --theia-family: var(--theia-serif); }
+#app #chess#chess#chess#chess #cov.cov .fin-copy { box-sizing: border-box; width: 54%; gap: 8px; padding-top: 14px; }
+#app #chess#chess#chess#chess #cov.cov .fin-head { display: flex; align-items: flex-end; gap: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--g-line); background: linear-gradient(var(--g-gold), var(--g-gold)) left bottom / 34px 2px no-repeat; }
+#app #chess#chess#chess#chess #cov.cov .fin-head > p { padding-bottom: 5px; color: var(--g-ink); font-size: 13px; }
+#app #chess#chess#chess#chess #cov.cov .fin .fin-rank > strong { font-size: 58px; line-height: .86; letter-spacing: -.02em; }
+#app #chess#chess#chess#chess #cov.cov .fin .fst { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--g-line); background: var(--box); }
+#app #chess#chess#chess#chess #cov.cov .fin .fst > div { padding: 7px 10px; border: 0; background: none; }
+#app #chess#chess#chess#chess #cov.cov .fin .fst > div + div { border-left: 1px solid var(--g-line); }
+#app #chess#chess#chess#chess #cov.cov .fin .fst dt { color: var(--g-ink-3); font-size: 11px; }
+#app #chess#chess#chess#chess #cov.cov .fin .fst dd { color: var(--g-ink); font-size: 13px; }
+#app #chess#chess#chess#chess #cov.cov .fin-team { gap: 4px; }
+#app #chess#chess#chess#chess #cov.cov .fin-team > li { padding: 3px 0 4px; border: 1px solid var(--g-line); background: rgba(255, 255, 255, .03); font-size: 11px; }
+#app #chess#chess#chess#chess #cov.cov .fin-team > li > b { color: var(--g-ink-2); font-size: 11px; }
+#app #chess#chess#chess#chess #cov.cov .fin .fin-prize { color: var(--g-ink-2); font-size: 13px; }
+#app #chess#chess#chess#chess #cov.cov .fin .fin-prize > b { color: var(--g-gold); font-size: 16px; }
+#app #chess#chess#chess#chess #cov.cov .fin .next { color: var(--g-ink-2); font-size: 12px; }
+#app #chess#chess#chess#chess #cov.cov .fin-actions { gap: 8px; }
+#app #chess#chess#chess#chess #cov.cov .fin-actions > .btn { min-height: 44px; padding: 0 12px; font-size: 12px; }
+#app #chess#chess#chess#chess #cov.cov .fin-actions > .cta.cta { flex: 1; width: auto; min-height: 44px; }
+#app #chess#chess#chess#chess #cov.cov .fin-actions > .cta.cta > strong { font-size: 17px; }
+
+/* =============== small phones (740x360) =============== */
+@container (max-width: 790px) {
+  #app #chess#chess#chess#chess { --side: 112px; }
+  #app #chess#chess#chess#chess .hc { gap: 7px; padding-right: 9px; }
+  #app #chess#chess#chess#chess .hc #cr > strong::before { content: none; }
+  #app #chess#chess#chess#chess .hc #cr > small { max-width: 74px; }
+  #app #chess#chess#chess#chess .cplate { gap: 4px; padding-left: 6px; }
+  #app #chess#chess#chess#chess #clv > span:not(.interest-meter) { padding: 0 4px; }
+  #app #chess#chess#chess#chess .cplate > #cgold { padding: 0 6px 0 4px; }
+  #app #chess#chess#chess#chess .cplate > #clock { width: 34px; }
+  #app #chess#chess#chess#chess .cbt > button:is(#cxp, #cre) { padding: 0 6px; gap: 5px; }
+  #app #chess#chess#chess#chess .cl > #cpan:not([hidden]), #app #chess#chess#chess#chess .cl > #cpan:not([hidden]):has(> .pb) { width: 200px; }
+  #app #chess#chess#chess#chess #cshop > button.sc.sc > em { height: 16px; padding: 0 3px; }
+}
+@container (max-width: 830px) {
+  /* the chance of each price goes under its number, so all five fit */
+  #app #chess#chess#chess#chess .cplate > #codds { gap: 5px; }
+  #app #chess#chess#chess#chess #codds > span { flex-direction: column; align-items: center; justify-content: center; gap: 0; width: 26px; font-size: 11px; line-height: 13px; }
+  #app #chess#chess#chess#chess #codds > span > i { width: 22px; height: 14px; border: 0; border-bottom: 2px solid var(--rar); }
+  #app #chess#chess#chess#chess #cshop > button.sc.sc > b { padding: 0 26px 0 5px; font-size: 12px; letter-spacing: -.06em; }
+  #app #chess#chess#chess#chess #cshop > button.sc.sc > i { right: 4px; gap: 2px; }
+  #app #chess#chess#chess#chess #cshop > button.sc.sc > small { left: 5px; bottom: 21px; gap: 0; }
+  #app #chess#chess#chess#chess .cbt > button:is(#cxp, #cre) { padding: 0 5px; gap: 4px; }
+  #app #chess#chess#chess#chess .cbt > button:is(#cxp, #cre) > span { letter-spacing: -.06em; }
+  #app #chess#chess#chess#chess .cbt > button:is(#cxp, #cre) > .icon { width: 13px; height: 13px; }
+  #app #chess#chess#chess#chess #cn#cn .bu > .bench-name { padding-left: 2px; letter-spacing: -.05em; }
+  #app #chess#chess#chess#chess #cn#cn .bu > .rk.rk { bottom: 16px; background: rgba(8, 9, 12, .82); }
+  #app #chess#chess#chess#chess #cb > #cm:is(.w, .l) > b { font-size: 24px; }
+  #app #chess#chess#chess#chess #cb > #cm:is(.w, .l):not([hidden]) { gap: 1px 10px; padding: 7px 10px; }
+}
+@container (max-height: 375px) {
+  #app #chess#chess#chess#chess { grid-template-rows: 42px minmax(0, 1fr) 46px 32px 76px; }
+  #app #chess#chess#chess#chess .cplate, #app #chess#chess#chess#chess #cdmg#cdmg > button.dt { height: 32px; min-height: 32px; }
+  #app #chess#chess#chess#chess .cbt { height: 108px; grid-template-rows: 26px 39px 39px; }
+  #app #chess#chess#chess#chess .cbt > #cxl { height: 26px; min-height: 26px; padding-top: 4px; }
+  #app #chess#chess#chess#chess .cbt > button:is(#cxp, #cre) { height: 39px; min-height: 39px; }
+  #app #chess#chess#chess#chess #cg::after { bottom: calc(112px + var(--sb, 0px)); }
+  #app #chess#chess#chess#chess .cl:has(#ci > button:nth-of-type(5)) > #cpan:not([hidden]) { left: calc(100% + 83px); }
+  #app #chess#chess#chess#chess .cl:has(#ci > button:nth-of-type(9)) > #cpan:not([hidden]) { left: calc(100% + 120px); }
+  #app #chess#chess#chess#chess .cl:has(#ci > button:nth-of-type(13)) > #cpan:not([hidden]) { left: calc(100% + 157px); }
+  #app #chess#chess#chess#chess #cp > button.home, #app #chess#chess#chess#chess #cp > button { min-height: 22px; padding-block: 1px; grid-template-rows: minmax(0, 1fr) 4px; }
+  #app #chess#chess#chess#chess #cov.cov > .cbox.choose { padding: 10px 14px; }
+}
