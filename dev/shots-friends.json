@@ -1,0 +1,5 @@
+[
+ {"name": "f0", "shot": false, "wait": 300, "eval": "window.z=ms=>new Promise(r=>setTimeout(r,ms)); window.q=s=>document.querySelector(s); window.qa=s=>[...document.querySelectorAll(s)]; return qa('.lb-tools button').map(b=>b.className+':'+b.innerText).join(' | ')"},
+ {"name": "f1-friends", "wait": 1500, "eval": "qa('.lb-tools button')[2].click(); await z(900); return q('#app').dataset.tab+' | '+q('#view').innerText.replace(/\\s+/g,' ').slice(0,300)"},
+ {"name": "f2-make", "wait": 1800, "eval": "const b=qa('#view button').find(b=>/방 만들기|초대|만들/.test(b.innerText)); if(b) b.click(); await z(1200); return (b?b.innerText:'no button')+' | '+q('#view').innerText.replace(/\\s+/g,' ').slice(0,300)"}
+]

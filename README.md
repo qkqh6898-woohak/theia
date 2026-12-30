@@ -8,6 +8,25 @@ HTML + CSS + 순수 JavaScript + WebGL. 빌드 도구와 외부 라이브러리�
 
 ## 실행
 
+### 모험 카드 제작소 체험판
+
+Windows에서 `start_adventure.cmd`를 실행하거나 이미 열려 있는
+http://127.0.0.1:8798/ 에 접속한다. 처음 빌드할 때는 Python과 Node.js가 필요하다.
+
+1. **모험 → 카드 제작소**에서 PNG, JPG, GIF, WebP, APNG, MP4 또는 WebM을 넣는다.
+2. **능력치 추천**으로 카드의 속성, 등급, 공격력, 체력, 스킬을 확인한다.
+3. 필요한 경우 스킬 연출 파일을 더 넣고 **카드 저장**을 누른다.
+4. **5인 편성**에서 카드를 골라 도전한다. 빈 슬롯에는 기사가 자동으로 배정된다.
+5. 카드의 게이지가 차면 테두리가 빛난다. 카드 터치 또는 숫자키 1~5로 스킬을 쓴다.
+
+새로 추가한 전용 카드 126장과 기존 34장을 모험에서 사용할 수 있다. 기존에 생성한 반복
+애니메이션 5개와 투명 테두리 5종이 들어 있다. 새로 가져온 파일은 현재 브라우저의
+`127.0.0.1:8798` 저장소에 보관한다. Windows 실행기는 PC에 설치된 Qwen 3.5 4B를
+쓸 수 있으면 로컬 이미지 분석을 활성화한다. API는 로컬 모델이 응답하지 않거나
+사용할 수 없을 때 이미지 색상과 힌트로 추천한다.
+
+### 기존 정적 실행
+
     python -m http.server 8791 --bind 127.0.0.1 -d site
 
 브라우저에서 http://localhost:8791 을 연다. 화면 기준 크기는 844x390.
@@ -25,9 +44,14 @@ HTML + CSS + 순수 JavaScript + WebGL. 빌드 도구와 외부 라이브러리�
 | `site/live.js`, `fx.js` | 그림 움직임, 효과 |
 | `site/sound.js`, `words.js`, `guide.js` | 소리, 쉬운 설명 글, 도움말 |
 | `site/duo.js`, `duo-text.js` | 둘이 하기 |
-| `site/*.css` | 뒤에 읽는 파일이 앞을 덮는다. 마지막은 `pi.css` |
+| `site/*.css` | 뒤에 읽는 파일이 앞을 덮는다. 마지막은 `gallery*.css` |
+| `site/gallery.css` | 2.15.0 화면 공통 규칙(색, 틀, 버튼, 탭, 눈금). 머리말의 규칙을 먼저 읽는다 |
+| `site/gallery-chrome.css`, `gallery-lobby.css`, `gallery-roster.css`, `gallery-adventure.css` | 공통 틀, 로비, 소환·기사단, 모험 화면 |
+| `site/gallery-chess.css` | 체스 화면. 직접 고치지 않는다. `dev/gallery-chess.src.css`를 고치고 `python dev/chess-expand.py`를 돌린다 |
+| `dev/shotcdp.mjs` | Edge로 실제 화면을 띄워 단계별로 찍는다. 단계 파일은 `dev/shots-*.json` |
 | `web/src/` | 웹용 서버(Cloudflare Worker)와 연결 코드 |
-| `dev/buildweb.py` | `site`를 `web/public`으로 채운다 |
+| `dev/import-ndrive-cards.py` | 모험 카드 그림과 `site/card-assets.js`를 다시 만든다(2.16.0). N 드라이브 NAIA 원화에 배경을 얹고 대기 모션을 줄여 넣는다. 빠진 그림은 지우지 않고 `dev/retired-art/`로 옮긴다. 옛 `dev/import-card-assets.py`는 다시 돌리지 않는다(뺀 카드가 되살아난다) |
+| `dev/buildweb.py` | `site`를 `web/public`으로 채운다. 지운 파일은 `web/public`에서 따로 치워야 한다(덮어쓰기만 함) |
 | `dev/t/` | 자동 시험 도구 |
 
 ## 고칠 때 지킬 것

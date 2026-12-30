@@ -1,0 +1,48 @@
+[
+ {
+  "name": "00",
+  "shot": false,
+  "wait": 2500,
+  "eval": "window.z=ms=>new Promise(r=>setTimeout(r,ms)); window.q=s=>document.querySelector(s); window.qa=s=>[...document.querySelectorAll(s)]; window.lint=()=>{const L=[];const root=q('#modal').hidden?q('#view'):q('#modal');root.querySelectorAll('*').forEach(e=>{if(!e.offsetParent)return;const r=View.box(e),cs=getComputedStyle(e),t=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim());if(t&&parseFloat(cs.fontSize)<11)L.push('small '+cs.fontSize+' '+e.textContent.trim().slice(0,12));if(t&&cs.overflow!=='visible'&&e.scrollWidth>e.clientWidth+1)L.push('clip '+(e.className||e.tagName)+' '+e.textContent.trim().slice(0,14));if(e.tagName==='BUTTON'&&(r.width<39.5||r.height<39.5))L.push('btn '+Math.round(r.width)+'x'+Math.round(r.height)+' '+(e.id||e.className));});const s=q('.rs-side');if(s&&s.scrollHeight>s.clientHeight+1)L.push('side scroll '+s.scrollHeight+'>'+s.clientHeight);const p=q('.rs-paper');if(p&&p.scrollHeight>p.clientHeight+1)L.push('paper scroll '+p.scrollHeight+'>'+p.clientHeight);return [...new Set(L)].slice(0,12).join(' | ')||'clean'}; return View.W+'x'+View.H"
+ },
+ {
+  "name": "50-dlg-evolve",
+  "wait": 600,
+  "eval": "Shell.S.gold=9e4;Shell.S.gems=3000;Shell.S.souls=20;Shell.S.cards.ice.lv=9;Shell.S.cards.ice.copies=1;Shell.save();Shell.go('summon');await z(200);q('[data-k=ice]').click();q('.promo').click();await z(200);q('#evo').click();await z(1800);q('#modal').click();await z(200);return !!q('.rs-detail')+' '+q('.rs-plate').innerText+' '+lint()"
+ },
+ {
+  "name": "51-report",
+  "wait": 600,
+  "eval": "q('#report').click();await z(100);return lint()"
+ },
+ {
+  "name": "52-tosummon",
+  "wait": 1200,
+  "eval": "q('#x').click();q('#x').click();delete Shell.S.cards.nyx;Shell.go('cards');q('[data-card=nyx]').click();q('#toSummon').click();await z(200);return q('#app').dataset.tab+' '+q('.promo h3').textContent+' '+lint()"
+ },
+ {
+  "name": "53-spin",
+  "wait": 700,
+  "eval": "q('#p10').click();return 1"
+ },
+ {
+  "name": "54-plus",
+  "wait": 1500,
+  "eval": "for(let i=0;i<30&&!q('#ok');i++){q('#modal').click();await z(100);} qa('.c3 .card')[1].insertAdjacentHTML('beforeend',''); const S=Shell.S; q('#ok').click(); for(const id in S.cards){S.cards[id].evo=1;S.cards[id].copies=1;S.cards[id].plus=id==='luna'?1:(id.length%2?10:2);} Shell.S.gems=300;Shell.go('summon');q('#p10').click();await z(50);for(let i=0;i<40&&!q('#ok');i++){q('#modal').click();await z(100);} await z(900);return lint()+q('#modal').innerText.replace(/\\s+/g,' ')"
+ },
+ {
+  "name": "55-tochess",
+  "wait": 900,
+  "eval": "q('#ok').click();delete Shell.S.cards.ass;Shell.S.gems=30;Shell.save();Shell.go('summon');const R=Math.random;const p=Core.CARDS.filter(c=>c.r===1),n=p.findIndex(c=>c.id==='ass');let k=0;Math.random=()=>k++?(n+.5)/p.length:.9;q('#p1').click();Math.random=R;for(let i=0;i<30&&!q('#ok');i++){q('#modal').click();await z(100);} return lint()+q('#modal').innerText.replace(/\\s+/g,' ')"
+ },
+ {
+  "name": "56-chess",
+  "wait": 900,
+  "eval": "q('#toChess').click();await z(200);return q('#app').dataset.tab+q('#modal').hidden"
+ },
+ {
+  "name": "57-fight",
+  "wait": 3000,
+  "eval": "Shell.go('map');await z(300);q('#go').click();return 1"
+ }
+]

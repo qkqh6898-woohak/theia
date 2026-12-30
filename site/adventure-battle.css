@@ -1,0 +1,285 @@
+#view .quest .adventure-actions {
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+#view .quest #adventure-forge {
+  min-height: 38px;
+  padding-inline: 11px;
+  border: 1px solid #9b8260;
+  border-radius: 5px;
+  background: #302724ee;
+  color: #ffe5ab;
+  font-weight: 750;
+}
+
+#view .quest #adventure-team-size { color: #ffd795; font-size: 11px; }
+#view .quest .adventure-actions > small { flex-basis: 100%; margin: 0; }
+
+#modal .adventure-squad { grid-template-rows: auto auto minmax(0, 1fr); }
+#modal .adventure-squad-controls { padding: 6px 12px; border-bottom: 1px solid #d3ac8b38; }
+#modal .adventure-slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+#modal .adventure-slots > * {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  min-height: 28px;
+  padding: 3px 5px;
+  gap: 5px;
+  border: 1px solid #b18d64aa;
+  border-radius: 4px;
+  background: #33262b;
+  color: #fff0d0;
+  font-size: 11px;
+  text-align: left;
+}
+
+#modal .adventure-slots b { color: #e0b883; }
+#modal .adventure-slots span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#modal .adventure-slots .adv-empty-slot { border-style: dashed; color: #b6adb5; background: #171820b0; }
+#modal .adventure-slots i { color: #e1b9aa; font-style: normal; }
+#modal .adventure-squad-filters { display: flex; justify-content: space-between; gap: 6px; margin-top: 5px; }
+#modal .adv-squad-mode { display: flex; gap: 4px; }
+#modal .adv-squad-mode > button, #modal .adv-roster-search {
+  min-height: 32px;
+  border: 1px solid #74617a;
+  border-radius: 4px;
+  background: #191923;
+  color: #f3e5e0;
+  padding-inline: 8px;
+  font-size: 12px;
+}
+
+#modal .adv-squad-mode button[aria-pressed="true"] { background: #edcb99; color: #291e1c; font-weight: 800; }
+#modal .adv-roster-search { width: min(42%, 260px); }
+#modal .adv-roster-empty { text-align: center; padding-block: 15px; }
+#modal .adventure-squad .adventure-cards-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  grid-auto-rows: clamp(101px, 18.25cqw, 138px);
+  align-content: start;
+  gap: 8px;
+}
+#modal .adventure-squad :is(.adventure-rarity, .adventure-grid) { display: contents; }
+#modal .adventure-squad .adventure-rarity h3 { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+#modal .adventure-squad .adv-roster-empty { grid-column: 1 / -1; }
+#modal .adventure-squad .adventure-grid .adventure-knight { height: 100%; aspect-ratio: auto; }
+#modal .adventure-squad .adventure-knight[aria-pressed="true"] { outline: 2px solid #ffe093; outline-offset: -2px; }
+#modal .adventure-squad .adventure-knight[aria-pressed="true"] .ft { background: linear-gradient(transparent, #634721fa 62%); }
+
+.adv-custom-art { overflow: hidden; background: #121521; }
+.adv-media { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 34%; pointer-events: none; }
+#modal .adv-full-art { position: absolute; inset: 0; z-index: 8; background: #0b0a13; cursor: zoom-out; }
+#modal .adv-full-art .adv-media { object-fit: contain; object-position: center; }
+
+#app #fight {
+  isolation: isolate;
+  --adv-gold: #fff0a8;
+  --adv-copper: #ad8856;
+}
+
+#app #fight::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #100e1edb, #18131a24 30%, #130d1766 64%, #100d17f5 88%),
+    radial-gradient(ellipse at 50% 63%, transparent 18%, #120e22a0 100%);
+}
+
+#app #fight .hud { position: relative; gap: 6px; background: linear-gradient(#110e1adf, transparent); }
+#app #fight .chip {
+  min-height: 34px;
+  padding-inline: 8px;
+  border: 1px solid #95795b9e;
+  border-radius: 4px;
+  background: #151421e8;
+  color: #f9eee1;
+  white-space: nowrap;
+  font-size: 11px;
+}
+
+#app #fight #adv-automatic[aria-pressed="true"] { border-color: #acdfcb; color: #cdeed9; background: #203634; }
+#app #fight .adv-hud-title { display: grid; flex: 1; gap: 2px; text-align: center; }
+#app #fight .adv-hud-title b { line-height: 1.12; }
+#app #fight #adventure-wave { color: #f0d4a9; line-height: 1.15; font-size: 10px; }
+
+#app #fight .foes {
+  justify-self: center;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 8px;
+  width: min(100%, 650px);
+  padding-inline: 8%;
+  padding-bottom: clamp(6px, 2.5cqh, 16px);
+}
+
+#app #fight .foes::before {
+  content: "";
+  position: absolute;
+  inset: auto 16% 6% 16%;
+  height: 31%;
+  border-block-end: 1px solid #e0bea453;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #15122275, transparent 65%);
+  pointer-events: none;
+}
+
+#app #fight .foe { min-width: 0; }
+#app #fight .foe > img { max-height: min(38cqh, calc(100% - 24px)); }
+#app #fight .foe .bar { width: min(120px, 90%); margin-inline: auto; border-radius: 3px; }
+#app #fight .foe .bar.g { margin-top: 2px; height: 3px; }
+
+#app #fight .units {
+  position: relative;
+  align-items: end;
+  gap: clamp(4px, 1.15cqw, 12px);
+  padding: 16px clamp(8px, 2.4cqw, 24px) max(9px, var(--sb, 0px));
+  border-top: 1px solid #be92632e;
+  background: linear-gradient(#18152184, #14121cf5 58%, #100e18);
+}
+
+#app #fight .unit {
+  min-width: 0;
+  --portrait-rim: var(--adv-copper);
+  --portrait-frame: url(assets/card-frames/bronze.webp);
+}
+
+#app #fight .unit .card.r2 { --portrait-rim: #a9c6da; --portrait-frame: url(assets/card-frames/silver.webp); }
+#app #fight .unit .card.r3 { --portrait-rim: #f7d481; --portrait-frame: url(assets/card-frames/gold.webp); }
+#app #fight .unit .card.r4 { --portrait-rim: #d1c2fa; --portrait-frame: url(assets/card-frames/platinum.webp); }
+#app #fight .unit .card.r5 { --portrait-rim: #ffa9b9; --portrait-frame: url(assets/card-frames/diamond.webp); }
+#app #fight .unit .card {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  border: 1px solid var(--portrait-rim);
+  border-radius: 5px;
+  background: #1b1821;
+  box-shadow: 0 4px 9px #050308b0, inset 0 0 0 1px #f4cf8629;
+  overflow: hidden;
+}
+
+#app #fight .unit .card::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--portrait-frame) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+#app #fight .unit .card .im {
+  width: 100%;
+  height: min(22cqh, 108px);
+  aspect-ratio: auto;
+}
+
+#app #fight .unit .card .ft {
+  z-index: 2;
+  max-width: 100%;
+  min-width: 0;
+  padding-inline: 3px;
+  background: linear-gradient(#261e28, #151421);
+  color: #fff3dc;
+  font-size: clamp(9px, 1.55cqw, 13px);
+  line-height: 19px;
+}
+
+#app #fight .unit .card .el { z-index: 2; inset: 3px auto auto 4px; }
+#app #fight .unit .adv-bars { display: grid; gap: 2px; margin-top: 4px; }
+#app #fight .unit .bar { margin: 0; height: 4px; border: 0; border-radius: 2px; background: #494152; }
+#app #fight .unit .bar.g { height: 5px; background: #352b3d; }
+#app #fight .unit .bar.g i { background: linear-gradient(90deg, #a273dd, #d8c2ff); }
+#app #fight .unit.rdy .card {
+  border-color: var(--adv-gold);
+  box-shadow: 0 0 0 1px var(--adv-gold), 0 0 15px 3px #ffda7b7d;
+}
+
+#app #fight .unit.rdy::before {
+  width: fit-content;
+  min-width: 70%;
+  max-width: 100%;
+  height: 15px;
+  margin-inline: auto;
+  inset: -13px 0 auto;
+  border: 1px solid #fff0a8;
+  border-radius: 3px 3px 0 0;
+  background: #f1d286;
+  color: #231726;
+  font-size: 9px;
+  line-height: 14px;
+  box-shadow: 0 0 9px #e8bc5f88;
+}
+
+#app #fight .unit.rdy .bar.g i { background: var(--adv-gold); }
+#app #fight .unit[aria-disabled="true"] { cursor: default; }
+#app #fight .unit:focus-visible, #app #fight .chip:focus-visible { outline: 2px solid #fff2b4; outline-offset: 2px; }
+
+#app #fight .adv-cut {
+  --skill-color: #e7bdff;
+  position: absolute;
+  top: 23%;
+  inset-inline: 0;
+  width: min(100%, 740px);
+  margin-inline: auto;
+  height: 37%;
+  display: block;
+  padding: 0;
+  border-block: 1px solid var(--skill-color);
+  isolation: isolate;
+  background: #15111fec;
+  clip-path: polygon(0 9%, 100% 0, 100% 91%, 0 100%);
+  animation: adv-cinematic 1.05s both;
+}
+
+#app #fight .adv-cut[data-element="fire"] { --skill-color: #ff9d73; }
+#app #fight .adv-cut[data-element="water"] { --skill-color: #a7ddff; }
+#app #fight .adv-cut[data-element="wind"] { --skill-color: #a1f4cb; }
+#app #fight .adv-cut[data-element="light"] { --skill-color: #fff0ad; }
+#app #fight .adv-cut[data-element="dark"] { --skill-color: #d4a8fa; }
+
+.adv-cut-art, .adv-cut-effect, .adv-cut-rays { position: absolute; inset: 0; }
+.adv-cut-art { inset-inline: 32% 0; }
+.adv-cut-art .adv-media { object-position: center 29%; }
+.adv-cut-still { position: absolute; inset: 0; background-size: 120%; background-position: 50% 13%; }
+.adv-cut-effect { inset-inline: 18% 0; opacity: .65; mask-image: linear-gradient(90deg, transparent, #000 34%); }
+.adv-cut-effect .adv-media { object-fit: cover; }
+.adv-cut-rays {
+  background: linear-gradient(90deg, #141121 10%, #151122dd 29%, #1711214f 67%, transparent),
+    linear-gradient(164deg, transparent 25%, var(--skill-color) 49.8%, transparent 50.2%);
+}
+
+.adv-cut[data-visual="orbit"] .adv-cut-rays { background: radial-gradient(ellipse at 63% 58%, transparent 33%, var(--skill-color) 33.8%, transparent 35%), linear-gradient(90deg, #141121 12%, #17112155 70%, transparent); }
+.adv-cut[data-visual="ward"] .adv-cut-rays { background: radial-gradient(ellipse at 65% 95%, transparent 49%, var(--skill-color) 50%, transparent 51%), linear-gradient(90deg, #141121 12%, #17112155 70%, transparent); }
+.adv-cut[data-visual="renew"] .adv-cut-rays { background: radial-gradient(ellipse at 56% 120%, var(--skill-color), transparent 65%), linear-gradient(90deg, #141121 25%, transparent); }
+.adv-cut[data-visual="volley"] .adv-cut-rays { background: repeating-linear-gradient(168deg, transparent 0 27px, var(--skill-color) 28px, transparent 29px 43px), linear-gradient(90deg, #141121 18%, #17112155 70%, transparent); }
+.adv-cut[data-visual="slash"] .adv-cut-rays { background: linear-gradient(147deg, transparent 56%, var(--skill-color) 57%, transparent 58%), linear-gradient(90deg, #141121 16%, #17112155 70%, transparent); }
+
+.adv-cut-caption {
+  position: absolute;
+  left: 7%;
+  right: 20%;
+  bottom: 20%;
+  display: grid;
+  gap: 2px;
+  color: #fff8ec;
+  text-shadow: 0 2px 5px #130817;
+}
+
+.adv-cut-caption small { color: var(--skill-color); font-weight: 800; font-size: 11px; }
+.adv-cut-caption strong { font-size: clamp(17px, 4.2cqw, 36px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#app #fight .adv-hero .adv-media { position: absolute; inset: 0; object-position: center 30%; z-index: -1; }
+
+@keyframes adv-cinematic {
+  0% { transform: translateX(15%); opacity: 0; }
+  16%, 80% { transform: none; opacity: 1; }
+  100% { transform: translateX(-6%); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app #fight .adv-cut { animation: none; }
+}

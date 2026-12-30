@@ -1,8 +1,12 @@
-// THEIA web server: static files come from ./public, /ws is the two-player relay. It keeps nothing: it only passes messages on.
+// THEIA web server: ./public serves the game and /ws relays matches.
+import { analyzeCardRequest } from './card-api.js';
+
 const CODE = /^[a-z0-9]{12,32}$/, MAX = 6, SIZE = 4600;
 export default {
   async fetch(req, env) {
-    const u = new URL(req.url); if (u.pathname !== '/ws') return new Response('Not found', { status: 404 });
+    const u = new URL(req.url);
+    if (u.pathname === '/api/card/analyze') return analyzeCardRequest(req, env);
+    if (u.pathname !== '/ws') return new Response('Not found', { status: 404 });
     if (req.headers.get('Upgrade') !== 'websocket') return new Response('Expected websocket', { status: 426 });
     if (req.headers.get('Origin') !== u.origin) return new Response('Forbidden', { status: 403 });
     const r = u.searchParams.get('r') || ''; if (!CODE.test(r) || !CODE.test(u.searchParams.get('p') || '')) return new Response('Bad request', { status: 400 });

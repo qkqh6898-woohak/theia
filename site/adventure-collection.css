@@ -196,12 +196,118 @@
   color: #ffe6ab;
 }
 
+/* UR (r4) — 초월 등급: 자수정·청옥 오로라 프리즘 프레임 */
+#modal .adventure-rarity[data-rank="4"] > h3 {
+  color: #d9c2ff;
+  text-shadow: 0 0 8px rgba(176, 132, 255, 0.55);
+}
+
+#modal .adventure-grid .adventure-knight.r4 {
+  --knight-inset: 4px;
+  border-radius: 9px;
+  background: conic-gradient(from 40deg, #b8f1ff, #9b7bff, #f5c3ff, #65c6ff, #ffe6a8, #7b52d9, #b8f1ff);
+  box-shadow: inset 0 0 0 1px rgba(240, 224, 255, 0.85), 0 0 12px rgba(155, 123, 255, 0.45), 0 5px 10px rgba(5, 4, 12, 0.78);
+}
+
+#modal .adventure-grid .adventure-knight.r4 .rr {
+  border-color: rgba(212, 184, 255, 0.8);
+  background: linear-gradient(135deg, rgba(58, 34, 102, 0.95), rgba(24, 34, 68, 0.95));
+  color: #f0e2ff;
+  text-shadow: 0 0 6px rgba(190, 150, 255, 0.75);
+}
+
+#modal .adventure-grid .adventure-knight.r4::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 4px;
+  border-radius: 5px;
+  background:
+    linear-gradient(135deg, #e5d0ff 0 1.5px, transparent 1.5px 5px, #9be4ffbb 5px 6px, transparent 6px) top left / 16px 16px no-repeat,
+    linear-gradient(315deg, #e5d0ff 0 1.5px, transparent 1.5px 5px, #9be4ffbb 5px 6px, transparent 6px) bottom right / 16px 16px no-repeat,
+    linear-gradient(118deg, transparent 15%, rgba(190, 232, 255, 0.24) 30%, rgba(226, 178, 255, 0.14) 44%, transparent 60%) 0 0 / 200% 100%;
+  box-shadow: inset 0 0 0 1px rgba(212, 186, 255, 0.55);
+  pointer-events: none;
+}
+
+#modal > .adventure-preview.r4 {
+  padding: 5px;
+  border: 1px solid #cfaeff;
+  border-radius: 10px;
+  background: conic-gradient(from 40deg, #b8f1ff, #9b7bff, #f5c3ff, #65c6ff, #ffe6a8, #7b52d9, #b8f1ff);
+  box-shadow: 0 0 16px rgba(155, 123, 255, 0.5), 0 8px 18px rgba(12, 8, 24, 0.78);
+}
+
+#modal .adventure-card-meta.r4 b {
+  color: #dec8ff;
+}
+
+/* LR (r5) — 신화 등급: 천체 프리즘·황금 홀로그램 프레임 */
+#modal .adventure-rarity[data-rank="5"] > h3 {
+  color: #ffe89e;
+  text-shadow: 0 0 10px rgba(255, 214, 102, 0.7), 0 0 18px rgba(255, 150, 210, 0.4);
+}
+
+#modal .adventure-grid .adventure-knight.r5 {
+  --knight-inset: 5px;
+  border-radius: 9px;
+  background: conic-gradient(from 15deg, #fff5b8, #ff9fd6, #8ee8ff, #c99eff, #ffe17d, #ffae70, #fff5b8);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 248, 215, 0.92), 0 0 15px rgba(255, 214, 112, 0.55), 0 0 6px rgba(142, 232, 255, 0.45), 0 6px 12px rgba(5, 4, 12, 0.85);
+}
+
+#modal .adventure-grid .adventure-knight.r5 .rr {
+  border-color: #fff0b8;
+  background: linear-gradient(135deg, #fff2b8, #e6a83c 55%, #b36b1e);
+  color: #1c1208;
+  font-weight: 950;
+  text-shadow: none;
+  box-shadow: 0 0 8px rgba(255, 224, 130, 0.65);
+}
+
+#modal .adventure-grid .adventure-knight.r5::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 5px;
+  border-radius: 4px;
+  background:
+    linear-gradient(135deg, #fff6cc 0 1.5px, transparent 1.5px 5px, #ffcef0cc 5px 6px, transparent 6px) top left / 17px 17px no-repeat,
+    linear-gradient(315deg, #fff6cc 0 1.5px, transparent 1.5px 5px, #9ceeffcc 5px 6px, transparent 6px) bottom right / 17px 17px no-repeat,
+    linear-gradient(115deg, transparent 16%, rgba(255, 245, 196, 0.34) 30%, rgba(168, 236, 255, 0.22) 42%, rgba(255, 184, 230, 0.16) 52%, transparent 66%) 0 0 / 220% 100%;
+  box-shadow: inset 0 0 0 1px rgba(255, 238, 178, 0.72);
+  pointer-events: none;
+}
+
+#modal > .adventure-preview.r5 {
+  padding: 6px;
+  border: 1.5px solid #fff0b8;
+  border-radius: 10px;
+  background: conic-gradient(from 15deg, #fff5b8, #ff9fd6, #8ee8ff, #c99eff, #ffe17d, #ffae70, #fff5b8);
+  box-shadow: 0 0 20px rgba(255, 214, 112, 0.55), 0 8px 20px rgba(10, 6, 20, 0.82);
+}
+
+#modal .adventure-card-meta.r5 b {
+  color: #ffe89e;
+  text-shadow: 0 0 8px rgba(255, 214, 102, 0.6);
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  #modal .adventure-grid .adventure-knight.r3::after {
+  #modal .adventure-grid .adventure-knight.r3::after,
+  #modal .adventure-grid .adventure-knight.r4::after {
     transition: background-position .42s ease-out;
   }
 
-  #modal .adventure-grid .adventure-knight.r3:is(:hover, :focus-visible, :active)::after {
+  #modal .adventure-grid .adventure-knight.r3:is(:hover, :focus-visible, :active)::after,
+  #modal .adventure-grid .adventure-knight.r4:is(:hover, :focus-visible, :active)::after {
     background-position: top left, bottom right, 100% 0;
   }
+
+  #modal .adventure-grid .adventure-knight.r5::after {
+    animation: lr-holo-sweep 4.2s ease-in-out infinite;
+  }
+}
+
+@keyframes lr-holo-sweep {
+  0%, 100% { background-position: top left, bottom right, 0% 0; }
+  50% { background-position: top left, bottom right, 100% 0; }
 }
