@@ -1,7 +1,6 @@
-/* gallery-lobby.css - uses the tokens and g-* parts of gallery.css. See the rules at the top of gallery.css.
+/* gallery-lobby.css - uses the tokens and g-* parts of gallery.css (v2.17.0).
    The first screen (.lb) and its dialogs: reward, castle, settings. */
 
-/* every mode has a tile here, so the menu bar is not shown on the first screen */
 #app[data-tab="home"] #nav { display: none; }
 
 /* ---------- key art ---------- */
@@ -13,17 +12,21 @@
 .lb::after {
   content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(10, 12, 16, .95), rgba(10, 12, 16, .8) 22%, rgba(10, 12, 16, .12) 40%, transparent 54%, rgba(10, 12, 16, .72) 72%, var(--g-bg) 95%),
-    linear-gradient(0deg, rgba(10, 12, 16, .85), transparent 30%);
+    linear-gradient(90deg, rgba(6, 9, 18, .94), rgba(6, 9, 18, .78) 22%, rgba(6, 9, 18, .12) 42%, transparent 54%, rgba(6, 9, 18, .74) 72%, var(--g-bg) 95%),
+    linear-gradient(0deg, rgba(6, 9, 18, .88), transparent 32%),
+    radial-gradient(ellipse 32% 64% at 88% 52%, rgba(92, 225, 255, .07), transparent 72%);
 }
 
 /* ---------- top left: name of the game, player plate ---------- */
-.lb-id { position: absolute; top: 8px; left: var(--sl); width: 196px; }
-.lb-mark { margin: 0; font-size: 27px; line-height: 1; letter-spacing: .12em; color: var(--g-ink); text-shadow: 0 2px 10px #000; }
+.lb-id { position: absolute; top: 8px; left: var(--sl); width: 202px; }
+.lb-mark {
+  margin: 0; font-size: 27px; line-height: 1; letter-spacing: .14em; color: var(--g-gold-hi);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .85), 0 0 18px rgba(223, 192, 122, .28);
+}
 .lb-player { display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 10px; margin-top: 8px; }
-.lb-crest { position: relative; display: grid; place-items: center; width: 44px; height: 44px; color: var(--g-gold); }
+.lb-crest { position: relative; display: grid; place-items: center; width: 44px; height: 44px; color: var(--g-gold-hi); }
 .lb-crest::before, .lb-crest::after { content: ""; position: absolute; inset: 7px; border: 1px solid var(--g-gold); background: var(--g-panel); transform: rotate(45deg); }
-.lb-crest::after { inset: 10px; border-color: var(--g-gold-dim); background: none; }
+.lb-crest::after { inset: 10px; border-color: var(--g-cyan-dim); background: none; }
 .lb-crest > .icon { position: relative; z-index: 1; width: 17px; height: 17px; }
 .lb-player p { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 4px; }
 .lb-player b { font-size: 14px; line-height: 1.1; color: var(--g-ink); }
@@ -34,15 +37,19 @@
 /* ---------- left rail ---------- */
 .lb-tools { position: absolute; top: 106px; left: var(--sl); display: grid; gap: 4px; }
 .lb-tools > button {
-  justify-content: flex-start; gap: 10px; width: 96px; height: 42px; padding: 0 10px; font-size: 13px; color: var(--g-ink);
-  border: 1px solid var(--g-line); border-left: 2px solid var(--g-gold-dim); background: linear-gradient(90deg, var(--g-panel), rgba(16, 19, 25, .5));
-  transition: border-color var(--g-fast), background-color var(--g-fast);
+  position: relative; justify-content: flex-start; gap: 10px; width: 104px; height: 42px; padding: 0 10px; font-size: 13px; color: var(--g-ink);
+  border: 1px solid var(--g-line); border-left: 2px solid var(--g-gold-dim);
+  background: linear-gradient(90deg, rgba(11, 18, 32, .88), rgba(11, 18, 32, .52));
+  transition: border-color var(--g-fast), background-color var(--g-fast), transform var(--g-fast) var(--g-ease);
 }
-.lb-tools > button:is(:hover, :focus-visible) { border-color: var(--g-gold); }
+.lb-tools > button:is(:hover, :focus-visible) {
+  border-color: var(--g-gold); border-left-color: var(--g-gold-hi);
+  background: linear-gradient(90deg, rgba(223, 192, 122, .16), rgba(11, 18, 32, .68));
+}
 .lb-tools .icon { width: 19px; height: 19px; color: var(--g-gold); }
 .lb-tools > .unread::after, .lb-modes > .dot::before {
-  content: ""; position: absolute; z-index: 3; top: 7px; right: 7px; width: 7px; height: 7px; border-radius: 50%;
-  background: var(--g-ember); box-shadow: 0 0 0 2px var(--g-bg);
+  content: ""; position: absolute; z-index: 3; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--g-ember); box-shadow: 0 0 0 2px var(--g-bg), 0 0 8px var(--g-ember);
 }
 
 /* ---------- bottom left: the hero on the key art ---------- */
@@ -50,24 +57,24 @@
 
 /* ---------- right: the four modes ---------- */
 .lb-modes {
-  position: absolute; top: 52px; right: var(--sr); bottom: calc(14px + var(--sb, 0px)); width: 272px;
-  display: grid; grid-template: minmax(0, 1.95fr) minmax(0, 1fr) minmax(0, 1fr) / repeat(2, minmax(0, 1fr)); gap: 8px;
+  position: absolute; top: 52px; right: var(--sr); bottom: calc(14px + var(--sb, 0px)); width: 274px;
+  display: grid; grid-template: minmax(0, 1.85fr) minmax(0, 1.05fr) minmax(0, 1.05fr) / repeat(2, minmax(0, 1fr)); gap: 8px;
 }
 .lb-modes > :is(.lb-chess, .lb-map) { grid-column: 1 / -1; }
-.lb-modes > .g-tile { min-width: 0; min-height: 0; gap: 3px; box-shadow: 0 6px 18px rgba(0, 0, 0, .4); }
+.lb-modes > .g-tile { min-width: 0; min-height: 0; gap: 3px; box-shadow: 0 8px 22px rgba(0, 0, 0, .52); }
 .lb-modes > .g-tile > small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
 .lb-modes > .g-tile > .g-micro { letter-spacing: .1em; color: var(--g-ink-2); }
-.lb-modes > .g-tile > .g-micro.gold { color: var(--g-gold); }
+.lb-modes > .g-tile > .g-micro.gold { color: var(--g-gold-hi); }
 .lb-modes .lb-chess > .art { background-image: url(assets/gallery/tile-chess.webp), url(assets/bg/altar.webp); }
 .lb-modes .lb-map > .art { background-image: url(assets/gallery/tile-adventure.webp), url(assets/bg/bg2.webp); }
 .lb-modes .lb-summon > .art { background-image: url(assets/gallery/tile-summon.webp), url(assets/bg/bg3.webp); }
 .lb-modes .lb-cards > .art { background-image: url(assets/gallery/tile-knights.webp), url(assets/bg/bg1.webp); }
-/* the whole chess tile opens the chess screen; the button on it starts or continues a game at once */
 .lb-chess { overflow: visible; padding: 10px 12px; cursor: default; }
 .lb-chess::before {
-  content: ""; position: absolute; z-index: 2; inset: -2px; pointer-events: none; --c: linear-gradient(var(--g-gold), var(--g-gold)) no-repeat;
-  background: var(--c) 0 0 / 14px 2px, var(--c) 0 0 / 2px 14px, var(--c) 100% 0 / 14px 2px, var(--c) 100% 0 / 2px 14px,
-    var(--c) 0 100% / 14px 2px, var(--c) 0 100% / 2px 14px, var(--c) 100% 100% / 14px 2px, var(--c) 100% 100% / 2px 14px;
+  content: ""; position: absolute; z-index: 2; inset: -2px; pointer-events: none; --c: linear-gradient(var(--g-gold-hi), var(--g-gold)) no-repeat;
+  background: var(--c) 0 0 / 16px 2px, var(--c) 0 0 / 2px 16px, var(--c) 100% 0 / 16px 2px, var(--c) 100% 0 / 2px 16px,
+    var(--c) 0 100% / 16px 2px, var(--c) 0 100% / 2px 16px, var(--c) 100% 100% / 16px 2px, var(--c) 100% 100% / 2px 16px;
+  filter: drop-shadow(0 0 4px rgba(223, 192, 122, .42));
 }
 .lb-chess > .lb-hit { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; }
 .lb-chess > :is(.g-micro, b, small) { z-index: 2; pointer-events: none; }
@@ -84,7 +91,13 @@
   .lb-hero { bottom: calc(10px + var(--sb, 0px)); gap: 6px; }
   .lb-modes { top: 48px; bottom: calc(10px + var(--sb, 0px)); gap: 6px; }
 }
-@container (max-width: 760px) { .lb-modes { width: 248px; } .lb-id { width: 178px; } .lb-player { grid-template-columns: 38px minmax(0, 1fr); gap: 8px; } .lb-crest { width: 38px; } }
+@container (max-width: 760px) {
+  .lb-modes { width: 248px; }
+  .lb-id { width: 178px; }
+  .lb-tools > button { width: 98px; }
+  .lb-player { grid-template-columns: 38px minmax(0, 1fr); gap: 8px; }
+  .lb-crest { width: 38px; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .lb-id, .lb-tools, .lb-hero { animation: lb2-left 200ms var(--g-ease); }
@@ -118,7 +131,7 @@
 .rw-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .rw-days > li {
   display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 12px 0 10px; min-width: 0;
-  border: 1px solid var(--g-line); background: rgba(255, 255, 255, .025);
+  border: 1px solid var(--g-line); background: rgba(255, 240, 196, .025);
 }
 .rw-days b { font-size: 12px; color: var(--g-ink-2); }
 .rw-days .day-ic { width: 30px; height: 30px; margin: auto 0; color: var(--g-gold); }
@@ -127,12 +140,12 @@
 .rw-days > :last-child:not(.can) { border-color: var(--g-gold-dim); }
 .rw-days > .can { border-color: var(--g-gold); background: var(--g-gold-wash); }
 .rw-days > .can::before, .rw-days > .can::after { width: 14px; height: 14px; }
-.rw-days > .can :is(b, em) { color: var(--g-gold); }
+.rw-days > .can :is(b, em) { color: var(--g-gold-hi); }
 .rw-days > .got > :not(em) { opacity: .4; }
 
-.rw-goal { display: grid; grid-template-columns: minmax(0, 1fr) 84px 32px 100px 60px; align-items: center; gap: 8px; min-height: 40px; }
+.rw-goal { display: grid; grid-template-columns: minmax(0, 1fr) 68px 34px 92px 58px; align-items: center; gap: 8px; min-height: 40px; }
 .rw-list > .rw-goal { padding-left: 8px; border-bottom: 1px solid var(--g-line); border-left: 2px solid transparent; }
-.rw-list > .rw-goal:nth-child(odd) { background: rgba(255, 255, 255, .025); }
+.rw-list > .rw-goal:nth-child(odd) { background: rgba(255, 240, 196, .025); }
 .rw-list > .rw-goal.can { border-left-color: var(--g-gold); background: var(--g-gold-wash); }
 .rw-goal > b { font-size: 12px; line-height: 1.2; color: var(--g-ink); white-space: normal; word-break: keep-all; }
 .rw-goal > small { font-size: 11px; color: var(--g-ink-2); text-align: right; }
@@ -140,12 +153,12 @@
 .rw-goal > .rw-get:disabled { border-color: transparent; background: none; }
 .rw-goal.got > :not(.rw-get) { opacity: .45; }
 .rw-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.rw-foot > .rw-goal { flex: 1; min-width: 0; grid-template-columns: minmax(0, 1fr) 32px 24px 100px 40px; gap: 6px; padding-left: 10px; }
+.rw-foot > .rw-goal { flex: 1; min-width: 0; grid-template-columns: minmax(0, 1fr) 32px 24px 96px 40px; gap: 6px; padding-left: 10px; }
 .rw-foot > .rw-get { min-width: 96px; }
 
 /* ---------- castle ---------- */
 .dlg-castle { grid-template-columns: 250px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; height: min(100%, 340px); }
-.cs-art { display: flex; align-items: flex-end; min-height: 0; padding: 12px; border: 1px solid var(--g-line-2); background: linear-gradient(0deg, rgba(8, 9, 12, .88), transparent 55%), url(assets/bg/bg1.webp) 54% 30% / auto 118%; }
+.cs-art { display: flex; align-items: flex-end; min-height: 0; padding: 12px; border: 1px solid var(--g-line-2); background: linear-gradient(0deg, rgba(6, 9, 18, .88), transparent 55%), url(assets/bg/bg1.webp) 54% 30% / auto 118%; } /* the castle, as before: the royal castle dialog shows the castle */
 .cs-info { display: flex; flex-direction: column; min-height: 0; }
 .cs-cols { display: grid; grid-template-columns: 1fr 70px 14px 70px; column-gap: 8px; padding: 0 8px 6px; font-size: 11px; color: var(--g-ink-3); text-align: right; }
 .cs-cols > :first-child { grid-column: 1 / 3; }
@@ -161,22 +174,21 @@
 .dlg-set { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
 .dlg-set > section { min-width: 0; }
 .dlg-set h3 { margin: 0 0 6px; font-size: 16px; line-height: 1.2; color: var(--g-ink); }
-.set-row { display: grid; grid-template-columns: 62px minmax(0, 1fr) 28px; align-items: center; gap: 10px; min-height: 44px; border-bottom: 1px solid var(--g-line); color: var(--g-ink-2); }
+.set-row { display: grid; grid-template-columns: 72px minmax(0, 1fr) 32px; align-items: center; gap: 10px; min-height: 44px; border-bottom: 1px solid var(--g-line); color: var(--g-ink-2); }
 .set-row > output { text-align: right; color: var(--g-ink); }
 .set-row > input { appearance: none; display: block; width: 100%; height: 40px; margin: 0; background: none; cursor: pointer; }
-.set-row > input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--g-gold-lo), var(--g-gold)) 0 / var(--v) 100% no-repeat, rgba(255, 255, 255, .14); }
-.set-row > input::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--g-gold-lo), var(--g-gold)) 0 / var(--v) 100% no-repeat, rgba(255, 255, 255, .14); }
-.set-row > input::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border: 2px solid var(--g-panel-solid); outline: 1px solid var(--g-gold); background: var(--g-gold); transform: rotate(45deg); }
-.set-row > input::-moz-range-thumb { box-sizing: border-box; width: 14px; height: 14px; border: 2px solid var(--g-panel-solid); border-radius: 0; outline: 1px solid var(--g-gold); background: var(--g-gold); transform: rotate(45deg); }
+.set-row > input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--g-gold-lo), var(--g-gold-hi)) 0 / var(--v) 100% no-repeat, rgba(255, 255, 255, .14); }
+.set-row > input::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--g-gold-lo), var(--g-gold-hi)) 0 / var(--v) 100% no-repeat, rgba(255, 255, 255, .14); }
+.set-row > input::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border: 2px solid var(--g-panel-solid); outline: 1px solid var(--g-gold-hi); background: var(--g-gold); transform: rotate(45deg); }
+.set-row > input::-moz-range-thumb { box-sizing: border-box; width: 14px; height: 14px; border: 2px solid var(--g-panel-solid); border-radius: 0; outline: 1px solid var(--g-gold-hi); background: var(--g-gold); transform: rotate(45deg); }
 .set-row > input:focus-visible { outline: 1px solid var(--g-gold); }
 .set-audio-state { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12px; color: var(--g-ink-2); }
-.set-audio-state > [data-on="1"] { color: var(--g-gold); }
+.set-audio-state > [data-on="1"] { color: var(--g-cyan); }
 .set-line { display: grid; gap: 8px; color: var(--g-ink-2); }
 .set-line + .set-line { margin-top: 12px; }
 .set-line > .g-seg { display: grid; }
 .set-line > .g-seg > button { min-height: 40px; }
 
-/* low screens: every goal and setting still fits without a scroll */
 @container (max-height: 372px) {
   #app #modal:has(> .dlg) { padding-block: 5px calc(5px + var(--sb, 0px)); }
   .dlg { padding: 6px 14px 8px; }

@@ -6,13 +6,13 @@
 /* =============== entry screen =============== */
 ¤ {
   --start-w: clamp(190px, 27cqw, 232px); grid-template-rows: 40px minmax(0, 1fr) auto; row-gap: 8px;
-  padding-bottom: calc(12px + var(--sb, 0px)); background: linear-gradient(100deg, #0b0d12 34%, #12151b 60%, #0d0f14); color: var(--g-ink); text-shadow: none;
+  padding-bottom: calc(12px + var(--sb, 0px)); background: linear-gradient(100deg, #070a14 34%, #0d1324 60%, #080c18); color: var(--g-ink); text-shadow: none;
 }
 ¤ .cart { inset: 0 0 0 38%; clip-path: none; background-position: 50% 16%; }
 ¤::before { content: none; }
 ¤::after { z-index: -1; background:
-  linear-gradient(90deg, #0b0d12 38%, rgba(11, 13, 18, .82) 47%, rgba(11, 13, 18, .1) 66%, transparent 82%, rgba(11, 13, 18, .5)),
-  linear-gradient(0deg, rgba(11, 13, 18, .94), rgba(11, 13, 18, .3) 24%, transparent 42%), linear-gradient(180deg, rgba(11, 13, 18, .6), transparent 20%); }
+  linear-gradient(90deg, #070a14 38%, rgba(7, 10, 20, .84) 47%, rgba(7, 10, 20, .12) 66%, transparent 82%, rgba(7, 10, 20, .54)),
+  linear-gradient(0deg, rgba(7, 10, 20, .95), rgba(7, 10, 20, .32) 24%, transparent 42%), linear-gradient(180deg, rgba(7, 10, 20, .64), transparent 20%); }
 
 ¤ .ctabs { gap: 2px; width: min(100%, 380px); border-bottom: 1px solid var(--g-line); }
 ¤ .ctabs > button {
@@ -82,7 +82,7 @@
 ¤ .duo.guest .dd > i { color: var(--g-gold); }
 
 /* waiting for a friend */
-¤.invite-wait { background: linear-gradient(100deg, #0b0d12 40%, #171b22); }
+¤.invite-wait { background: linear-gradient(100deg, #070a14 40%, #10172b); }
 ¤.invite-wait .wait-art { clip-path: none; inset: 0 0 0 40%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 34%); mask-image: linear-gradient(90deg, transparent, #000 34%); }
 ¤.invite-wait::after { z-index: 0; }
 ¤ .cbox.dwait { z-index: 1; padding: 16px 18px 18px; border: 1px solid var(--g-gold-dim); outline: 1px solid rgba(227, 189, 116, .16); outline-offset: 3px; background: var(--g-dots), linear-gradient(180deg, rgba(227, 189, 116, .07), transparent 26%), var(--g-panel-solid); text-shadow: none; }
@@ -107,10 +107,10 @@
   grid-template: "hud hud hud" 44px "left . foes" minmax(0, 1fr) "left bench foes" 46px "util plate go" 34px "util shop go" 78px / var(--side) minmax(0, 1fr) var(--side);
   gap: 0 6px; padding-bottom: calc(4px + var(--sb, 0px)); background: var(--g-bg); color: var(--g-ink);
 }
-.large §§ { --t1: 10px; --t2: 11px; --t3: 13px; --t4: 16px; }
+.large §§ { --t1: 11px; --t2: 11px; --t3: 13px; --t4: 16px; }
 §#cb::after { background:
-  linear-gradient(90deg, rgba(8, 9, 12, .8), rgba(8, 9, 12, .34) 17%, transparent 30%, transparent 70%, rgba(8, 9, 12, .34) 83%, rgba(8, 9, 12, .8)),
-  linear-gradient(180deg, rgba(8, 9, 12, .72), transparent 21%, transparent 66%, rgba(8, 9, 12, .5) 74%, #0a0c10 88%); }
+  linear-gradient(90deg, rgba(6, 9, 18, .82), rgba(6, 9, 18, .34) 17%, transparent 30%, transparent 70%, rgba(6, 9, 18, .34) 83%, rgba(6, 9, 18, .82)),
+  linear-gradient(180deg, rgba(6, 9, 18, .74), transparent 21%, transparent 66%, rgba(6, 9, 18, .52) 74%, #070a14 88%); }
 
 /* ---------- top strip ---------- */
 §.hud { align-items: start; padding-top: 2px; }
@@ -125,7 +125,8 @@
 §.hc #cr > strong { display: inline-flex; align-items: center; gap: 6px; color: var(--g-ink); font-size: 20px; --theia-family: var(--theia-serif); }
 §.hc #cr > strong::before { content: "ROUND"; color: var(--g-ink-3); font-size: 11px; letter-spacing: .12em; --theia-family: var(--face); font-family: var(--face); }
 §.hc #cr > .rds { display: flex; gap: 0; height: 38px; padding: 0 4px; border-inline: 1px solid var(--g-line); }
-§.hc #cr .round-step { box-sizing: border-box; flex-direction: column; justify-content: center; gap: 2px; width: 28px; min-width: 28px; height: 38px; min-height: 38px; margin: 0; padding: 2px 0 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--g-ink-3); font-size: 11px; opacity: 1; }
+§.hc #cr .round-step { position: relative; box-sizing: border-box; flex-direction: column; justify-content: center; gap: 2px; width: 28px; min-width: 28px; height: 38px; min-height: 38px; margin: 0; padding: 2px 0 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--g-ink-3); font-size: 11px; opacity: 1; }
+§.hc #cr .round-step::after { content: ""; position: absolute; inset: -1px -6px; }
 §.hc #cr .round-step > .icon { width: 13px; height: 13px; filter: none; }
 §.hc #cr .round-step.silver > .icon { color: #d2e4ff; }
 §.hc #cr .round-step.gold > .icon { color: #ffcf70; }
@@ -174,7 +175,7 @@
 /* ---------- items ---------- */
 §.cl > #ci { inset: 0 auto auto calc(100% + 6px); height: calc(100% - 48px); max-height: none; gap: 3px; }
 §.cl > #ci > button { box-sizing: border-box; width: 34px; min-width: 34px; height: 34px; min-height: 34px; padding: 0; border: 1px solid var(--g-line-2); border-radius: 0; background: var(--g-panel-solid); }
-§.cl > #ci > button::after { content: ""; position: absolute; inset: -2px; }
+§.cl > #ci > button::after { content: ""; position: absolute; inset: -3px; }
 §.cl > #ci > button > .it { --it-size: 30px; border-radius: 0; box-shadow: none; }
 §.cl > #ci > button:has(> .it.full) { border-color: var(--g-gold-dim); }
 §.cl > #ci > button.on { border-color: var(--g-gold); box-shadow: 0 0 0 1px var(--g-gold); }
@@ -211,7 +212,7 @@
 §#cpan .what .hot { margin: 0; color: var(--g-ink); }
 §#cpan .to > b { color: var(--g-gold); }
 §#cpan .pb .mh2 { padding: 5px 0 0; border-color: var(--g-line); color: var(--g-ink-3); font-size: 11px; }
-§#cpan .mix > li > button:first-child { grid-template-columns: 22px 8px 22px minmax(0, 1fr) auto; min-height: 32px; padding: 0 6px; border: 1px solid var(--g-line); border-radius: 0; background: none; color: var(--g-ink-3); box-shadow: none; text-shadow: none; }
+§#cpan .mix > li > button:first-child { grid-template-columns: 22px 8px 22px minmax(0, 1fr) auto; min-height: 40px; padding: 0 6px; border: 1px solid var(--g-line); border-radius: 0; background: none; color: var(--g-ink-3); box-shadow: none; text-shadow: none; }
 §#cpan .mix > li > button.can { border-color: var(--g-gold-dim); background: var(--g-gold-wash); color: var(--g-ink); }
 §#cpan .mix > li > button .it { --it-size: 22px; width: 22px; height: 22px; border-radius: 0; }
 §#cpan .mix > li > button > em { padding: 3px 5px; border-radius: 0; background: var(--g-gold); color: #1a1308; font-size: 11px; line-height: 1; --theia-weight: 700; }
@@ -248,7 +249,7 @@
 /* ---------- damage list ---------- */
 §#cdmg#cdmg:not(.open):not([hidden]) { grid-area: go; inset: 0 0 auto 0; z-index: 3; }
 §#cdmg#cdmg > button.dt { box-sizing: border-box; width: 100%; height: 34px; min-height: 34px; padding: 0 10px; border: 1px solid var(--g-line-2); border-image: none; border-radius: 0; background: var(--g-panel); color: var(--g-ink-2); font-size: 12px; text-shadow: none; }
-§#cdmg#cdmg > button.dt::after { content: ""; position: absolute; inset: -3px 0; }
+§#cdmg#cdmg > button.dt::after { content: ""; position: absolute; inset: -4px 0; }
 §§:has(> #cdmg:not(.open, [hidden])) > #cp#cp { margin-bottom: 0; }
 §#cdmg#cdmg.open:not([hidden]) {
   box-sizing: border-box; inset: 0 0 auto auto; width: 188px; max-height: 100%; padding: 8px; border: 1px solid var(--g-gold-dim); border-image: none; border-radius: 0;
@@ -310,7 +311,7 @@
 §.cplate > #clv > .interest-meter { display: none; }
 §#clv > span.streak { border-color: rgba(255, 143, 107, .4); background: var(--g-ember-wash); color: #ffc0ab; }
 §.cplate > #clock { box-sizing: border-box; flex: none; display: grid; place-items: center; width: 40px; height: 32px; min-height: 32px; padding: 0; border: 0; border-left: 1px solid var(--g-line); border-radius: 0; background: none; color: var(--g-ink-2); position: relative; }
-§.cplate > #clock::after { content: ""; position: absolute; inset: -4px 0; }
+§.cplate > #clock::after { content: ""; position: absolute; inset: -4px -3px; }
 §.cplate > #clock.on { background: var(--g-gold-wash); }
 §.cplate > #clock .icon { width: 17px; height: 17px; filter: none; }
 
@@ -319,7 +320,8 @@
 §.cbt > #cxl { box-sizing: border-box; position: relative; display: flex; flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 6px; width: 100%; height: 28px; min-height: 28px; margin: 0; padding: 5px 8px 0; border: 1px solid var(--g-line); border-radius: 0; background: var(--box); color: var(--g-ink); text-shadow: none; }
 §.cbt > #cxl > b { color: var(--g-ink); font-size: 13px; line-height: 1; }
 §.cbt > #cxl > small { margin: 0; color: var(--g-ink-2); font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; }
-§.cbt > #cxl > i { position: absolute; inset: auto 7px 3px; width: auto; height: 4px; border-radius: 0; background: linear-gradient(90deg, var(--g-gold-lo), var(--g-gold-hi)) left / var(--x, 0%) 100% no-repeat, rgba(255, 255, 255, .13); }
+§.cbt > #cxl::after { content: ""; position: absolute; inset: -7px 0; }
+§.cbt > #cxl > i { position: absolute; inset: auto 7px 3px; width: auto; height: 4px; border-radius: 0; background: linear-gradient(90deg, var(--g-cyan-lo, #2d88b5), var(--g-cyan, #64d2ff) 60%, var(--g-gold-hi)) left / var(--x, 0%) 100% no-repeat, rgba(255, 255, 255, .13); }
 §.cbt > #cxl > i::before, §.cbt > #cxl > i::after { content: none; }
 §.cbt > button:is(#cxp, #cre) { box-sizing: border-box; display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 6px; width: 100%; height: 40px; min-height: 40px; margin: 0; padding: 0 8px; border: 1px solid var(--g-line-2); border-radius: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)), var(--g-panel-solid); box-shadow: none; color: var(--g-ink); text-shadow: none; opacity: 1; }
 §.cbt > button:is(#cxp, #cre) > span { order: 2; flex: none; align-self: center; overflow: visible; color: inherit; font-size: 12px; line-height: 1; letter-spacing: -.02em; --theia-weight: 700; }
@@ -337,8 +339,8 @@
 §#cshop > button.sc.sc::before { inset: 0; height: auto; box-shadow: none; background: linear-gradient(0deg, rgba(8, 9, 12, .96) 18%, rgba(8, 9, 12, .3) 48%, transparent 70%), linear-gradient(90deg, rgba(8, 9, 12, .84), rgba(8, 9, 12, .42) 52%, transparent 82%); }
 §#cshop > button.sc.sc[data-s]::after { content: none; }
 §#cshop > button.sc.sc > small { left: 6px; bottom: 23px; gap: 2px; }
-§#cshop > button.sc.sc > small > u { gap: 4px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--g-ink-2); font-size: 11px; line-height: 13px; letter-spacing: -.02em; text-shadow: 0 1px 2px #000, 0 0 3px #000; }
-§#cshop > button.sc.sc > small > u.on { background: none; box-shadow: none; color: var(--g-gold-hi); --theia-weight: 700; }
+§#cshop > button.sc.sc > small > u { gap: 4px; padding: 1px 4px; border: 0; border-radius: 2px; background: rgba(7, 10, 20, .78); box-shadow: none; color: var(--g-ink-2); font-size: 11px; line-height: 13px; letter-spacing: -.02em; text-shadow: 0 1px 2px #000; }
+§#cshop > button.sc.sc > small > u.on { background: rgba(20, 16, 8, .88); box-shadow: inset 0 0 0 1px rgba(227, 189, 116, .35); color: var(--g-gold-hi); --theia-weight: 700; }
 §#cshop > button.sc.sc > small .icon { width: 11px; height: 11px; }
 §#cshop > button.sc.sc > b { inset: auto 0 0; height: 21px; padding: 0 34px 0 6px; border: 0; background: none; color: var(--g-ink); font-size: 13px; line-height: 20px; letter-spacing: -.02em; text-shadow: 0 1px 2px #000; }
 §#cshop > button.sc.sc > i { inset: auto 5px 3px auto; height: 15px; min-width: 0; padding: 0; border: 0; border-radius: 0; background: none; gap: 3px; color: var(--g-gold-hi); font-size: 13px; line-height: 15px; }
@@ -420,6 +422,7 @@
 §§:has(> .cl > #ci > button:nth-of-type(11)) > #cb > #cm:is(.w, .l):not([hidden]) { left: calc(50% + 24px); max-width: calc(100% - 2 * var(--sl) - 2 * var(--side) - 206px); }
 §#cb > #cm.l > b { color: var(--g-down); }
 §#cb > #cm > em { grid-column: 2; justify-self: start; margin: 0; border: 0; color: var(--g-gold); font-size: 14px; line-height: 1.2; }
+§#cb > #cm > em.result-moment { padding: 1px 7px; border: 1px solid rgba(100, 210, 255, .42); background: linear-gradient(90deg, rgba(100, 210, 255, .18), rgba(227, 189, 116, .16)); color: var(--g-gold-hi); }
 §#cb > #cm > span { grid-column: 2; color: var(--g-ink-2); font-size: 12px; line-height: 1.4; word-break: keep-all; }
 §#cb > #cm .loot { display: inline-flex; gap: 2px; margin-right: 6px; vertical-align: middle; }
 §#cb > #cm .loot .it { --it-size: 20px; border-radius: 0; }
@@ -442,9 +445,9 @@
   position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; height: auto; min-height: 142px; margin: 0; padding: 14px 10px 12px; overflow: visible;
   border: 1px solid var(--g-line-2); border-image: none; border-radius: 0; outline: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015)); box-shadow: none; color: var(--g-ink-2); text-align: center; text-shadow: none; filter: none;
 }
-§#cov.cov > .cbox.choose > button.bl.augment-card { border-top: 2px solid var(--tier); }
+§#cov.cov > .cbox.choose > button.bl.augment-card { border-top: 2px solid var(--tier); background: linear-gradient(180deg, rgba(7, 10, 20, .34), rgba(7, 10, 20, .86) 62%, rgba(7, 10, 20, .96)), url("assets/ui/augments.png") var(--art-x, 9.6%) var(--art-y, 2.6%) / 244% 214% no-repeat; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12); }
 §#cov.cov > .cbox.choose > button.bl.bl[aria-pressed="true"] { border-color: var(--g-gold-dim); background: linear-gradient(180deg, rgba(227, 189, 116, .22), rgba(227, 189, 116, .06)); }
-§#cov.cov > .cbox.choose > button.bl.augment-card[aria-pressed="true"] { border-top-color: var(--tier); }
+§#cov.cov > .cbox.choose > button.bl.augment-card[aria-pressed="true"] { border-color: var(--g-gold); border-top-color: var(--tier); background: linear-gradient(180deg, rgba(227, 189, 116, .2), rgba(7, 10, 20, .82) 60%, rgba(7, 10, 20, .95)), url("assets/ui/augments.png") var(--art-x, 9.6%) var(--art-y, 2.6%) / 244% 214% no-repeat; box-shadow: 0 0 22px rgba(227, 189, 116, .26), inset 0 1px 0 rgba(255, 255, 255, .24); }
 §#cov.cov > .cbox.choose > button.bl.bl::before, §#cov.cov > .cbox.choose > button.bl.bl::after { content: none; }
 §#cov.cov > .cbox.choose > button.bl.bl[aria-pressed="true"]::before, §#cov.cov > .cbox.choose > button.bl.bl[aria-pressed="true"]::after { content: ""; position: absolute; z-index: 1; width: 16px; height: 16px; border: 0 solid var(--g-gold); background: none; pointer-events: none; }
 §#cov.cov > .cbox.choose > button.bl.bl[aria-pressed="true"]::before { inset: -3px auto auto -3px; border-width: 2px 0 0 2px; }
@@ -453,7 +456,7 @@
 §#cov.cov .choose > .bl > :is(.augment-tier, .augment-emblem, b, .d) { position: static; inset: auto; }
 §#cov.cov .choose > .bl > .pp { width: 58px; height: 58px; }
 §#cov.cov .choose > .bl > .augment-tier { color: var(--tier); font-size: 11px; line-height: 1; letter-spacing: .06em; text-shadow: none; }
-§#cov.cov .choose > .bl > .augment-emblem { width: 48px; margin: 2px 0; border: 1px solid var(--tier); border-radius: 0; background: rgba(8, 9, 12, .6); box-shadow: none; color: var(--tier); transform: none; }
+§#cov.cov .choose > .bl > .augment-emblem { display: grid; place-items: center; width: 52px; height: 52px; margin: 2px 0; border: 1.5px solid var(--tier); border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .14), rgba(7, 10, 20, .88) 72%); box-shadow: 0 0 18px color-mix(in srgb, var(--tier) 42%, transparent), inset 0 0 8px rgba(255, 255, 255, .14); color: var(--tier); transform: none; }
 §#cov.cov .choose > .bl > .augment-emblem > .icon { width: 26px; height: 26px; }
 §#cov.cov .choose > .bl > b { color: var(--g-ink); font-size: 16px; line-height: 1.2; text-shadow: none; --theia-family: var(--theia-serif); }
 §#cov.cov .choose > .bl[aria-pressed="true"] > b { color: var(--g-gold-hi); }
@@ -500,11 +503,11 @@
 §#cov.cov .st-list .team > span { border-radius: 0; }
 
 /* the end of a game */
-§#cov.cov > .cbox.fin { --fin-accent: #cfd5de; padding: 0; border: 0; outline: 0; background: linear-gradient(100deg, #0b0d12 42%, #14171d); }
+§#cov.cov > .cbox.fin { --fin-accent: #cfd5de; padding: 0; border: 0; outline: 0; background: linear-gradient(100deg, #070a14 42%, #0f162a); }
 §#cov.cov > .fin.fin-high { --fin-accent: var(--g-gold); }
 §#cov.cov > .fin.fin-win { --fin-accent: var(--g-gold-hi); }
 §#cov.cov .fin-hero { inset: 0 0 0 44%; clip-path: none; background-color: #14171d; }
-§#cov.cov .fin-hero::before { background: linear-gradient(90deg, #0d0f14, rgba(13, 15, 20, .5) 16%, transparent 36%), linear-gradient(0deg, rgba(10, 12, 16, .92), transparent 40%); }
+§#cov.cov .fin-hero::before { background: linear-gradient(90deg, #070a14, rgba(7, 10, 20, .54) 16%, transparent 36%), linear-gradient(0deg, rgba(7, 10, 20, .94), transparent 40%); }
 §#cov.cov .fin-win .fin-hero::after { content: none; }
 §#cov.cov .fin-hero > figcaption { border-left: 2px solid var(--g-gold); padding-left: 12px; }
 §#cov.cov .fin-hero small { color: var(--g-gold); font-size: 11px; }
@@ -540,7 +543,7 @@
   §.cplate > #cgold { padding: 0 6px 0 4px; }
   §.cplate > #clock { width: 34px; }
   §.cbt > button:is(#cxp, #cre) { padding: 0 6px; gap: 5px; }
-  §.cl > #cpan:not([hidden]), §.cl > #cpan:not([hidden]):has(> .pb) { width: 200px; }
+  §.cl > #cpan:not([hidden]), §.cl > #cpan:not([hidden]):has(> .pb) { width: min(200px, calc(100cqw - 2 * var(--side) - 96px)); }
   §#cshop > button.sc.sc > em { height: 16px; padding: 0 3px; }
 }
 @container (max-width: 830px) {
@@ -548,11 +551,11 @@
   §.cplate > #codds { gap: 5px; }
   §#codds > span { flex-direction: column; align-items: center; justify-content: center; gap: 0; width: 26px; font-size: 11px; line-height: 13px; }
   §#codds > span > i { width: 22px; height: 14px; border: 0; border-bottom: 2px solid var(--rar); }
-  §#cshop > button.sc.sc > b { padding: 0 26px 0 5px; font-size: 12px; letter-spacing: -.06em; }
+  §#cshop > button.sc.sc > b { padding: 0 26px 0 5px; font-size: 12px; letter-spacing: -.02em; }
   §#cshop > button.sc.sc > i { right: 4px; gap: 2px; }
   §#cshop > button.sc.sc > small { left: 5px; bottom: 21px; gap: 0; }
   §.cbt > button:is(#cxp, #cre) { padding: 0 5px; gap: 4px; }
-  §.cbt > button:is(#cxp, #cre) > span { letter-spacing: -.06em; }
+  §.cbt > button:is(#cxp, #cre) > span { letter-spacing: -.02em; }
   §.cbt > button:is(#cxp, #cre) > .icon { width: 13px; height: 13px; }
   §#cn#cn .bu > .bench-name { padding-left: 2px; letter-spacing: -.05em; }
   §#cn#cn .bu > .rk.rk { bottom: 16px; background: rgba(8, 9, 12, .82); }
@@ -562,9 +565,9 @@
 @container (max-height: 375px) {
   §§ { grid-template-rows: 42px minmax(0, 1fr) 46px 32px 76px; }
   §.cplate, §#cdmg#cdmg > button.dt { height: 32px; min-height: 32px; }
-  §.cbt { height: 108px; grid-template-rows: 26px 39px 39px; }
-  §.cbt > #cxl { height: 26px; min-height: 26px; padding-top: 4px; }
-  §.cbt > button:is(#cxp, #cre) { height: 39px; min-height: 39px; }
+  §.cbt { height: 108px; grid-template-rows: 24px 40px 40px; }
+  §.cbt > #cxl { height: 24px; min-height: 24px; padding-top: 3px; }
+  §.cbt > button:is(#cxp, #cre) { height: 40px; min-height: 40px; }
   §#cg::after { bottom: calc(112px + var(--sb, 0px)); }
   §.cl:has(#ci > button:nth-of-type(5)) > #cpan:not([hidden]) { left: calc(100% + 83px); }
   §.cl:has(#ci > button:nth-of-type(9)) > #cpan:not([hidden]) { left: calc(100% + 120px); }
