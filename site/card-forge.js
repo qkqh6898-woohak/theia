@@ -178,7 +178,7 @@
     status.textContent = idleMessage;
     let revision = 0, file = null, draft = null, mediaURL = null;
     const revokePreview = () => { if (mediaURL) URL.revokeObjectURL(mediaURL); mediaURL = null; };
-    const clearDraft = () => { draft = null; save.disabled = true; stats.hidden = true; };
+    const clearDraft = () => { draft = null; save.disabled = true; stats.hidden = true; delete panel.dataset.rarity; };
     const busy = value => { recommend.disabled = value || !file; save.disabled = value || !draft; };
 
     function select(input) {
@@ -258,6 +258,7 @@
         const attributes = make('ul', 'g-stats', ...[['레벨', 1], ['공격', values.atk], ['체력', values.hp]]
           .map(([label, value]) => make('li', 'g-stat', make('span', '', label), make('b', '', String(value)))));
         const skill = make('p', '', make('b', '', result.skill.name), result.skill.description);
+        panel.dataset.rarity = String(result.rarity);
         stats.replaceChildren(name, meta, attributes, skill);
         stats.hidden = false;
         status.textContent = ({

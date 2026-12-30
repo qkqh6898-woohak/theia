@@ -1,7 +1,7 @@
 // Screens, animation, saving. Rules live in core.js.
 {
   const C = Core, $ = s => document.querySelector(s), view = $('#view'), modal = $('#modal'), fight = $('#fight');
-  const KEY = 'starlight-knights-v1', VER = '2.16.0';
+  const KEY = 'starlight-knights-v1', VER = '2.17.0';
   let S, tab = 'home', B = null, timer = 0, busy = false, picking = [], prefs = { snd: 1, speed: 1, auto: 1, advAuto: 0, vAll: .8, vFx: .8, vBgm: .7 };
   const art = (id, evo) => `assets/cards/${id}${evo || NEWART[id] ? 2 : 1}.webp`;
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -91,7 +91,7 @@
   const elChip = c => `<span class="g-chip rs-el ${c.el}">${ico('t-' + c.el)}${C.ELN[c.el]}</span>`, rankChip = c => `<span class="g-chip r${c.r}">${C.RN[c.r]}</span>`;
   const knightNo = c => 'NO.' + String(C.adventureCards().findIndex(k => k.id === c.id) + 1).padStart(2, '0');
   const traitsOf = c => X.U[c.id] ? [X.U[c.id].cls, X.U[c.id].grp, X.U[c.id].uq].map(k => X.TRAITS[k]?.n).filter(Boolean) : [];
-  const knightStage = (c, o, evo, solid) => `<div class="rs-stage r${c.r} ${o ? '' : 'off'}">${solid && !c.adventure && Stage.solid(c.id)
+  const knightStage = (c, o, evo, solid) => `<div class="rs-stage r${c.r} ${o ? '' : 'off'}" data-el="${c.el}">${solid && !c.adventure && Stage.solid(c.id)
     ? `<div class="live3 rs-live" style="--art:url(${art(c.id, evo)})"></div>`
     : `<button type="button" class="rs-art" id="zoom" aria-label="${escapeHtml(c.name)} 그림 크게 보기">${c.adventure ? cardMedia(c, true) : `<span class="rs-im" style="background-image:url(${art(c.id, evo)})"></span>`}</button>`}
     <span class="g-micro gold rs-no">${knightNo(c)}</span><div class="rs-tools">${!c.adventure && Stage.solid(c.id) ? `<button type="button" class="g-btn" data-rs-solid="${solid ? 0 : 1}">${solid ? '그림' : '3D'}</button>` : ''}<button type="button" class="g-btn" id="report">보고서</button></div>
@@ -158,7 +158,7 @@
       const tile = (v, name, micro) => `<button type="button" class="g-tile lb-${v}" data-go="${v}"><span class="art" aria-hidden="true"></span><span class="g-micro">${micro}</span><b>${name}</b><small class="g-num">${say[v]}</small></button>`;
       view.innerHTML = `<div class="lb"><video class="live lobby-video" src="assets/bg/lobby.mp4" poster="assets/bg/lobby.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
       <div class="lb-id"><h1 class="lb-mark" aria-label="테이아">THEIA</h1>
-        <div class="lb-player"><span class="lb-crest" aria-hidden="true">${ico('ui-castle')}</span><div><p><b>왕성 ${S.castle}단계</b><span class="g-num">기사 ${lead}/${C.CARDS.length}</span></p><div class="g-gauge" role="img" aria-label="방치 보상 ${Math.floor(i.h)}/${C.IDLE_MAX}시간"><i style="--v:${100 * i.h / C.IDLE_MAX}%"></i></div><small class="g-num">방치 보상 ${Math.floor(i.h)}/${C.IDLE_MAX}시간</small></div></div></div>
+        <div class="lb-player"><span class="lb-crest" aria-hidden="true">${ico('ui-castle')}</span><div><p><b>왕성 ${S.castle}단계</b><span class="g-num">기사 ${lead}/${C.CARDS.length}</span></p><div class="g-gauge cyan" role="img" aria-label="방치 보상 ${Math.floor(i.h)}/${C.IDLE_MAX}시간"><i style="--v:${100 * i.h / C.IDLE_MAX}%"></i></div><small class="g-num">방치 보상 ${Math.floor(i.h)}/${C.IDLE_MAX}시간</small></div></div></div>
       <div class="lb-tools" role="group" aria-label="바로가기">${[['claim', 'reward', '보상'], ['castle', 'castle', '왕성'], ['pal', 'friends', '친구'], ['gear', 'settings', '설정']].map(([id, k, n]) => `<button type="button" id="${id}">${ico('ui-' + k)}<span>${n}</span></button>`).join('')}</div>
       <div class="lb-hero"><span class="g-micro gold">Order of Theia</span><div class="g-plate"><h2>일식의 검투사</h2><small class="ver g-num">버전 ${VER}</small></div></div>
       <div class="lb-modes" role="group" aria-label="놀이 고르기">
@@ -175,7 +175,7 @@
     },
     summon() {
       const L = C.CARDS.filter(c => c.r === 3); let on = L.find(c => c.id === seen) || L.find(c => c.id === 'seraph') || L[0];
-      view.innerHTML = `<div class="rs rs-summon"><video class="live summon-art" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="rs-shade" aria-hidden="true"></div>
+      view.innerHTML = `<div class="rs rs-summon"><div class="rs-hall b3" aria-hidden="true"></div><video class="live summon-art" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="rs-shade" aria-hidden="true"></div>
       <div class="banners g-scroll" role="group" aria-label="SSR 기사">${L.map(c => `<button class="banner" data-k="${c.id}"><span class="bim" style="background-image:url(${art(c.id, 1)});${faceCss(c.id, 1, 1.9, 1.05)}"></span><span class="bt"><b>${c.name}</b><small class="rs-el ${c.el}">${ico('t-' + c.el)}${C.ELN[c.el]} 속성</small></span></button>`).join('')}</div>
       <div class="rs-feature"><button class="promo"><span class="promo-tags"></span><p></p><h3 class="g-title"></h3><span class="promo-sk"></span></button><button type="button" class="promo-live" aria-label="기사 상세"></button>
       <div class="pity g-panel flat"><div class="pity-top"><span>SSR 확정까지</span><b class="g-num">${40 - S.pity}회</b></div><div class="g-gauge" role="progressbar" aria-label="SSR 확정 진행" aria-valuemin="0" aria-valuemax="40" aria-valuenow="${S.pity}" style="--v:${S.pity / .4}%"><i></i></div><div class="g-ruler" aria-hidden="true"></div>
@@ -311,7 +311,7 @@
       ? `<ol class="rw-days">${Q.DAY.map((r, n) => { const at = base + n, got = at < q.day, can = at === q.day && Q.canDay(); return `<li class="${got ? 'got' : can ? 'can g-corners' : ''}"><b>${n + 1}일차</b>${ico(n === 6 ? 'ui-reward' : 'cur-gold', 'day-ic')}${pay(r)}<em>${got ? '받음' : can ? '오늘' : ''}</em></li>`; }).join('')}</ol><div class="rw-foot"><p class="g-sub">하루를 건너뛰어도 출석이 이어져요.</p>${btn('day', Q.canDay(), !Q.canDay(), 'primary')}</div>`
       : `<ul class="rw-list g-scroll">${Q.list(k).map(m => goal(m[0], Q.T[m[0]], Q.count(k, m), m[2], [m[3], m[4]], 'li')).join('')}</ul><div class="rw-foot">${goal('all', k === 'd' ? '일일 목표 모두 완료' : '주간 목표 모두 완료', Q.list(k).filter(m => Q.done(k, m[0])).length, 6, Q.ALL[k], 'div')}${btn('*', Q.has(k), 0, 'primary', '모두 받기')}</div>`;
     modal.innerHTML = `<div class="g-frame dlg dlg-reward" role="dialog" aria-modal="true" aria-label="보상">${dlgHead('보상', 'Tribute', `<nav class="g-tabs" role="tablist">${[['a', '출석'], ['d', '일일'], ['w', '주간']].map(([t, n]) => `<button type="button" role="tab" data-rt="${t}" aria-selected="${t === k}" class="${Q.has(t) ? 'unread' : ''}">${n}</button>`).join('')}</nav>${k === 'a' ? '' : `<small class="rw-left">${Q.left(k)}</small>`}`)}
-      <aside class="g-panel flat rw-idle"><span class="g-micro gold">Idle</span><b>방치 보상</b><div class="rw-pile">${i.gold ? pay([i.gold, i.gems]) : '<small>아직 쌓인 보상이 없어요.</small>'}</div><div><div class="g-gauge"><i style="--v:${100 * i.h / C.IDLE_MAX}%"></i></div><div class="g-ruler"></div><small class="g-num">${Math.floor(i.h)}/${C.IDLE_MAX}시간</small></div>${btn('idle', !!i.gold, 0)}</aside>
+      <aside class="g-panel flat rw-idle"><span class="g-micro gold">Idle</span><b>방치 보상</b><div class="rw-pile">${i.gold ? pay([i.gold, i.gems]) : '<small>아직 쌓인 보상이 없어요.</small>'}</div><div><div class="g-gauge cyan"><i style="--v:${100 * i.h / C.IDLE_MAX}%"></i></div><div class="g-ruler"></div><small class="g-num">${Math.floor(i.h)}/${C.IDLE_MAX}시간</small></div>${btn('idle', !!i.gold, 0)}</aside>
       <div class="rw-body rw-${k}">${body}</div></div>`;
     const sum = L => { L = L.filter(Boolean); if (!L.length) return; Sound.play('claim'); toast(`골드 +${fmt(L.reduce((a, r) => a + r[0], 0))} · 보석 +${fmt(L.reduce((a, r) => a + r[1], 0))}`); save(); reward(1); };
     modal.querySelector('.rw-x').onclick = () => { close(); go('home'); }; modal.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => { rtab = b.dataset.rt; Sound.play('click'); reward(1); });
@@ -714,6 +714,7 @@
   
     const d = document.createElement('section');
     d.className = `res adv-result${hero ? ' adv-has-hero' : ''}${win ? '' : ' adv-loss'}`;
+    d.dataset.outcome = win ? 'win' : 'loss';
     d.setAttribute('aria-labelledby', 'adv-result-title');
     d.innerHTML = `
       <div class="adv-copy g-frame">

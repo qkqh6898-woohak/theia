@@ -548,7 +548,7 @@ if (up) {
     const k = Object.entries(f.kills || {}).sort((a, b) => b[1] - a[1])[0]; return k && k[1] >= 5 ? `${X.U[f.U.find(u => u.k === k[0]).id].name} ${k[1]}킬` : '';
   }
   function banner(x, more) { // one line above the board
-    const M = $('#cm'), it = x.items || [], run = !more && x.win && [3, 5, 8].includes(me.streak) ? `${me.streak}연승` : '', moment = [more ? '' : feat(x), run].filter(Boolean).join(' · '); why = more ? '' : tell(x); M.hidden = false; M.className = x.win ? 'w' : 'l'; banner.why = why;
+    const M = $('#cm'), it = x.items || [], run = !more && x.win && [3, 5, 8].includes(me.streak) ? `${me.streak}연승` : '', moment = [more ? '' : feat(x), run].filter(Boolean).join(' · '); const why = more ? '' : tell(x); M.hidden = false; M.className = x.win ? 'w' : 'l'; banner.why = why;
     M.innerHTML = `<b>${x.win ? '승리' : '패배'}</b>${moment ? `<em${x.win && (run || f.clutch[ms()] || bothWon(x)) ? ' class="result-moment"' : ''}>${moment}</em>` : ''}<span>${more || [x.dmg ? `체력 -${x.dmg}${x.half ? ` · ${x.win ? TX.halfMe : TX.halfPal}` : ''}` : '', it.length ? `<i class="loot" aria-hidden="true">${it.slice(0, 6).map(badge).join('')}</i>획득 ${it.map(i => X.ITEMS[i].n).join(', ')}` : '', `보유 골드 ${me.gold}`].filter(Boolean).join(' · ')}</span>${why ? `<i class="why">${why}</i>` : ''}`;
   }
   function result(x) {
