@@ -21,6 +21,17 @@
     const moving = animate && !FX.reduced && mediaUrl(c.motion);
     return mediaMarkup(moving || c.art, moving ? c.motionType : c.mediaType, { animate, lazy, poster: moving ? c.art : '' });
   }
+  // The big views (detail stage, zoom, skill cut-in, result). The bundled idle loops are 144 px wide, far too soft there, so a
+  // bundled card shows its large still, or the 384 px one when it has none. A forged card keeps its own picture or motion.
+  function bigMedia(c) {
+    const large = mediaUrl(c.hd);
+    if (large) return `<img class="adv-media" src="${escapeHtml(large)}" data-small="${escapeHtml(mediaUrl(c.art))}" data-k="4" alt="" draggable="false">`;
+    return cardMedia(c, !/-idle\.webp$/.test(c.motion || ''), false);
+  }
+  document.addEventListener('error', e => { // a large still that does not load gives way to the small one at once (data-k="4": no retries by index.html)
+    const small = e.target?.dataset?.small;
+    if (small) { delete e.target.dataset.small; delete e.target.dataset.k; e.target.src = small; }
+  }, true);
   function syncAdventureCard(c) {
     if (!c?.adventure) return;
     if (!Object.hasOwn(S.cards, c.id)) S.cards[c.id] = { lv: 1, evo: 0, copies: 0, plus: 0 };
@@ -91,10 +102,9 @@
   const elChip = c => `<span class="g-chip rs-el ${c.el}">${ico('t-' + c.el)}${C.ELN[c.el]}</span>`, rankChip = c => `<span class="g-chip r${c.r}">${C.RN[c.r]}</span>`;
   const knightNo = c => 'NO.' + String(C.adventureCards().findIndex(k => k.id === c.id) + 1).padStart(2, '0');
   const traitsOf = c => X.U[c.id] ? [X.U[c.id].cls, X.U[c.id].grp, X.U[c.id].uq].map(k => X.TRAITS[k]?.n).filter(Boolean) : [];
-  // the bundled idle loops are 144 px wide, far too soft for the big stage: show their 384 px still instead
   const knightStage = (c, o, evo, solid) => `<div class="rs-stage r${c.r} ${o ? '' : 'off'}" data-el="${c.el}">${solid && !c.adventure && Stage.solid(c.id)
     ? `<div class="live3 rs-live" style="--art:url(${art(c.id, evo)})"></div>`
-    : `<button type="button" class="rs-art" id="zoom" aria-label="${escapeHtml(c.name)} 그림 크게 보기">${c.adventure ? cardMedia(c, !/-idle\.webp$/.test(c.motion || '')) : `<span class="rs-im" style="background-image:url(${art(c.id, evo)})"></span>`}</button>`}
+    : `<button type="button" class="rs-art" id="zoom" aria-label="${escapeHtml(c.name)} 그림 크게 보기">${c.adventure ? bigMedia(c) : `<span class="rs-im" style="background-image:url(${art(c.id, evo)})"></span>`}</button>`}
     <span class="g-micro gold rs-no">${knightNo(c)}</span><div class="rs-tools">${!c.adventure && Stage.solid(c.id) ? `<button type="button" class="g-btn" data-rs-solid="${solid ? 0 : 1}">${solid ? '그림' : '3D'}</button>` : ''}<button type="button" class="g-btn" id="report">보고서</button></div>
     <div class="rs-plate"><small>${escapeHtml(evo ? c.t2 : c.t1)}</small><h2>${escapeHtml(c.name)}</h2><div class="rs-chips">${rankChip(c)}${elChip(c)}${X.U[c.id] ? `<span class="g-chip gold">${X.U[c.id].cost}골드</span>` : ''}</div></div></div>`;
   function knightInfo(c, o, evo) {
@@ -115,7 +125,7 @@
     const c = C.BY[id], q = s => root.querySelector(s), l = q('.live3'); if (l) Stage.figure(l, id);
     if (q('#zoom')) q('#zoom').onclick = () => {
       const f = document.createElement('div'), was = modal.hidden; f.className = 'full';
-      if (c.adventure) { f.classList.add('adv-full-art'); f.innerHTML = cardMedia(c, true, false); } else f.style.cssText = `position:absolute;inset:0;z-index:8;background-color:#0b0820;background-image:url(${art(id, evo)})`;
+      if (c.adventure) { f.classList.add('adv-full-art'); f.innerHTML = bigMedia(c); } else f.style.cssText = `position:absolute;inset:0;z-index:8;background-color:#0b0820;background-image:url(${art(id, evo)})`;
       f.onclick = () => { f.remove(); if (was) modal.hidden = true; }; modal.append(f); modal.hidden = false;
     };
     q('[data-rs-solid]')?.addEventListener('click', e => on.solid(+e.currentTarget.dataset.rsSolid));
@@ -346,7 +356,7 @@
         <button type="button" data-guide="off" aria-pressed="${!guide.enabled}">끔</button>
         <button type="button" data-guide="on" aria-pressed="${guide.enabled}">켬</button>
       </div></div>` : ''}</section>
-      <footer class="dlg-foot"><button type="button" class="g-btn ghost" id="shelp">${ico('help')}도움말</button><button type="button" class="g-btn primary" id="sok">닫기</button></footer></div>`;
+      <footer class="dlg-foot"><button type="button" class="g-btn ghost" id="shelp">${ico('help')}도움말</button><a class="g-btn ghost set-get" id="sget" href="https://github.com/qkqh6898-woohak/theia/releases/latest/download/theia.zip" target="_blank" rel="noopener" aria-label="최신 릴리즈 받기 (GitHub, theia.zip)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>최신 릴리즈 받기</a><button type="button" class="g-btn primary" id="sok">닫기</button></footer></div>`;
     const audioText = () => {
       const el = $('#saudio'); if (!el) return;
       const st = Sound.status ? Sound.status() : { state: 'locked', playing: false, vAll: prefs.vAll, vBgm: prefs.vBgm };
@@ -549,13 +559,16 @@
   // ---- battle ----
   // els: hero or foe -> the figure in the scene (hits, numbers). party: hero -> its chip and skill button in the dock.
   let clock = 0, acc = 0, hold = 0, els = new Map(), party = new Map();
-  // every knight has a transparent standing picture in assets/stand (assets/chibi are the chess pieces); adventure cards stand in the scene as faded portraits
+  // every knight has a transparent standing picture in assets/stand (assets/chibi are the chess pieces); so do the adventure cards listed in stand-assets.js. A card without one (a forged card with its own picture) stands as a faded portrait
   const CUTOUT = new Set('adm argo ass astraea atalan athena aulen bellona calypso electra elf eng enyo flame flo freya fw galatea hecate hestia ice iris mage merkan naiad naura nyx persephone pri puppet pyra sea selene seraph sky star tethys urania zephyra'.split(' '));
+  const STAND = new Set(window.TheiaStandAssets || []);
   const isVideo = c => String(c.mediaType || '').startsWith('video/') || /\.(webm|mp4)$/i.test(c.art || '');
   function figure(u) { // the idle loops are thumbnail sized, so the large figure uses the still painting
-    const cut = !u.c.adventure && CUTOUT.has(u.id);
-    const pic = u.c.adventure ? cardMedia(isVideo(u.c) ? { ...u.c, motion: '' } : u.c, isVideo(u.c), false)
-      : `<img class="adv-media" src="${cut ? `assets/stand/${u.id}.webp` : art(u.id, u.evo)}" alt="" draggable="false">`;
+    const own = u.c.adventure ? (String(u.c.art || '').match(/custom-cards\/([\w-]+)\.webp$/) || [])[1] || u.id : u.id; // a forged card keeps the figure of the picture it was made from
+    const cut = u.c.adventure ? STAND.has(own) : CUTOUT.has(own);
+    const pic = cut ? `<img class="adv-media" src="assets/stand/${own}.webp" alt="" draggable="false">`
+      : u.c.adventure ? cardMedia(isVideo(u.c) ? { ...u.c, motion: '' } : u.c, isVideo(u.c), false)
+      : `<img class="adv-media" src="${art(u.id, u.evo)}" alt="" draggable="false">`;
     return `<div class="ally ${cut ? 'is-cut' : 'is-card'}" data-element="${u.el}" style="--i:${u.i}"><span class="ally-art">${pic}</span></div>`;
   }
   const facePic = (u, z, a, t, animate) => u.c.adventure ? `<span class="pic">${cardMedia(u.c, animate, false)}</span>`
@@ -680,7 +693,7 @@
     cut.dataset.element = unit.el;
     cut.dataset.visual = SKILL_VISUAL[c.k] || 'wave';
     cut.setAttribute('aria-label', `${c.name} · ${c.sk}`);
-    const portrait = c.adventure ? cardMedia(c, true, false)
+    const portrait = c.adventure ? bigMedia(c)
       : `<span class="adv-cut-still" style="background-image:url(${art(unit.id, unit.evo)});${faceCss(unit.id, unit.evo, 1.15, .2)}"></span>`;
     const custom = mediaMarkup(c.skillMotion, c.skillMotionType, { animate: true, once: true });
     cut.innerHTML = `<span class="adv-cut-art" aria-hidden="true">${portrait}</span>
@@ -761,7 +774,7 @@
         </div>
       </div>
       ${hero ? `<figure class="adv-hero" ${hero.c.adventure ? '' : `style="background-image:url(${art(hero.id, hero.evo)});${faceCss(hero.id, hero.evo, 1.2, 1.02, .35)}"`}>
-        ${hero.c.adventure ? cardMedia(hero.c, true, false) : ''}
+        ${hero.c.adventure ? bigMedia(hero.c) : ''}
         <figcaption><small>대표 기사</small><strong>${escapeHtml(hero.c.name)}</strong></figcaption>
       </figure>` : ''}`;
   

@@ -76,6 +76,8 @@
 .dlg-head > .rw-x { margin-left: auto; width: 40px; height: 40px; font-size: 20px; }
 .dlg-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px; border-top: 1px solid var(--g-line); }
 .dlg-foot > small { margin-left: auto; font-size: 12px; color: var(--g-down); }
+/* the download link for the latest GitHub release sits beside Help; Close stays alone on the right */
+.dlg-foot > .set-get { margin-right: auto; text-decoration: none; }
 .dlg .g-panel { padding: 10px 12px; }
 
 /* the chess help window still uses the older .sheet box */

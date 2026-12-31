@@ -4,6 +4,7 @@
 HTML + CSS + 순수 JavaScript + WebGL. 빌드 도구와 외부 라이브러리는 쓰지 않는다.
 
 - 해 보기: https://theia.qkqh6898.workers.dev
+- 내려받기: [<kbd> ⬇ 최신 릴리즈 받기 (theia.zip) </kbd>](https://github.com/qkqh6898-woohak/theia/releases/latest/download/theia.zip) · [릴리즈 목록](https://github.com/qkqh6898-woohak/theia/releases)
 - 버전은 `site/ui.js`의 `VER`
 
 ## 실행

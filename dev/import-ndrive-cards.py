@@ -6,6 +6,10 @@
 - adds hand-picked, general-rated NAIA portraits from the N drive with their own scenery and idle loop
 
 Run from the project root:  python dev/import-ndrive-cards.py [--only-new] [--no-motion]
+Large stills only:           python dev/import-ndrive-cards.py --hd [--force]
+  Writes site/assets/custom-cards-hd/<id>.webp (same picture, same crop, 720 px wide) for the cards already in
+  card-assets.js whose source is in the NAIA or the OLD folder, and marks them there with "hd". Nothing else changes.
+  The refined copies (REFINED_COPY) are never read for this: those cards keep their small still only.
 """
 
 import json
@@ -29,6 +33,8 @@ LAYERS = ANIM / "local_live2d_layers"
 REFINED = STUDIO / "번호판_다듬기"
 OLD = Path(r"D:\00_NAIA_생성\cute_variety_261227")
 STATIC = (384, 528)
+HD_OUT = SITE / "assets" / "custom-cards-hd"
+LARGE = (720, 990)  # the crop of STATIC (8:11) for the big views; the sources are 832 x 1216
 MOTION = (144, 198)  # battle faces are small: about 150 KB a loop
 BACKDROP = {
     "fire": (154, 78, 49), "water": (38, 99, 120), "ice": (63, 99, 158),
@@ -220,6 +226,33 @@ def write_motion(clip, target):
     return True
 
 
+def compose(sequence, tags):
+    """The full-size picture of a NAIA card: (scene, kind, source file)."""
+    source = one(NAIA, f"{sequence}_G_*.png")
+    layer = next(iter(sorted(LAYERS.glob(f"{sequence}_G_*"))), None)
+    scene = kind = None
+    if layer and (layer / "01_bg.png").is_file() and (layer / "02_char_open.png").is_file():
+        with Image.open(layer / "01_bg.png") as back, Image.open(layer / "02_char_open.png") as figure:
+            kind = "scene"
+            figure = figure.convert("RGBA")
+            if source is not None:
+                with Image.open(source) as original:
+                    if original.size == figure.size:
+                        background = sheet(original)
+                        left = float(np.mean(background & (np.asarray(figure)[..., 3] >= 224)))
+                        if left > .025:  # the layer tool left sheet behind the figure: cut it here
+                            figure, kind = cutout(original, background), f"recut{round(left * 100)}"
+            floor = stage(figure.size, tags) if blank(back) else trim(back).convert("RGBA")
+            if blank(back):
+                kind = "stage"
+            scene = Image.alpha_composite(floor, figure).convert("RGB")
+    if scene is None and source is not None:
+        with Image.open(source) as original:
+            scene = studio_backdrop(original, tags)
+        kind = "studio"
+    return scene, kind, source
+
+
 def new_cards(motion=True):
     cards, sources, names = [], {}, set()
     for theme, picks in PICKS:
@@ -232,31 +265,10 @@ def new_cards(motion=True):
             if sequence in ELEMENT:
                 tags[4] = ELEMENT[sequence]
             identifier = f"asset_naia_{sequence}"
-            source = one(NAIA, f"{sequence}_G_*.png")
-            layer = next(iter(sorted(LAYERS.glob(f"{sequence}_G_*"))), None)
-            scene = None
-            if layer and (layer / "01_bg.png").is_file() and (layer / "02_char_open.png").is_file():
-                with Image.open(layer / "01_bg.png") as back, Image.open(layer / "02_char_open.png") as figure:
-                    kind = "scene"
-                    figure = figure.convert("RGBA")
-                    if source is not None:
-                        with Image.open(source) as original:
-                            if original.size == figure.size:
-                                background = sheet(original)
-                                left = float(np.mean(background & (np.asarray(figure)[..., 3] >= 224)))
-                                if left > .025:  # the layer tool left sheet behind the figure: cut it here
-                                    figure, kind = cutout(original, background), f"recut{round(left * 100)}"
-                    floor = stage(figure.size, tags) if blank(back) else trim(back).convert("RGBA")
-                    if blank(back):
-                        kind = "stage"
-                    scene = Image.alpha_composite(floor, figure).convert("RGB")
+            scene, kind, source = compose(sequence, tags)
             if scene is None:
-                if source is None:
-                    print("missing", sequence)
-                    continue
-                with Image.open(source) as original:
-                    scene = studio_backdrop(original, tags)
-                kind = "studio"
+                print("missing", sequence)
+                continue
             art = OUT / f"{identifier}.webp"
             frame(scene, STATIC).save(art, format="WEBP", quality=84, method=6)
             card = {"id": identifier, "name": f"{title} {name}", "art": art.relative_to(SITE).as_posix(), "tags": tags}
@@ -294,18 +306,80 @@ def kept_cards(current, refresh=True):
     return cards
 
 
+def large_still(card):
+    """The card's picture at LARGE, or at the source's own size when that is smaller: (still, kind)."""
+    def size(image):
+        scale = min(1, image.width / LARGE[0], image.height / LARGE[1])  # never larger than the source
+        return tuple(round(side * scale) for side in LARGE)
+
+    group, sequence = re.fullmatch(r"asset_(naia|portrait)_(\d+)", card["id"]).groups()
+    if group == "naia":
+        scene, kind, _ = compose(sequence, card["tags"])
+        return (frame(scene, size(scene)), kind) if scene is not None else (None, "no source")
+    if sequence in REFINED_COPY:
+        return None, "refined copy, not read"
+    source = one(OLD, f"{sequence}_G_*.png")
+    if source is None:
+        return None, "no source"
+    with Image.open(source) as original:  # the same steps as kept_cards
+        return studio_backdrop(frame(original, size(original)), card["tags"]), "portrait"
+
+
+def hd_cards(cards, force=False):
+    """Large stills for the detail stage, the zoom, the skill cut-in and the result screen."""
+    HD_OUT.mkdir(parents=True, exist_ok=True)
+    made = 0
+    for card in cards:
+        target = HD_OUT / f"{card['id']}.webp"
+        if target.is_file() and not force:
+            continue
+        still, kind = large_still(card)
+        if still is None:
+            print(f"no large still ({kind}):", card["id"])
+            continue
+        still.info.clear()  # no metadata
+        with Image.open(SITE / card["art"]) as small:  # the same picture and crop as the still it replaces?
+            a = np.asarray(small.convert("RGB"), dtype=float)
+            b = np.asarray(still.resize(small.size, Image.Resampling.LANCZOS), dtype=float)
+        gap = float(np.mean(np.abs(a - b)))
+        if gap > 6:
+            print(f"no large still (differs from the small one by {gap:.1f}):", card["id"])
+            target.unlink(missing_ok=True)
+            continue
+        still.save(target, format="WEBP", quality=82, method=6)
+        made += 1
+        print(card["id"], kind, still.size, f"gap {gap:.2f}", f"{target.stat().st_size // 1024} KB")
+    return made
+
+
+def write_manifest(manifest, cards):
+    """Every card whose large still exists carries its path; without it the game shows the small still."""
+    for card in cards:
+        card.pop("hd", None)
+        large = HD_OUT / f"{card['id']}.webp"
+        if large.is_file():
+            card["hd"] = large.relative_to(SITE).as_posix()
+    manifest.write_text("// User-owned NAIA portraits and their idle loops.\nwindow.TheiaCardAssets = "
+                        + json.dumps(cards, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8", newline="\n")
+
+
 def main():
     only_new = "--only-new" in sys.argv
     manifest = SITE / "card-assets.js"
     text = manifest.read_text(encoding="utf-8")
     current = json.loads(text[text.index("["):text.rindex("]") + 1])
+    if "--hd" in sys.argv:
+        made = hd_cards(current, force="--force" in sys.argv)
+        write_manifest(manifest, current)
+        files = list(HD_OUT.glob("*.webp"))
+        print(f"large stills {len(files)} (written {made}) for {len(current)} cards, {sum(f.stat().st_size for f in files) / 1e6:.1f} MB")
+        return
     OUT.mkdir(parents=True, exist_ok=True)
     fresh, sources = new_cards(motion="--no-motion" not in sys.argv)
     kept = kept_cards([c for c in current if not c["id"].startswith("asset_naia_")], refresh=not only_new)
     cards = fresh + kept
     assert len({c["id"] for c in cards}) == len(cards) and len({c["name"] for c in cards}) == len(cards)
-    manifest.write_text("// User-owned NAIA portraits and their idle loops.\nwindow.TheiaCardAssets = "
-                        + json.dumps(cards, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8", newline="\n")
+    write_manifest(manifest, cards)
     (ROOT / "dev" / "ndrive-cards.json").write_text(json.dumps(sources, ensure_ascii=False, indent=1), encoding="utf-8")
     used = {Path(c[k]).name for c in cards for k in ("art", "motion") if k in c}
     RETIRED.mkdir(parents=True, exist_ok=True)

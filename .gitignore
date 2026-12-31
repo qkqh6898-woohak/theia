@@ -18,6 +18,7 @@
 !/dev/duo.html
 !/dev/duoweb.html
 !/dev/import-ndrive-cards.py
+!/dev/make-stand-list.py
 !/dev/card-roster-check.mjs
 !/dev/ndrive-cards.json
 !/dev/shotcdp.mjs

@@ -270,7 +270,7 @@
 #app #fight [data-element="dark"] { --tone: var(--g-r4); }
 #app #fight .adv-field { position: relative; min-height: 0; margin-inline: -32px; pointer-events: none; }
 #app #fight .adv-allies { position: absolute; inset: 0 45% 0 0; transition: right .4s var(--g-ease); }
-#app #fight .adv-field:has(> .foes[data-n="3"]) .adv-allies { right: 49%; }
+#app #fight .adv-field:has(> .foes[data-n="3"]) .adv-allies { right: 54%; } /* three foes need the room: the knights close ranks */
 #app #fight .ally { --back: 0; position: absolute; z-index: 2; left: calc(14% + var(--i) * 18.5%); bottom: calc(var(--back) * 7cqh - 4px); height: 60cqh; translate: -50% 0; transition: opacity .4s, filter .4s; }
 #app #fight .ally:nth-child(even) { --back: 1; z-index: 1; }
 #app #fight .ally::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -8px; width: 128px; height: 30px; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--tone) 60%, transparent), transparent); opacity: .7; }
@@ -295,7 +295,9 @@
 #app #fight .foe { --h: 38cqh; position: relative; z-index: 1; flex: 1 1 0; min-width: 0; max-width: none; max-height: none; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
 #app #fight .foes[data-n="1"] { left: 53%; }
 #app #fight .foes[data-n="1"] .foe { --h: 53cqh; }
+#app #fight .foes[data-n="3"] { left: auto; justify-self: end; width: 45%; } /* fixed slots, narrower than a tag: the middle foe stands further back, so its tag is a row higher */
 #app #fight .foes[data-n="3"] .foe { --h: 35cqh; }
+#app #fight .foes[data-n="3"] .nm { gap: 4px; padding-inline: 5px; }
 #app #fight .foes[data-n="3"] .foe:nth-child(2) { z-index: 0; margin-bottom: 15cqh; }
 #app #fight .foes[data-n="2"] .foe:nth-child(2) { z-index: 0; margin-bottom: 7cqh; }
 #app #fight .foe > img { flex: none; width: auto; max-width: none; height: var(--h); max-height: none; margin: 0; filter: brightness(1.1) drop-shadow(0 0 1px rgba(255, 238, 205, .6)) drop-shadow(0 0 14px rgba(255, 214, 150, .2)) drop-shadow(0 6px 5px rgba(8, 8, 9, .7)); }

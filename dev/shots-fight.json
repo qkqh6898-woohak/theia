@@ -1,0 +1,33 @@
+[
+ {
+  "name": "00",
+  "shot": false,
+  "wait": 100,
+  "eval": "window.z=ms=>new Promise(r=>setTimeout(r,ms)); window.q=s=>document.querySelector(s); window.qa=s=>[...document.querySelectorAll(s)]; window.go2=async(team,cl,st)=>{ if(!q('#fight').hidden) q('#quit').click(); Shell.S.adventureTeam=team; Shell.S.cleared=cl; Shell.save(); q('#nav [data-v=map]').click(); await z(200); if(st!=null){ q('[data-ch=\"'+(st/5|0)+'\"]')?.click(); q('[data-st=\"'+st+'\"]')?.click(); await z(100);} q('#go').click(); }; window.rects=()=>{const o=[]; const H=View.H; const r=(s)=>qa(s).map(e=>{const b=View.box(e);return Math.round(b.left)+','+Math.round(b.top)+' '+Math.round(b.width)+'x'+Math.round(b.height)}).join(' | '); return 'H'+H+' W'+Math.round(View.W)+' ally:'+r('.ally .adv-media')+' foe:'+r('.foe img')+' tag:'+r('.foe-tag')+' btn:'+r('.unit')+' chip:'+r('.adv-chip')+' clipped:'+qa('.adv-chip-name').filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent)}; return 'ok'"
+ },
+ {
+  "name": "k1-inputs",
+  "wait": 300,
+  "eval": "await go2(['asset_naia_0092','flame','asset_naia_0121','argo','ice'],9,9); const out=[]; const cast=async(f)=>{for(let i=0;i<300&&!(q('.unit.rdy[aria-disabled=false]')&&!q('.adv-cut'));i++) await z(50); const b=q('.unit.rdy[aria-disabled=false]'); if(!b) return out.push('none'); const n=qa('.unit').indexOf(b); f(n,b); await z(60); out.push(n+':'+q('.adv-cut-caption small')?.innerText+' g'+b.dataset.g+' rdy'+b.classList.contains('rdy'));}; await cast((n,b)=>{const r=b.getBoundingClientRect(); document.elementFromPoint(r.left+r.width/2,r.top+r.height/2).click()}); await cast((n)=>document.dispatchEvent(new KeyboardEvent('keydown',{key:String(n+1),bubbles:true}))); await cast((n)=>{const r=qa('.adv-chip')[n].getBoundingClientRect(); document.elementFromPoint(r.left+r.width/2,r.top+r.height/2).click()}); q('#aset').click(); await z(200); out.push('settings '+!q('#modal').hidden); q('#modal button')&&(q('#modal').hidden=true); return out.join(' | ')+' fonts<11: '+qa('#fight *').filter(e=>[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim())&&parseFloat(getComputedStyle(e).fontSize)<11).length+' small: '+qa('#fight button,.adv-chip').filter(e=>{const b=View.box(e);return b.width<39.9||b.height<39.9}).map(e=>e.id||e.className)"
+ },
+ {
+  "name": "f1-cut",
+  "wait": 1800,
+  "eval": "await go2(['flame','bellona','naiad','hecate','athena'],3); await z(1500); return rects()"
+ },
+ {
+  "name": "f2-cards",
+  "wait": 1800,
+  "eval": "await go2(['asset_naia_0092','asset_naia_0181','asset_naia_0121','asset_naia_0033','asset_naia_0495'],2); await z(1500); return rects()"
+ },
+ {
+  "name": "c1-cut",
+  "wait": 350,
+  "eval": "await go2(['asset_naia_0092','flame','argo','ice','bellona'],14,13); if(q('#adv-automatic').getAttribute('aria-pressed')==='false') q('#adv-automatic').click(); await z(1500); for(let i=0;i<600&&!q('.adv-cut');i++) await z(20); const b=View.box(q('.adv-cut')); return [b.left,b.top,b.width,b.height].map(Math.round)+' '+q('.adv-cut strong').scrollWidth+'/'+q('.adv-cut strong').clientWidth"
+ },
+ {
+  "name": "c2-nums",
+  "wait": 60,
+  "eval": "for(let i=0;i<600&&!q('.num.c');i++) await z(20); const s=getComputedStyle(q('.num.c')); return s.fontSize+s.fontStyle"
+ }
+]

@@ -11,7 +11,8 @@ window.TheiaCardAssets = [
       "armor",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0092-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0092-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0092.webp"
   },
   {
     "id": "asset_naia_0126",
@@ -24,7 +25,8 @@ window.TheiaCardAssets = [
       "armor",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0126-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0126-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0126.webp"
   },
   {
     "id": "asset_naia_0415",
@@ -37,7 +39,8 @@ window.TheiaCardAssets = [
       "armor",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0415-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0415-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0415.webp"
   },
   {
     "id": "asset_naia_0449",
@@ -50,7 +53,8 @@ window.TheiaCardAssets = [
       "armor",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0449-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0449-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0449.webp"
   },
   {
     "id": "asset_naia_0473",
@@ -63,7 +67,8 @@ window.TheiaCardAssets = [
       "armor",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0473-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0473-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0473.webp"
   },
   {
     "id": "asset_naia_0598",
@@ -76,7 +81,8 @@ window.TheiaCardAssets = [
       "armor",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0598-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0598-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0598.webp"
   },
   {
     "id": "asset_naia_0224",
@@ -89,7 +95,8 @@ window.TheiaCardAssets = [
       "blade",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0224-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0224-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0224.webp"
   },
   {
     "id": "asset_naia_0267",
@@ -102,7 +109,8 @@ window.TheiaCardAssets = [
       "blade",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0267-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0267-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0267.webp"
   },
   {
     "id": "asset_naia_0372",
@@ -115,7 +123,8 @@ window.TheiaCardAssets = [
       "blade",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0372-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0372-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0372.webp"
   },
   {
     "id": "asset_naia_0552",
@@ -128,7 +137,8 @@ window.TheiaCardAssets = [
       "blade",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0552-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0552-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0552.webp"
   },
   {
     "id": "asset_naia_0173",
@@ -141,7 +151,8 @@ window.TheiaCardAssets = [
       "duel",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0173-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0173-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0173.webp"
   },
   {
     "id": "asset_naia_0292",
@@ -154,7 +165,8 @@ window.TheiaCardAssets = [
       "duel",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0292-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0292-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0292.webp"
   },
   {
     "id": "asset_naia_0313",
@@ -167,7 +179,8 @@ window.TheiaCardAssets = [
       "duel",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0313-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0313-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0313.webp"
   },
   {
     "id": "asset_naia_0479",
@@ -180,7 +193,8 @@ window.TheiaCardAssets = [
       "duel",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0479-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0479-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0479.webp"
   },
   {
     "id": "asset_naia_0517",
@@ -193,7 +207,8 @@ window.TheiaCardAssets = [
       "duel",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0517-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0517-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0517.webp"
   },
   {
     "id": "asset_naia_0093",
@@ -206,7 +221,8 @@ window.TheiaCardAssets = [
       "shield",
       "ice"
     ],
-    "motion": "assets/custom-cards/asset_naia_0093-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0093-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0093.webp"
   },
   {
     "id": "asset_naia_0189",
@@ -218,7 +234,8 @@ window.TheiaCardAssets = [
       "guardian",
       "shield",
       "light"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_naia_0189.webp"
   },
   {
     "id": "asset_naia_0304",
@@ -231,7 +248,8 @@ window.TheiaCardAssets = [
       "shield",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0304-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0304-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0304.webp"
   },
   {
     "id": "asset_naia_0430",
@@ -244,7 +262,8 @@ window.TheiaCardAssets = [
       "shield",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0430-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0430-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0430.webp"
   },
   {
     "id": "asset_naia_0524",
@@ -257,7 +276,8 @@ window.TheiaCardAssets = [
       "shield",
       "ice"
     ],
-    "motion": "assets/custom-cards/asset_naia_0524-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0524-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0524.webp"
   },
   {
     "id": "asset_naia_0005",
@@ -270,7 +290,8 @@ window.TheiaCardAssets = [
       "blade",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0005-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0005-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0005.webp"
   },
   {
     "id": "asset_naia_0123",
@@ -283,7 +304,8 @@ window.TheiaCardAssets = [
       "blade",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0123-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0123-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0123.webp"
   },
   {
     "id": "asset_naia_0252",
@@ -296,7 +318,8 @@ window.TheiaCardAssets = [
       "blade",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0252-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0252-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0252.webp"
   },
   {
     "id": "asset_naia_0291",
@@ -309,7 +332,8 @@ window.TheiaCardAssets = [
       "blade",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0291-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0291-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0291.webp"
   },
   {
     "id": "asset_naia_0297",
@@ -322,7 +346,8 @@ window.TheiaCardAssets = [
       "blade",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0297-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0297-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0297.webp"
   },
   {
     "id": "asset_naia_0441",
@@ -335,7 +360,8 @@ window.TheiaCardAssets = [
       "blade",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0441-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0441-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0441.webp"
   },
   {
     "id": "asset_naia_0447",
@@ -348,7 +374,8 @@ window.TheiaCardAssets = [
       "blade",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0447-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0447-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0447.webp"
   },
   {
     "id": "asset_naia_0455",
@@ -361,7 +388,8 @@ window.TheiaCardAssets = [
       "blade",
       "ice"
     ],
-    "motion": "assets/custom-cards/asset_naia_0455-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0455-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0455.webp"
   },
   {
     "id": "asset_naia_0040",
@@ -374,7 +402,8 @@ window.TheiaCardAssets = [
       "rifle",
       "lightning"
     ],
-    "motion": "assets/custom-cards/asset_naia_0040-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0040-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0040.webp"
   },
   {
     "id": "asset_naia_0043",
@@ -386,7 +415,8 @@ window.TheiaCardAssets = [
       "pilot",
       "rifle",
       "lightning"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_naia_0043.webp"
   },
   {
     "id": "asset_naia_0184",
@@ -399,7 +429,8 @@ window.TheiaCardAssets = [
       "rifle",
       "lightning"
     ],
-    "motion": "assets/custom-cards/asset_naia_0184-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0184-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0184.webp"
   },
   {
     "id": "asset_naia_0223",
@@ -411,7 +442,8 @@ window.TheiaCardAssets = [
       "pilot",
       "rifle",
       "lightning"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_naia_0223.webp"
   },
   {
     "id": "asset_naia_0279",
@@ -424,7 +456,8 @@ window.TheiaCardAssets = [
       "rifle",
       "lightning"
     ],
-    "motion": "assets/custom-cards/asset_naia_0279-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0279-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0279.webp"
   },
   {
     "id": "asset_naia_0400",
@@ -437,7 +470,8 @@ window.TheiaCardAssets = [
       "rifle",
       "lightning"
     ],
-    "motion": "assets/custom-cards/asset_naia_0400-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0400-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0400.webp"
   },
   {
     "id": "asset_naia_0017",
@@ -450,7 +484,8 @@ window.TheiaCardAssets = [
       "bow",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0017-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0017-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0017.webp"
   },
   {
     "id": "asset_naia_0036",
@@ -463,7 +498,8 @@ window.TheiaCardAssets = [
       "bow",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0036-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0036-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0036.webp"
   },
   {
     "id": "asset_naia_0107",
@@ -475,7 +511,8 @@ window.TheiaCardAssets = [
       "archer",
       "bow",
       "wind"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_naia_0107.webp"
   },
   {
     "id": "asset_naia_0374",
@@ -488,7 +525,8 @@ window.TheiaCardAssets = [
       "bow",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0374-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0374-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0374.webp"
   },
   {
     "id": "asset_naia_0014",
@@ -501,7 +539,8 @@ window.TheiaCardAssets = [
       "marksman",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0014-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0014-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0014.webp"
   },
   {
     "id": "asset_naia_0086",
@@ -514,7 +553,8 @@ window.TheiaCardAssets = [
       "marksman",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0086-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0086-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0086.webp"
   },
   {
     "id": "asset_naia_0339",
@@ -527,7 +567,8 @@ window.TheiaCardAssets = [
       "marksman",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0339-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0339-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0339.webp"
   },
   {
     "id": "asset_naia_0376",
@@ -540,7 +581,8 @@ window.TheiaCardAssets = [
       "marksman",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0376-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0376-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0376.webp"
   },
   {
     "id": "asset_naia_0521",
@@ -553,7 +595,8 @@ window.TheiaCardAssets = [
       "marksman",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0521-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0521-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0521.webp"
   },
   {
     "id": "asset_naia_0091",
@@ -566,7 +609,8 @@ window.TheiaCardAssets = [
       "magic",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0091-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0091-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0091.webp"
   },
   {
     "id": "asset_naia_0179",
@@ -579,7 +623,8 @@ window.TheiaCardAssets = [
       "magic",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0179-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0179-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0179.webp"
   },
   {
     "id": "asset_naia_0193",
@@ -592,7 +637,8 @@ window.TheiaCardAssets = [
       "magic",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0193-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0193-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0193.webp"
   },
   {
     "id": "asset_naia_0262",
@@ -605,7 +651,8 @@ window.TheiaCardAssets = [
       "magic",
       "water"
     ],
-    "motion": "assets/custom-cards/asset_naia_0262-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0262-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0262.webp"
   },
   {
     "id": "asset_naia_0270",
@@ -618,7 +665,8 @@ window.TheiaCardAssets = [
       "magic",
       "water"
     ],
-    "motion": "assets/custom-cards/asset_naia_0270-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0270-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0270.webp"
   },
   {
     "id": "asset_naia_0495",
@@ -631,7 +679,8 @@ window.TheiaCardAssets = [
       "magic",
       "water"
     ],
-    "motion": "assets/custom-cards/asset_naia_0495-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0495-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0495.webp"
   },
   {
     "id": "asset_naia_0181",
@@ -644,7 +693,8 @@ window.TheiaCardAssets = [
       "magic",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0181-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0181-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0181.webp"
   },
   {
     "id": "asset_naia_0293",
@@ -657,7 +707,8 @@ window.TheiaCardAssets = [
       "magic",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0293-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0293-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0293.webp"
   },
   {
     "id": "asset_naia_0371",
@@ -669,7 +720,8 @@ window.TheiaCardAssets = [
       "witch",
       "magic",
       "shadow"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_naia_0371.webp"
   },
   {
     "id": "asset_naia_0579",
@@ -682,7 +734,8 @@ window.TheiaCardAssets = [
       "magic",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0579-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0579-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0579.webp"
   },
   {
     "id": "asset_naia_0596",
@@ -694,7 +747,8 @@ window.TheiaCardAssets = [
       "witch",
       "magic",
       "shadow"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_naia_0596.webp"
   },
   {
     "id": "asset_naia_0124",
@@ -707,7 +761,8 @@ window.TheiaCardAssets = [
       "magic",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0124-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0124-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0124.webp"
   },
   {
     "id": "asset_naia_0296",
@@ -720,7 +775,8 @@ window.TheiaCardAssets = [
       "magic",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0296-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0296-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0296.webp"
   },
   {
     "id": "asset_naia_0352",
@@ -733,7 +789,8 @@ window.TheiaCardAssets = [
       "magic",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0352-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0352-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0352.webp"
   },
   {
     "id": "asset_naia_0459",
@@ -746,7 +803,8 @@ window.TheiaCardAssets = [
       "magic",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0459-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0459-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0459.webp"
   },
   {
     "id": "asset_naia_0032",
@@ -759,7 +817,8 @@ window.TheiaCardAssets = [
       "magic",
       "water"
     ],
-    "motion": "assets/custom-cards/asset_naia_0032-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0032-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0032.webp"
   },
   {
     "id": "asset_naia_0074",
@@ -772,7 +831,8 @@ window.TheiaCardAssets = [
       "magic",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0074-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0074-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0074.webp"
   },
   {
     "id": "asset_naia_0138",
@@ -785,7 +845,8 @@ window.TheiaCardAssets = [
       "magic",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0138-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0138-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0138.webp"
   },
   {
     "id": "asset_naia_0238",
@@ -798,7 +859,8 @@ window.TheiaCardAssets = [
       "magic",
       "water"
     ],
-    "motion": "assets/custom-cards/asset_naia_0238-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0238-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0238.webp"
   },
   {
     "id": "asset_naia_0302",
@@ -811,7 +873,8 @@ window.TheiaCardAssets = [
       "magic",
       "water"
     ],
-    "motion": "assets/custom-cards/asset_naia_0302-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0302-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0302.webp"
   },
   {
     "id": "asset_naia_0021",
@@ -824,7 +887,8 @@ window.TheiaCardAssets = [
       "magic",
       "ice"
     ],
-    "motion": "assets/custom-cards/asset_naia_0021-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0021-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0021.webp"
   },
   {
     "id": "asset_naia_0171",
@@ -837,7 +901,8 @@ window.TheiaCardAssets = [
       "magic",
       "ice"
     ],
-    "motion": "assets/custom-cards/asset_naia_0171-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0171-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0171.webp"
   },
   {
     "id": "asset_naia_0305",
@@ -850,7 +915,8 @@ window.TheiaCardAssets = [
       "magic",
       "ice"
     ],
-    "motion": "assets/custom-cards/asset_naia_0305-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0305-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0305.webp"
   },
   {
     "id": "asset_naia_0389",
@@ -862,7 +928,8 @@ window.TheiaCardAssets = [
       "spirit",
       "magic",
       "ice"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_naia_0389.webp"
   },
   {
     "id": "asset_naia_0532",
@@ -875,7 +942,8 @@ window.TheiaCardAssets = [
       "magic",
       "ice"
     ],
-    "motion": "assets/custom-cards/asset_naia_0532-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0532-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0532.webp"
   },
   {
     "id": "asset_naia_0547",
@@ -888,7 +956,8 @@ window.TheiaCardAssets = [
       "magic",
       "ice"
     ],
-    "motion": "assets/custom-cards/asset_naia_0547-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0547-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0547.webp"
   },
   {
     "id": "asset_naia_0121",
@@ -901,7 +970,8 @@ window.TheiaCardAssets = [
       "heal",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0121-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0121-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0121.webp"
   },
   {
     "id": "asset_naia_0161",
@@ -914,7 +984,8 @@ window.TheiaCardAssets = [
       "heal",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0161-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0161-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0161.webp"
   },
   {
     "id": "asset_naia_0204",
@@ -927,7 +998,8 @@ window.TheiaCardAssets = [
       "heal",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0204-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0204-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0204.webp"
   },
   {
     "id": "asset_naia_0240",
@@ -940,7 +1012,8 @@ window.TheiaCardAssets = [
       "heal",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0240-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0240-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0240.webp"
   },
   {
     "id": "asset_naia_0418",
@@ -953,7 +1026,8 @@ window.TheiaCardAssets = [
       "heal",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0418-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0418-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0418.webp"
   },
   {
     "id": "asset_naia_0011",
@@ -966,7 +1040,8 @@ window.TheiaCardAssets = [
       "heal",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0011-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0011-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0011.webp"
   },
   {
     "id": "asset_naia_0364",
@@ -979,7 +1054,8 @@ window.TheiaCardAssets = [
       "heal",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0364-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0364-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0364.webp"
   },
   {
     "id": "asset_naia_0196",
@@ -992,7 +1068,8 @@ window.TheiaCardAssets = [
       "support",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0196-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0196-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0196.webp"
   },
   {
     "id": "asset_naia_0209",
@@ -1005,7 +1082,8 @@ window.TheiaCardAssets = [
       "support",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0209-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0209-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0209.webp"
   },
   {
     "id": "asset_naia_0350",
@@ -1017,7 +1095,8 @@ window.TheiaCardAssets = [
       "court",
       "support",
       "wind"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_naia_0350.webp"
   },
   {
     "id": "asset_naia_0444",
@@ -1029,7 +1108,8 @@ window.TheiaCardAssets = [
       "court",
       "support",
       "wind"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_naia_0444.webp"
   },
   {
     "id": "asset_naia_0527",
@@ -1041,7 +1121,8 @@ window.TheiaCardAssets = [
       "court",
       "support",
       "wind"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_naia_0527.webp"
   },
   {
     "id": "asset_naia_0564",
@@ -1054,7 +1135,8 @@ window.TheiaCardAssets = [
       "support",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0564-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0564-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0564.webp"
   },
   {
     "id": "asset_naia_0033",
@@ -1067,7 +1149,8 @@ window.TheiaCardAssets = [
       "strike",
       "water"
     ],
-    "motion": "assets/custom-cards/asset_naia_0033-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0033-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0033.webp"
   },
   {
     "id": "asset_naia_0035",
@@ -1080,7 +1163,8 @@ window.TheiaCardAssets = [
       "strike",
       "water"
     ],
-    "motion": "assets/custom-cards/asset_naia_0035-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0035-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0035.webp"
   },
   {
     "id": "asset_naia_0451",
@@ -1093,7 +1177,8 @@ window.TheiaCardAssets = [
       "strike",
       "water"
     ],
-    "motion": "assets/custom-cards/asset_naia_0451-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0451-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0451.webp"
   },
   {
     "id": "asset_naia_0592",
@@ -1106,7 +1191,8 @@ window.TheiaCardAssets = [
       "strike",
       "water"
     ],
-    "motion": "assets/custom-cards/asset_naia_0592-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0592-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0592.webp"
   },
   {
     "id": "asset_naia_0045",
@@ -1119,7 +1205,8 @@ window.TheiaCardAssets = [
       "support",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0045-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0045-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0045.webp"
   },
   {
     "id": "asset_naia_0200",
@@ -1132,7 +1219,8 @@ window.TheiaCardAssets = [
       "support",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0200-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0200-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0200.webp"
   },
   {
     "id": "asset_naia_0496",
@@ -1145,7 +1233,8 @@ window.TheiaCardAssets = [
       "support",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0496-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0496-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0496.webp"
   },
   {
     "id": "asset_naia_0497",
@@ -1158,7 +1247,8 @@ window.TheiaCardAssets = [
       "support",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0497-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0497-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0497.webp"
   },
   {
     "id": "asset_naia_0102",
@@ -1171,7 +1261,8 @@ window.TheiaCardAssets = [
       "support",
       "nature"
     ],
-    "motion": "assets/custom-cards/asset_naia_0102-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0102-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0102.webp"
   },
   {
     "id": "asset_naia_0336",
@@ -1184,7 +1275,8 @@ window.TheiaCardAssets = [
       "support",
       "nature"
     ],
-    "motion": "assets/custom-cards/asset_naia_0336-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0336-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0336.webp"
   },
   {
     "id": "asset_naia_0360",
@@ -1197,7 +1289,8 @@ window.TheiaCardAssets = [
       "support",
       "nature"
     ],
-    "motion": "assets/custom-cards/asset_naia_0360-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0360-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0360.webp"
   },
   {
     "id": "asset_naia_0379",
@@ -1210,7 +1303,8 @@ window.TheiaCardAssets = [
       "support",
       "nature"
     ],
-    "motion": "assets/custom-cards/asset_naia_0379-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0379-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0379.webp"
   },
   {
     "id": "asset_naia_0397",
@@ -1223,7 +1317,8 @@ window.TheiaCardAssets = [
       "support",
       "nature"
     ],
-    "motion": "assets/custom-cards/asset_naia_0397-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0397-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0397.webp"
   },
   {
     "id": "asset_naia_0248",
@@ -1236,7 +1331,8 @@ window.TheiaCardAssets = [
       "support",
       "ice"
     ],
-    "motion": "assets/custom-cards/asset_naia_0248-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0248-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0248.webp"
   },
   {
     "id": "asset_naia_0312",
@@ -1249,7 +1345,8 @@ window.TheiaCardAssets = [
       "support",
       "ice"
     ],
-    "motion": "assets/custom-cards/asset_naia_0312-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0312-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0312.webp"
   },
   {
     "id": "asset_naia_0324",
@@ -1262,7 +1359,8 @@ window.TheiaCardAssets = [
       "support",
       "ice"
     ],
-    "motion": "assets/custom-cards/asset_naia_0324-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0324-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0324.webp"
   },
   {
     "id": "asset_naia_0341",
@@ -1275,7 +1373,8 @@ window.TheiaCardAssets = [
       "support",
       "ice"
     ],
-    "motion": "assets/custom-cards/asset_naia_0341-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0341-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0341.webp"
   },
   {
     "id": "asset_naia_0569",
@@ -1288,7 +1387,8 @@ window.TheiaCardAssets = [
       "support",
       "ice"
     ],
-    "motion": "assets/custom-cards/asset_naia_0569-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0569-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0569.webp"
   },
   {
     "id": "asset_naia_0009",
@@ -1301,7 +1401,8 @@ window.TheiaCardAssets = [
       "support",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0009-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0009-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0009.webp"
   },
   {
     "id": "asset_naia_0094",
@@ -1314,7 +1415,8 @@ window.TheiaCardAssets = [
       "magic",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0094-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0094-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0094.webp"
   },
   {
     "id": "asset_naia_0137",
@@ -1327,7 +1429,8 @@ window.TheiaCardAssets = [
       "support",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0137-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0137-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0137.webp"
   },
   {
     "id": "asset_naia_0242",
@@ -1340,7 +1443,8 @@ window.TheiaCardAssets = [
       "support",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0242-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0242-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0242.webp"
   },
   {
     "id": "asset_naia_0365",
@@ -1353,7 +1457,8 @@ window.TheiaCardAssets = [
       "support",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0365-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0365-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0365.webp"
   },
   {
     "id": "asset_naia_0513",
@@ -1366,7 +1471,8 @@ window.TheiaCardAssets = [
       "magic",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0513-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0513-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0513.webp"
   },
   {
     "id": "asset_naia_0529",
@@ -1379,7 +1485,8 @@ window.TheiaCardAssets = [
       "magic",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0529-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0529-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0529.webp"
   },
   {
     "id": "asset_naia_0578",
@@ -1392,7 +1499,8 @@ window.TheiaCardAssets = [
       "magic",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0578-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0578-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0578.webp"
   },
   {
     "id": "asset_naia_0049",
@@ -1405,7 +1513,8 @@ window.TheiaCardAssets = [
       "support",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0049-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0049-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0049.webp"
   },
   {
     "id": "asset_naia_0251",
@@ -1418,7 +1527,8 @@ window.TheiaCardAssets = [
       "support",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0251-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0251-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0251.webp"
   },
   {
     "id": "asset_naia_0294",
@@ -1431,7 +1541,8 @@ window.TheiaCardAssets = [
       "support",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0294-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0294-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0294.webp"
   },
   {
     "id": "asset_naia_0370",
@@ -1444,7 +1555,8 @@ window.TheiaCardAssets = [
       "support",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0370-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0370-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0370.webp"
   },
   {
     "id": "asset_naia_0559",
@@ -1457,7 +1569,8 @@ window.TheiaCardAssets = [
       "support",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0559-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0559-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0559.webp"
   },
   {
     "id": "asset_naia_0562",
@@ -1470,7 +1583,8 @@ window.TheiaCardAssets = [
       "support",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0562-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0562-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0562.webp"
   },
   {
     "id": "asset_naia_0003",
@@ -1483,7 +1597,8 @@ window.TheiaCardAssets = [
       "support",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0003-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0003-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0003.webp"
   },
   {
     "id": "asset_naia_0056",
@@ -1496,7 +1611,8 @@ window.TheiaCardAssets = [
       "support",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0056-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0056-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0056.webp"
   },
   {
     "id": "asset_naia_0201",
@@ -1509,7 +1625,8 @@ window.TheiaCardAssets = [
       "support",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0201-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0201-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0201.webp"
   },
   {
     "id": "asset_naia_0219",
@@ -1522,7 +1639,8 @@ window.TheiaCardAssets = [
       "support",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0219-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0219-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0219.webp"
   },
   {
     "id": "asset_naia_0469",
@@ -1535,7 +1653,8 @@ window.TheiaCardAssets = [
       "support",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0469-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0469-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0469.webp"
   },
   {
     "id": "asset_naia_0100",
@@ -1548,7 +1667,8 @@ window.TheiaCardAssets = [
       "blade",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0100-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0100-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0100.webp"
   },
   {
     "id": "asset_naia_0103",
@@ -1561,7 +1681,8 @@ window.TheiaCardAssets = [
       "blade",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0103-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0103-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0103.webp"
   },
   {
     "id": "asset_naia_0280",
@@ -1574,7 +1695,8 @@ window.TheiaCardAssets = [
       "blade",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0280-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0280-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0280.webp"
   },
   {
     "id": "asset_naia_0485",
@@ -1587,7 +1709,8 @@ window.TheiaCardAssets = [
       "blade",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0485-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0485-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0485.webp"
   },
   {
     "id": "asset_naia_0133",
@@ -1600,7 +1723,8 @@ window.TheiaCardAssets = [
       "magic",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0133-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0133-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0133.webp"
   },
   {
     "id": "asset_naia_0163",
@@ -1613,7 +1737,8 @@ window.TheiaCardAssets = [
       "magic",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0163-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0163-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0163.webp"
   },
   {
     "id": "asset_naia_0461",
@@ -1626,7 +1751,8 @@ window.TheiaCardAssets = [
       "magic",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0461-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0461-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0461.webp"
   },
   {
     "id": "asset_naia_0506",
@@ -1639,7 +1765,8 @@ window.TheiaCardAssets = [
       "magic",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_naia_0506-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0506-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0506.webp"
   },
   {
     "id": "asset_naia_0197",
@@ -1652,7 +1779,8 @@ window.TheiaCardAssets = [
       "star",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0197-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0197-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0197.webp"
   },
   {
     "id": "asset_naia_0309",
@@ -1665,7 +1793,8 @@ window.TheiaCardAssets = [
       "star",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0309-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0309-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0309.webp"
   },
   {
     "id": "asset_naia_0533",
@@ -1678,7 +1807,8 @@ window.TheiaCardAssets = [
       "star",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0533-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0533-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0533.webp"
   },
   {
     "id": "asset_naia_0554",
@@ -1691,7 +1821,8 @@ window.TheiaCardAssets = [
       "star",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0554-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0554-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0554.webp"
   },
   {
     "id": "asset_naia_0198",
@@ -1704,7 +1835,8 @@ window.TheiaCardAssets = [
       "duel",
       "lightning"
     ],
-    "motion": "assets/custom-cards/asset_naia_0198-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0198-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0198.webp"
   },
   {
     "id": "asset_naia_0225",
@@ -1717,7 +1849,8 @@ window.TheiaCardAssets = [
       "duel",
       "lightning"
     ],
-    "motion": "assets/custom-cards/asset_naia_0225-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0225-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0225.webp"
   },
   {
     "id": "asset_naia_0287",
@@ -1730,7 +1863,8 @@ window.TheiaCardAssets = [
       "duel",
       "lightning"
     ],
-    "motion": "assets/custom-cards/asset_naia_0287-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0287-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0287.webp"
   },
   {
     "id": "asset_naia_0325",
@@ -1743,7 +1877,8 @@ window.TheiaCardAssets = [
       "duel",
       "lightning"
     ],
-    "motion": "assets/custom-cards/asset_naia_0325-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0325-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0325.webp"
   },
   {
     "id": "asset_naia_0478",
@@ -1756,7 +1891,8 @@ window.TheiaCardAssets = [
       "duel",
       "lightning"
     ],
-    "motion": "assets/custom-cards/asset_naia_0478-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0478-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0478.webp"
   },
   {
     "id": "asset_naia_0083",
@@ -1769,7 +1905,8 @@ window.TheiaCardAssets = [
       "support",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0083-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0083-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0083.webp"
   },
   {
     "id": "asset_naia_0119",
@@ -1782,7 +1919,8 @@ window.TheiaCardAssets = [
       "support",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0119-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0119-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0119.webp"
   },
   {
     "id": "asset_naia_0191",
@@ -1795,7 +1933,8 @@ window.TheiaCardAssets = [
       "support",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0191-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0191-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0191.webp"
   },
   {
     "id": "asset_naia_0269",
@@ -1808,7 +1947,8 @@ window.TheiaCardAssets = [
       "support",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0269-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0269-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0269.webp"
   },
   {
     "id": "asset_naia_0286",
@@ -1821,7 +1961,8 @@ window.TheiaCardAssets = [
       "support",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0286-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0286-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0286.webp"
   },
   {
     "id": "asset_naia_0300",
@@ -1834,7 +1975,8 @@ window.TheiaCardAssets = [
       "support",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0300-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0300-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0300.webp"
   },
   {
     "id": "asset_naia_0012",
@@ -1846,7 +1988,8 @@ window.TheiaCardAssets = [
       "pilot",
       "rifle",
       "lightning"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_naia_0012.webp"
   },
   {
     "id": "asset_naia_0034",
@@ -1858,7 +2001,8 @@ window.TheiaCardAssets = [
       "miko",
       "heal",
       "fire"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_naia_0034.webp"
   },
   {
     "id": "asset_naia_0249",
@@ -1870,7 +2014,8 @@ window.TheiaCardAssets = [
       "valkyrie",
       "shield",
       "light"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_naia_0249.webp"
   },
   {
     "id": "asset_naia_0323",
@@ -1883,7 +2028,8 @@ window.TheiaCardAssets = [
       "magic",
       "wind"
     ],
-    "motion": "assets/custom-cards/asset_naia_0323-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0323-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0323.webp"
   },
   {
     "id": "asset_naia_0401",
@@ -1896,7 +2042,8 @@ window.TheiaCardAssets = [
       "rifle",
       "fire"
     ],
-    "motion": "assets/custom-cards/asset_naia_0401-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0401-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0401.webp"
   },
   {
     "id": "asset_naia_0597",
@@ -1909,7 +2056,8 @@ window.TheiaCardAssets = [
       "magic",
       "shadow"
     ],
-    "motion": "assets/custom-cards/asset_naia_0597-idle.webp"
+    "motion": "assets/custom-cards/asset_naia_0597-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_naia_0597.webp"
   },
   {
     "id": "asset_portrait_1620",
@@ -1922,7 +2070,8 @@ window.TheiaCardAssets = [
       "heal",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_portrait_1620-idle.webp"
+    "motion": "assets/custom-cards/asset_portrait_1620-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_portrait_1620.webp"
   },
   {
     "id": "asset_portrait_1622",
@@ -1935,7 +2084,8 @@ window.TheiaCardAssets = [
       "support",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_portrait_1622-idle.webp"
+    "motion": "assets/custom-cards/asset_portrait_1622-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_portrait_1622.webp"
   },
   {
     "id": "asset_portrait_1628",
@@ -1948,7 +2098,8 @@ window.TheiaCardAssets = [
       "strike",
       "water"
     ],
-    "motion": "assets/custom-cards/asset_portrait_1628-idle.webp"
+    "motion": "assets/custom-cards/asset_portrait_1628-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_portrait_1628.webp"
   },
   {
     "id": "asset_portrait_1631",
@@ -1961,7 +2112,8 @@ window.TheiaCardAssets = [
       "support",
       "light"
     ],
-    "motion": "assets/custom-cards/asset_portrait_1631-idle.webp"
+    "motion": "assets/custom-cards/asset_portrait_1631-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_portrait_1631.webp"
   },
   {
     "id": "asset_portrait_0004",
@@ -2045,7 +2197,8 @@ window.TheiaCardAssets = [
       "festival",
       "support",
       "ice"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0055.webp"
   },
   {
     "id": "asset_portrait_0056",
@@ -2057,7 +2210,8 @@ window.TheiaCardAssets = [
       "captain",
       "strike",
       "water"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0056.webp"
   },
   {
     "id": "asset_portrait_0057",
@@ -2069,7 +2223,8 @@ window.TheiaCardAssets = [
       "witch",
       "magic",
       "shadow"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0057.webp"
   },
   {
     "id": "asset_portrait_0153",
@@ -2081,7 +2236,8 @@ window.TheiaCardAssets = [
       "scholar",
       "support",
       "light"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0153.webp"
   },
   {
     "id": "asset_portrait_0158",
@@ -2093,7 +2249,8 @@ window.TheiaCardAssets = [
       "captain",
       "strike",
       "water"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0158.webp"
   },
   {
     "id": "asset_portrait_0164",
@@ -2105,7 +2262,8 @@ window.TheiaCardAssets = [
       "royal",
       "heal",
       "light"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0164.webp"
   },
   {
     "id": "asset_portrait_0172",
@@ -2117,7 +2275,8 @@ window.TheiaCardAssets = [
       "royal",
       "heal",
       "light"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0172.webp"
   },
   {
     "id": "asset_portrait_0178",
@@ -2129,7 +2288,8 @@ window.TheiaCardAssets = [
       "witch",
       "magic",
       "shadow"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0178.webp"
   },
   {
     "id": "asset_portrait_0190",
@@ -2141,7 +2301,8 @@ window.TheiaCardAssets = [
       "court",
       "support",
       "wind"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0190.webp"
   },
   {
     "id": "asset_portrait_0196",
@@ -2153,7 +2314,8 @@ window.TheiaCardAssets = [
       "witch",
       "magic",
       "shadow"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0196.webp"
   },
   {
     "id": "asset_portrait_0202",
@@ -2165,7 +2327,8 @@ window.TheiaCardAssets = [
       "festival",
       "support",
       "ice"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0202.webp"
   },
   {
     "id": "asset_portrait_0208",
@@ -2177,7 +2340,8 @@ window.TheiaCardAssets = [
       "captain",
       "strike",
       "water"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0208.webp"
   },
   {
     "id": "asset_portrait_0214",
@@ -2189,7 +2353,8 @@ window.TheiaCardAssets = [
       "village",
       "support",
       "nature"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0214.webp"
   },
   {
     "id": "asset_portrait_0222",
@@ -2201,7 +2366,8 @@ window.TheiaCardAssets = [
       "captain",
       "strike",
       "water"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0222.webp"
   },
   {
     "id": "asset_portrait_0228",
@@ -2213,7 +2379,8 @@ window.TheiaCardAssets = [
       "royal",
       "heal",
       "light"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0228.webp"
   },
   {
     "id": "asset_portrait_0236",
@@ -2225,7 +2392,8 @@ window.TheiaCardAssets = [
       "royal",
       "heal",
       "light"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0236.webp"
   },
   {
     "id": "asset_portrait_0242",
@@ -2237,7 +2405,8 @@ window.TheiaCardAssets = [
       "witch",
       "magic",
       "shadow"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0242.webp"
   },
   {
     "id": "asset_portrait_0254",
@@ -2249,7 +2418,8 @@ window.TheiaCardAssets = [
       "court",
       "support",
       "wind"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0254.webp"
   },
   {
     "id": "asset_portrait_0266",
@@ -2261,7 +2431,8 @@ window.TheiaCardAssets = [
       "festival",
       "support",
       "ice"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0266.webp"
   },
   {
     "id": "asset_portrait_0272",
@@ -2273,7 +2444,8 @@ window.TheiaCardAssets = [
       "captain",
       "strike",
       "water"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0272.webp"
   },
   {
     "id": "asset_portrait_0278",
@@ -2285,7 +2457,8 @@ window.TheiaCardAssets = [
       "village",
       "support",
       "nature"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0278.webp"
   },
   {
     "id": "asset_portrait_0306",
@@ -2297,7 +2470,8 @@ window.TheiaCardAssets = [
       "witch",
       "magic",
       "shadow"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0306.webp"
   },
   {
     "id": "asset_portrait_0318",
@@ -2309,7 +2483,8 @@ window.TheiaCardAssets = [
       "court",
       "support",
       "wind"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0318.webp"
   },
   {
     "id": "asset_portrait_0330",
@@ -2321,7 +2496,8 @@ window.TheiaCardAssets = [
       "festival",
       "support",
       "ice"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0330.webp"
   },
   {
     "id": "asset_portrait_0342",
@@ -2333,7 +2509,8 @@ window.TheiaCardAssets = [
       "village",
       "support",
       "nature"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_0342.webp"
   },
   {
     "id": "asset_portrait_0406",
@@ -2357,7 +2534,8 @@ window.TheiaCardAssets = [
       "court",
       "support",
       "wind"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_1698.webp"
   },
   {
     "id": "asset_portrait_1701",
@@ -2369,6 +2547,7 @@ window.TheiaCardAssets = [
       "court",
       "support",
       "wind"
-    ]
+    ],
+    "hd": "assets/custom-cards-hd/asset_portrait_1701.webp"
   }
 ];
