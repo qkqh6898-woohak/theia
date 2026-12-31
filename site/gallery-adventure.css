@@ -261,58 +261,120 @@
 #app #fight .adv-hud-title b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 18px/1.05 var(--g-serif); color: var(--g-ink); text-shadow: 0 2px 8px #000; }
 #app #fight #adventure-wave { font: 700 11px/1 var(--g-sans); letter-spacing: .08em; color: var(--g-gold-hi); text-shadow: 0 1px 4px #000; }
 
-#app #fight .foes::before { border: 0; background: radial-gradient(ellipse, rgba(6, 9, 18, .55), transparent 65%); }
-#app #fight .foe .nm { gap: 5px; margin: 2px auto 5px; padding: 3px 8px; background: rgba(6, 9, 18, .72); border: 1px solid var(--g-line); font: 700 13px/1.2 var(--g-sans); text-shadow: 0 1px 3px #000, 0 0 6px #000; white-space: nowrap; }
-#app #fight .foe .adv-hp { font: 700 12px/1 var(--g-sans); color: #ffc2ad; }
-#app #fight .foe .bar { width: min(150px, 92%); height: 7px; border: 1px solid rgba(0, 0, 0, .7); border-radius: 2px; background: rgba(6, 9, 18, .82); box-shadow: 0 0 0 1px var(--g-line-2); }
-#app #fight .foe.boss .bar { width: min(280px, 92%); }
-#app #fight .foe.boss .bar:not(.g) { height: 9px; }
-#app #fight .foe .bar:not(.g) i { background: linear-gradient(90deg, #c2553a, var(--g-ember)); }
-#app #fight .foe .bar.g { height: 4px; margin-top: 3px; }
-#app #fight .foe .bar.g i { background: var(--g-gold); }
-#app #fight .foe > img { filter: brightness(1.1) drop-shadow(0 0 1px rgba(255, 238, 205, .6)) drop-shadow(0 0 14px rgba(255, 214, 150, .2)) drop-shadow(0 6px 5px rgba(8, 8, 9, .7)); }
-#app #fight .foe.boss > img { scale: 1.22; transform-origin: 50% 100%; }
-#app #fight .foe > img[src*="m_ecl"] { scale: 1.6; transform-origin: 50% 98%; }
+/* --- the scene: heroes on the left, foes on the right, both standing on the same ground --- */
+@property --e { syntax: "<number>"; inherits: true; initial-value: 0; }
+#app #fight [data-element="fire"] { --tone: var(--g-ember); }
+#app #fight [data-element="water"] { --tone: var(--g-r2); }
+#app #fight [data-element="wind"] { --tone: var(--g-up); }
+#app #fight [data-element="light"] { --tone: var(--g-gold); }
+#app #fight [data-element="dark"] { --tone: var(--g-r4); }
+#app #fight .adv-field { position: relative; min-height: 0; margin-inline: -32px; pointer-events: none; }
+#app #fight .adv-allies { position: absolute; inset: 0 45% 0 0; transition: right .4s var(--g-ease); }
+#app #fight .adv-field:has(> .foes[data-n="3"]) .adv-allies { right: 49%; }
+#app #fight .ally { --back: 0; position: absolute; z-index: 2; left: calc(14% + var(--i) * 18.5%); bottom: calc(var(--back) * 7cqh - 4px); height: 60cqh; translate: -50% 0; transition: opacity .4s, filter .4s; }
+#app #fight .ally:nth-child(even) { --back: 1; z-index: 1; }
+#app #fight .ally::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -8px; width: 128px; height: 30px; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--tone) 60%, transparent), transparent); opacity: .7; }
+#app #fight .ally-art { display: block; height: 100%; transform-origin: 50% 100%; }
+#app #fight .ally .adv-media { width: auto; max-width: none; height: 100%; object-fit: contain; transform-origin: 50% 100%; animation: adv-breathe 3.4s calc(var(--i) * -.7s) ease-in-out infinite alternate; }
+#app #fight .ally.is-cut .adv-media { filter: drop-shadow(0 0 1px rgba(255, 240, 196, .7)) drop-shadow(0 4px 8px rgba(0, 0, 0, .55)); }
+#app #fight .ally.is-card .ally-art {
+  --fade: radial-gradient(ellipse 52% 66% at 50% 40%, #000 56%, transparent 100%), linear-gradient(180deg, transparent, #000 13%, #000 66%, transparent 98%);
+  -webkit-mask: var(--fade); -webkit-mask-composite: source-in; mask: var(--fade); mask-composite: intersect;
+}
+#app #fight .ally.is-card { height: 50cqh; } /* a portrait is a close-up: a little smaller, so its head is not twice the size of a standing knight's */
+#app #fight .ally:nth-child(even) .ally-art { filter: brightness(.88); }
+#app #fight .ally.rdy::before { opacity: 1; width: 150px; height: 40px; bottom: -12px; }
+#app #fight .ally.sh .ally-art { filter: drop-shadow(0 0 5px var(--g-cyan)); }
+#app #fight .ally.stun .ally-art { filter: grayscale(.8) brightness(.7); }
+#app #fight .ally.dead { opacity: .3; filter: grayscale(1) brightness(.5); }
+#app #fight .ally.dead .adv-media, #app #fight .ally.stun .adv-media { animation: none; }
+@keyframes adv-breathe { to { transform: scaleY(1.014) translateY(-1px); } }
 
-#app #fight .units { width: min(100%, 640px); gap: 10px; padding: 26px 0 max(2px, var(--sb, 0px)); border: 0; background: none; }
-#app #fight .unit { transition: transform var(--g-fast) var(--g-ease); }
-#app #fight .unit .card { border: 1px solid var(--portrait-rim); border-radius: 0; background: var(--g-panel-solid); box-shadow: 0 6px 14px rgba(0, 0, 0, .65); }
-#app #fight .unit .card.r1 { --portrait-rim: var(--g-r1); --bframe: url(assets/card-frames/bronze.webp); }
-#app #fight .unit .card.r2 { --portrait-rim: var(--g-r2); --bframe: url(assets/card-frames/silver.webp); }
-#app #fight .unit .card.r3 { --portrait-rim: var(--g-r3); --bframe: url(assets/card-frames/gold.webp); }
-#app #fight .unit .card.r4 { --portrait-rim: var(--g-r4); --bframe: url(assets/card-frames/platinum.webp); }
-#app #fight .unit .card.r5 { --portrait-rim: var(--g-r5); --bframe: url(assets/card-frames/diamond.webp); }
-#app #fight .unit .card::after { content: ""; position: absolute; z-index: 3; inset: 0; pointer-events: none; background: var(--bframe) center / 100% 100% no-repeat; opacity: .92; }
-#app #fight .unit .card .im { height: min(24cqh, 112px); }
-#app #fight .unit .card .rr { color: var(--portrait-rim); text-shadow: 0 1px 3px #000, 0 0 4px #000; }
-#app #fight .unit .card .ft { background: linear-gradient(180deg, #162038, var(--g-panel-solid)); color: var(--g-ink); font: 700 12px/20px var(--g-sans); }
-#app #fight .unit .adv-bars { gap: 0; margin-top: 4px; }
-#app #fight .unit .bar { height: 7px; border-radius: 2px; background: rgba(255, 255, 255, .14); }
-#app #fight .unit .bar:not(.g) i { background: linear-gradient(90deg, #3da674, var(--g-up)); }
-#app #fight .unit.low .bar:not(.g) i { background: linear-gradient(90deg, #c2553a, var(--g-down)); }
-#app #fight .unit .bar.g { height: 5px; margin-top: 3px; background: rgba(255, 255, 255, .14); }
-#app #fight .unit .bar.g i { background: linear-gradient(90deg, #1b7fa8, var(--g-cyan)); }
-#app #fight .unit .g-ruler { display: block; height: 4px; margin-top: 2px; }
-#app #fight .unit.rdy { transform: translateY(-3px); }
-#app #fight .unit.rdy .card { border-color: var(--g-gold-hi); box-shadow: 0 0 0 1px var(--g-gold-hi), 0 0 18px 3px rgba(255, 240, 196, .55); }
-#app #fight .unit.rdy::before { inset: -19px 0 auto; min-width: 0; width: fit-content; height: 18px; padding: 0 10px; border: 0; border-radius: 0; background: linear-gradient(180deg, var(--g-gold-hi), var(--g-gold)); color: #161006; font: 700 11px/18px var(--g-sans); box-shadow: 0 2px 10px rgba(223, 192, 122, .45); }
-#app #fight .unit.rdy .bar.g i { background: linear-gradient(90deg, var(--g-gold), var(--g-gold-hi)); }
-#app #fight .unit.sh .card { outline: 2px solid var(--g-cyan); outline-offset: 1px; }
+#app #fight .foes { position: absolute; z-index: 3; inset: 0 14px 0 57%; width: auto; display: flex; align-items: flex-end; justify-content: center; gap: 0; padding: 0; }
+#app #fight .foes::before { content: ""; position: absolute; inset: auto 0 -10px; height: 60px; border: 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(6, 9, 18, .62), transparent); }
+#app #fight .foe { --h: 38cqh; position: relative; z-index: 1; flex: 1 1 0; min-width: 0; max-width: none; max-height: none; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+#app #fight .foes[data-n="1"] { left: 53%; }
+#app #fight .foes[data-n="1"] .foe { --h: 53cqh; }
+#app #fight .foes[data-n="3"] .foe { --h: 35cqh; }
+#app #fight .foes[data-n="3"] .foe:nth-child(2) { z-index: 0; margin-bottom: 15cqh; }
+#app #fight .foes[data-n="2"] .foe:nth-child(2) { z-index: 0; margin-bottom: 7cqh; }
+#app #fight .foe > img { flex: none; width: auto; max-width: none; height: var(--h); max-height: none; margin: 0; filter: brightness(1.1) drop-shadow(0 0 1px rgba(255, 238, 205, .6)) drop-shadow(0 0 14px rgba(255, 214, 150, .2)) drop-shadow(0 6px 5px rgba(8, 8, 9, .7)); }
+#app #fight .foe.boss > img { height: 76cqh; margin-top: -27cqh; } /* the dragon pictures leave their top third empty */
+#app #fight .foe-tag { position: relative; z-index: 2; width: max-content; max-width: 160px; margin-bottom: 3px; }
+#app #fight .foe .nm { gap: 5px; max-width: none; margin: 0 auto 4px; padding: 3px 7px; background: rgba(6, 9, 18, .72); border: 1px solid var(--g-line); border-radius: 0; font: 700 12px/1.2 var(--g-sans); white-space: nowrap; text-shadow: 0 1px 3px #000; }
+#app #fight .foe .adv-hp { font: 700 12px/1 var(--g-sans); color: var(--g-ember); }
+#app #fight .foe .bar { width: calc(100% - 6px); height: 6px; margin: 0 auto; border: 0; border-radius: 0; transform: skewX(-28deg); background: rgba(6, 9, 18, .82); box-shadow: 0 0 0 1px var(--g-line-2); }
+#app #fight .foe .bar:not(.g) i { background: linear-gradient(90deg, #c2553a, var(--g-ember)); }
+#app #fight .foe .bar.g { height: 3px; margin-top: 3px; }
+#app #fight .foe .bar.g i { background: var(--g-gold); }
+#app #fight .foe.boss .foe-tag { width: 250px; max-width: none; }
+#app #fight .foe.boss .nm { font-size: 14px; }
+#app #fight .foe.boss .bar:not(.g) { height: 8px; }
+
+/* --- the dock: hero chips on the left, round skill buttons on the right --- */
+#app #fight .units { position: relative; z-index: 3; align-self: end; justify-self: stretch; width: auto; display: flex; align-items: center; gap: 12px; margin: 0; padding: 0; border: 0; background: none; }
+#app #fight .units::before { content: ""; position: absolute; z-index: -1; inset: -26px -44px -12px; background: linear-gradient(180deg, transparent, rgba(6, 9, 18, .88) 46%); pointer-events: none; }
+#app #fight .adv-chips { flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+#app #fight .adv-chip { --rim: var(--g-r1); position: relative; display: grid; grid-template-rows: 1fr 5px 3px; gap: 3px; height: 46px; padding: 0 5px 5px; overflow: hidden; border: 1px solid var(--g-line-2); border-top: 2px solid var(--rim); background: var(--g-panel); cursor: pointer; }
+#app #fight .adv-chip.r2 { --rim: var(--g-r2); }
+#app #fight .adv-chip.r3 { --rim: var(--g-r3); }
+#app #fight .adv-chip.r4 { --rim: var(--g-r4); }
+#app #fight .adv-chip.r5 { --rim: var(--g-r5); }
+#app #fight .adv-chip .pic { position: absolute; inset: 0 auto 0 0; width: 38px; -webkit-mask: linear-gradient(90deg, #000 45%, transparent); mask: linear-gradient(90deg, #000 45%, transparent); }
+#app #fight :is(.adv-chip, .unit) .pic { overflow: hidden; background-repeat: no-repeat; }
+#app #fight :is(.adv-chip, .unit) .pic .adv-media { height: auto; min-height: 100%; aspect-ratio: 3 / 4; object-position: 50% 12%; transform: scale(1.35); transform-origin: 50% 24%; }
+#app #fight .adv-chip .adv-chip-name { position: relative; align-self: center; justify-self: end; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 12px/16px var(--g-sans); letter-spacing: -.03em; color: var(--g-ink); text-shadow: 0 0 3px #000, 0 1px 3px #000, 0 0 6px #000; }
+#app #fight .adv-chip .bar { position: relative; display: block; height: 100%; margin: 0 1px; border: 0; border-radius: 0; transform: skewX(-28deg); background: rgba(6, 9, 18, .72); box-shadow: 0 0 0 1px rgba(255, 255, 255, .14); }
+#app #fight .adv-chip .bar i { display: block; }
+#app #fight .adv-chip .bar:not(.g) i { background: linear-gradient(90deg, #3da674, var(--g-up)); }
+#app #fight .adv-chip .bar.g i { background: linear-gradient(90deg, #1b7fa8, var(--g-cyan)); }
+#app #fight .adv-chip.low .bar:not(.g) i { background: linear-gradient(90deg, #c2553a, var(--g-down)); }
+#app #fight .adv-chip.rdy .bar.g i { background: linear-gradient(90deg, var(--g-gold), var(--g-gold-hi)); }
+#app #fight .adv-chip.rdy { border-color: var(--g-gold); border-top-color: var(--rim); }
+#app #fight .adv-chip.sh { box-shadow: 0 0 0 1px var(--g-cyan); }
+#app #fight .adv-chip.dead { filter: grayscale(1) brightness(.5); }
+
+#app #fight .adv-skills { flex: none; display: flex; gap: 7px; }
+#app #fight .unit {
+  --ring: var(--g-cyan); box-sizing: border-box; position: relative; flex: none; width: 54px; height: 54px; min-height: 0; padding: 0; border: 0; border-radius: 50%;
+  background: conic-gradient(var(--ring) calc(var(--e, 0) * 1%), rgba(255, 255, 255, .2) 0); box-shadow: 0 0 0 1px rgba(6, 9, 18, .8), 0 4px 10px rgba(0, 0, 0, .6); transition: --e .2s linear, transform var(--g-fast) var(--g-ease);
+}
+#app #fight .unit::before { content: none; }
+#app #fight .unit .pic { position: absolute; inset: 4px; border-radius: 50%; border: 2px solid var(--g-bg); background-color: var(--g-panel-solid); filter: brightness(.62) saturate(.8); }
+#app #fight .unit .adv-el { position: absolute; right: -3px; bottom: -2px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--tone); background: var(--g-panel-solid); color: var(--tone); }
+#app #fight .unit .adv-el .icon { width: 13px; height: 13px; }
+#app #fight .unit.rdy { --ring: var(--g-gold-hi); transform: translateY(-3px); box-shadow: 0 0 0 1px var(--g-gold-hi), 0 0 16px 4px color-mix(in srgb, var(--g-gold-hi) 62%, transparent); }
+#app #fight .unit.rdy .pic { filter: none; }
+#app #fight .unit.rdy::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--g-gold-hi); pointer-events: none; animation: adv-ready 1.3s ease-out infinite; }
+@keyframes adv-ready { from { opacity: .9; transform: none; } to { opacity: 0; transform: scale(1.28); } }
+#app #fight .unit.dead { filter: grayscale(1) brightness(.45); }
+#app #fight .unit[aria-disabled="true"] { cursor: default; }
+@container (max-width: 780px) {
+  #app #fight .units { gap: 8px; }
+  #app #fight .adv-chips { gap: 4px; }
+  #app #fight .adv-chip .adv-chip-name { font-size: 11px; }
+  #app #fight .adv-chip .pic { width: 34px; }
+  #app #fight .adv-skills { gap: 5px; }
+  #app #fight .unit { width: 50px; height: 50px; }
+}
 #app #fight .unit:focus-visible, #app #fight .g-btn:focus-visible { outline: 2px solid var(--g-gold-hi); outline-offset: 2px; }
 
 /* skill cut-in */
-#app #fight .adv-cut { top: 50px; height: 26cqh; background: rgba(6, 9, 18, .94); border-color: var(--g-gold-dim); }
+#app #fight .adv-cut { inset: auto auto 70px var(--sl); z-index: 5; width: min(420px, 50cqw); height: 70px; margin: 0; background: rgba(6, 9, 18, .94); border-color: var(--g-gold-dim); }
 #app #fight .adv-cut::before { content: ""; position: absolute; z-index: 1; inset: 0 48% 0 0; background: linear-gradient(90deg, var(--g-bg) 30%, transparent); }
-#app #fight .adv-cut-caption { z-index: 2; }
+#app #fight .adv-cut-caption { z-index: 2; left: 16px; right: 12px; bottom: 13px; }
 #app #fight .adv-cut-caption small { font: 700 12px/1.1 var(--g-sans); color: var(--g-gold-hi); }
-#app #fight .adv-cut-caption strong { font: 700 clamp(20px, 3.8cqw, 32px)/1.15 var(--g-serif); color: var(--g-ink); }
+#app #fight .adv-cut-caption strong { font: 700 22px/1.2 var(--g-serif); color: var(--g-ink); }
 #app:has(> #fight:not([hidden])) #fight:not([hidden]):not(:has(> .adv-result)) ~ #toast { --toast-y: calc(100cqh - 86px); }
 
-#app #fight .num { font: 700 18px/1.1 var(--g-sans); color: #fff; }
-#app #fight .num.c { font-size: 25px; color: var(--g-gold-hi); }
+#app #fight .num {
+  z-index: 7; font: 700 24px/1.1 var(--g-sans); font-style: italic !important; font-synthesis: style; color: #fff; /* land2.css turns italics off everywhere */
+  text-shadow: 2px 0 var(--g-bg), -2px 0 var(--g-bg), 0 2px var(--g-bg), 0 -2px var(--g-bg), 1.4px 1.4px var(--g-bg), -1.4px 1.4px var(--g-bg), 1.4px -1.4px var(--g-bg), -1.4px -1.4px var(--g-bg), 0 4px 8px rgba(0, 0, 0, .6);
+}
+#app #fight .num.c { font-size: 32px; color: var(--g-gold-hi); }
 #app #fight .num.e { color: var(--g-down); }
-#app #fight .num.h { font-size: 20px; color: var(--g-up); }
-#app #fight .num.w { font-size: 16px; color: var(--g-ink-2); }
+#app #fight .num.h { font-size: 24px; color: var(--g-up); }
+#app #fight .num.w { font-size: 20px; color: var(--g-ink-2); }
 #app #fight .wv { font: 700 24px/1 var(--g-serif); color: var(--g-gold-hi); }
 
 /* ---------- result (celebratory golden victory vs crimson-slate defeat) ---------- */
@@ -331,15 +393,17 @@
   --adv-accent: var(--g-down); justify-items: center;
   background: radial-gradient(ellipse 55% 65% at 50% 45%, rgba(185, 58, 66, .18), transparent 72%), linear-gradient(90deg, rgba(6, 9, 18, .96), rgba(10, 12, 20, .92));
 }
-#app #fight .adv-copy { gap: 12px; width: min(100%, 380px); margin: 4px; padding: 16px 18px; overflow: auto; max-height: calc(100% - 8px); }
+#app #fight .adv-copy { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 14px; width: min(100%, 380px); margin: 4px; padding: 16px 18px; overflow: auto; max-height: calc(100% - 8px); }
 #app #fight .adv-result .adv-stage { margin: 0 0 8px; font: 700 11px/1.2 var(--g-sans); letter-spacing: .08em; color: var(--adv-accent); }
 #app #fight .adv-result h2 { font: 700 clamp(30px, 10cqh, 40px)/1.08 var(--g-serif); letter-spacing: 0; color: var(--g-gold-hi); text-shadow: 0 2px 16px rgba(223, 192, 122, .35); }
 #app #fight .adv-loss h2 { color: var(--g-ink); text-shadow: 0 2px 14px rgba(185, 58, 66, .4); }
-#app #fight .adv-rewards { gap: 8px; padding: 10px 0; border-block: 1px solid var(--g-line); }
-#app #fight .adv-rewards li { height: 32px; padding: 0 10px; gap: 6px; border: 1px solid var(--g-gold-dim); background: rgba(11, 18, 32, .72); }
+#app #fight .adv-copy > :is(header, .adv-actions) { grid-column: 1 / -1; }
+#app #fight .adv-copy > header { padding-bottom: 10px; border-bottom: 1px solid var(--g-line); }
+#app #fight .adv-rewards { --tile: 56px; flex-wrap: nowrap; gap: 8px; padding: 0; border: 0; }
+#app #fight .adv-rewards li { display: grid; justify-items: center; gap: 5px; height: auto; padding: 0; border: 0; background: none; }
+#app #fight .adv-rewards span { display: grid; place-items: center; box-sizing: border-box; width: var(--tile); height: var(--tile); border: 1px solid var(--g-gold-dim); background: radial-gradient(circle at 50% 45%, var(--g-gold-wash), transparent 70%), var(--g-panel); box-shadow: inset 0 0 0 2px rgba(6, 9, 18, .6); }
 #app #fight .adv-rewards b { font: 700 15px/1 var(--g-sans); color: var(--g-ink); }
-#app #fight .adv-rewards span { display: grid; }
-#app #fight .adv-rewards .icon { width: 16px; height: 16px; }
+#app #fight .adv-rewards .icon { width: 34px; height: 34px; }
 #app #fight .adv-result .adv-first { color: var(--g-gold-hi); font: 400 12px/1.3 var(--g-sans); }
 #app #fight .adv-result .adv-tip { color: var(--g-ink-2); font: 400 13px/1.45 var(--g-sans); word-break: keep-all; }
 #app #fight .adv-actions { display: grid; grid-template: "a a a" 48px "b c d" 40px / 1fr 1fr 1fr; gap: 8px; }
@@ -354,6 +418,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   #app #view .quest .chaps button, #app #fight .unit { transition: none; }
+  #app #fight .ally .adv-media, #app #fight .unit.rdy::after { animation: none; }
+  #app #fight .adv-allies { transition: none; }
 }
 
 #app :is(#view .quest, #modal .adventure-squad, #fight) :is(.g-btn, .g-seg button, .mk, .tag),
@@ -367,6 +433,10 @@
   #app #modal .adventure-slots > button { grid-template-columns: 36px minmax(0, 1fr) 10px; gap: 5px; padding-right: 5px; }
   #app #modal .adventure-slots .pic { width: 36px; }
   #app #modal .adventure-slots strong { font-size: 12px; }
+}
+@container (max-height: 372px) {
+  #app #fight .adv-copy { gap: 8px 12px; padding-block: 12px; }
+  #app #fight .adv-result h2 { font-size: 32px; white-space: nowrap; }
 }
 @media (max-height: 370px), (max-width: 370px) {
   .forge-workspace { padding-block: 8px; }

@@ -99,84 +99,105 @@
 
 /* =============== in game: frame and columns =============== */
 §§ {
-  --t1: 11px; --t2: 12px; --t3: 14px; --t4: 18px; --side: 122px;
+  --t1: 11px; --t2: 12px; --t3: 14px; --t4: 18px; --side: 88px; --util: 122px; /* side: icon rails beside the board, util: the wider blocks left and right of the shop */
   --lift: 0 1px 2px #000, 0 0 5px rgba(0, 0, 0, .7);
   --box: var(--g-dots), linear-gradient(180deg, rgba(255, 255, 255, .035), transparent 34%), var(--g-panel);
   --brk: linear-gradient(var(--g-gold), var(--g-gold)) left top / 9px 2px no-repeat, linear-gradient(var(--g-gold), var(--g-gold)) left top / 2px 9px no-repeat,
     linear-gradient(var(--g-gold), var(--g-gold)) right bottom / 9px 2px no-repeat, linear-gradient(var(--g-gold), var(--g-gold)) right bottom / 2px 9px no-repeat;
-  grid-template: "hud hud hud" 44px "left . foes" minmax(0, 1fr) "left bench foes" 46px "util plate go" 34px "util shop go" 78px / var(--side) minmax(0, 1fr) var(--side);
+  --mid: calc(var(--util) - var(--side) - 6px);
+  grid-template: "hud hud hud hud hud" 44px "left . . . foes" minmax(0, 1fr) "left . bench . foes" 18px "util util bench go go" 28px "util util plate go go" 18px "util util shop go go" 78px / var(--side) var(--mid) minmax(0, 1fr) var(--mid) var(--side);
   gap: 0 6px; padding-bottom: calc(4px + var(--sb, 0px)); background: var(--g-bg); color: var(--g-ink);
 }
 .large §§ { --t1: 11px; --t2: 11px; --t3: 13px; --t4: 16px; }
 §#cb::after { background:
-  linear-gradient(90deg, rgba(6, 9, 18, .82), rgba(6, 9, 18, .34) 17%, transparent 30%, transparent 70%, rgba(6, 9, 18, .34) 83%, rgba(6, 9, 18, .82)),
-  linear-gradient(180deg, rgba(6, 9, 18, .74), transparent 21%, transparent 66%, rgba(6, 9, 18, .52) 74%, #070a14 88%); }
-
+  linear-gradient(90deg, color-mix(in srgb, var(--g-bg) 82%, transparent), transparent 24%, transparent 76%, color-mix(in srgb, var(--g-bg) 82%, transparent)),
+  linear-gradient(180deg, transparent 58%, color-mix(in srgb, var(--g-bg) 60%, transparent) 70%, var(--g-bg) 86%); }
+/* the scenery steps back, a dark plate and an outline around every cell carry the board */
+§#cf { filter: brightness(.5) saturate(.7) blur(1.5px); }
+§#cg { background: none; }
+§#cg > .cells { position: absolute; inset: 0; overflow: visible; }
+§#cg > .cells > .plate { fill: var(--g-bg-2); fill-opacity: .74; stroke: var(--g-gold-dim); stroke-width: 1.5; }
+§#cg > .cells > .mid { fill: none; stroke: var(--g-gold-dim); stroke-width: 1; stroke-dasharray: 5 5; }
+§#cg > .cells > :is(.m, .e) { stroke-width: 1.4; stroke-linejoin: round; }
+§#cg > .cells > .m { fill: var(--g-cyan); fill-opacity: .13; stroke: var(--g-cyan); stroke-opacity: .62; }
+§#cg > .cells > .e { fill: var(--g-ember); fill-opacity: .1; stroke: var(--g-ember); stroke-opacity: .5; }
+§§.fighting #cg > .cells > .m { fill-opacity: .07; stroke-opacity: .42; }
+§§.fighting #cg > .cells > .e { fill-opacity: .06; stroke-opacity: .36; }
+§§:not(.fighting, .dragging) #cg .hx:not(.t, .to, .rng, .shd, .aim, .aimc) { background: none; }
+/* how many knights stand on the board: a chip beside it, not a watermark under the knights */
+§#cb > #cdep { inset: auto calc(var(--sr) + var(--side) + 12px) calc(152px + var(--sb, 0px)) auto; justify-content: center; gap: 5px; box-sizing: border-box; height: 28px; padding: 0 9px; border: 1px solid var(--g-line-2); background: var(--g-panel); color: var(--g-ink); opacity: 1; }
+§#cb > #cdep .icon { width: 14px; height: 14px; color: var(--g-gold); }
+§#cb > #cdep b { color: inherit; font-size: 14px; line-height: 1; font-variant-numeric: tabular-nums; }
+§#cb > #cdep.lack { border-color: var(--g-ember); color: var(--g-ember); opacity: 1; }
+§#cb > #cdep.lack .icon { color: inherit; }
+§#cb > #cint:has(~ *) { opacity: .9; }
+§§:has(> .cl > #ci > button:nth-of-type(4)) #cb > #cint { display: none; }
 /* ---------- top strip ---------- */
-§.hud { align-items: start; padding-top: 2px; }
-§.hud > .hud-side { height: 40px; }
+/* two halves: the back row of the board stands in the gap between them */
+§.hud { display: flex; align-items: flex-start; gap: 4px; padding-top: 2px; background: none; pointer-events: none; }
+§.hud > * > * { pointer-events: auto; }
+§.hud > .hud-side { flex: none; height: 40px; }
 §.hud button:is(#cx, #cset) { box-sizing: border-box; display: grid; place-items: center; width: 40px; min-width: 40px; height: 40px; min-height: 40px; margin: 0; padding: 0; border: 1px solid var(--g-line-2); border-radius: 0; background: var(--g-panel); color: var(--g-gold); box-shadow: none; }
 §.hud button:is(#cx, #cset) .icon { width: 16px; height: 16px; filter: none; }
-§.hc { box-sizing: border-box; height: 40px; gap: 10px; padding: 0 14px 0 4px; border: 1px solid var(--g-line); border-radius: 0; background: var(--box); text-shadow: none; }
-§.hc #cphase { box-sizing: border-box; position: relative; min-width: 46px; height: 30px; min-height: 30px; margin: 0; padding: 0 9px; border: 1px solid var(--g-gold-dim); border-radius: 0; background: var(--g-gold-wash); color: var(--g-gold); font-size: 12px; box-shadow: none; }
-§§.fighting .hc #cphase { border-color: rgba(255, 143, 107, .5); background: var(--g-ember-wash); color: var(--g-ember); }
-§.hc #cphase::before { content: ""; position: absolute; inset: -6px -4px; }
-§.hc #cr { gap: 8px; height: 38px; }
-§.hc #cr > strong { display: inline-flex; align-items: center; gap: 6px; color: var(--g-ink); font-size: 20px; --theia-family: var(--theia-serif); }
-§.hc #cr > strong::before { content: "ROUND"; color: var(--g-ink-3); font-size: 11px; letter-spacing: .12em; --theia-family: var(--face); font-family: var(--face); }
-§.hc #cr > .rds { display: flex; gap: 0; height: 38px; padding: 0 4px; border-inline: 1px solid var(--g-line); }
-§.hc #cr .round-step { position: relative; box-sizing: border-box; flex-direction: column; justify-content: center; gap: 2px; width: 28px; min-width: 28px; height: 38px; min-height: 38px; margin: 0; padding: 2px 0 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--g-ink-3); font-size: 11px; opacity: 1; }
-§.hc #cr .round-step::after { content: ""; position: absolute; inset: -1px -6px; }
+§.hc { box-sizing: border-box; flex: none; height: 40px; gap: 0; padding: 0; border: 0; border-radius: 0; background: var(--box); box-shadow: inset 0 0 0 1px var(--g-line); text-shadow: none; }
+§.hc #cphase { box-sizing: border-box; min-width: 44px; height: 40px; min-height: 40px; margin: 0; padding: 0 8px; border: 1px solid var(--g-gold-dim); border-radius: 0; background: var(--g-gold-wash); color: var(--g-gold); font-size: 13px; box-shadow: none; }
+§§.fighting .hc #cphase { border-color: color-mix(in srgb, var(--g-ember) 50%, transparent); background: var(--g-ember-wash); color: var(--g-ember); }
+§.hc #cr { gap: 0; height: 40px; }
+§.hc #cr > strong { display: none; }
+§.hc #cr > .rds { display: flex; gap: 0; height: 40px; padding: 0; }
+§.hc #cr .round-step { box-sizing: border-box; flex-direction: column; justify-content: center; gap: 2px; width: 40px; min-width: 40px; height: 40px; min-height: 40px; margin: 0; padding: 2px 0 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--g-ink-3); font-size: 12px; line-height: 1; opacity: 1; font-variant-numeric: tabular-nums; }
 §.hc #cr .round-step > .icon { width: 13px; height: 13px; filter: none; }
 §.hc #cr .round-step.silver > .icon { color: #d2e4ff; }
 §.hc #cr .round-step.gold > .icon { color: #ffcf70; }
 §.hc #cr .round-step.platinum > .icon { color: #aaf5e9; }
 §.hc #cr .round-step.prism > .icon { color: #e5bdff; }
-§.hc #cr .round-step[aria-current] { color: var(--g-ink); border-bottom-color: var(--g-gold); background: linear-gradient(0deg, var(--g-gold-wash), transparent); }
-§.hc #cr > small { max-width: 92px; overflow: hidden; color: var(--g-ink-2); font-size: 12px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
-§.hc #ctime:empty { display: none; }
-§.hc #ctime { display: inline-flex; align-items: center; gap: 5px; margin: 0; padding-left: 10px; border-left: 1px solid var(--g-line); color: var(--g-gold); }
-§.hc #ctime strong { color: var(--g-ink); font-size: 17px; font-variant-numeric: tabular-nums; }
-§.hc #ctime em { color: var(--g-ember); font-size: 11px; }
-
+§.hc #cr .round-step[aria-current] { color: var(--g-ink); border-bottom-color: var(--g-gold); background: linear-gradient(0deg, var(--g-gold-wash), transparent); font-size: 17px; --theia-family: var(--theia-serif); --theia-weight: 700; }
+/* opponent and clock: a fixed width, so the board does not move when the texts change */
+§.hvs { box-sizing: border-box; flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 8px; width: 160px; height: 40px; margin-left: auto; color: var(--g-ink-2); text-shadow: var(--lift); }
+§.hvs > #cfoe { min-width: 0; overflow: hidden; font-size: 12px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+§.hvs > #ctime:empty, §§:not(.fighting) .hvs > #ctime { display: none; }
+§.hvs > #ctime { display: inline-flex; flex: none; align-items: center; gap: 5px; margin: 0; padding: 0; color: var(--g-gold); }
+§.hvs > #ctime .icon { width: 14px; height: 14px; }
+§.hvs > #ctime strong { color: var(--g-ink); font-size: 17px; line-height: 1; font-variant-numeric: tabular-nums; }
+§.hvs > #ctime em { color: var(--g-ember); font-size: 11px; font-style: normal; line-height: 1; }
 /* ---------- left: synergies ---------- */
+/* two columns of icon chips; the name, the steps and the members are one tap away in #cpan */
 §.cl { grid-template: minmax(0, 1fr) / minmax(0, 1fr); width: 100%; }
-§#ct { box-sizing: border-box; align-self: start; width: 100%; max-height: 100%; gap: 0; margin: 0; padding: 0; border: 1px solid var(--g-line); border-radius: 0; background: var(--box); text-shadow: none; }
-§#ct .trait-title { top: 0; width: 100%; display: flex; flex: 0 0 22px; align-items: center; gap: 6px; box-sizing: border-box; height: 22px; padding: 0 8px; border-bottom: 1px solid var(--g-line); background: var(--g-panel-solid); color: var(--g-ink); font-size: 12px; letter-spacing: 0; text-shadow: none; }
-§#ct .trait-title::before { content: ""; width: 5px; height: 5px; background: var(--g-gold); transform: rotate(45deg); }
-§#ct > .dim { padding: 7px 8px; color: var(--g-ink-2); font-size: 11px; line-height: 1.4; word-break: keep-all; }
-§#ct > .offs { gap: 0; margin: 0; }
-§#ct .tr.tr:not(.ld) {
-  position: relative; display: grid; grid-template: minmax(0, 1fr) / 20px minmax(0, 1fr) auto; align-items: center; align-content: stretch; gap: 0 5px; box-sizing: border-box;
-  flex: 0 0 27px; width: 100%; height: 27px; min-height: 27px; max-height: 27px; margin: 0; padding: 0 8px 2px 6px; border: 0; border-bottom: 1px solid var(--g-line); border-radius: 0; background: none; box-shadow: none; text-shadow: none; opacity: 1;
+§#ct { box-sizing: border-box; display: grid; grid-template-columns: 42px 42px; grid-auto-rows: 40px; align-self: start; align-content: start; width: 100%; max-height: 100%; gap: 4px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; text-shadow: none; scrollbar-width: none; }
+§#ct .trait-title { display: none; }
+§#ct > .dim { grid-column: 1 / -1; box-sizing: border-box; padding: 7px 8px; height: max-content; border: 1px solid var(--g-line); background: var(--g-panel); color: var(--g-ink-2); font-size: 11px; line-height: 1.4; word-break: keep-all; }
+§#ct > .offs { display: contents; }
+§#ct .tr.tr {
+  position: relative; display: grid; grid-template: 21px 12px / 100%; place-items: center; place-content: center; gap: 1px 0; box-sizing: border-box; flex: none; width: 42px; height: 40px; min-height: 40px; max-height: 40px;
+  margin: 0; padding: 0; border: 1px solid var(--g-line); border-radius: 0; background: var(--g-panel); box-shadow: none; text-shadow: none; opacity: 1;
 }
-§#ct .tr.act:not(.ld) { background: linear-gradient(90deg, rgba(227, 189, 116, .2), rgba(227, 189, 116, .03)); box-shadow: inset 2px 0 0 var(--g-gold); }
-§#ct .tr.tr:not(.ld) > .hex { grid-area: 1 / 1; display: grid; place-items: center; width: 18px; height: 18px; margin: 0; border: 0; clip-path: none; background: none; color: var(--g-ink-3); box-shadow: none; }
-§#ct .tr.act:not(.ld) > .hex { width: 18px; height: 18px; background: var(--g-gold); color: #1a1308; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+§#ct .tr.act.act { border-color: var(--g-gold-dim); background: linear-gradient(180deg, var(--g-gold-wash), transparent), var(--g-panel-solid); }
+§#ct .tr.tr:not(.ld) > .hex { grid-area: 1 / 1; display: grid; place-items: center; width: 20px; height: 20px; margin: 0; border: 0; clip-path: none; background: none; color: var(--g-ink-3); box-shadow: none; }
+§#ct .tr.act:not(.ld) > .hex { width: 21px; height: 21px; background: var(--g-gold); color: #1a1308; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
 §#ct .tr.act.max:not(.ld) > .hex { background: var(--g-gold-hi); }
-§#ct .tr > .hex > .icon { width: 13px; height: 13px; filter: none; }
-§#ct .tr.act > .hex > .icon { width: 11px; height: 11px; }
-§#ct .tr.tr:not(.ld) > span:not(.trait-meter) { grid-area: 1 / 2; justify-self: stretch; margin: 0; padding: 0; overflow: hidden; border-radius: 0; background: none; color: var(--g-ink-3); font-size: 12px; line-height: 1.2; text-align: left; text-overflow: ellipsis; white-space: nowrap; text-shadow: none; box-shadow: none; }
-§#ct .tr.act:not(.ld) > span:not(.trait-meter) { color: var(--g-ink); --theia-weight: 700; }
-§#ct .tr.near.off:not(.ld) > span:not(.trait-meter) { color: var(--g-ink-2); }
-§#ct .tr.tr:not(.ld) > b { grid-area: 1 / 3; color: var(--g-ink-3); font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; }
-§#ct .tr.act:not(.ld) > b { color: var(--g-gold); font-size: 13px; }
-§#ct .tr.near.off:not(.ld) > b { color: var(--g-ink-2); }
-§#ct .tr.tr:not(.ld) > b > s { color: var(--g-ink-3); font-size: 11px; text-decoration: none; }
-§#ct .tr.act:not(.ld) > b > s { color: var(--g-ink-2); }
-§#ct .tr.tr:not(.ld) > .trait-meter { position: absolute; inset: auto 0 -1px 0; height: 2px; gap: 2px; margin: 0; }
+§#ct .tr > .hex > .icon { width: 16px; height: 16px; filter: none; }
+§#ct .tr.act > .hex > .icon { width: 13px; height: 13px; }
+§#ct .tr.tr > span:not(.trait-meter) { display: none; }
+§#ct .tr.near.off:not(.ld) > :is(.hex, b) { color: var(--g-ink-2); }
+§#ct .tr.near.off:not(.ld) { border-style: dashed; border-color: var(--g-gold-dim); }
+§#ct .tr.tr:not(.ld) > b { grid-area: 2 / 1; width: auto; color: var(--g-ink-3); font-size: 12px; line-height: 12px; text-align: center; font-variant-numeric: tabular-nums; }
+§#ct .tr.act:not(.ld) > b { color: var(--g-gold-hi); font-size: 12px; }
+§#ct .tr.tr:not(.ld) > b > s { color: inherit; font-size: 11px; opacity: .8; text-decoration: none; }
+§#ct .tr.tr:not(.ld) > .trait-meter { position: absolute; inset: auto 0 0 0; display: flex; height: 2px; gap: 2px; margin: 0; }
 §#ct .tr > .trait-meter > i { height: 2px; border-radius: 0; background: rgba(255, 255, 255, .1); box-shadow: none; }
 §#ct .tr > .trait-meter > .filled { background: var(--g-gold); box-shadow: none; }
-§#ct .tr.on { background: var(--brk), rgba(227, 189, 116, .16); }
+§#ct .tr.on.on { border: 1px solid var(--g-gold); box-shadow: 0 0 0 1px var(--g-gold); }
 §#ct .tr:focus-visible { outline: 1px solid var(--g-gold); outline-offset: -2px; }
-§#ct > .tr.ld { position: static; display: flex; align-items: center; gap: 6px; box-sizing: border-box; flex: 0 0 27px; width: 100%; height: 27px; min-height: 27px; max-height: 27px; margin: 0; padding: 0 8px; border: 0; border-bottom: 1px solid var(--g-line); background: none; color: var(--g-gold); font-size: 12px; text-shadow: none; }
-§#ct > .tr.ld > .icon { width: 15px; height: 15px; color: var(--g-gold); }
-
+§#ct > .tr.ld { grid-template: 1fr / 1fr; border-color: var(--g-gold-dim); color: var(--g-gold); }
+§#ct > .tr.ld > .icon { width: 21px; height: 21px; margin: 0; color: var(--g-gold); }
 /* ---------- items ---------- */
-§.cl > #ci { inset: 0 auto auto calc(100% + 6px); height: calc(100% - 48px); max-height: none; gap: 3px; }
-§.cl > #ci > button { box-sizing: border-box; width: 34px; min-width: 34px; height: 34px; min-height: 34px; padding: 0; border: 1px solid var(--g-line-2); border-radius: 0; background: var(--g-panel-solid); }
-§.cl > #ci > button::after { content: ""; position: absolute; inset: -3px; }
-§.cl > #ci > button > .it { --it-size: 30px; border-radius: 0; box-shadow: none; }
+§.cl > #ci { inset: 0 auto auto calc(100% + 6px); display: grid; grid-template-columns: 40px; grid-auto-rows: 40px; align-content: start; width: max-content; height: auto; max-height: calc(100% - 18px); overflow: hidden auto; gap: 3px; scrollbar-width: none; }
+/* more than four: two columns that scroll, so the bag never lies over the cells of the board */
+§.cl > #ci:has(> button:nth-of-type(5)) { grid-template-columns: 40px 40px; }
+§.cl > :is(#ci, #ct).more { -webkit-mask-image: linear-gradient(0deg, transparent, #000 26px); mask-image: linear-gradient(0deg, transparent, #000 26px); }
+§.cl::after { content: none; }
+§.cl > #ci > button { box-sizing: border-box; width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; border: 1px solid var(--g-line-2); border-radius: 0; background: var(--g-panel-solid); }
+§.cl > #ci > button > .it { --it-size: 36px; border-radius: 0; box-shadow: none; }
 §.cl > #ci > button:has(> .it.full) { border-color: var(--g-gold-dim); }
 §.cl > #ci > button.on { border-color: var(--g-gold); box-shadow: 0 0 0 1px var(--g-gold); }
 §.cl > #ci > button.to { border-color: var(--g-gold-hi); outline: 2px solid var(--g-gold); outline-offset: 0; }
@@ -184,12 +205,11 @@
 
 /* ---------- panel beside the list: synergy, item, scouting ---------- */
 §.cl > #cpan:not([hidden]), §.cl > #cpan:not([hidden]):has(> .pb) {
-  box-sizing: border-box; inset: 0 auto auto calc(100% + 46px); width: 216px; max-width: none; max-height: calc(100% - 4px); padding: 0; border: 1px solid var(--g-gold-dim); border-image: none; border-radius: 0;
+  box-sizing: border-box; inset: 0 auto auto calc(100% + 52px); width: 216px; max-width: none; max-height: calc(100% + 26px); padding: 0; border: 1px solid var(--g-gold-dim); border-image: none; border-radius: 0;
   background: var(--g-dots), linear-gradient(180deg, rgba(227, 189, 116, .07), transparent 26%), var(--g-panel-solid); box-shadow: var(--g-shadow); color: var(--g-ink); text-shadow: none;
 }
-§.cl:has(#ci > button:nth-of-type(6)) > #cpan:not([hidden]) { left: calc(100% + 83px); }
-§.cl:has(#ci > button:nth-of-type(11)) > #cpan:not([hidden]) { left: calc(100% + 120px); }
-§#cpan > .px { box-sizing: border-box; gap: 7px; width: 100%; height: 36px; min-height: 36px; padding: 0 10px; border: 0; border-bottom: 1px solid var(--g-line); border-radius: 0; background: none; color: var(--g-ink); text-shadow: none; }
+§.cl:has(#ci > button:nth-of-type(5)) > #cpan:not([hidden]) { left: calc(100% + 95px); }
+§#cpan > .px { box-sizing: border-box; gap: 7px; width: 100%; height: 40px; min-height: 40px; padding: 0 10px; border: 0; border-bottom: 1px solid var(--g-line); border-radius: 0; background: none; color: var(--g-ink); text-shadow: none; }
 §#cpan > .px > .icon { width: 13px; height: 13px; color: var(--g-gold); }
 §#cpan > .px > b { color: var(--g-ink); font-size: 15px; --theia-family: var(--theia-serif); }
 §#cpan > .px > .kind { order: 3; margin: 0 0 0 auto; padding: 0; border: 0; background: none; color: var(--g-gold); font-size: 11px; }
@@ -218,50 +238,48 @@
 §#cpan .mix > li > button > em { padding: 3px 5px; border-radius: 0; background: var(--g-gold); color: #1a1308; font-size: 11px; line-height: 1; --theia-weight: 700; }
 
 /* ---------- right: players ---------- */
-§#cp#cp { box-sizing: border-box; align-self: stretch; width: 100%; max-width: none; margin: 0; padding: 0; gap: 0; border: 1px solid var(--g-line); background: var(--box); }
+/* face and health only, two columns; a tap opens the scouting panel with the name, level, gold and synergies */
+§#cp#cp { box-sizing: border-box; display: grid; grid-template: repeat(4, minmax(40px, 1fr)) / 42px 42px; align-self: stretch; width: 100%; max-width: none; margin: 0; padding: 0 0 4px; gap: 4px; border: 0; background: none; }
 §#cp > button.home, §#cp > button {
-  position: relative; box-sizing: border-box; display: grid; grid-template: minmax(0, 1fr) 6px / 24px minmax(0, 1fr) auto; align-content: center; align-items: center; gap: 0 6px;
-  flex: 1 1 0; width: 100%; min-height: 24px; max-height: 32px; margin: 0; padding: 2px 7px 2px 3px; border: 0; border-bottom: 1px solid var(--g-line); border-radius: 0; background: none; box-shadow: none; text-shadow: none; opacity: 1;
+  position: relative; box-sizing: border-box; display: block; width: 42px; height: 100%; min-height: 40px; max-height: 54px; margin: 0; padding: 0; overflow: hidden; border: 1px solid var(--g-line-2); border-radius: 0; background: var(--g-panel-solid); box-shadow: none; text-shadow: none; opacity: 1;
 }
-§#cp > button:last-child { border-bottom: 0; }
-§#cp > button > .pic.pic { grid-area: 1 / 1 / 3 / 2; order: 0; display: block; box-sizing: border-box; width: 24px; height: 100%; max-height: 24px; border: 1px solid var(--g-line-2); border-radius: 0; background: var(--g-panel-solid); }
-§#cp > button > .pic.pic > s { display: block; width: 100%; height: 100%; border-radius: 0; }
-§#cp > button > span { grid-area: 1 / 2; min-width: 0; overflow: hidden; color: var(--g-ink-2); font-size: 12px; line-height: 1.15; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
-§#cp > button > b { grid-area: 1 / 3; margin: 0; padding: 0; background: none; color: var(--g-ink); font-size: 13px; line-height: 1; text-align: right; font-variant-numeric: tabular-nums; text-shadow: none; }
-§#cp > button > .hpg { grid-area: 2 / 2 / 3 / 4; position: relative; display: block; height: 3px; overflow: hidden; background: rgba(255, 255, 255, .13); text-decoration: none; }
+§#cp > button > .pic.pic, §#cp > button.me > .pic.pic { position: absolute; inset: 0 0 auto; display: block; width: 40px; height: 40px; max-height: none; border: 0; border-radius: 0; background: none; }
+§#cp > button > .pic.pic > s, §#cp > button.me > .pic.pic > s { display: block; width: 100%; height: 100%; border-radius: 0; }
+§#cp > button::before { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 26px; background: linear-gradient(0deg, var(--g-panel-solid) 58%, transparent); }
+§#cp > button > :is(span, b) { position: absolute; z-index: 2; inset: auto 0 5px; margin: 0; padding: 0; background: none; color: var(--g-ink); font-size: 13px; line-height: 13px; text-align: center; font-variant-numeric: tabular-nums; text-shadow: var(--lift); }
+§#cp > button > span { display: none; }
+§#cp > button > .hpg { position: absolute; z-index: 2; inset: auto 0 0; display: block; height: 4px; overflow: hidden; background: rgba(255, 255, 255, .13); text-decoration: none; }
 §#cp > button > .hpg > i { display: block; height: 100%; background: var(--g-down); }
-§#cp > button.me { background: var(--brk), linear-gradient(90deg, rgba(227, 189, 116, .2), rgba(227, 189, 116, .05)); }
-§#cp > button.me > :is(span, b) { color: var(--g-gold-hi); }
+§#cp > button.me { border-color: var(--g-gold); box-shadow: 0 0 0 1px var(--g-gold); }
+§#cp > button.me > b { color: var(--g-gold-hi); }
 §#cp > button.me > .hpg > i { background: linear-gradient(90deg, var(--g-gold-lo), var(--g-gold-hi)); }
-§#cp > button.me > .pic.pic { width: 24px; height: 100%; border-color: var(--g-gold-dim); }
-§#cp > button.me > .pic.pic > s { width: 100%; height: 100%; }
-§#cp > button.pal > :is(span, b) { color: var(--g-up); }
+§#cp > button.pal { border-color: var(--g-up); }
+§#cp > button.pal > b { color: var(--g-up); }
 §#cp > button.pal > .hpg > i { background: var(--g-up); }
-§#cp > button.vs { background: linear-gradient(90deg, var(--g-ember-wash), transparent); box-shadow: inset 2px 0 0 var(--g-ember); }
+§#cp > button.vs { border-color: var(--g-ember); box-shadow: 0 0 0 1px var(--g-ember); }
 §#cp > button.vs > b { color: var(--g-ember); font-size: 13px; }
-§#cp > button.peek { background: var(--g-panel-hi); box-shadow: inset 0 0 0 1px var(--g-gold-dim); }
-§#cp > button.home > span { color: var(--g-gold-hi); }
-§#cp > button.out > :is(span, b) { color: var(--g-ink-3); }
-§#cp > button.out > b { font-size: 12px; }
-§#cp > button.out > .pic.pic { opacity: .5; filter: grayscale(1); }
-§#cp > button:is(.t0, .t1, .t2, .t3)::after { inset: 3px auto auto 3px; }
-
+§#cp > button.peek { border-color: var(--g-cyan); box-shadow: 0 0 0 1px var(--g-cyan), var(--g-cyan-glow); }
+§#cp > button.home > b { display: none; }
+§#cp > button.home > span { display: block; color: var(--g-gold-hi); font-size: 12px; --theia-weight: 700; }
+§#cp > button.out > b { color: var(--g-ink-2); font-size: 12px; }
+§#cp > button.out > .pic.pic { opacity: .45; filter: grayscale(1); }
+§#cp > button:is(.t0, .t1, .t2, .t3)::after { inset: 3px auto auto 3px; z-index: 2; }
 /* ---------- damage list ---------- */
-§#cdmg#cdmg:not(.open):not([hidden]) { grid-area: go; inset: 0 0 auto 0; z-index: 3; }
-§#cdmg#cdmg > button.dt { box-sizing: border-box; width: 100%; height: 34px; min-height: 34px; padding: 0 10px; border: 1px solid var(--g-line-2); border-image: none; border-radius: 0; background: var(--g-panel); color: var(--g-ink-2); font-size: 12px; text-shadow: none; }
-§#cdmg#cdmg > button.dt::after { content: ""; position: absolute; inset: -4px 0; }
+§#cdmg#cdmg:not(.open):not([hidden]) { grid-area: go; inset: 0 0 auto 44px; z-index: 3; }
+§#cdmg#cdmg > button.dt { box-sizing: border-box; width: 100%; height: 40px; min-height: 40px; padding: 0 4px; border: 1px solid var(--g-line-2); border-image: none; border-radius: 0; background: var(--g-panel); color: var(--g-ink-2); font-size: 12px; text-shadow: none; }
 §§:has(> #cdmg:not(.open, [hidden])) > #cp#cp { margin-bottom: 0; }
 §#cdmg#cdmg.open:not([hidden]) {
-  box-sizing: border-box; inset: 0 0 auto auto; width: 188px; max-height: 100%; padding: 8px; border: 1px solid var(--g-gold-dim); border-image: none; border-radius: 0;
+  box-sizing: border-box; inset: 0 0 auto auto; width: 188px; max-height: 100%; padding: 6px; border: 1px solid var(--g-gold-dim); border-image: none; border-radius: 0;
   background: var(--g-dots), linear-gradient(180deg, rgba(227, 189, 116, .07), transparent 26%), var(--g-panel-solid); box-shadow: var(--g-shadow); color: var(--g-ink);
 }
-§#cdmg.open > header { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 36px; gap: 0; }
-§#cdmg.open button:not(.dt) { position: relative; height: 32px; min-height: 32px; border: 1px solid var(--g-line-2); border-radius: 0; background: none; color: var(--g-ink-2); font-size: 12px; text-shadow: none; }
-§#cdmg.open button:not(.dt)::after { content: ""; position: absolute; inset: -4px 0; }
+§#cdmg.open > header { grid-template-columns: minmax(40px, 1fr) minmax(40px, 1fr) auto 40px; gap: 0; }
+§#cdmg.open button:not(.dt) { height: 40px; min-height: 40px; border: 1px solid var(--g-line-2); border-radius: 0; background: none; color: var(--g-ink-2); font-size: 12px; text-shadow: none; }
 §#cdmg.open > header > button + button { border-left: 0; }
 §#cdmg.open > header > button[aria-pressed="true"] { border-color: var(--g-gold); background: var(--g-gold); color: #1a1308; }
-§#cdmg.open > header > .dx { font-size: 17px; }
-§#cdmg.open > ol { grid-auto-rows: 27px; margin: 6px 0; scrollbar-color: var(--g-gold-dim) transparent; }
+§#cdmg.open > header > .dx { grid-column: -2; font-size: 17px; }
+§#cdmg.open > header > .dm2 { grid-area: 1 / 3; width: auto; min-width: 0; padding: 0 3px; color: var(--g-gold); }
+§§:has(> #cdmg.open:not([hidden])) #cb > #cdep { visibility: hidden; }
+§#cdmg.open > ol { grid-auto-rows: 26px; margin: 4px 0; scrollbar-color: var(--g-gold-dim) transparent; }
 §#cdmg.open li { grid-template-columns: 24px minmax(0, 1fr); gap: 7px; border-bottom: 1px solid var(--g-line); }
 §#cdmg.open li > i { width: 23px; height: 23px; border: 1px solid var(--g-line-2); border-radius: 0; background-color: var(--g-panel-solid); box-shadow: none; }
 §#cdmg.open li > span { gap: 8px; }
@@ -271,16 +289,17 @@
 
 /* ---------- board: bars, stars, names, bench ---------- */
 §.cu .bars > u:first-child { box-sizing: border-box; height: 8px; border: 1px solid #06070a; border-radius: 0; background: #1b1d22; box-shadow: 0 0 0 1px rgba(255, 255, 255, .16); }
-§.cu:not(.boss) .bars { width: 40px; }
+§.cu:not(.boss) .bars { width: var(--bw, 36px); }
 §.cu .bars > .mn { box-sizing: border-box; height: 4px; margin-top: 1px; border: 1px solid #06070a; border-top: 0; background: #1b1d22; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1); }
-§.cu .bars > .rk { inset: -2px auto auto -19px; width: 18px; height: 14px; border: 0; background: rgba(8, 9, 12, .86); filter: none; }
-§.cu .bars > .rk > .icon { width: 14px; height: 12px; }
+§.cu .bars > .rk { inset: -1px auto auto -14px; width: 13px; height: 14px; border: 0; background: rgba(8, 9, 12, .86); filter: none; }
+§.cu .bars > .rk > .icon { width: 12px; height: 11px; }
+§.cu .bars > .rk.r1 { display: none; } /* no mark means the first grade */
 §.cu .bars > .its .it { --it-size: 15px; border-radius: 0; box-shadow: 0 0 0 1px #06070a; }
 §#cn#cn { height: 46px; gap: 3px; padding: 0; }
 §#cn#cn::before { content: none; }
 §#cn#cn::after { inset: auto 0 0; z-index: -1; height: 1px; clip-path: none; background: var(--g-line-2); }
 /* the shelf is painted under the 3D knights (#cg lies below the canvas), the name strips above them */
-§#cg::after { content: ""; position: absolute; left: calc(var(--sl) + var(--side) + 6px); right: calc(var(--sr) + var(--side) + 6px); bottom: calc(116px + var(--sb, 0px)); height: 46px; pointer-events: none;
+§#cg::after { content: ""; position: absolute; left: calc(var(--sl) + var(--util) + 6px); right: calc(var(--sr) + var(--util) + 6px); bottom: calc(100px + var(--sb, 0px)); height: 46px; pointer-events: none;
   background: linear-gradient(180deg, var(--g-gold-dim), var(--g-gold-dim)) top / 100% 1px no-repeat, linear-gradient(180deg, rgba(10, 12, 16, .78), rgba(10, 12, 16, .94)); }
 §#cn#cn > .bs { height: 46px; border: 0; background: linear-gradient(90deg, var(--g-line-2), var(--g-line-2)) right bottom / 1px 100% no-repeat; }
 §#cn#cn > .bs:last-child { background: none; }
@@ -292,35 +311,38 @@
 §#cn#cn .bu > .rk > .icon { width: 13px; height: 11px; }
 
 /* ---------- bottom: economy strip ---------- */
-§.cplate { box-sizing: border-box; display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 2px 0 8px; border: 1px solid var(--g-line); border-bottom: 0; background: var(--box); }
-§.cplate > #codds { display: flex; flex: 0 1 auto; gap: 7px; width: auto; min-width: 0; height: auto; margin: 0; padding: 0; overflow: hidden; }
-§#codds > span { gap: 4px; padding: 0; border: 0; background: none; color: var(--g-ink); font-size: 12px; font-variant-numeric: tabular-nums; }
+/* one line of facts above the shop; what can be tapped (gold, level, lock) sits in the blocks beside it */
+§.cplate { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 18px; padding: 0 6px; border: 0; background: linear-gradient(0deg, var(--g-panel-solid), var(--g-panel)); }
+§.cplate > #codds { display: flex; flex: 0 1 auto; gap: 12px; width: auto; min-width: 0; height: auto; margin: 0; padding: 0; overflow: hidden; }
+§#codds > span { display: flex; align-items: center; gap: 4px; padding: 0; border: 0; background: none; color: var(--g-ink); font-size: 12px; line-height: 14px; font-variant-numeric: tabular-nums; }
 §#codds > span.nil { opacity: .4; }
-§#codds > span > i { box-sizing: border-box; display: grid; place-items: center; width: 15px; height: 15px; border: 1px solid var(--rar); border-radius: 0; background: none; color: var(--rar); font-size: 11px; line-height: 1; text-shadow: none; }
+§#codds > span > i { box-sizing: border-box; display: grid; place-items: center; width: 14px; height: 14px; border: 1px solid var(--rar); border-radius: 0; background: none; color: var(--rar); font-size: 11px; line-height: 1; text-shadow: none; }
 §:is(#codds > .o1, #cshop > .c1) { --rar: var(--g-r1); }
 §:is(#codds > .o2, #cshop > .c2) { --rar: var(--g-r2); }
 §:is(#codds > .o3, #cshop > .c3) { --rar: var(--g-r3); }
 §:is(#codds > .o4, #cshop > .c4) { --rar: var(--g-r4); }
 §:is(#codds > .o5, #cshop > .c5) { --rar: var(--g-r5); }
-§.cplate > #cgold { box-sizing: border-box; flex: none; gap: 5px; height: 26px; min-height: 26px; margin: 0 0 0 auto; padding: 0 9px 0 6px; border: 1px solid var(--g-gold-dim); border-radius: 2px; background: var(--g-gold-wash); position: relative; }
-§.cplate > #cgold::after { content: ""; position: absolute; inset: -5px -2px; }
-§.cplate > #cgold b { color: var(--g-gold-hi); font-size: 16px; line-height: 1; font-variant-numeric: tabular-nums; }
-§.cplate > #cgold .icon { width: 16px; height: 16px; filter: none; }
-§.cplate > #clv { gap: 4px; height: 26px; padding: 0; font-size: 12px; }
-§#clv > span:not(.interest-meter) { box-sizing: border-box; display: inline-flex; align-items: center; height: 22px; margin: 0; padding: 0 7px; border: 1px solid var(--g-line); border-radius: 2px; background: rgba(255, 255, 255, .05); color: var(--g-ink-2); font-size: 11px; line-height: 1; font-variant-numeric: tabular-nums; }
+§.cplate > #clv { display: flex; flex: none; gap: 9px; height: 18px; padding: 0; font-size: 12px; }
+§#clv > span:not(.interest-meter) { display: inline-flex; align-items: center; height: 18px; margin: 0; padding: 0; border: 0; background: none; color: var(--g-gold); font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; }
 §.cplate > #clv > .interest-meter { display: none; }
-§#clv > span.streak { border-color: rgba(255, 143, 107, .4); background: var(--g-ember-wash); color: #ffc0ab; }
-§.cplate > #clock { box-sizing: border-box; flex: none; display: grid; place-items: center; width: 40px; height: 32px; min-height: 32px; padding: 0; border: 0; border-left: 1px solid var(--g-line); border-radius: 0; background: none; color: var(--g-ink-2); position: relative; }
-§.cplate > #clock::after { content: ""; position: absolute; inset: -4px -3px; }
-§.cplate > #clock.on { background: var(--g-gold-wash); }
-§.cplate > #clock .icon { width: 17px; height: 17px; filter: none; }
-
+§#clv > span.streak { color: var(--g-ember); }
+§§ > #clock { grid-area: go; align-self: start; justify-self: start; z-index: 3; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; height: 40px; min-height: 40px; margin: 0; padding: 0; border: 1px solid var(--g-line-2); border-radius: 0; background: var(--g-panel); color: var(--g-ink-2); font-size: 12px; }
+§§ > #clock::after { content: "상점 잠금"; position: static; inset: auto; font-family: var(--theia-family); }
+§§ > #clock.on { border-color: var(--g-gold); background: var(--g-gold-wash), var(--g-panel); color: var(--g-gold); }
+§§ > #clock.on::after { content: "상점 잠김"; }
+§§ > #clock .icon { width: 16px; height: 16px; filter: none; }
+§§:has(> #cdmg:not(.open, [hidden])) > #clock { width: 40px; }
+§§:has(> #cdmg:not(.open, [hidden])) > #clock::after { content: none; }
 /* ---------- bottom left: level, experience, reroll ---------- */
-§.cbt { box-sizing: border-box; display: grid; grid-template-rows: 28px 40px 40px; gap: 2px; width: 100%; height: 112px; padding: 0; }
-§.cbt > #cxl { box-sizing: border-box; position: relative; display: flex; flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 6px; width: 100%; height: 28px; min-height: 28px; margin: 0; padding: 5px 8px 0; border: 1px solid var(--g-line); border-radius: 0; background: var(--box); color: var(--g-ink); text-shadow: none; }
+§.cbt { box-sizing: border-box; display: grid; grid-template: "lv gold" 40px "xp xp" 40px "re re" 40px / minmax(0, 1fr) 56px; gap: 2px; align-self: end; width: 100%; height: 124px; padding: 0; }
+§.cbt > #cxl { grid-area: lv; box-sizing: border-box; position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 3px; width: 100%; height: 40px; min-height: 40px; margin: 0; padding: 5px 7px 0; border: 1px solid var(--g-line); border-radius: 0; background: var(--box); color: var(--g-ink); text-shadow: none; }
 §.cbt > #cxl > b { color: var(--g-ink); font-size: 13px; line-height: 1; }
-§.cbt > #cxl > small { margin: 0; color: var(--g-ink-2); font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; }
-§.cbt > #cxl::after { content: ""; position: absolute; inset: -7px 0; }
+§.cbt > #cxl > small { margin: 0; color: var(--g-ink-2); font-size: 11px; line-height: 1; font-variant-numeric: tabular-nums; }
+§.cbt > #cgold { grid-area: gold; box-sizing: border-box; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 40px; min-height: 40px; margin: 0; padding: 0; border: 1px solid var(--g-gold-dim); border-radius: 0; background: var(--g-gold-wash), var(--g-panel-solid); }
+§.cbt > #cgold b { color: var(--g-gold-hi); font-size: 16px; line-height: 1; font-variant-numeric: tabular-nums; }
+§.cbt > #cgold .icon { width: 15px; height: 15px; filter: none; }
+§.cbt > #cxp { grid-area: xp; }
+§.cbt > #cre { grid-area: re; }
 §.cbt > #cxl > i { position: absolute; inset: auto 7px 3px; width: auto; height: 4px; border-radius: 0; background: linear-gradient(90deg, var(--g-cyan-lo, #2d88b5), var(--g-cyan, #64d2ff) 60%, var(--g-gold-hi)) left / var(--x, 0%) 100% no-repeat, rgba(255, 255, 255, .13); }
 §.cbt > #cxl > i::before, §.cbt > #cxl > i::after { content: none; }
 §.cbt > button:is(#cxp, #cre) { box-sizing: border-box; display: flex; flex-direction: row; justify-content: flex-start; align-items: center; gap: 6px; width: 100%; height: 40px; min-height: 40px; margin: 0; padding: 0 8px; border: 1px solid var(--g-line-2); border-radius: 0; background: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)), var(--g-panel-solid); box-shadow: none; color: var(--g-ink); text-shadow: none; opacity: 1; }
@@ -359,7 +381,7 @@
 
 /* ---------- bottom right: start, tactic ---------- */
 §.cgo { padding: 0; align-items: end; }
-§.cgo #cgo2 { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 74px; min-height: 74px; margin: 0; padding: 0 6px; border: 1px solid var(--g-line-2); border-radius: 0; background: var(--g-panel); box-shadow: none; text-align: center; text-shadow: none; opacity: 1; }
+§.cgo #cgo2 { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; height: 80px; min-height: 80px; margin: 0; padding: 0 6px; border: 1px solid var(--g-line-2); border-radius: 0; background: var(--g-panel); box-shadow: none; text-align: center; text-shadow: none; opacity: 1; }
 §.cgo #cgo2 > .blade { display: none; }
 §.cgo #cgo2 > strong { order: 1; color: var(--g-ink-3); font-size: 18px; line-height: 1; letter-spacing: 0; text-shadow: none; --theia-family: var(--theia-serif); }
 §.cgo #cgo2 > small { order: 2; color: var(--g-ink-3); font-size: 11px; line-height: 1; text-shadow: none; --theia-weight: 700; }
@@ -367,7 +389,7 @@
 §.cgo #cgo2:enabled { border-color: var(--g-gold-hi); background: linear-gradient(180deg, var(--g-gold-hi), var(--g-gold) 55%, #c79a50); box-shadow: 0 6px 18px rgba(227, 189, 116, .22), inset 0 1px 0 rgba(255, 255, 255, .5); }
 §.cgo #cgo2:enabled > strong { color: #1a1308; font-size: 20px; }
 §.cgo #cgo2:enabled > small { color: #4b3713; }
-§#cld:not([hidden]) { box-sizing: border-box; display: grid; grid-template: "pic name" 1fr "pic state" auto / 40px minmax(0, 1fr); align-content: center; gap: 4px 8px; width: 100%; height: 72px; min-height: 72px; margin: 0; padding: 10px 8px; border: 1px solid var(--g-line-2); border-radius: 0; background: var(--box); box-shadow: none; color: var(--g-ink-3); text-shadow: none; }
+§#cld:not([hidden]) { box-sizing: border-box; display: grid; grid-template: "pic name" 1fr "pic state" auto / 40px minmax(0, 1fr); align-content: center; gap: 4px 8px; align-self: end; width: 100%; height: 80px; min-height: 80px; margin: 0; padding: 10px 8px; border: 1px solid var(--g-line-2); border-radius: 0; background: var(--box); box-shadow: none; color: var(--g-ink-3); text-shadow: none; }
 §#cld > .blade { display: none; }
 §#cld > .lready { display: contents; }
 §#cld .lpic { grid-area: pic; align-self: center; width: 40px; height: 46px; border: 1px solid var(--g-line-2); border-radius: 0; }
@@ -381,7 +403,7 @@
 /* ---------- unit card, tips, round note ---------- */
 §§ > #cinfo.bench-info:not([hidden]) {
   /* grid-area auto: with a grid area the box was placed from that cell, not from the screen corner the script measures */
-  grid-area: auto; box-sizing: border-box; grid-template: auto auto 1fr / 62px minmax(0, 1fr); gap: 5px 10px; width: 322px; max-height: calc(100cqh - 212px - var(--sb, 0px)); padding: 7px 10px 7px 8px; border: 1px solid var(--g-gold-dim); border-image: none; border-radius: 0;
+  grid-area: auto; box-sizing: border-box; grid-template: auto auto 1fr / 62px minmax(0, 1fr); gap: 5px 10px; width: 322px; max-height: calc(100cqh - 196px - var(--sb, 0px)); padding: 7px 10px 7px 8px; border: 1px solid var(--g-gold-dim); border-image: none; border-radius: 0;
   background: var(--g-dots), linear-gradient(180deg, rgba(227, 189, 116, .07), transparent 26%), var(--g-panel-solid); box-shadow: var(--g-shadow); color: var(--g-ink); text-shadow: none; scrollbar-width: thin; scrollbar-color: var(--g-gold-dim) transparent;
 }
 /* low and wide, so it ends above the bench: portrait and buttons left, text right */
@@ -412,14 +434,50 @@
 §#cround-detail :is(p, li) { color: var(--g-ink-2); font-size: 12px; }
 §#cround-detail #cround-close { inset: 0 0 auto auto; width: 40px; height: 40px; font-size: 18px; color: var(--g-ink-2); }
 
+/* ---------- friend status ---------- */
+/* stacked in the gap between the board and the participants, clear of the cells */
+§#cb > #cduo:not([hidden]) {
+  inset: 48px calc(var(--sr) + var(--side) + 6px) auto auto; box-sizing: border-box; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 2px 4px;
+  width: 84px; max-width: none; height: auto; padding: 5px 6px; border: 1px solid var(--g-line-2); border-radius: 0; background: var(--g-panel); font-size: 11px; line-height: 1.25;
+}
+§#cduo > b { overflow: hidden; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
+§#cduo > span { grid-area: 2 / 1 / auto / -1; min-width: 0; margin: 0; white-space: normal; word-break: keep-all; }
+§#cduo > u { grid-area: 1 / 3; margin: 0; padding: 0; border: 0; }
+§#cduo > #cthx:not([hidden]) { grid-area: 3 / 1 / auto / -1; width: 100%; height: 40px; min-height: 40px; margin: 3px 0 0; padding: 0; border: 1px solid var(--g-line-2); }
+§§:has(> #cdmg.open:not([hidden])) #cb > #cduo { visibility: hidden; }
+
+/* ---------- shop cards: the badge sits in the corner, above the trait tags ---------- */
+§#cshop > button.sc.sc > small { bottom: 20px; }
+§#cshop > button.sc.sc.sc > em { inset: 0 0 auto auto; height: 15px; border-width: 0 0 1px 1px; border-radius: 0 0 0 2px; line-height: 14px; }
+
+/* tablets and very short phones: about 650 px across after scaling */
+@container (max-width: 700px) {
+  §#cshop > button.sc.sc > small { left: 3px; }
+  §#cshop > button.sc.sc > small > u { padding: 1px 3px; }
+  §#cshop > button.sc.sc > small > u > .icon { display: none; }
+  §#cshop > button.sc.sc.sc > b { padding: 0 11px 0 3px; font-size: 11px; letter-spacing: -.06em; }
+  §#cshop > button.sc.sc > i { right: 3px; }
+  §.cplate > #codds { gap: 4px; }
+  §#codds > span { gap: 2px; font-size: 11px; }
+  §#cn#cn .bu.bu > .bench-name { padding: 1px 0; letter-spacing: -.09em; }
+}
+
+/* ---------- result pages: a notice sits in the free strip at the top, and one knight does not get a wide empty frame ---------- */
+#app:has(> #chess:not([hidden]) > #cov:not([hidden]) :is(.fin-copy, .br-foot)) #toast#toast { --toast-y: calc(100cqh - 41px); }
+§#cov.cov .fin .fin-team.fin-team { grid-template-columns: repeat(var(--fin-cols), minmax(0, 96px)); justify-content: start; }
+
+/* ---------- first-games guide: in the gap of the top bar, not on the start button ---------- */
+#app #chess#chess#chess#chess:has(#cu > .cu:not(.foe), #cn .bu) > .theia-guide > div { inset: 1px auto auto 50% !important; transform: translateX(-50%); box-sizing: border-box; width: 232px; min-height: 44px; }
+#app #chess#chess#chess#chess:has(#cu > .cu:not(.foe), #cn .bu) > .theia-guide > div > button { flex: none; width: 48px; height: 40px; }
+
 /* ---------- result banner ---------- */
 §#cb > #cm:is(.w, .l):not([hidden]) {
-  box-sizing: border-box; top: 48px; display: grid; grid-template-columns: auto minmax(0, auto); align-items: center; gap: 2px 14px; left: calc(50% + 6px); width: max-content; min-width: 0; max-width: calc(100% - 2 * var(--sl) - 2 * var(--side) - 168px); padding: 8px 16px 8px 14px;
+  box-sizing: border-box; top: 48px; display: grid; grid-template-columns: auto minmax(0, auto); align-items: center; gap: 2px 14px; left: 50%; width: max-content; min-width: 0; max-width: min(420px, calc(100% - 2 * var(--sl) - 2 * var(--side) - 180px)); padding: 8px 16px 8px 14px;
   border: 1px solid var(--g-gold-dim); border-left: 3px solid var(--g-gold); border-radius: 0; background: var(--g-dots), linear-gradient(90deg, rgba(227, 189, 116, .16), transparent 46%), var(--g-panel-solid); box-shadow: var(--g-shadow); color: var(--g-ink); text-align: left; text-shadow: none;
 }
 §#cb > #cm.l:not([hidden]) { border-color: rgba(255, 143, 143, .36); border-left-color: var(--g-down); background: var(--g-dots), linear-gradient(90deg, rgba(255, 143, 143, .14), transparent 46%), var(--g-panel-solid); }
 §#cb > #cm:is(.w, .l) > b { grid-row: 1 / 4; margin: 0; color: var(--g-gold-hi); font-size: 28px; line-height: 1; vertical-align: 0; }
-§§:has(> .cl > #ci > button:nth-of-type(11)) > #cb > #cm:is(.w, .l):not([hidden]) { left: calc(50% + 24px); max-width: calc(100% - 2 * var(--sl) - 2 * var(--side) - 206px); }
+
 §#cb > #cm.l > b { color: var(--g-down); }
 §#cb > #cm > em { grid-column: 2; justify-self: start; margin: 0; border: 0; color: var(--g-gold); font-size: 14px; line-height: 1.2; }
 §#cb > #cm > em.result-moment { padding: 1px 7px; border: 1px solid rgba(100, 210, 255, .42); background: linear-gradient(90deg, rgba(100, 210, 255, .18), rgba(227, 189, 116, .16)); color: var(--g-gold-hi); }
@@ -492,7 +550,7 @@
 §#cov.cov .br-team .br-face { border: 1px solid var(--g-line-2); border-radius: 0; }
 §#cov.cov .br-foot { border-top: 1px solid var(--g-line); padding-top: 8px; background: none; }
 §#cov.cov .br-foot small { color: var(--g-ink-3); font-size: 11px; }
-§#cov.cov .br-foot .btn { min-width: 120px; min-height: 40px; }
+§#cov.cov .br-foot .btn { flex: none; min-width: 120px; height: 42px; min-height: 42px; }
 §#cov.cov .st-list { border: 1px solid var(--g-line); background: var(--box); }
 §#cov.cov .st-list > li { margin: 0; border: 0; border-bottom: 1px solid var(--g-line); border-radius: 0; background: none; }
 §#cov.cov .st-list > li.k1 { background: linear-gradient(90deg, rgba(227, 189, 116, .24), transparent 70%); }
@@ -534,28 +592,26 @@
 
 /* =============== small phones (740x360) =============== */
 @container (max-width: 790px) {
-  §§ { --side: 112px; }
-  §.hc { gap: 7px; padding-right: 9px; }
-  §.hc #cr > strong::before { content: none; }
-  §.hc #cr > small { max-width: 74px; }
-  §.cplate { gap: 4px; padding-left: 6px; }
-  §#clv > span:not(.interest-meter) { padding: 0 4px; }
-  §.cplate > #cgold { padding: 0 6px 0 4px; }
-  §.cplate > #clock { width: 34px; }
+  §§ { --util: 114px; }
+  /* one round step fewer: the one before, or on the first round the farthest */
+  §.hc #cr .round-step:first-child:not([aria-current]), §.hc #cr .round-step:first-child[aria-current] ~ :last-child { display: none; }
+  §.hvs { width: 132px; gap: 6px; }
+  §.hvs > #cfoe { font-size: 11px; }
+  §.hvs > #ctime strong { font-size: 15px; }
   §.cbt > button:is(#cxp, #cre) { padding: 0 6px; gap: 5px; }
-  §.cl > #cpan:not([hidden]), §.cl > #cpan:not([hidden]):has(> .pb) { width: min(200px, calc(100cqw - 2 * var(--side) - 96px)); }
+  §.cl > #cpan:not([hidden]), §.cl > #cpan:not([hidden]):has(> .pb) { width: 208px; }
   §#cshop > button.sc.sc > em { height: 16px; padding: 0 3px; }
 }
 @container (max-width: 830px) {
-  /* the chance of each price goes under its number, so all five fit */
-  §.cplate > #codds { gap: 5px; }
-  §#codds > span { flex-direction: column; align-items: center; justify-content: center; gap: 0; width: 26px; font-size: 11px; line-height: 13px; }
-  §#codds > span > i { width: 22px; height: 14px; border: 0; border-bottom: 2px solid var(--rar); }
+  §.cplate { gap: 6px; padding: 0 4px; }
+  §.cplate > #codds { gap: 6px; }
+  §#codds > span { gap: 3px; }
+  §.cplate > #clv { gap: 6px; }
+  §#clv > span:not(.interest-meter) { font-size: 11px; }
   §#cshop > button.sc.sc > b { padding: 0 26px 0 5px; font-size: 12px; letter-spacing: -.02em; }
   §#cshop > button.sc.sc > i { right: 4px; gap: 2px; }
   §#cshop > button.sc.sc > small { left: 5px; bottom: 21px; gap: 0; }
   §.cbt > button:is(#cxp, #cre) { padding: 0 5px; gap: 4px; }
-  §.cbt > button:is(#cxp, #cre) > span { letter-spacing: -.02em; }
   §.cbt > button:is(#cxp, #cre) > .icon { width: 13px; height: 13px; }
   §#cn#cn .bu > .bench-name { padding-left: 2px; letter-spacing: -.05em; }
   §#cn#cn .bu > .rk.rk { bottom: 16px; background: rgba(8, 9, 12, .82); }
@@ -563,15 +619,9 @@
   §#cb > #cm:is(.w, .l):not([hidden]) { gap: 1px 10px; padding: 7px 10px; }
 }
 @container (max-height: 375px) {
-  §§ { grid-template-rows: 42px minmax(0, 1fr) 46px 32px 76px; }
-  §.cplate, §#cdmg#cdmg > button.dt { height: 32px; min-height: 32px; }
-  §.cbt { height: 108px; grid-template-rows: 24px 40px 40px; }
-  §.cbt > #cxl { height: 24px; min-height: 24px; padding-top: 3px; }
-  §.cbt > button:is(#cxp, #cre) { height: 40px; min-height: 40px; }
-  §#cg::after { bottom: calc(112px + var(--sb, 0px)); }
-  §.cl:has(#ci > button:nth-of-type(5)) > #cpan:not([hidden]) { left: calc(100% + 83px); }
-  §.cl:has(#ci > button:nth-of-type(9)) > #cpan:not([hidden]) { left: calc(100% + 120px); }
-  §.cl:has(#ci > button:nth-of-type(13)) > #cpan:not([hidden]) { left: calc(100% + 157px); }
-  §#cp > button.home, §#cp > button { min-height: 22px; padding-block: 1px; grid-template-rows: minmax(0, 1fr) 4px; }
+  §§ { grid-template-rows: 44px minmax(0, 1fr) 14px 32px 18px 74px; }
+  §#cg::after { bottom: calc(96px + var(--sb, 0px)); }
+  §#cb > #cdep { bottom: calc(148px + var(--sb, 0px)); }
+  §.cl > #ci { max-height: calc(100% - 14px); }
   §#cov.cov > .cbox.choose { padding: 10px 14px; }
 }

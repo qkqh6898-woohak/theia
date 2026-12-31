@@ -248,7 +248,7 @@ window.FX = (() => {
   function unit(el, kind, ms = 210) {
     if (!el) return;
 
-    const pic = el.querySelector('img,.card');
+    const pic = el.querySelector('.ally-art,img,.card'); // adventure heroes move as a whole
 
     if (kind === 'die') {
       return stop(pic);
@@ -292,6 +292,11 @@ window.FX = (() => {
 
     } else {
       // 공격 방향
+      if (el.classList.contains('ally')) { // adventure heroes stand on the left and lunge right
+        move(pic, ['none', 'translateX(12px) scale(1.03)', 'none'], ms);
+        return;
+      }
+
       const dir = el.classList.contains('foe')
         ? 1
         : -1;

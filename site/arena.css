@@ -712,28 +712,6 @@
 #app #fight .num { font-size: 15px; }
 #app #fight :is(.num.c, .num.h, .wv) { font-size: 20px; }
 
-#app #fight .units { padding-top: 16px; }
-#app #fight .unit .card { height: auto; }
-#app #fight .unit .bar { display: block; }
-#app #fight .unit .card .im {
-  display: block;
-  position: relative;
-  inset: auto;
-  aspect-ratio: 25 / 17;
-}
-#app #fight .unit .card .ft {
-  display: block;
-  position: relative;
-  inset: auto;
-  padding: 0 3px;
-  background: #17191f;
-  font-size: 11px;
-  line-height: 18px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 #app #fight .foe {
   display: flex;
   flex-direction: column;
@@ -748,26 +726,6 @@
   filter: drop-shadow(0 1px 2px #000);
 }
 
-#app #fight .unit.rdy .card {
-  animation: none;
-  border-bottom-color: #ffd795;
-  box-shadow: 0 0 0 2px #ffd795;
-}
-#app #fight .unit.rdy::before {
-  content: "스킬 사용";
-  inset: -16px 0 auto;
-  height: 16px;
-  display: grid;
-  place-items: center;
-  transform: none;
-  border-radius: 0;
-  background: #ffd795;
-  color: #291b15;
-  font-size: 11px;
-  text-shadow: none;
-  pointer-events: none;
-}
-#app #fight .unit.rdy .bar.g i { background: #ffd795; }
 
 /* 모험 결과 */
 #app #fight .adv-result {

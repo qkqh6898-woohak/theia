@@ -1,7 +1,7 @@
 // Screens, animation, saving. Rules live in core.js.
 {
   const C = Core, $ = s => document.querySelector(s), view = $('#view'), modal = $('#modal'), fight = $('#fight');
-  const KEY = 'starlight-knights-v1', VER = '2.17.0';
+  const KEY = 'starlight-knights-v1', VER = '2.18.0';
   let S, tab = 'home', B = null, timer = 0, busy = false, picking = [], prefs = { snd: 1, speed: 1, auto: 1, advAuto: 0, vAll: .8, vFx: .8, vBgm: .7 };
   const art = (id, evo) => `assets/cards/${id}${evo || NEWART[id] ? 2 : 1}.webp`;
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -91,23 +91,25 @@
   const elChip = c => `<span class="g-chip rs-el ${c.el}">${ico('t-' + c.el)}${C.ELN[c.el]}</span>`, rankChip = c => `<span class="g-chip r${c.r}">${C.RN[c.r]}</span>`;
   const knightNo = c => 'NO.' + String(C.adventureCards().findIndex(k => k.id === c.id) + 1).padStart(2, '0');
   const traitsOf = c => X.U[c.id] ? [X.U[c.id].cls, X.U[c.id].grp, X.U[c.id].uq].map(k => X.TRAITS[k]?.n).filter(Boolean) : [];
+  // the bundled idle loops are 144 px wide, far too soft for the big stage: show their 384 px still instead
   const knightStage = (c, o, evo, solid) => `<div class="rs-stage r${c.r} ${o ? '' : 'off'}" data-el="${c.el}">${solid && !c.adventure && Stage.solid(c.id)
     ? `<div class="live3 rs-live" style="--art:url(${art(c.id, evo)})"></div>`
-    : `<button type="button" class="rs-art" id="zoom" aria-label="${escapeHtml(c.name)} 그림 크게 보기">${c.adventure ? cardMedia(c, true) : `<span class="rs-im" style="background-image:url(${art(c.id, evo)})"></span>`}</button>`}
+    : `<button type="button" class="rs-art" id="zoom" aria-label="${escapeHtml(c.name)} 그림 크게 보기">${c.adventure ? cardMedia(c, !/-idle\.webp$/.test(c.motion || '')) : `<span class="rs-im" style="background-image:url(${art(c.id, evo)})"></span>`}</button>`}
     <span class="g-micro gold rs-no">${knightNo(c)}</span><div class="rs-tools">${!c.adventure && Stage.solid(c.id) ? `<button type="button" class="g-btn" data-rs-solid="${solid ? 0 : 1}">${solid ? '그림' : '3D'}</button>` : ''}<button type="button" class="g-btn" id="report">보고서</button></div>
     <div class="rs-plate"><small>${escapeHtml(evo ? c.t2 : c.t1)}</small><h2>${escapeHtml(c.name)}</h2><div class="rs-chips">${rankChip(c)}${elChip(c)}${X.U[c.id] ? `<span class="g-chip gold">${X.U[c.id].cost}골드</span>` : ''}</div></div></div>`;
   function knightInfo(c, o, evo) {
     const id = c.id, me = o || { lv: 1, evo: 0 }, max = C.maxLv(me), mx = me.lv >= max, cost = C.lvCost(me.lv), poor = S.gold < cost, can = C.canEvolve(S, id), need = o ? C.soulNeed(o) : 0;
     const a = C.stats(id, me), b = C.stats(id, { ...me, lv: me.lv + 1 }), up = o && !mx;
-    const row = (n, x, y) => `<li class="g-stat ${up ? 'up' : ''}"><span>${n}</span><b>${fmt(x)}</b><i aria-hidden="true">›</i><em>${up ? fmt(y) : o ? '최대' : '-'}</em></li>`;
-    const chip = (ok, t) => `<span class="g-chip rs-need ${ok ? 'met' : ''}" aria-label="${t} ${ok ? '충족' : '부족'}"><i aria-hidden="true"></i>${t}</span>`;
+    const row = (n, x, y) => { const d = up ? y - x : 0; return `<li class="g-stat ${d > 0 ? 'up' : ''}" aria-label="${n} ${fmt(x)}${d > 0 ? `, 레벨업하면 ${fmt(y)}` : ''}"><span>${n}</span><b>${fmt(x)}</b>${d > 0 ? `<i aria-hidden="true">→</i><em>${fmt(y)}</em><u>▲${fmt(d)}</u>` : ''}</li>`; };
+    const chip = (ok, t, icon, say = t) => `<span class="g-chip rs-need ${ok ? 'met' : ''}" role="img" aria-label="${say} ${ok ? '충족' : '부족'}"><i aria-hidden="true"></i>${icon ? ico(icon) : ''}${t}</span>`;
+    let many = 0, sum = 0; while (many < 5 && me.lv + many < max && S.gold >= sum + C.lvCost(me.lv + many)) sum += C.lvCost(me.lv + many++); // what the +5 button will really do
     return `<div class="rs-lv"><b class="g-num">Lv ${me.lv}<small> / ${max}</small></b>${o ? `<span class="g-num">${o.evo ? '진화' + (o.plus ? ' +' + o.plus : '') : o.copies ? `중복 ${o.copies}장` : ''}</span>` : '<span>미보유</span>'}</div>
-      <div><div class="g-gauge" style="--v:${me.lv / max * 100}%"><i></i></div><div class="g-ruler" aria-hidden="true"></div></div>
+      <div class="g-gauge rs-bar" style="--v:${me.lv / max * 100}%;--n:${up ? (me.lv + 1) / max * 100 : 0}%"><u></u><i></i></div>
       <ul class="g-stats">${row('전투력', C.power(id, me), C.power(id, { ...me, lv: me.lv + 1 }))}${row('공격력', a.atk, b.atk)}${row('체력', a.hp, b.hp)}</ul>
       <div class="rs-skill"><span class="rs-el ${c.el}">${ico('t-' + c.el)}</span><div><b>${escapeHtml(c.sk)}</b><p>${escapeHtml(c.d)}</p></div></div>
-      ${!o ? `<p class="g-sub rs-get">아직 없는 기사예요. 소환으로 얻을 수 있어요.</p><button type="button" class="g-btn primary" id="toSummon">소환하러 가기</button>` : `<div class="rs-grow"><button type="button" class="g-btn ${mx ? '' : 'primary'}" id="lv" ${mx || poor ? 'disabled' : ''}><span>${mx ? '최대 레벨' : '레벨업'}</span><small class="g-num">${mx ? (o.evo ? 'Lv 40' : '진화하면 증가') : ico('cur-gold') + fmt(cost)}</small></button><button type="button" class="g-btn" id="lv5" ${mx || poor ? 'disabled' : ''}><span>일괄 레벨업</span><small>최대 +5레벨</small></button></div>
-      <div class="rs-evo">${o.evo ? `<span class="g-sub">진화 완료</span><button type="button" class="g-btn" id="swap">${evo ? '진화 전 보기' : '진화 후 보기'}</button>` : `<div class="rs-needs">${chip(o.lv >= C.EVO_LV, `Lv ${C.EVO_LV}`)}${chip(S.gold >= C.EVO_GOLD, `골드 ${C.EVO_GOLD}`)}${need ? chip(S.souls >= need, `영혼석 ${S.souls}/${need}`) : chip(true, `동일 카드 ×${C.EVO_COPY}`)}</div><button type="button" class="g-btn ${can ? mx ? 'primary' : 'ready' : ''}" id="evo" ${can ? '' : 'disabled'}>진화</button>`}</div>`}
-      ${c.adventure || !X.U[id] ? '<p class="g-sub">모험 전용 기사예요. 레벨을 올리면 모험 전투에서 더 강하게 등장해요.</p>' : ''}`;
+      ${!o ? `<p class="g-sub rs-get">소환으로 얻을 수 있는 기사예요.</p><button type="button" class="g-btn primary" id="toSummon">소환하러 가기</button>` : `<div class="rs-grow"><button type="button" class="g-btn ${mx ? '' : 'primary'}" id="lv" ${mx || poor ? 'disabled' : ''}><span>${mx ? '최대 레벨' : '레벨업'}</span><small class="g-num ${poor && !mx ? 'lack' : ''}">${mx ? (o.evo ? 'Lv 40' : '진화하면 증가') : ico('cur-gold') + fmt(cost)}</small></button><button type="button" class="g-btn" id="lv5" ${mx || poor ? 'disabled' : ''}><span>일괄 레벨업</span><small class="g-num">${many ? `+${many}레벨 ${ico('cur-gold')}${fmt(sum)}` : '최대 +5레벨'}</small></button></div>
+      <div class="rs-evo">${o.evo ? `<span class="g-sub">진화 완료</span><button type="button" class="g-btn" id="swap">${evo ? '진화 전 보기' : '진화 후 보기'}</button>` : `<div class="rs-needs">${chip(o.lv >= C.EVO_LV, `Lv ${C.EVO_LV}`)}${chip(S.gold >= C.EVO_GOLD, C.EVO_GOLD, 'cur-gold', `골드 ${C.EVO_GOLD}`)}${need ? chip(S.souls >= need, `${S.souls}/${need}`, 'cur-soul', `영혼석 ${S.souls}/${need}`) : chip(true, `동일 카드 ×${C.EVO_COPY}`)}</div><button type="button" class="g-btn ${can ? mx ? 'primary' : 'ready' : ''}" id="evo" ${can ? '' : 'disabled'}>진화</button>`}</div>`}
+      ${c.adventure || !X.U[id] ? '<p class="g-sub rs-note">모험 전용 · 레벨업하면 전투에서 강해져요</p>' : ''}`;
   }
   function bindKnight(root, id, evo, on) {
     const c = C.BY[id], q = s => root.querySelector(s), l = q('.live3'); if (l) Stage.figure(l, id);
@@ -197,17 +199,21 @@
       const by = t => C.CARDS.map(c => c.id).filter(id => TIER[id] === t).sort((a, b) => C.power(b, S.cards[b]) - C.power(a, S.cards[a])), T5 = [5, 4, 3, 2, 1], sum = t => by(t).length * X.POOL[t], top = Math.max(...T5.map(sum));
       if (!X.U[roster.id]) roster.id = by(5).find(id => S.cards[id]) || by(5)[0];
       view.innerHTML = `<div class="rs rs-cards"><div class="rs-back" aria-hidden="true"></div>
-      <section class="rs-book g-panel flat" aria-label="기사 도감"><div class="g-tabs" role="tablist"><button type="button" role="tab" data-rs-tab="book">기사 도감 <small class="g-num">${owned()}명</small></button><button type="button" role="tab" data-rs-tab="pool">카드 풀</button></div><div class="rs-list g-scroll"></div></section>
+      <section class="rs-book g-panel flat" aria-label="기사 도감"><div class="g-tabs" role="tablist"><button type="button" role="tab" data-rs-tab="book">기사 도감</button><button type="button" role="tab" data-rs-tab="pool">카드 풀</button></div><p class="rs-count g-num">보유 <b>${owned()}</b>/${C.CARDS.length}</p><div class="rs-list g-scroll"></div></section>
       <section class="rs-center" aria-label="선택한 기사"></section><section class="rs-side g-panel flat" aria-label="기사 정보"></section></div>`;
       const list = view.querySelector('.rs-list');
-      const small = id => card(id, S.cards[id], { cls: 'rs-mini', crop: [1.8, 1.42], cost: 1, mark: 1, attr: `type="button" data-card="${id}" aria-pressed="${id === roster.id}"`, tagText: C.canEvolve(S, id) ? '진화 가능' : '' });
+      const small = id => {
+        const c = C.BY[id], o = S.cards[id], evo = o ? o.evo : 0, can = C.canEvolve(S, id), mark = can ? '진화' : evo ? '★' + (o.plus ? '+' + o.plus : '') : o?.copies ? '×' + o.copies : '';
+        return `<button type="button" class="rs-thumb r${c.r} ${o ? '' : 'off'}" data-card="${id}" aria-pressed="${id === roster.id}" aria-label="${escapeHtml(c.name)}, ${C.RN[c.r]}, ${o ? 'Lv ' + o.lv : '미보유'}${can ? ', 진화 가능' : ''}"><i class="pic" style="background-image:url(${art(id, evo)});${faceCss(id, evo, 1.7, .84, .4)}"></i><span class="rs-el ${c.el}">${ico('t-' + c.el)}</span>${mark ? `<em class="${can ? 'can' : ''}">${mark}</em>` : ''}<b><small>${C.RN[c.r]}</small>${o ? 'Lv ' + o.lv : '미보유'}</b></button>`;
+      };
       const hook = root => root.querySelectorAll('[data-card]').forEach(b => b.onclick = () => pickKnight(b.dataset.card));
       const paintList = () => {
+        view.firstElementChild.dataset.tab = roster.tab; // the pool tables need a wider column than the strip of faces
         view.querySelectorAll('[data-rs-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.rsTab === roster.tab));
         list.innerHTML = roster.tab === 'book'
-          ? T5.map(t => `<section class="tier t${t}"><h4 class="rs-group"><b>${t}골드</b><small>${by(t).length}명 · ${X.POOL[t]}장씩</small></h4><div class="rs-grid">${by(t).map(small).join('')}</div></section>`).join('')
+          ? T5.map(t => `<section class="tier t${t}"><h4 class="rs-group"><b>${t}골드</b><small>${by(t).length}명</small></h4><div class="rs-thumbs">${by(t).map(small).join('')}</div></section>`).join('')
           : `<div class="rs-pool"><h4 class="rs-group"><b>함께 쓰는 카드</b></h4><ul>${T5.map(t => `<li class="t${t}"><b>${t}골드</b><i class="g-gauge" style="--v:${(sum(t) / top * 100).toFixed(1)}%"><i></i></i><span class="g-num">${sum(t)}장</span></li>`).join('')}</ul><p class="g-sub">${AT.pool}</p><h4 class="rs-group"><b>레벨별 등장 확률</b></h4><div class="odds g-num">${oddsTable()}</div></div>`;
-        list.scrollTop = 0; hook(list);
+        list.scrollTop = 0; hook(list); list.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' });
       };
       const paint = focus => {
         const id = roster.id, c = C.BY[id], o = S.cards[id], evo = roster.show ?? (o ? o.evo : 0);
@@ -224,10 +230,10 @@
       pickKnight = id => {
         if (id !== roster.id) roster.show = null;
         roster.id = id; Sound.play('click');
-        list.querySelectorAll('[data-card]').forEach(b => b.setAttribute('aria-pressed', b.dataset.card === id)); paint();
+        list.querySelectorAll('[data-card]').forEach(b => b.setAttribute('aria-pressed', b.dataset.card === id)); list.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' }); paint();
       };
       view.querySelectorAll('[data-rs-tab]').forEach(b => b.onclick = () => { roster.tab = b.dataset.rsTab; Sound.play('click'); paintList(); });
-      paintList(); paint(); list.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' });
+      paintList(); paint();
     },
     map() {
       const last = C.STAGES.length - 1, now = Math.min(S.cleared, last), inRegion = k => C.STAGES.map((s, i) => i).filter(i => C.STAGES[i].bg === k);
@@ -541,7 +547,20 @@
   }
 
   // ---- battle ----
-  let clock = 0, acc = 0, hold = 0, els = new Map();
+  // els: hero or foe -> the figure in the scene (hits, numbers). party: hero -> its chip and skill button in the dock.
+  let clock = 0, acc = 0, hold = 0, els = new Map(), party = new Map();
+  // every knight has a transparent standing picture in assets/stand (assets/chibi are the chess pieces); adventure cards stand in the scene as faded portraits
+  const CUTOUT = new Set('adm argo ass astraea atalan athena aulen bellona calypso electra elf eng enyo flame flo freya fw galatea hecate hestia ice iris mage merkan naiad naura nyx persephone pri puppet pyra sea selene seraph sky star tethys urania zephyra'.split(' '));
+  const isVideo = c => String(c.mediaType || '').startsWith('video/') || /\.(webm|mp4)$/i.test(c.art || '');
+  function figure(u) { // the idle loops are thumbnail sized, so the large figure uses the still painting
+    const cut = !u.c.adventure && CUTOUT.has(u.id);
+    const pic = u.c.adventure ? cardMedia(isVideo(u.c) ? { ...u.c, motion: '' } : u.c, isVideo(u.c), false)
+      : `<img class="adv-media" src="${cut ? `assets/stand/${u.id}.webp` : art(u.id, u.evo)}" alt="" draggable="false">`;
+    return `<div class="ally ${cut ? 'is-cut' : 'is-card'}" data-element="${u.el}" style="--i:${u.i}"><span class="ally-art">${pic}</span></div>`;
+  }
+  const facePic = (u, z, a, t, animate) => u.c.adventure ? `<span class="pic">${cardMedia(u.c, animate, false)}</span>`
+    : `<span class="pic" style="background-image:url(${art(u.id, u.evo)});${faceCss(u.id, u.evo, z, a, t)}"></span>`;
+  const shortName = c => c.name.trim().split(/\s+/).at(-1); // '선봉 기사 메이브' -> '메이브'; the button label keeps the full name
   let openingBattle = false;
   async function start(st) {
     if (B || openingBattle) return;
@@ -565,20 +584,26 @@
         <div class="g-seg adv-speed" role="group" aria-label="전투 속도">${[1, 2, 3].map(n => `<button type="button" data-speed="${n}" aria-label="${n}배속">×${n}</button>`).join('')}</div>
         <button class="g-btn icon" id="aset" aria-label="설정"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></button>
       </div>
-      <div class="foes"></div>
-      <div class="units" role="group" aria-label="아군 카드 5장">${B.A.map(u => `
-        <button type="button" class="unit" data-u="${u.i}" data-element="${u.el}" data-card-id="${u.id}" aria-label="${escapeHtml(u.c.name)}" title="${escapeHtml(u.c.sk)}">
-          ${card(u.id, D.cards[u.id], {
-            cls: 'face', tag: 'span', plain: 1, crop: [1.2, 17 / 25, .38], animate: true,
-          })}
-          <span class="adv-bars" aria-hidden="true"><span class="bar"><i></i></span><span class="bar g"><i></i></span><span class="g-ruler"></span></span>
-        </button>`).join('')}
+      <div class="adv-field">
+        <div class="adv-allies" aria-hidden="true">${B.A.map(figure).join('')}</div>
+        <div class="foes"></div>
+      </div>
+      <div class="units">
+        <div class="adv-chips" aria-hidden="true">${B.A.map(u => `
+          <div class="adv-chip r${u.c.r}" data-element="${u.el}">${facePic(u, 1.7, 1.2, .45, false)}<span class="adv-chip-name">${escapeHtml(shortName(u.c))}</span><span class="bar"><i></i></span><span class="bar g"><i></i></span></div>`).join('')}
+        </div>
+        <div class="adv-skills" role="group" aria-label="기사 스킬 ${B.A.length}개">${B.A.map(u => `
+          <button type="button" class="unit" data-u="${u.i}" data-element="${u.el}" data-card-id="${u.id}" aria-label="${escapeHtml(u.c.name)}" title="${escapeHtml(u.c.sk)}">${facePic(u, 1.9, 1, .5, true)}<span class="adv-el">${ico('t-' + u.el)}</span></button>`).join('')}
+        </div>
       </div>`;
-    els = new Map();
-    fight.querySelectorAll('.unit').forEach((e, i) => {
-      els.set(B.A[i], e);
-      e.onclick = () => {
-        if (hold <= 0 && modal.hidden && B && B.skill(B.A[i])) flush();
+    els = new Map(); party = new Map();
+    const figures = fight.querySelectorAll('.ally'), chips = fight.querySelectorAll('.adv-chip');
+    fight.querySelectorAll('.unit').forEach((btn, i) => {
+      const u = B.A[i];
+      els.set(u, figures[i]);
+      party.set(u, { btn, chip: chips[i] });
+      btn.onclick = chips[i].onclick = () => {
+        if (hold <= 0 && modal.hidden && B && B.skill(u)) flush();
       };
     });
     const autoSkill = $('#adv-automatic');
@@ -599,11 +624,11 @@
     acc = 0; hold = 0; flush(); clock = performance.now(); timer = requestAnimationFrame(loop);
   }
   const shade = on => document.querySelectorAll('#top,#view,#nav').forEach(e => { e.inert = on; });
-  function stop() { shade(false); cancelAnimationFrame(timer); B = null; fight.hidden = true; fight.innerHTML = ''; els.clear(); }
+  function stop() { shade(false); cancelAnimationFrame(timer); B = null; fight.hidden = true; fight.innerHTML = ''; els.clear(); party.clear(); }
   document.addEventListener('keydown', event => {
     if (!B || B.over || !modal.hidden || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
     if (/^[1-5]$/.test(event.key)) {
-      els.get(B.A[Number(event.key) - 1])?.click();
+      party.get(B.A[Number(event.key) - 1])?.btn.click();
       event.preventDefault();
     }
   });
@@ -618,27 +643,30 @@
     if (speed && speed.dataset.on !== String(prefs.speed)) { speed.dataset.on = prefs.speed; speed.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.speed === prefs.speed))); }
   
     for (const [u, e] of els) {
-      const b = e.querySelectorAll('.bar i');
+      const mine = party.get(u), all = mine ? [e, mine.chip, mine.btn] : [e], mark = (k, on) => all.forEach(x => x.classList.toggle(k, on));
+      const b = (mine?.chip ?? e).querySelectorAll('.bar i');
       b[0].style.transform = 'scaleX(' + u.hp / u.max + ')';
       b[1].style.transform = 'scaleX(' + u.g / 100 + ')';
-      e.classList.toggle('dead', u.hp <= 0);
-      e.classList.toggle('stun', u.stun > 0);
-      e.classList.toggle('low', u.hp > 0 && u.hp < u.max * .3);
+      mark('dead', u.hp <= 0);
+      mark('stun', u.stun > 0);
+      mark('low', u.hp > 0 && u.hp < u.max * .3);
       if (u.side) { const n = e.querySelector('.adv-hp'), v = fmt(Math.ceil(u.hp)); if (n && n.textContent !== v) n.textContent = v; continue; }
   
+      const { btn } = mine, energy = String(Math.round(u.g));
+      if (btn.dataset.g !== energy) { btn.dataset.g = energy; btn.style.setProperty('--e', energy); }
       const charged = B.ready(u);
       const ready = charged && canCast;
       const label = u.hp <= 0 ? `${u.c.name}, 전투 불능`
         : ready ? `${u.c.name}, ${u.c.sk} 사용 가능`
           : charged ? `${u.c.name}, 스킬 충전 완료` : `${u.c.name}, 스킬 충전 ${Math.round(u.g)}%`;
-      e.classList.toggle('rdy', charged);
-      if (e.getAttribute('aria-label') !== label) e.setAttribute('aria-label', label);
+      mark('rdy', charged);
+      if (btn.getAttribute('aria-label') !== label) btn.setAttribute('aria-label', label);
       const disabled = String(!ready);
-      if (e.getAttribute('aria-disabled') !== disabled) e.setAttribute('aria-disabled', disabled);
-      e.classList.toggle('sh', u.sh > 0);
+      if (btn.getAttribute('aria-disabled') !== disabled) btn.setAttribute('aria-disabled', disabled);
+      mark('sh', u.sh > 0);
     }
   }
-  function at(e) { const a = View.box(e), f = View.box(fight); return [a.left - f.left + a.width / 2, a.top - f.top + a.height * .4]; }
+  function at(e) { const a = View.box(e.querySelector(':scope > img') || e), /* foes: the picture, not the name tag above it */ f = View.box(fight); return [a.left - f.left + a.width / 2, a.top - f.top + a.height * .4]; }
   function add(cls, x, y, txt, style = '') { const n = document.createElement('div'); n.className = cls; n.style.cssText = `left:${x}px;top:${y}px;${style}`; if (txt) n.textContent = txt; fight.append(n); setTimeout(() => n.remove(), 900); }
   const kick = FX.unit;
   const SKILL_VISUAL = {
@@ -669,7 +697,7 @@
       if (v.t === 'wave') { Sound.music(B.B.some(u => u.boss) ? 'boss' : 'monster');
         $('#adventure-wave').textContent = `${B.B.some(u => u.boss) ? '보스 · ' : ''}${v.n + 1}/${B.stage.w.length} 웨이브`;
         for (const u of [...els.keys()]) if (u.side) els.delete(u);
-        const box = fight.querySelector('.foes'); box.innerHTML = B.B.map(u => `<div class="foe ${u.boss ? 'boss' : ''}"><img src="assets/monsters/m_${u.id}.webp" alt=""><div class="nm"><span class="adv-element" role="img" aria-label="${C.ELN[u.el]} 속성">${ico('t-' + u.el)}</span><span>${u.c.n}</span><b class="adv-hp g-num"></b></div><div class="bar"><i></i></div><div class="bar g"><i></i></div></div>`).join('');
+        const box = fight.querySelector('.foes'); box.dataset.n = B.B.length; box.innerHTML = B.B.map(u => `<div class="foe ${u.boss ? 'boss' : ''}" data-foe="${u.id}"><div class="foe-tag"><div class="nm"><span class="adv-element" role="img" aria-label="${C.ELN[u.el]} 속성">${ico('t-' + u.el)}</span><span>${u.c.n}</span><b class="adv-hp g-num"></b></div><div class="bar"><i></i></div><div class="bar g"><i></i></div></div><img src="assets/monsters/m_${u.id}.webp" alt=""></div>`).join('');
         [...box.children].forEach((e, i) => els.set(B.B[i], e)); const w = document.createElement('div'); w.className = 'wv'; w.textContent = B.B[0].boss ? '보스전!' : `${v.n + 1}웨이브`; fight.append(w); setTimeout(() => w.remove(), 1300); hold = .8;
       }
       if (v.t === 'hit') {

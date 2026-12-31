@@ -9,16 +9,17 @@
 #app #top { inset: 4px var(--sr) auto var(--sl); height: 40px; gap: 8px; }
 #app #top #bk {
   flex: none; justify-content: center; width: 40px; height: 40px; color: var(--g-gold-hi);
-  border: 1px solid var(--g-line-2); border-radius: 0; background: var(--g-panel);
-  box-shadow: inset 0 1px 0 rgba(255, 240, 196, .10);
+  border: 1px solid var(--g-line-2); border-radius: 0; clip-path: var(--g-cut-shape); background:
+    linear-gradient(135deg, var(--g-line-2) 5.2px, transparent 5.8px), linear-gradient(315deg, var(--g-line-2) 5.2px, transparent 5.8px), var(--g-dots), var(--g-panel);
 }
 #app #top #bk:hover { border-color: var(--g-gold); }
+#app #top #bk:focus-visible { clip-path: none; }
 #app #top #bk > .icon { width: 15px; height: 15px; }
 #app #top #ttl {
   display: grid; grid-template-columns: 6px auto; align-items: center; gap: 3px 8px; margin: 0;
-  font-size: 19px; line-height: 1; letter-spacing: 0; color: var(--g-ink); text-shadow: 0 2px 8px #000;
+  font-size: 19px; line-height: 1; letter-spacing: 0; color: var(--g-ink); text-shadow: 0 1px 3px rgba(8, 13, 28, .9), 0 2px 10px rgba(8, 13, 28, .8);
 }
-#app #top #ttl::before { content: ""; width: 6px; height: 6px; background: var(--g-gold-hi); box-shadow: 0 0 6px rgba(223, 192, 122, .55); transform: rotate(45deg); }
+#app #top #ttl::before { content: ""; width: 5px; height: 16px; background: linear-gradient(180deg, var(--g-ember-hi), var(--g-ember)); transform: skewX(-20deg); }
 #app #top #ttl::after {
   grid-column: 2; font: 700 11px/1 var(--g-sans); letter-spacing: .16em; color: var(--g-gold);
   --theia-family: var(--face);
@@ -32,54 +33,63 @@
 #app #top .wallet { gap: 6px; }
 #app #top .wallet > span, #app[data-tab="home"] #top .wallet > span {
   box-sizing: border-box; min-height: 32px; min-width: 74px; max-width: 132px; overflow: hidden;
-  padding: 0 9px 0 6px; gap: 6px; border: 1px solid var(--g-line-2);
-  border-radius: 2px; background: var(--g-panel);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 240, 196, .08);
-  animation: none;
+  padding: 0 12px 0 10px; gap: 6px; border: 0; border-bottom: 2px solid var(--cur, var(--g-line-2));
+  border-radius: 0; clip-path: polygon(7px 0, 100% 0, calc(100% - 7px) 100%, 0 100%); background: var(--g-dots), var(--g-panel);
+  box-shadow: none; animation: none;
 }
-#app #top .wallet > #gold, #app[data-tab="home"] #top .wallet > #gold { border-color: rgba(240, 184, 75, .52); }
-#app #top .wallet > #gems, #app[data-tab="home"] #top .wallet > #gems { border-color: var(--g-cyan-dim); }
-#app #top .wallet > #souls, #app[data-tab="home"] #top .wallet > #souls { border-color: rgba(183, 136, 255, .48); }
+#app #top .wallet > #gold { --cur: rgba(240, 184, 75, .8); }
+#app #top .wallet > #gems { --cur: rgba(111, 228, 255, .7); }
+#app #top .wallet > #souls { --cur: rgba(183, 136, 255, .8); }
 #app #top .wallet > span > .cur-ic { width: 17px; height: 17px; filter: none; }
 #app #top .wallet > span > b { margin-left: auto; font-size: 13px; letter-spacing: 0; color: var(--g-ink); text-shadow: none; font-variant-numeric: tabular-nums; }
 
 @container (max-width: 760px) {
   #app #top .wallet { gap: 4px; }
-  #app #top .wallet > span, #app[data-tab="home"] #top .wallet > span { min-width: 64px; padding: 0 6px 0 5px; gap: 4px; }
+  #app #top .wallet > span, #app[data-tab="home"] #top .wallet > span { min-width: 64px; padding: 0 9px 0 8px; gap: 4px; }
 }
 
 /* ---------- toast ---------- */
 #app #toast, #app #fight:not([hidden]) ~ #toast {
-  padding: 9px 16px; border: 1px solid var(--g-gold-dim); border-left: 2px solid var(--g-gold-hi); border-radius: 0;
-  background: rgba(11, 18, 32, .96); box-shadow: var(--g-shadow); color: var(--g-ink); font-size: 13px; line-height: 1.25; text-shadow: none;
+  padding: 9px 16px; border: 0; border-left: 4px solid var(--g-ember); border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  background: var(--g-dots), rgba(34, 48, 80, .96); box-shadow: inset 0 0 0 1px var(--g-line-2); color: var(--g-ink); font-size: 13px; line-height: 1.25; text-shadow: none;
 }
 
 /* ---------- dialogs ---------- */
-#app #modal:has(> :is(.dlg, .sheet)) { padding-block: 10px calc(10px + var(--sb, 0px)); background: var(--g-veil); overflow: hidden; }
-.dlg {
+#app #modal:has(> :is(.dlg, .sheet)) { padding-block: 10px calc(10px + var(--sb, 0px)); background: var(--g-veil); backdrop-filter: blur(5px); overflow: hidden; }
+.dlg { /* an ivory page under a dark header band; .dlg gets the paper tokens in gallery.css */
+  --dt: 10px; background: linear-gradient(315deg, #8a682f 11.6px, transparent 12.2px), linear-gradient(180deg, rgba(255, 253, 244, .75), transparent 46%), linear-gradient(135deg, var(--g-paper), var(--g-paper-2));
+  border-color: #a9823f; box-shadow: none;
   box-sizing: border-box; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 8px 12px;
-  width: min(100%, 680px); max-height: 100%; padding: 10px 14px 12px; font-size: 13px; line-height: 1.3; text-shadow: none;
+  width: min(100%, 680px); max-height: 100%; padding: var(--dt) 14px 12px; font-size: 13px; line-height: 1.3; text-shadow: none;
 }
 .dlg button { text-shadow: none; }
-.dlg-head { grid-column: 1 / -1; align-items: center; gap: 10px; margin: 0; padding: 0 0 6px; }
+.dlg-head {
+  grid-column: 1 / -1; align-items: center; gap: 10px; margin: calc(var(--dt) * -1) -14px 0; padding: 4px 8px 4px 22px; border-bottom: 2px solid #c59a4e; color: var(--g-ink);
+  background: linear-gradient(135deg, #e3c47c 11.6px, transparent 12.2px), linear-gradient(180deg, rgba(255, 246, 220, .10), transparent 60%), linear-gradient(90deg, #40517f, #22304f 62%);
+}
 .dlg-head > h2 { margin: 0; font-size: 20px; line-height: 1; color: var(--g-ink); }
-.dlg-head::before { transform: rotate(45deg); }
+.dlg-head::before { content: none; }
 .dlg-head > .g-micro { margin-left: 0; }
+.dlg-head > .g-micro { color: var(--g-gold); }
+.dlg-head > h2 + .g-micro { position: relative; padding-right: 34px; }
+.dlg-head > h2 + .g-micro::after { content: ""; position: absolute; right: 14px; top: -18px; bottom: -18px; width: 5px; background: linear-gradient(180deg, var(--g-ember-hi), var(--g-ember)); transform: skewX(-20deg); } /* the slash that ends the title */
 .dlg-head > .rw-x { margin-left: auto; width: 40px; height: 40px; font-size: 20px; }
 .dlg-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 8px; border-top: 1px solid var(--g-line); }
 .dlg-foot > small { margin-left: auto; font-size: 12px; color: var(--g-down); }
 .dlg .g-panel { padding: 10px 12px; }
 
 /* the chess help window still uses the older .sheet box */
+#app #modal > .sheet, #app #modal > .sheet :is(ol, li, p, h2, h3, b, small) { color: var(--g-ink); text-shadow: none; }
+#app #modal > .sheet > p { color: var(--g-ink-2); }
+#app #modal#modal > .sheet > ol li::marker { color: var(--g-ember-hi); }
 #app #modal > .sheet {
-  padding: 12px 16px; border: 1px solid var(--g-gold-dim); border-image: none; border-radius: 0;
-  outline: 1px solid rgba(223, 192, 122, .18); outline-offset: 3px;
-  background: var(--g-dots), linear-gradient(180deg, rgba(223, 192, 122, .09), transparent 28%), var(--g-panel-solid);
-  box-shadow: 0 20px 56px rgba(0, 0, 0, .74), inset 0 0 0 1px rgba(255, 240, 196, .10);
+  padding: 12px 16px; border: 1px solid #a9823f; border-top: 4px solid #c59a4e; border-image: none; border-radius: 0; outline: 0; box-shadow: none;
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  background: linear-gradient(315deg, #8a682f 11.6px, transparent 12.2px), linear-gradient(180deg, rgba(255, 253, 244, .75), transparent 46%), linear-gradient(135deg, var(--g-paper), var(--g-paper-2));
 }
 #app #modal > .sheet > #cok {
-  align-items: center; justify-self: end; min-width: 96px; min-height: 40px; padding: 0 16px; border: 1px solid var(--g-gold-hi);
-  background: linear-gradient(180deg, var(--g-gold-hi), var(--g-gold) 55%, #b88a3e); color: #161006; text-shadow: none; --theia-weight: 700;
+  align-items: center; justify-self: end; min-width: 96px; min-height: 40px; padding: 0 16px; border: 1px solid #fff3cf; clip-path: var(--g-cut-shape);
+  background: var(--g-gold-grad); color: #1d1406; text-shadow: none; --theia-weight: 700;
 }
 #app #modal > .sheet > #cok::before, #app #modal > .sheet > #cok::after { content: none; }
-.dlg .g-btn.primary:disabled { color: var(--g-ink-2); border-color: var(--g-line-2); background: rgba(255, 255, 255, .05); box-shadow: none; opacity: .7; }
+.dlg .g-btn:not(.ghost):disabled { --edge: rgba(122, 88, 34, .34); color: var(--g-paper-ink-2); background: rgba(150, 108, 40, .12); box-shadow: none; opacity: .85; }
