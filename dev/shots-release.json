@@ -1,0 +1,28 @@
+[
+ {
+  "name": "00",
+  "shot": false,
+  "wait": 100,
+  "eval": "window.z=ms=>new Promise(r=>setTimeout(r,ms)); window.q=s=>document.querySelector(s); window.qa=s=>[...document.querySelectorAll(s)]; window.audit=root=>{const o=[],A=q('#app').getBoundingClientRect(); for(const e of qa(root+' *')){ if(!e.offsetParent&&e.tagName!=='BUTTON')continue; const r=e.getBoundingClientRect(); if(!r.width||getComputedStyle(e).pointerEvents==='x')continue; const own=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()); if(own&&parseFloat(getComputedStyle(e).fontSize)<11)o.push('small '+e.className+e.textContent.slice(0,9)); if(own&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline')o.push('clip '+e.textContent.trim().slice(0,14)); if(/BUTTON|INPUT/.test(e.tagName)&&(r.width<39.5||r.height<39.5))o.push('target '+(e.id||e.className)+' '+Math.round(r.width)+'x'+Math.round(r.height)); if(own&&(r.right>A.right+1||r.bottom>A.bottom+1||r.top<A.top-1))o.push('out '+e.textContent.trim().slice(0,12)); } return [...new Set(o)].join(' | ')||'clean'}; return Core.CARDS.length"
+ },
+ {
+  "name": "01-home",
+  "wait": 1500,
+  "eval": "return 'ver '+(document.body.innerText.match(/버전\\s*([0-9.]+)/)||[])[1]"
+ },
+ {
+  "name": "02-pc",
+  "wait": 300,
+  "eval": "q('#gear').click(); await z(350); const a=q('#sget'), ok=q('#sok').getBoundingClientRect(), dlg=q('#modal .dlg').getBoundingClientRect(); return JSON.stringify({link:a?a.href.split('/').pop():'hidden', label:a?a.getAttribute('aria-label'):'', w:a?Math.round(a.getBoundingClientRect().width):0, h:a?Math.round(a.getBoundingClientRect().height):0, closeRight:Math.round(dlg.right-ok.right)})"
+ },
+ {
+  "name": "03-android",
+  "wait": 300,
+  "eval": "q('#modal .rw-x').click(); await z(200);Object.defineProperty(navigator,'userAgent',{value:\"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36\",configurable:true});q('#gear').click(); await z(350); const a=q('#sget'), ok=q('#sok').getBoundingClientRect(), dlg=q('#modal .dlg').getBoundingClientRect(); return JSON.stringify({link:a?a.href.split('/').pop():'hidden', label:a?a.getAttribute('aria-label'):'', w:a?Math.round(a.getBoundingClientRect().width):0, h:a?Math.round(a.getBoundingClientRect().height):0, closeRight:Math.round(dlg.right-ok.right)})"
+ },
+ {
+  "name": "04-app",
+  "wait": 300,
+  "eval": "q('#modal .rw-x').click(); await z(200);Object.defineProperty(navigator,'userAgent',{value:\"Mozilla/5.0 (Linux; Android 15; Pixel 9; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36 TheiaApp/1.0\",configurable:true});q('#gear').click(); await z(350); const a=q('#sget'), ok=q('#sok').getBoundingClientRect(), dlg=q('#modal .dlg').getBoundingClientRect(); return JSON.stringify({link:a?a.href.split('/').pop():'hidden', label:a?a.getAttribute('aria-label'):'', w:a?Math.round(a.getBoundingClientRect().width):0, h:a?Math.round(a.getBoundingClientRect().height):0, closeRight:Math.round(dlg.right-ok.right)})"
+ }
+]

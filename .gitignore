@@ -3,6 +3,9 @@
 !/README.md
 !/site/
 !/shots/
+!/android/
+/android/build/
+/android/signing/
 !/web/
 /web/*
 !/web/src/

@@ -4,8 +4,15 @@
 HTML + CSS + 순수 JavaScript + WebGL. 빌드 도구와 외부 라이브러리는 쓰지 않는다.
 
 - 해 보기: https://theia.qkqh6898.workers.dev
-- 내려받기: [<kbd> ⬇ 최신 릴리즈 받기 (theia.zip) </kbd>](https://github.com/qkqh6898-woohak/theia/releases/latest/download/theia.zip) · [릴리즈 목록](https://github.com/qkqh6898-woohak/theia/releases)
+- 내려받기: [<kbd> ⬇ 안드로이드 앱 받기 (theia.apk) </kbd>](https://github.com/qkqh6898-woohak/theia/releases/latest/download/theia.apk) · [<kbd> ⬇ 게임 전체 받기 (theia.zip) </kbd>](https://github.com/qkqh6898-woohak/theia/releases/latest/download/theia.zip) · [릴리즈 목록](https://github.com/qkqh6898-woohak/theia/releases)
 - 버전은 `site/ui.js`의 `VER`
+
+## 안드로이드 앱
+
+`android/`는 공개판 게임을 가로 전체 화면으로 여는 얇은 앱이다(게임 파일은 들어 있지 않다). 저장은 앱 안에 남는다.
+빌드: `ANDROID_TOOLCHAIN=<도구 폴더> bash android/build.sh theia.apk` (JDK 17, Android 빌드 도구 35, android-35 필요).
+서명 키는 처음 빌드할 때 `android/signing/`에 만들어지고 저장소에는 올리지 않는다. 같은 키로 서명해야 덮어 설치된다.
+새 버전을 낼 때 릴리즈에 `theia.apk`와 `theia.zip`을 같은 이름으로 붙이면 받기 버튼이 그대로 동작한다.
 
 ## 실행
 

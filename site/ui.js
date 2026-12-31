@@ -1,7 +1,7 @@
 // Screens, animation, saving. Rules live in core.js.
 {
   const C = Core, $ = s => document.querySelector(s), view = $('#view'), modal = $('#modal'), fight = $('#fight');
-  const KEY = 'starlight-knights-v1', VER = '2.18.0';
+  const KEY = 'starlight-knights-v1', VER = '2.18.1';
   let S, tab = 'home', B = null, timer = 0, busy = false, picking = [], prefs = { snd: 1, speed: 1, auto: 1, advAuto: 0, vAll: .8, vFx: .8, vBgm: .7 };
   const art = (id, evo) => `assets/cards/${id}${evo || NEWART[id] ? 2 : 1}.webp`;
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -349,6 +349,8 @@
   function settings(from) {
     modal.hidden = false; const say = v => Math.round(v * 100), spd = () => from ? prefs.cs || 1 : B ? prefs.speed : prefs.cs || 1;
     const guide = window.Guide;
+    // the latest GitHub release: the Android app on a phone, the whole game as a ZIP elsewhere; the Android app itself needs no download
+    const inApp = /TheiaApp\//.test(navigator.userAgent), getFile = /Android/i.test(navigator.userAgent) ? 'theia.apk' : 'theia.zip';
     modal.innerHTML = `<div class="g-frame dlg dlg-set" role="dialog" aria-modal="true" aria-label="설정">${dlgHead('설정', 'Settings')}
       <section class="g-panel flat"><h3>소리</h3>${[['vAll', '전체 소리'], ['vFx', '효과음'], ['vBgm', '배경음']].map(([k, n]) => `<div class="set-row"><label for="${k}">${n}</label><input type="range" id="${k}" min="0" max="100" step="5" value="${say(prefs[k])}" style="--v:${say(prefs[k])}%"><output class="g-num">${say(prefs[k])}</output></div>`).join('')}<div class="set-audio-state"><span id="saudio"></span><button type="button" class="g-btn" id="stest">소리 확인</button></div></section>
       <section class="g-panel flat"><h3>플레이</h3><div class="set-line"><span>전투 속도</span><div class="g-seg" role="group" aria-label="전투 속도">${[1, 2, 3].map(n => `<button type="button" data-n="${n}" aria-pressed="${spd() === n}">${n}배속</button>`).join('')}</div></div>
@@ -356,7 +358,7 @@
         <button type="button" data-guide="off" aria-pressed="${!guide.enabled}">끔</button>
         <button type="button" data-guide="on" aria-pressed="${guide.enabled}">켬</button>
       </div></div>` : ''}</section>
-      <footer class="dlg-foot"><button type="button" class="g-btn ghost" id="shelp">${ico('help')}도움말</button><a class="g-btn ghost set-get" id="sget" href="https://github.com/qkqh6898-woohak/theia/releases/latest/download/theia.zip" target="_blank" rel="noopener" aria-label="최신 릴리즈 받기 (GitHub, theia.zip)"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>최신 릴리즈 받기</a><button type="button" class="g-btn primary" id="sok">닫기</button></footer></div>`;
+      <footer class="dlg-foot"><button type="button" class="g-btn ghost" id="shelp">${ico('help')}도움말</button>${inApp ? '' : `<a class="g-btn ghost set-get" id="sget" href="https://github.com/qkqh6898-woohak/theia/releases/latest/download/${getFile}" target="_blank" rel="noopener" aria-label="최신 릴리즈 받기 (GitHub, ${getFile})"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>최신 릴리즈 받기</a>`}<button type="button" class="g-btn primary" id="sok">닫기</button></footer></div>`;
     const audioText = () => {
       const el = $('#saudio'); if (!el) return;
       const st = Sound.status ? Sound.status() : { state: 'locked', playing: false, vAll: prefs.vAll, vBgm: prefs.vBgm };
