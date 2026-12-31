@@ -6,7 +6,7 @@ const root = join(import.meta.dirname, '../web/public'), T = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css',
   '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png',
   '.mp4': 'video/mp4', '.webm': 'video/webm', '.woff': 'font/woff',
-  '.txt': 'text/plain',
+  '.txt': 'text/plain', '.webmanifest': 'application/manifest+json',
 };
 class End extends EventEmitter { readyState = 1; send(m) { if (this.readyState !== 1) throw Error('closed'); const go = () => this.peer.emit('msg', m); LAG ? setTimeout(go, LAG) : setImmediate(go); } close(c = 1000, r = '') { if (this.readyState > 1) return; this.readyState = 3; setImmediate(() => this.peer.emit('bye', c, r)); } serializeAttachment(a) { this.at = structuredClone(a); } deserializeAttachment() { return this.at; } }
 globalThis.WebSocketPair = class { constructor() { const a = new End, b = new End; a.peer = b; b.peer = a; this[0] = a; this[1] = b; } };

@@ -1,0 +1,58 @@
+[
+ {
+  "name": "f0",
+  "shot": false,
+  "wait": 300,
+  "eval": "window.z=ms=>new Promise(r=>setTimeout(r,ms)); window.q=s=>document.querySelector(s); window.qa=s=>[...document.querySelectorAll(s)]; return qa('.lb-tools button').map(b=>b.className+':'+b.innerText).join(' | ')"
+ },
+ {
+  "name": "k1-lobby-fonts",
+  "wait": 1200,
+  "eval": "await document.fonts.ready; const ks=[...document.fonts].filter(f=>f.unicodeRange.startsWith('U+AC07')).map(f=>f.family.replace(/\"/g,'')+' '+f.weight+' '+f.status); return JSON.stringify(ks)"
+ },
+ {
+  "name": "k2-friends",
+  "wait": 600,
+  "eval": "qa('.lb-tools button')[2].click(); await z(900); const r=e=>{const b=e.getBoundingClientRect();return [Math.round(b.left),Math.round(b.top),Math.round(b.width),Math.round(b.height)]}; const hit=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3]; const lab=[...document.querySelectorAll('#view *')].find(e=>e.children.length===0&&e.textContent.trim()==='대표 기사'); const sec=r(q('.duo')), mk=r(q('.dmake')), pb=r(q('#dpaste')), f=q('#dpastef'), fi=r(q('#dpastein')), fg=r(q('#dpastef button')), lb=lab?r(lab):null; return JSON.stringify({open:!f.hidden, section:sec, input:fi, go:fg, make:mk, paste:pb, label:lb, panelOverLabel:lb?hit(sec,lb):null, pasteOverMake:hit(pb,mk), pasteInView:pb[1]+pb[3]<=innerHeight, inputInPanel:f.hidden||(fi[1]>=sec[1]&&fi[1]+fi[3]<=sec[1]+sec[3]), pasteH:pb[3]})"
+ },
+ {
+  "name": "k2b-open",
+  "wait": 300,
+  "eval": "q('#dpaste').click(); await z(400); const r=e=>{const b=e.getBoundingClientRect();return [Math.round(b.left),Math.round(b.top),Math.round(b.width),Math.round(b.height)]}; const hit=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3]; const lab=[...document.querySelectorAll('#view *')].find(e=>e.children.length===0&&e.textContent.trim()==='대표 기사'); const sec=r(q('.duo')), mk=r(q('.dmake')), pb=r(q('#dpaste')), f=q('#dpastef'), fi=r(q('#dpastein')), fg=r(q('#dpastef button')), lb=lab?r(lab):null; return JSON.stringify({open:!f.hidden, section:sec, input:fi, go:fg, make:mk, paste:pb, label:lb, panelOverLabel:lb?hit(sec,lb):null, pasteOverMake:hit(pb,mk), pasteInView:pb[1]+pb[3]<=innerHeight, inputInPanel:f.hidden||(fi[1]>=sec[1]&&fi[1]+fi[3]<=sec[1]+sec[3]), pasteH:pb[3]})"
+ },
+ {
+  "name": "k2c-team-open",
+  "wait": 300,
+  "eval": "q('[data-dm=co]').click(); await z(300); const r=e=>{const b=e.getBoundingClientRect();return [Math.round(b.left),Math.round(b.top),Math.round(b.width),Math.round(b.height)]}; const hit=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3]; const lab=[...document.querySelectorAll('#view *')].find(e=>e.children.length===0&&e.textContent.trim()==='대표 기사'); const sec=r(q('.duo')), mk=r(q('.dmake')), pb=r(q('#dpaste')), f=q('#dpastef'), fi=r(q('#dpastein')), fg=r(q('#dpastef button')), lb=lab?r(lab):null; return JSON.stringify({open:!f.hidden, section:sec, input:fi, go:fg, make:mk, paste:pb, label:lb, panelOverLabel:lb?hit(sec,lb):null, pasteOverMake:hit(pb,mk), pasteInView:pb[1]+pb[3]<=innerHeight, inputInPanel:f.hidden||(fi[1]>=sec[1]&&fi[1]+fi[3]<=sec[1]+sec[3]), pasteH:pb[3]})"
+ },
+ {
+  "name": "k2d-team-closed",
+  "wait": 300,
+  "eval": "q('#dpaste').click(); await z(300); const o=(()=>{const r=e=>{const b=e.getBoundingClientRect();return [Math.round(b.left),Math.round(b.top),Math.round(b.width),Math.round(b.height)]}; const hit=(a,b)=>a[0]<b[0]+b[2]&&b[0]<a[0]+a[2]&&a[1]<b[1]+b[3]&&b[1]<a[1]+a[3]; const lab=[...document.querySelectorAll('#view *')].find(e=>e.children.length===0&&e.textContent.trim()==='대표 기사'); const sec=r(q('.duo')), mk=r(q('.dmake')), pb=r(q('#dpaste')), f=q('#dpastef'), fi=r(q('#dpastein')), fg=r(q('#dpastef button')), lb=lab?r(lab):null; return (({open:!f.hidden, section:sec, input:fi, go:fg, make:mk, paste:pb, label:lb, panelOverLabel:lb?hit(sec,lb):null, pasteOverMake:hit(pb,mk), pasteInView:pb[1]+pb[3]<=innerHeight, inputInPanel:f.hidden||(fi[1]>=sec[1]&&fi[1]+fi[3]<=sec[1]+sec[3]), pasteH:pb[3]}))})(); q('#dpaste').click(); q('[data-dm=vs]').click(); await z(300); return JSON.stringify(o)"
+ },
+ {
+  "name": "k3-bad",
+  "wait": 300,
+  "eval": "q('#dpastein').value='hello world'; q('#dpastef').requestSubmit(); await z(500); return q('#toast').innerText+' | '+location.search"
+ },
+ {
+  "name": "k4-mine",
+  "wait": 300,
+  "eval": "q('#dpastein').value=Net.url; q('#dpastef').requestSubmit(); await z(500); return q('#toast').innerText+' | same '+(location.href===Net.url)"
+ },
+ {
+  "name": "k5-go",
+  "wait": 2600,
+  "eval": "sessionStorage.kOld=Net.url; q('#dpastein').value='  친구가 보냈어요 https://theia.example/?r=abcdefghjkmnpqrs 들어와  '; setTimeout(()=>q('#dpastef').requestSubmit(),50); return 'submitted'"
+ },
+ {
+  "name": "k6-arrived",
+  "wait": 3500,
+  "eval": "window.z=ms=>new Promise(r=>setTimeout(r,ms)); window.q=s=>document.querySelector(s); await z(600); return JSON.stringify({search:location.search, invited:Net.invited, changed:sessionStorage.kOld!==Net.url, tab:q('#app').dataset.tab, pasteButton:!!q('#dpaste'), hostButton:!!q('#dhost'), text:q('#view').innerText.replace(/\\s+/g,' ').slice(0,140)})"
+ },
+ {
+  "name": "k7-settings-fonts",
+  "wait": 600,
+  "eval": "const x=q('#bk'); x&&x.click(); await z(700); const g=q('#gear'); g&&g.click(); await z(900); await document.fonts.ready; await z(600); const ks=[...document.fonts].filter(f=>f.unicodeRange.startsWith('U+AC07')).map(f=>f.family.replace(/\"/g,'')+' '+f.weight+' '+f.status); const w=t=>{const c=document.createElement('canvas').getContext('2d'); c.font='700 40px \"Theia Sans\", monospace'; const a=c.measureText(t).width; c.font='700 40px monospace'; return [Math.round(a),Math.round(c.measureText(t).width)]}; return JSON.stringify({ks, homeGlyph:w('홈'), settings:!!q('#modal .dlg')})"
+ }
+]

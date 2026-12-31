@@ -1,0 +1,27 @@
+/* Moving a save (save-move.js): the button in Settings and the dialog behind it. Parts come from gallery.css and gallery-chrome.css. */
+.dlg-foot > .set-move:nth-last-child(2) { margin-right: auto; } /* inside the Android app there is no download link after it */
+.dlg-move { grid-template-columns: minmax(0, 1fr) 208px; grid-template-rows: auto minmax(0, 1fr) auto; width: min(100%, 700px); height: min(100%, 352px); }
+.dlg-move .g-tabs { align-self: flex-end; margin: 0 0 -4px; border-bottom: 0; }
+.dlg-move .g-tabs > button { margin: 0; min-width: 76px; }
+.mv-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 0; }
+.mv-main > textarea {
+  flex: 1; min-height: 0; width: 100%; box-sizing: border-box; margin: 0; padding: 8px 10px; resize: none; overflow-y: auto; word-break: break-all;
+  border: 1px solid var(--g-line-2); border-radius: 0; background: rgba(255, 253, 244, .62); color: var(--g-ink); font: 400 16px/1.35 var(--g-sans); font-feature-settings: "calt" 0; /* 16px: a phone does not zoom in; calt: this font turns 1x2 into 1×2 */
+}
+.mv-main > textarea::placeholder { color: var(--g-ink-3); }
+.mv-main > textarea:focus-visible { outline: 2px solid #a83410; outline-offset: -2px; }
+.mv-msg { margin: 0; min-height: 18px; font-size: 13px; line-height: 18px; color: var(--g-ink-2); word-break: keep-all; }
+.mv-msg.bad { color: var(--g-down); --theia-weight: 700; }
+.mv-side { display: flex; flex-direction: column; gap: 8px; min-height: 0; overflow-y: auto; }
+.mv-side > h3 { margin: 0; font-size: 16px; line-height: 1.25; color: var(--g-ink); }
+.mv-side > p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--g-ink-2); word-break: keep-all; }
+.mv-side > .mv-msg:empty { display: none; }
+.dlg-foot > .mv-left { margin-right: auto; }
+.mv-compare > table { width: 100%; height: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.2; }
+.mv-compare :is(th, td) { padding: 0 10px; text-align: right; border-bottom: 1px solid var(--g-line); white-space: nowrap; }
+.mv-compare th:first-child { text-align: left; color: var(--g-ink-2); --theia-weight: 400; }
+.mv-compare thead th { color: var(--g-ink-2); --theia-weight: 700; }
+.mv-compare td { color: var(--g-ink-2); }
+.mv-compare td:nth-child(2) { color: var(--g-ink); background: var(--g-gold-wash); --theia-weight: 700; }
+.mv-compare thead th:nth-child(2) { color: var(--g-ember-hi); background: var(--g-gold-wash); }
+.mv-hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

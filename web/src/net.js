@@ -31,5 +31,5 @@ window.Net = (() => {
   };
   let started = false; window.claude = { use: async n => { if (n !== 'room') return null; if (!started) { started = true; paint(); dial(); } return room; } };
   async function invite() { if (navigator.share) try { await navigator.share({ title: '테이아', text: NET_TX.share, url }); return 'shared'; } catch (e) { return 'manual'; } try { await navigator.clipboard.writeText(url); return 'copied'; } catch (e) { return 'manual'; } }
-  return { url, invited, invite, get bad() { return !on && tries > 2; } };
+  return { url, invited, broken: q !== null && !ok(q), invite, get bad() { return !on && tries > 2; } };
 })();

@@ -6,6 +6,7 @@ HTML + CSS + 순수 JavaScript + WebGL. 빌드 도구와 외부 라이브러리�
 - 해 보기: https://theia.qkqh6898.workers.dev
 - 내려받기: [<kbd> ⬇ 안드로이드 앱 받기 (theia.apk) </kbd>](https://github.com/qkqh6898-woohak/theia/releases/latest/download/theia.apk) · [<kbd> ⬇ 게임 전체 받기 (theia.zip) </kbd>](https://github.com/qkqh6898-woohak/theia/releases/latest/download/theia.zip) · [릴리즈 목록](https://github.com/qkqh6898-woohak/theia/releases)
 - 버전은 `site/ui.js`의 `VER`
+- 휴대폰 브라우저에서는 설정의 "홈 화면에 추가"로 앱처럼 설치할 수 있다(아이폰 포함). 다른 기기의 저장은 설정의 "저장 옮기기"로 가져온다.
 
 ## 안드로이드 앱
 
@@ -51,13 +52,19 @@ http://127.0.0.1:8798/ 에 접속한다. 처음 빌드할 때는 Python과 Node.
 | `site/stage3d.js`, `weapons.js`, `monpose.js` | 3D 인물, 무기, 몬스터 움직임 |
 | `site/live.js`, `fx.js` | 그림 움직임, 효과 |
 | `site/sound.js`, `words.js`, `guide.js` | 소리, 쉬운 설명 글, 도움말 |
-| `site/duo.js`, `duo-text.js` | 둘이 하기 |
+| `site/duo.js`, `duo-text.js` | 둘이 하기. 초대는 링크(`?r=코드`)로 하고, 앱이나 홈 화면 앱에서는 친구 탭의 "초대 링크 붙여넣기"로 들어간다 |
+| `site/save-move.js`, `save-move.css` | 저장 옮기기(2.19.0). 코드나 파일로 내보내고 가져온다. 한 번 되돌릴 수 있다. 옮기는 저장 이름은 `CLEAN` 목록 |
+| `site/card-stand.js` | 직접 만든 카드의 전신 그림(2.19.0). 투명하거나 단색 배경이면 오려서 세우고, 아니면 액자 카드로 세운다 |
 | `site/*.css` | 뒤에 읽는 파일이 앞을 덮는다. 마지막은 `gallery*.css` |
 | `site/gallery.css` | 2.15.0 화면 공통 규칙(색, 틀, 버튼, 탭, 눈금). 머리말의 규칙을 먼저 읽는다 |
 | `site/gallery-chrome.css`, `gallery-lobby.css`, `gallery-roster.css`, `gallery-adventure.css` | 공통 틀, 로비, 소환·기사단, 모험 화면 |
 | `site/gallery-chess.css` | 체스 화면. 직접 고치지 않는다. `dev/gallery-chess.src.css`를 고치고 `python dev/chess-expand.py`를 돌린다 |
 | `dev/shotcdp.mjs` | Edge로 실제 화면을 띄워 단계별로 찍는다. 단계 파일은 `dev/shots-*.json` |
 | `web/src/` | 웹용 서버(Cloudflare Worker)와 연결 코드 |
+| `web/src/sw.js`, `pwa.js`, `manifest.webmanifest`, `icons/` | 홈 화면에 추가와 느린 연결에서의 시작(2.19.0). `sw.js`의 목록은 `dev/buildweb.py`가 채운다 |
+| `dev/make-icons.py` | 정사각 그림 한 장으로 웹과 안드로이드 아이콘을 만든다 |
+| `site/fonts-ks.css`, `dev/font-fill.py` | 게임 글꼴에 없는 한글 글자를 채우는 보충 글꼴(2.19.0). 그 글자가 화면에 나올 때만 받는다. 원본 글꼴 파일을 넘겨 다시 만든다 |
+| `dev/duo-check.mjs` | 브라우저 두 개로 친구 대전을 끝까지 돌려 양쪽 결과가 같은지 본다 |
 | `dev/import-ndrive-cards.py` | 모험 카드 그림과 `site/card-assets.js`를 다시 만든다(2.16.0). N 드라이브 NAIA 원화에 배경을 얹고 대기 모션을 줄여 넣는다. 빠진 그림은 지우지 않고 `dev/retired-art/`로 옮긴다. 옛 `dev/import-card-assets.py`는 다시 돌리지 않는다(뺀 카드가 되살아난다) |
 | `dev/buildweb.py` | `site`를 `web/public`으로 채운다. 지운 파일은 `web/public`에서 따로 치워야 한다(덮어쓰기만 함) |
 | `dev/t/` | 자동 시험 도구 |
@@ -67,6 +74,9 @@ http://127.0.0.1:8798/ 에 접속한다. 처음 빌드할 때는 Python과 Node.
 - 둘이 하기는 두 기기가 같은 씨앗 값으로 전투를 각자 계산한다. `chess.js`의 전투 난수 순서를 바꾸면 결과가 어긋난다. 화면 효과에만 `Math.random`을 쓴다.
 - 저장 이름(`starlight-knights-v1` 등)은 바꾸지 않는다. 이미 하던 사람의 기록이 사라진다.
 - `web/public`은 직접 고치지 않는다. `site`를 고치고 `dev/buildweb.py`를 돌린다.
+- 배포는 항상 `dev/buildweb.py`의 결과로 한다. `sw.js`와 `index.html`이 어긋나면 새 버전이 설치되지 않는다.
+- 127.0.0.1에서는 서비스 워커를 켜지 않는다. 시험할 때만 주소 끝에 `?sw=1`을 붙인다.
+- 진행 상황을 담는 저장 이름을 새로 만들면 `site/save-move.js`의 `CLEAN`에도 넣는다. 빠지면 저장 옮기기에서 누락된다.
 - 검은 테마, 중세풍 금색 테두리, 신화에서 따온 이름을 유지한다.
 
 ## 의견을 줄 때

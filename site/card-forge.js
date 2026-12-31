@@ -46,17 +46,38 @@
   }
 
   function attachMedia(record) {
-    const { artBlob, motionBlob, skillBlob, ...card } = record;
+    const { artBlob, motionBlob, skillBlob, standBlob, ...card } = record;
     card.art = URL.createObjectURL(artBlob);
     if (motionBlob) card.motion = URL.createObjectURL(motionBlob);
     if (skillBlob) card.skillMotion = URL.createObjectURL(skillBlob);
+    if (standBlob) card.standArt = URL.createObjectURL(standBlob);
     return card;
   }
 
   let storageError = null;
   const ready = transact('readonly', store => store.getAll()).then(records => {
     Core.registerAdventureCards(records.map(attachMedia));
+    setTimeout(addFigures, 1200, records.filter(lacksFigure));
   }).catch(error => { storageError = error; });
+
+  // record.stand: 'alpha' | 'plain' (a standing figure is in standBlob) or 'card' (the picture gives none).
+  // Cards saved before figures existed have no such field: they get their figure once, a little after the game has loaded.
+  const makeFigure = (blob, moving) => window.TheiaCardStand ? TheiaCardStand.make(blob, moving) : Promise.resolve({ kind: 'card', why: 'error' });
+  const lacksFigure = record => !record.stand || (record.stand !== 'card' && !record.standBlob);
+  async function addFigures(records) {
+    for (const { id, artBlob, motionBlob } of records) try {
+      const { kind, blob, why } = await makeFigure(artBlob, Boolean(motionBlob));
+      if (why === 'error') continue; // tried again on the next visit
+      await transact('readwrite', store => { // the record is read again here: it may have changed or gone in the meantime
+        const request = store.get(id);
+        request.onsuccess = () => { if (request.result) store.put({ ...request.result, stand: kind, standBlob: blob || null }); };
+        return request;
+      });
+      const card = Core.BY[id];
+      if (card && blob) card.standArt = URL.createObjectURL(blob);
+      await new Promise(resolve => setTimeout(resolve, 120));
+    } catch (error) { console.warn('선 그림 저장 실패', error); }
+  }
 
   function fileType(file) {
     const ext = file.name.match(extensions)?.[1].toLowerCase();
@@ -158,7 +179,7 @@
           <div class="forge-stats" hidden></div>
         </section>
         <form class="forge-form" id="forge-form">
-          <label class="forge-drop g-corners"><strong>이미지나 영상 넣기</strong><small>PNG · JPG · GIF · WebP · APNG · MP4 · WebM</small><input type="file" name="art" accept="${accepted}"></label>
+          <label class="forge-drop g-corners"><strong>이미지나 영상 넣기</strong><small>PNG · JPG · GIF · WebP · APNG · MP4 · WebM</small><small class="forge-stand-note" role="status"></small><input type="file" name="art" accept="${accepted}"></label>
           <label class="forge-field"><span>카드 이름</span><input name="title" maxlength="32" placeholder="선택"></label>
           <label class="forge-field"><span>캐릭터 힌트</span><input name="tags" maxlength="160" placeholder="예: 얼음 마녀, 아군 보호"></label>
           <details><summary>스킬 연출 파일 추가</summary><label><span class="forge-optional">스킬 사용 순간에 재생합니다.</span><input type="file" name="skill" accept="${accepted}"></label></details>
@@ -176,10 +197,29 @@
     const drop = form.querySelector('.forge-drop');
     const idleMessage = '저장한 카드는 이 브라우저의 5인 편성에서 쓸 수 있습니다.';
     status.textContent = idleMessage;
+    const note = form.querySelector('.forge-stand-note');
+    const standMessage = '배경이 투명하거나 단색이면 전투에서 전신으로 서요.';
+    note.textContent = standMessage;
     let revision = 0, file = null, draft = null, mediaURL = null;
     const revokePreview = () => { if (mediaURL) URL.revokeObjectURL(mediaURL); mediaURL = null; };
     const clearDraft = () => { draft = null; save.disabled = true; stats.hidden = true; delete panel.dataset.rarity; };
     const busy = value => { recommend.disabled = value || !file; save.disabled = value || !draft; };
+
+    async function showFigure(chosen) { // which way this picture will stand in battle, with a small preview of the cut-out
+      note.textContent = '전투에서 설 모습을 만드는 중이에요.';
+      const { kind, blob } = await chosen.figure;
+      if (file !== chosen || !dialog.open) return;
+      note.textContent = kind === 'alpha' ? '투명 배경 그림이에요. 전투에서 전신으로 서요.'
+        : kind === 'plain' ? '배경을 지웠어요. 전투에서 전신으로 서요.' : '이 그림은 전투에서 카드로 서요.';
+      note.dataset.stand = kind;
+      if (!blob) return;
+      const figure = new Image(), url = URL.createObjectURL(blob);
+      figure.className = 'forge-figure';
+      figure.alt = '전투에서 설 모습';
+      figure.onload = figure.onerror = () => URL.revokeObjectURL(url);
+      figure.src = url;
+      panel.append(figure);
+    }
 
     function select(input) {
       if (!input) return;
@@ -187,6 +227,8 @@
       clearDraft();
       revokePreview();
       panel.textContent = '';
+      note.textContent = standMessage;
+      delete note.dataset.stand;
       try {
         const blob = mediaBlob(input);
         file = { blob, name: input.name };
@@ -203,6 +245,8 @@
         preview.src = mediaURL;
         panel.append(preview);
         status.textContent = input.name;
+        file.figure = isMotion(blob).then(moving => makeFigure(blob, moving)).catch(() => ({ kind: 'card', why: 'error' }));
+        showFigure(file);
       } catch (error) {
         file = null;
         panel.textContent = '카드 이미지 선택';
@@ -241,7 +285,7 @@
           tags: form.elements.tags.value.split(/[,，;]+/).map(value => value.trim()).filter(Boolean),
         });
         if (token !== revision || !dialog.open) return;
-        draft = { result, title, artBlob: sample.artBlob, motionBlob: animated ? selected.blob : null };
+        draft = { result, title, artBlob: sample.artBlob, motionBlob: animated ? selected.blob : null, figure: selected.figure };
         const name = document.createElement('strong');
         name.textContent = title || result.name;
         const make = (tag, className, ...children) => {
@@ -282,10 +326,12 @@
         const input = form.elements.skill.files[0];
         const skillBlob = input ? mediaBlob(input) : null;
         if (skillBlob) await inspectMedia(skillBlob);
+        const figure = await pending.figure;
         const id = 'custom_' + crypto.randomUUID().replaceAll('-', '');
         const card = toCard({ ...pending.result, name: pending.title || pending.result.name }, { id });
         const record = { ...card, artBlob: pending.artBlob, motionBlob: pending.motionBlob, skillBlob,
-          motionType: pending.motionBlob?.type, skillMotionType: skillBlob?.type };
+          motionType: pending.motionBlob?.type, skillMotionType: skillBlob?.type,
+          stand: figure.why === 'error' ? undefined : figure.kind, standBlob: figure.blob || null };
         await transact('readwrite', store => store.add(record));
         const playable = attachMedia(record);
         if (window.Shell?.addAdventureCard) Shell.addAdventureCard(playable);
@@ -296,6 +342,8 @@
         file = null;
         revokePreview();
         panel.textContent = '카드 이미지 선택';
+        note.textContent = standMessage;
+        delete note.dataset.stand;
       } catch (error) {
         status.textContent = error.name === 'QuotaExceededError' ? '이 브라우저의 저장 공간이 부족합니다.' : error.message;
       } finally {
@@ -308,5 +356,5 @@
     dialog.showModal();
   }
 
-  window.TheiaCardForge = { open, ready };
+  window.TheiaCardForge = { open, ready, transact };
 })();

@@ -28,4 +28,11 @@
 !/dev/shots-*.json
 !/dev/gallery-chess.src.css
 !/dev/chess-expand.py
+!/dev/make-icons.py
+!/dev/font-fill.py
+!/dev/duo-check.mjs
+!/dev/forge-stand-*
+!/dev/art-src/
+/dev/art-src/*
+!/dev/art-src/icon-2.19.0/
 !/dev/GALLERY_BRIEF.md

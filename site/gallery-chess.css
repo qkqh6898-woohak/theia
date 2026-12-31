@@ -72,6 +72,13 @@
 #app #view .clob.clob .cstart { gap: 8px; align-items: stretch; }
 #app #view .clob.clob .cstart .again { justify-content: center; min-height: 40px; padding: 0 10px; border: 1px solid var(--g-line-2); background: rgba(10, 12, 16, .72); color: var(--g-ink-2); font-size: 12px; text-align: center; text-shadow: none; }
 #app #view .clob.clob .cstart2 { bottom: calc(12px + var(--sb, 0px)); }
+#app #view .clob.clob .cstart2 :is(#dhost, #dpaste):not([hidden]) { display: flex; align-items: center; justify-content: center; width: 100%; border: 1px solid var(--g-line-2); background: rgba(10, 12, 16, .72); color: var(--g-ink-2); text-align: center; text-shadow: none; }
+#app #view .clob.clob .duo.pasting .dd { display: none; }
+#app #view .clob.clob .dpaste { grid-area: desc; display: flex; gap: 8px; margin: 8px 0 0; }
+#app #view .clob.clob .dpaste[hidden] { display: none; }
+#app #view .clob.clob .dpaste input { flex: 1 1 auto; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid var(--g-line-2); border-radius: 0; background: rgba(10, 12, 16, .72); color: var(--g-ink); font: inherit; font-size: 13px; }
+#app #view .clob.clob .dpaste input::placeholder { color: var(--g-ink-2); opacity: .7; }
+#app #view .clob.clob .dpaste .btn { flex: none; min-width: 84px; min-height: 40px; padding: 0 14px; border: 1px solid var(--g-line-2); background: rgba(10, 12, 16, .72); color: var(--g-ink-2); text-shadow: none; }
 
 #app #view .clob.clob .duo { grid-template: "mode resume" 42px "desc desc" auto "rooms rooms" auto / minmax(0, 1fr) auto; gap: 0 8px; }
 #app #view .clob.clob .duo .drooms { max-width: none; max-height: 92px; margin-top: 8px; padding: 0; gap: 4px; }

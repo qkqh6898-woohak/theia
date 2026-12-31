@@ -1,7 +1,7 @@
 // Screens, animation, saving. Rules live in core.js.
 {
   const C = Core, $ = s => document.querySelector(s), view = $('#view'), modal = $('#modal'), fight = $('#fight');
-  const KEY = 'starlight-knights-v1', VER = '2.18.1';
+  const KEY = 'starlight-knights-v1', VER = '2.19.0';
   let S, tab = 'home', B = null, timer = 0, busy = false, picking = [], prefs = { snd: 1, speed: 1, auto: 1, advAuto: 0, vAll: .8, vFx: .8, vBgm: .7 };
   const art = (id, evo) => `assets/cards/${id}${evo || NEWART[id] ? 2 : 1}.webp`;
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -358,7 +358,7 @@
         <button type="button" data-guide="off" aria-pressed="${!guide.enabled}">끔</button>
         <button type="button" data-guide="on" aria-pressed="${guide.enabled}">켬</button>
       </div></div>` : ''}</section>
-      <footer class="dlg-foot"><button type="button" class="g-btn ghost" id="shelp">${ico('help')}도움말</button>${inApp ? '' : `<a class="g-btn ghost set-get" id="sget" href="https://github.com/qkqh6898-woohak/theia/releases/latest/download/${getFile}" target="_blank" rel="noopener" aria-label="최신 릴리즈 받기 (GitHub, ${getFile})"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>최신 릴리즈 받기</a>`}<button type="button" class="g-btn primary" id="sok">닫기</button></footer></div>`;
+      <footer class="dlg-foot"><button type="button" class="g-btn ghost" id="shelp">${ico('help')}도움말</button>${window.SaveMove ? '<button type="button" class="g-btn ghost set-move" id="smove"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/></svg>저장 옮기기</button>' : ''}${inApp ? '' : `<a class="g-btn ghost set-get" id="sget" href="https://github.com/qkqh6898-woohak/theia/releases/latest/download/${getFile}" target="_blank" rel="noopener" aria-label="최신 릴리즈 받기 (GitHub, ${getFile})"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>최신 릴리즈 받기</a>`}<button type="button" class="g-btn primary" id="sok">닫기</button></footer></div>`;
     const audioText = () => {
       const el = $('#saudio'); if (!el) return;
       const st = Sound.status ? Sound.status() : { state: 'locked', playing: false, vAll: prefs.vAll, vBgm: prefs.vBgm };
@@ -379,11 +379,13 @@
       guideButtons.forEach(option => option.setAttribute('aria-pressed', option === button));
       Sound.play('click');
     });
+    window.TheiaInstall?.mount(modal); // web build: the home screen button
     modal.querySelector('.rw-x').onclick = $('#sok').onclick = () => { Sound.play('click'); end(); }; $('#shelp').onclick = () => { Sound.play('click'); ChessUI.manual(end); };
+    if ($('#smove')) $('#smove').onclick = () => { Sound.play('click'); SaveMove.open(() => settings(from), end); };
   }
   V.chess = () => ChessUI.lobby(view);
   window.Shell = {
-    get S() { return S; }, get prefs() { return prefs; }, save, toast, go: v => go(v), quest: w => Q.add(w), settings,
+    ver: VER, get S() { return S; }, get prefs() { return prefs; }, save, toast, go: v => go(v), quest: w => Q.add(w), settings,
     addAdventureCard, equipAdventureCard, getAdventureCards: C.adventureCards,
   };
   const idleText = i => `골드 ${fmt(i.gold)} · 보석 ${i.gems}${i.h >= C.IDLE_MAX ? ' (가득 참)' : ''}`;
@@ -561,14 +563,14 @@
   // ---- battle ----
   // els: hero or foe -> the figure in the scene (hits, numbers). party: hero -> its chip and skill button in the dock.
   let clock = 0, acc = 0, hold = 0, els = new Map(), party = new Map();
-  // every knight has a transparent standing picture in assets/stand (assets/chibi are the chess pieces); so do the adventure cards listed in stand-assets.js. A card without one (a forged card with its own picture) stands as a faded portrait
+  // every knight has a transparent standing picture in assets/stand (assets/chibi are the chess pieces); so do the adventure cards listed in stand-assets.js. A forged card with its own picture brings its figure along (standArt, made by card-stand.js); when the picture gives none, it stands as a framed card
   const CUTOUT = new Set('adm argo ass astraea atalan athena aulen bellona calypso electra elf eng enyo flame flo freya fw galatea hecate hestia ice iris mage merkan naiad naura nyx persephone pri puppet pyra sea selene seraph sky star tethys urania zephyra'.split(' '));
   const STAND = new Set(window.TheiaStandAssets || []);
   const isVideo = c => String(c.mediaType || '').startsWith('video/') || /\.(webm|mp4)$/i.test(c.art || '');
   function figure(u) { // the idle loops are thumbnail sized, so the large figure uses the still painting
     const own = u.c.adventure ? (String(u.c.art || '').match(/custom-cards\/([\w-]+)\.webp$/) || [])[1] || u.id : u.id; // a forged card keeps the figure of the picture it was made from
-    const cut = u.c.adventure ? STAND.has(own) : CUTOUT.has(own);
-    const pic = cut ? `<img class="adv-media" src="assets/stand/${own}.webp" alt="" draggable="false">`
+    const made = u.c.adventure && mediaUrl(u.c.standArt), cut = made || (u.c.adventure ? STAND.has(own) : CUTOUT.has(own));
+    const pic = cut ? `<img class="adv-media" src="${made || `assets/stand/${own}.webp`}" alt="" draggable="false">`
       : u.c.adventure ? cardMedia(isVideo(u.c) ? { ...u.c, motion: '' } : u.c, isVideo(u.c), false)
       : `<img class="adv-media" src="${art(u.id, u.evo)}" alt="" draggable="false">`;
     return `<div class="ally ${cut ? 'is-cut' : 'is-card'}" data-element="${u.el}" style="--i:${u.i}"><span class="ally-art">${pic}</span></div>`;
@@ -811,5 +813,5 @@
     }
     if (changed) save();
   }).catch(error => console.warn('저장한 모험 카드 읽기 실패', error));
-  Sound.init(() => prefs); go('home'); top(); if (window.Net && (Net.invited || ChessUI.waiting)) { ChessUI.tab = 'duo'; go('chess'); } // came in through a friend's link
+  Sound.init(() => prefs); go('home'); top(); if (window.Net && (Net.invited || Net.broken || ChessUI.waiting)) { ChessUI.tab = 'duo'; go('chess'); } // came in through a friend's link
 }

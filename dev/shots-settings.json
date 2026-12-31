@@ -1,0 +1,28 @@
+[
+ {
+  "name": "00",
+  "shot": false,
+  "wait": 100,
+  "eval": "window.z=ms=>new Promise(r=>setTimeout(r,ms)); window.q=s=>document.querySelector(s); window.qa=s=>[...document.querySelectorAll(s)]; window.audit=root=>{const o=[],A=q('#app').getBoundingClientRect(); for(const e of qa(root+' *')){ if(!e.offsetParent&&e.tagName!=='BUTTON')continue; const r=e.getBoundingClientRect(); if(!r.width||getComputedStyle(e).pointerEvents==='x')continue; const own=[...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()); if(own&&parseFloat(getComputedStyle(e).fontSize)<11)o.push('small '+e.className+e.textContent.slice(0,9)); if(own&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline')o.push('clip '+e.textContent.trim().slice(0,14)); if(/BUTTON|INPUT/.test(e.tagName)&&(r.width<39.5||r.height<39.5))o.push('target '+(e.id||e.className)+' '+Math.round(r.width)+'x'+Math.round(r.height)); if(own&&(r.right>A.right+1||r.bottom>A.bottom+1||r.top<A.top-1))o.push('out '+e.textContent.trim().slice(0,12)); } return [...new Set(o)].join(' | ')||'clean'}; return Core.CARDS.length"
+ },
+ {
+  "name": "01-pc",
+  "wait": 1500,
+  "eval": "q('#gear').click(); await z(450); const dlg=q('#modal .dlg').getBoundingClientRect(), foot=q('#modal .dlg-foot'), fr=foot.getBoundingClientRect(); const kids=[...foot.children].filter(e=>e.getBoundingClientRect().width>0).map(e=>{const r=e.getBoundingClientRect();return {t:(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,12),x:Math.round(r.left),r:Math.round(r.right),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height)}}); let bad=[]; kids.forEach((a,i)=>{ if(a.x<fr.left-1||a.r>fr.right+1) bad.push('out:'+a.t); if(a.h<40) bad.push('short:'+a.t); kids.slice(i+1).forEach(b=>{ if(a.x<b.r&&b.x<a.r&&Math.abs(a.y-b.y)<a.h) bad.push('overlap:'+a.t+'/'+b.t) }) }); return JSON.stringify({n:kids.length,labels:kids.map(k=>k.t+'@'+k.x+'-'+k.r+','+k.y),dlg:[Math.round(dlg.top),Math.round(dlg.bottom),innerHeight],bad})"
+ },
+ {
+  "name": "02-iphone",
+  "wait": 300,
+  "eval": "q('#modal .rw-x').click(); await z(250);Object.defineProperty(navigator,'userAgent',{value:\"Mozilla/5.0 (iPhone; CPU iPhone OS 18_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.2 Mobile/15E148 Safari/604.1\",configurable:true});q('#gear').click(); await z(450); const dlg=q('#modal .dlg').getBoundingClientRect(), foot=q('#modal .dlg-foot'), fr=foot.getBoundingClientRect(); const kids=[...foot.children].filter(e=>e.getBoundingClientRect().width>0).map(e=>{const r=e.getBoundingClientRect();return {t:(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,12),x:Math.round(r.left),r:Math.round(r.right),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height)}}); let bad=[]; kids.forEach((a,i)=>{ if(a.x<fr.left-1||a.r>fr.right+1) bad.push('out:'+a.t); if(a.h<40) bad.push('short:'+a.t); kids.slice(i+1).forEach(b=>{ if(a.x<b.r&&b.x<a.r&&Math.abs(a.y-b.y)<a.h) bad.push('overlap:'+a.t+'/'+b.t) }) }); return JSON.stringify({n:kids.length,labels:kids.map(k=>k.t+'@'+k.x+'-'+k.r+','+k.y),dlg:[Math.round(dlg.top),Math.round(dlg.bottom),innerHeight],bad})"
+ },
+ {
+  "name": "03-android",
+  "wait": 300,
+  "eval": "q('#modal .rw-x').click(); await z(250);Object.defineProperty(navigator,'userAgent',{value:\"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36\",configurable:true});q('#gear').click(); await z(450); const dlg=q('#modal .dlg').getBoundingClientRect(), foot=q('#modal .dlg-foot'), fr=foot.getBoundingClientRect(); const kids=[...foot.children].filter(e=>e.getBoundingClientRect().width>0).map(e=>{const r=e.getBoundingClientRect();return {t:(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,12),x:Math.round(r.left),r:Math.round(r.right),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height)}}); let bad=[]; kids.forEach((a,i)=>{ if(a.x<fr.left-1||a.r>fr.right+1) bad.push('out:'+a.t); if(a.h<40) bad.push('short:'+a.t); kids.slice(i+1).forEach(b=>{ if(a.x<b.r&&b.x<a.r&&Math.abs(a.y-b.y)<a.h) bad.push('overlap:'+a.t+'/'+b.t) }) }); return JSON.stringify({n:kids.length,labels:kids.map(k=>k.t+'@'+k.x+'-'+k.r+','+k.y),dlg:[Math.round(dlg.top),Math.round(dlg.bottom),innerHeight],bad})"
+ },
+ {
+  "name": "04-app",
+  "wait": 300,
+  "eval": "q('#modal .rw-x').click(); await z(250);Object.defineProperty(navigator,'userAgent',{value:\"Mozilla/5.0 (Linux; Android 15; Pixel 9; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36 TheiaApp/1.0\",configurable:true});q('#gear').click(); await z(450); const dlg=q('#modal .dlg').getBoundingClientRect(), foot=q('#modal .dlg-foot'), fr=foot.getBoundingClientRect(); const kids=[...foot.children].filter(e=>e.getBoundingClientRect().width>0).map(e=>{const r=e.getBoundingClientRect();return {t:(e.innerText||e.getAttribute('aria-label')||'').trim().slice(0,12),x:Math.round(r.left),r:Math.round(r.right),y:Math.round(r.top),w:Math.round(r.width),h:Math.round(r.height)}}); let bad=[]; kids.forEach((a,i)=>{ if(a.x<fr.left-1||a.r>fr.right+1) bad.push('out:'+a.t); if(a.h<40) bad.push('short:'+a.t); kids.slice(i+1).forEach(b=>{ if(a.x<b.r&&b.x<a.r&&Math.abs(a.y-b.y)<a.h) bad.push('overlap:'+a.t+'/'+b.t) }) }); return JSON.stringify({n:kids.length,labels:kids.map(k=>k.t+'@'+k.x+'-'+k.r+','+k.y),dlg:[Math.round(dlg.top),Math.round(dlg.bottom),innerHeight],bad})"
+ }
+]
