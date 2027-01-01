@@ -1,7 +1,7 @@
 // Screens, animation, saving. Rules live in core.js.
 {
-  const C = Core, $ = s => document.querySelector(s), view = $('#view'), modal = $('#modal'), fight = $('#fight');
-  const KEY = 'starlight-knights-v1', VER = '2.20.0';
+  const C = Core, A = AdvExtra, $ = s => document.querySelector(s), view = $('#view'), modal = $('#modal'), fight = $('#fight');
+  const KEY = 'starlight-knights-v1', VER = '2.21.0';
   let S, tab = 'home', B = null, timer = 0, busy = false, picking = [], prefs = { snd: 1, speed: 1, auto: 1, advAuto: 0, vAll: .8, vFx: .8, vBgm: .7 };
   const art = (id, evo) => `assets/cards/${id}${evo || NEWART[id] ? 2 : 1}.webp`;
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -90,7 +90,7 @@
     const squadBadge = $('#adventure-team-size');
     if (squadBadge) squadBadge.textContent = `${squadIds().length}/5`;
   }
-  let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1900); }
+  let tt; function toast(m, ms = 1900) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), ms); }
 
   const MOVING = '<span class="mv" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" focusable="false"><path fill="currentColor" d="M2.5 1.2 8.8 5 2.5 8.8z"/></svg></span>'; // the mark of a card whose picture moves
   function card(id, o, opt = {}) {
@@ -100,7 +100,7 @@
     const image = c.adventure
       ? `<span class="im adv-custom-art">${cardMedia(c, opt.animate, opt.lazy)}</span>`
       : `<span class="im" style="background-image:url(${art(id, evo)});${framing}"></span>`;
-    return `<${opt.tag || 'button'} class="card r${c.r} ${opt.cls || ''} ${owned ? '' : 'off'}" ${opt.attr || ''} aria-label="${escapeHtml(opt.label || c.name)}">${image}<span class="el ${c.el}">${ico('t-' + c.el)}</span><span class="rr">${C.RN[c.r]}</span>${c.loop ? MOVING : ''}${opt.cost ? `<span class="cost">${X.U[id].cost}</span>` : ''}${opt.mark && o && (o.evo || o.copies) ? `<span class="mk ${o.evo ? 'evo' : ''}">${o.evo ? '★' + (o.plus ? '+' + o.plus : '') : '×' + o.copies}</span>` : ''}${opt.tagText ? `<span class="tag">${escapeHtml(opt.tagText)}</span>` : ''}<span class="ft">${owned ? escapeHtml(c.name) : opt.mark ? `${escapeHtml(c.name)}<span><i>미보유</i></span>` : '미보유'}${o && !opt.plain ? `<span><i>Lv ${o.lv}</i><i>${o.evo ? '진화' + (o.plus ? ' +' + o.plus : '') : o.copies ? '중복 ' + o.copies + '장' : ''}</i></span>` : ''}</span></${opt.tag || 'button'}>`;
+    return `<${opt.tag || 'button'} class="card r${c.r} ${opt.cls || ''} ${owned ? '' : 'off'}" ${opt.attr || ''} aria-label="${escapeHtml(opt.label || c.name)}">${image}<span class="el ${c.el}">${ico('t-' + c.el)}</span><span class="rr">${C.RN[c.r]}</span>${c.loop ? MOVING : ''}${opt.cost ? `<span class="cost">${X.U[id].cost}</span>` : ''}${opt.mark && o && (o.evo || o.copies) ? `<span class="mk ${o.evo ? 'evo' : ''}">${o.evo ? '★' + (o.plus ? '+' + o.plus : '') : '×' + o.copies}</span>` : ''}${opt.tagText ? `<span class="tag">${escapeHtml(opt.tagText)}</span>` : ''}<span class="ft">${owned ? escapeHtml(c.name) : opt.mark ? `${escapeHtml(c.name)}<span><i>미보유</i></span>` : '미보유'}${o && !opt.plain ? `<span><i>Lv ${o.lv}</i><i>${o.evo ? '진화' + (o.plus ? ' +' + o.plus : '') : o.copies ? '사본 ' + o.copies + '장' : ''}</i></span>` : ''}</span></${opt.tag || 'button'}>`;
   }
   const X = Chess, TIER = Object.fromEntries(Object.values(X.U).map(u => [u.id, u.r])), owned = () => C.CARDS.filter(c => S.cards[c.id]).length, pct = x => Math.round(x * 100) + '%';
   const oddsTable = () => `<table><thead><tr><th>레벨</th>${[1, 2, 3, 4, 5].map(c => `<th class="o${c}">${c}골드</th>`).join('')}</tr></thead><tbody>${[2, 3, 4, 5, 6, 7, 8, 9, 10].map(l => `<tr><th>${l}</th>${X.ODDS[l].map((q, i) => `<td class="o${i + 1}${q ? '' : ' nil'}">${pct(q)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -121,12 +121,13 @@
     const row = (n, x, y) => { const d = up ? y - x : 0; return `<li class="g-stat ${d > 0 ? 'up' : ''}" aria-label="${n} ${fmt(x)}${d > 0 ? `, 레벨업하면 ${fmt(y)}` : ''}"><span>${n}</span><b>${fmt(x)}</b>${d > 0 ? `<i aria-hidden="true">→</i><em>${fmt(y)}</em><u>▲${fmt(d)}</u>` : ''}</li>`; };
     const chip = (ok, t, icon, say = t) => `<span class="g-chip rs-need ${ok ? 'met' : ''}" role="img" aria-label="${say} ${ok ? '충족' : '부족'}"><i aria-hidden="true"></i>${icon ? ico(icon) : ''}${t}</span>`;
     let many = 0, sum = 0; while (many < 5 && me.lv + many < max && S.gold >= sum + C.lvCost(me.lv + many)) sum += C.lvCost(me.lv + many++); // what the +5 button will really do
-    return `<div class="rs-lv"><b class="g-num">Lv ${me.lv}<small> / ${max}</small></b>${o ? `<span class="g-num">${o.evo ? '진화' + (o.plus ? ' +' + o.plus : '') : o.copies ? `중복 ${o.copies}장` : ''}</span>` : '<span>미보유</span>'}</div>
+    return `<div class="rs-lv"><b class="g-num">Lv ${me.lv}<small> / ${max}</small></b>${o ? `<span class="g-num">${o.evo ? '진화' + (o.plus ? ' +' + o.plus : '') : o.copies ? `사본 ${o.copies}장` : ''}</span>` : '<span>미보유</span>'}</div>
       <div class="g-gauge rs-bar" style="--v:${me.lv / max * 100}%;--n:${up ? (me.lv + 1) / max * 100 : 0}%"><u></u><i></i></div>
       <ul class="g-stats">${row('전투력', C.power(id, me), C.power(id, { ...me, lv: me.lv + 1 }))}${row('공격력', a.atk, b.atk)}${row('체력', a.hp, b.hp)}</ul>
       <div class="rs-skill"><span class="rs-el ${c.el}">${ico('t-' + c.el)}</span><div><b>${escapeHtml(c.sk)}</b><p>${escapeHtml(c.d)}</p></div></div>
       ${!o ? `<p class="g-sub rs-get">소환으로 얻을 수 있는 기사예요.</p><button type="button" class="g-btn primary" id="toSummon">소환하러 가기</button>` : `<div class="rs-grow"><button type="button" class="g-btn ${mx ? '' : 'primary'}" id="lv" ${mx || poor ? 'disabled' : ''}><span>${mx ? '최대 레벨' : '레벨업'}</span><small class="g-num ${poor && !mx ? 'lack' : ''}">${mx ? (o.evo ? 'Lv 40' : '진화하면 증가') : ico('cur-gold') + fmt(cost)}</small></button><button type="button" class="g-btn" id="lv5" ${mx || poor ? 'disabled' : ''}><span>일괄 레벨업</span><small class="g-num">${many ? `+${many}레벨 ${ico('cur-gold')}${fmt(sum)}` : '최대 +5레벨'}</small></button></div>
       <div class="rs-evo">${o.evo ? `<span class="g-sub">진화 완료</span><button type="button" class="g-btn" id="swap">${evo ? '진화 전 보기' : '진화 후 보기'}</button>` : `<div class="rs-needs">${chip(o.lv >= C.EVO_LV, `Lv ${C.EVO_LV}`)}${chip(S.gold >= C.EVO_GOLD, C.EVO_GOLD, 'cur-gold', `골드 ${C.EVO_GOLD}`)}${need ? chip(S.souls >= need, `${S.souls}/${need}`, 'cur-soul', `영혼석 ${S.souls}/${need}`) : chip(true, `동일 카드 ×${C.EVO_COPY}`)}</div><button type="button" class="g-btn ${can ? mx ? 'primary' : 'ready' : ''}" id="evo" ${can ? '' : 'disabled'}>진화</button>`}</div>`}
+      ${o && C.CARDS.includes(c) ? `<p class="g-sub rs-note rs-copy g-num">사본 ${o.copies}장 · ${A.nextCopy(o)}</p>` : ''}
       ${c.adventure || !X.U[id] ? '<p class="g-sub rs-note">모험 전용 · 레벨업하면 전투에서 강해져요</p>' : ''}`;
   }
   function bindKnight(root, id, evo, on) {
@@ -173,7 +174,7 @@
       const say = {
         chess: cs ? `저장된 게임 · ${cs.round}라운드 · 체력 ${Math.max(0, cs.P[0].hp)}` : rec.best ? `최고 순위 ${rec.best}위 · ${rec.n}판` : '나와 상대 7명이 겨뤄요',
         map: st ? `다음 ${S.cleared + 1}. ${st.n}` : '모든 스테이지 클리어',
-        summon: `SSR 확정까지 ${40 - S.pity}회`, cards: up ? `진화 가능 ${up}명` : `${lead}명 · 진화 ${evo}명`,
+        summon: `SSR 확정까지 ${A.pityLeft(S)}회`, cards: up ? `진화 가능 ${up}명` : `${lead}명 · 진화 ${evo}명`,
       };
       const tile = (v, name, micro) => `<button type="button" class="g-tile lb-${v}" data-go="${v}"><span class="art" aria-hidden="true"></span><span class="g-micro">${micro}</span><b>${name}</b><small class="g-num">${say[v]}</small></button>`;
       view.innerHTML = `<div class="lb"><video class="live lobby-video" src="assets/bg/lobby.mp4" poster="assets/bg/lobby.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
@@ -189,7 +190,7 @@
       const vid = view.querySelector('.lobby-video');
       if (vid) { vid.muted = true; if (FX.reduced) vid.pause(); else vid.play().catch(() => {}); }
       $('#gear').onclick = () => settings();
-      $('#claim').classList.toggle('unread', i.h >= 1 || Q.waiting()); $('#claim').onclick = reward;
+      $('#claim').classList.toggle('unread', i.h >= 1 || Q.waiting()); $('#claim').onclick = reward; idleBadge(); sayIdle();
       $('#castle').onclick = castle; $('#pal').onclick = () => { ChessUI.tab = 'duo'; go('chess'); };
       $('#goc').onclick = () => { Sound.play('start'); ChessUI.tab = 'solo'; go('chess'); if (cs) $('#cgo')?.click(); };
     },
@@ -198,8 +199,8 @@
       view.innerHTML = `<div class="rs rs-summon"><div class="rs-hall b3" aria-hidden="true"></div><video class="live summon-art" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="rs-shade" aria-hidden="true"></div>
       <div class="banners g-scroll" role="group" aria-label="SSR 기사">${L.map(c => `<button class="banner" data-k="${c.id}"><span class="bim" style="background-image:url(${art(c.id, 1)});${faceCss(c.id, 1, 1.9, 1.05)}"></span><span class="bt"><b>${c.name}</b><small class="rs-el ${c.el}">${ico('t-' + c.el)}${C.ELN[c.el]} 속성</small></span></button>`).join('')}</div>
       <div class="rs-feature"><button class="promo"><span class="promo-tags"></span><p></p><h3 class="g-title"></h3><span class="promo-sk"></span></button><button type="button" class="promo-live" aria-label="기사 상세"></button>
-      <div class="pity g-panel flat"><div class="pity-top"><span>SSR 확정까지</span><b class="g-num">${40 - S.pity}회</b></div><div class="g-gauge" role="progressbar" aria-label="SSR 확정 진행" aria-valuemin="0" aria-valuemax="40" aria-valuenow="${S.pity}" style="--v:${S.pity / .4}%"><i></i></div><div class="g-ruler" aria-hidden="true"></div>
-      <ul class="rates g-num" aria-label="등장 확률"><li class="r3"><span>SSR</span><b>6%</b></li><li class="r2"><span>SR</span><b>28%</b></li><li class="r1"><span>R</span><b>66%</b></li></ul><small class="sure">10회마다 SR 이상 1장 확정</small></div></div>
+      <div class="pity g-panel flat"><div class="pity-top"><span>SSR 확정까지</span><b class="g-num">${A.pityLeft(S)}회 <small>${S.pity}/${A.PITY}</small></b></div><div class="g-gauge" role="progressbar" aria-label="SSR 확정 진행" aria-valuemin="0" aria-valuemax="40" aria-valuenow="${S.pity}" style="--v:${S.pity / .4}%"><i></i></div><div class="g-ruler" aria-hidden="true"></div>
+      <ul class="rates g-num" aria-label="등장 확률"><li class="r3"><span>SSR</span><b>6%</b></li><li class="r2"><span>SR</span><b>28%</b></li><li class="r1"><span>R</span><b>66%</b></li></ul><small class="sure">10회마다 SR 이상 1장 확정</small><small class="sure keep g-num">횟수는 SSR이 나올 때까지 유지</small></div></div>
       <div class="pulls"><button class="g-btn pull-one" id="p1" ${S.gems < 30 ? 'disabled' : ''}><strong>1회 소환</strong><small class="cost">${ico('cur-gem')}30</small></button><button class="g-btn primary pull-ten" id="p10" ${S.gems < 300 ? 'disabled' : ''}><strong>10회 소환</strong><small class="cost">${ico('cur-gem')}300</small></button></div></div>`;
       const show = () => {
         seen = on.id;
@@ -261,8 +262,14 @@
       <div class="chaps" role="group" aria-label="지역">${[1, 2, 3].map(k => { const L = inRegion(k), won = L.filter(i => i < S.cleared).length, shut = L[0] > S.cleared; return `<button data-ch="${k}" class="${shut ? 'shut' : ''}"><span class="bim" style="background-image:url(assets/bg/bg${k}.webp)">${shut ? ico('lock') : ''}</span><span><small class="g-micro">${k}장 · ${won}/${L.length}</small><b>${CH[k - 1]}</b></span></button>`; }).join('')}</div>
       <div class="path"></div>
       <section class="adv-info g-panel" aria-live="polite"></section>
-      <div class="qp adventure-actions"><button type="button" id="adventure-cards" class="g-panel flat" aria-haspopup="dialog"><span class="adv-party-label"><b>5인 편성</b><strong id="adventure-team-size" class="g-num">${squadIds().length}/5</strong></span><span id="adventure-party" aria-hidden="true"></span></button><button type="button" id="adventure-forge" class="g-btn ghost" aria-haspopup="dialog">카드 제작</button><small>${AT.adv}</small></div>
-      <button type="button" id="go" class="g-btn primary lg"><strong>도전</strong><small></small></button></div>`;
+      <div class="qp adventure-actions"><button type="button" id="adventure-cards" class="g-panel flat" aria-haspopup="dialog"><span class="adv-party-label"><b>5인 편성</b><strong id="adventure-team-size" class="g-num">${squadIds().length}/5</strong></span><span id="adventure-party" aria-hidden="true"></span></button><button type="button" id="adventure-forge" class="g-btn ghost" aria-haspopup="dialog">카드 제작</button><div id="adventure-reso" aria-live="polite"></div></div>
+      <div class="adv-launch"><button type="button" id="go" class="g-btn primary lg"><strong>도전</strong><small></small></button><button type="button" id="adv-rep" class="g-btn" aria-expanded="false" aria-controls="adv-rep-pick">자동 반복</button></div>
+      <div id="adv-rep-pick" class="g-panel" role="group" aria-label="자동 반복 횟수" hidden><b>몇 번 반복할까요?</b><div>${A.REPEATS.map(n => `<button type="button" class="g-btn" data-rep="${n}">${n}회</button>`).join('')}</div><small>스킬은 자동으로 써요. 지면 멈춰요.</small></div></div>`;
+      const repBtn = $('#adv-rep'), repPick = $('#adv-rep-pick'), openRep = on => { repPick.hidden = !on; repBtn.setAttribute('aria-expanded', String(on)); };
+      repBtn.onclick = () => { Sound.play('click'); openRep(repPick.hidden); };
+      view.firstElementChild.addEventListener('click', e => { if (!repPick.hidden && !e.target.closest('#adv-rep, #adv-rep-pick')) openRep(false); });
+      repPick.onkeydown = e => { if (e.key === 'Escape') { openRep(false); repBtn.focus({ preventScroll: true }); } };
+      repPick.querySelectorAll('[data-rep]').forEach(b => b.onclick = () => startRepeat(st, +b.dataset.rep));
       const collection = $('#adventure-cards');
       collection.onclick = () => adventureCollection(collection, ch);
       const forge = $('#adventure-forge');
@@ -291,12 +298,12 @@
       };
       view.querySelectorAll('[data-ch]').forEach(b => b.onclick = () => { ch = +b.dataset.ch; const L = inRegion(ch), open = L.filter(i => i <= now); st = open.length ? open.at(-1) : L[0]; Sound.play('click'); draw(); });
       const draw = () => { // the big button fights the stage shown in the panel
-        show(); info(); const b = $('#go'), shut = st > now;
+        show(); info(); const b = $('#go'), shut = st > now; repBtn.hidden = st >= S.cleared; openRep(false);
         b.disabled = shut; b.querySelector('strong').textContent = shut ? '잠긴 지역' : st === S.cleared ? '도전' : '재도전'; b.querySelector('small').textContent = shut ? '이전 지역을 먼저 클리어하세요' : ''; b.onclick = () => { if (!shut) start(st); };
       }; draw();
     }
   };
-  const AT = { pool: '나와 컴퓨터 7명이 같은 카드 더미에서 뽑아요. 누가 사 가면 그만큼 줄고, 팔면 돌아와요.', adv: '빈 자리는 기존 기사로 자동 편성합니다.', lose: '파티 구성을 바꾸거나 기사를 육성해 다시 도전하세요.', detail: '체스 상점에서 {c}골드예요. 총 {n}장이 있어요.' };
+  const AT = { pool: '나와 컴퓨터 7명이 같은 카드 더미에서 뽑아요. 누가 사 가면 그만큼 줄고, 팔면 돌아와요.', fill: '빈 자리는 무작위로 채워요. 공명은 전투를 시작할 때 정해져요.', fillShort: '빈 자리는 무작위 · 시작할 때 확정', noReso: '같은 속성 2명부터 공명 보너스', lose: '편성을 바꾸거나 기사를 육성해 보세요.', detail: '체스 상점에서 {c}골드예요. 총 {n}장이 있어요.' };
   let seen = null; const CH = ['구름 위 폐허', '수정 숲', '일식의 왕궁'], TITLE = { summon: '소환', cards: '기사단', chess: '체스', map: '모험' };
   // sign-in, daily and weekly goals. S.q holds the day, the week, what was counted and what was taken.
   const Q = (() => {
@@ -340,6 +347,23 @@
     const sum = L => { L = L.filter(Boolean); if (!L.length) return; Sound.play('claim'); toast(`골드 +${fmt(L.reduce((a, r) => a + r[0], 0))} · 보석 +${fmt(L.reduce((a, r) => a + r[1], 0))}`); save(); reward(1); };
     modal.querySelector('.rw-x').onclick = () => { close(); go('home'); }; modal.querySelectorAll('[data-rt]').forEach(b => b.onclick = () => { rtab = b.dataset.rt; Sound.play('click'); reward(1); });
     modal.querySelectorAll('[data-get]').forEach(b => b.onclick = () => { const id = b.dataset.get; if (id === 'idle') { idleGet(); return reward(1); } sum(id === 'day' ? [Q.take('a')] : id === '*' ? [...Q.list(k).map(m => Q.take(k, m[0])), Q.take(k, 'all')] : [Q.take(k, id)]); });
+  }
+  // income that piled up while away: a badge on the reward button, and one message per visit
+  function idleBadge() {
+    const b = $('#claim'), t = b && A.waited(C.idle(S, Date.now()).h); if (!b) return;
+    let e = b.querySelector('.lb-wait'); if (!t) { e?.remove(); return; }
+    if (!e) { e = document.createElement('em'); e.className = 'lb-wait g-num'; b.append(e); }
+    if (e.textContent !== t) { e.textContent = t; b.setAttribute('aria-label', `보상, ${t} 동안 쌓인 수입 있음`); }
+  }
+  let idleSaid = false;
+  function sayIdle() {
+    if (idleSaid || !A.waited(C.idle(S, Date.now()).h)) return; idleSaid = true;
+    const tell = (tries = 0) => { // waits for an open window or another message, and gives up when the player went elsewhere
+      const i = C.idle(S, Date.now()); if (tab !== 'home' || !A.waited(i.h)) return;
+      if (!modal.hidden || $('#toast').classList.contains('on')) { if (tries < 20) setTimeout(tell, 1000, tries + 1); return; }
+      toast(`자리를 비운 동안 골드 ${fmt(i.gold)}${i.gems ? `, 보석 ${i.gems}개` : ''}가 쌓였어요`, 3200);
+    };
+    setTimeout(tell, 1000);
   }
   function idleGet() { const r = C.idle(S, Date.now()); if (r.gold < 1) return toast('아직 쌓인 보상이 없어요.'); S.gold += r.gold; S.gems += r.gems; S.idleAt = Date.now(); Sound.play('claim'); toast(`방치 보상 · 골드 +${fmt(r.gold)}${r.gems ? ` · 보석 +${r.gems}` : ''}`); save(); }
   function castle() {
@@ -398,7 +422,7 @@
   };
   const idleText = i => `골드 ${fmt(i.gold)} · 보석 ${i.gems}${i.h >= C.IDLE_MAX ? ' (가득 참)' : ''}`;
   let first = true; const tune = v => { if (v === 'chess') return; Sound.music(v === 'home' ? first ? 'lobby' : 'home' : v); if (v !== 'home') first = false; }; // every screen has its own songs; chess picks its own
-  function go(v) { if (tab === 'chess' && v !== 'chess') ChessUI.leave(); tab = v; $('#app').dataset.tab = v; $('#ttl').textContent = TITLE[v] || ''; document.querySelectorAll('#nav button').forEach(b => b.toggleAttribute('aria-current', b.dataset.v === v)); view.scrollTop = 0; tune(v); V[v](); if (v !== 'home') FX.lift(view); view.querySelectorAll('[data-card]').forEach(b => b.onclick = () => tab === 'cards' ? pickKnight(b.dataset.card) : detail(b.dataset.card)); top(); }
+  function go(v) { if (rep && v !== 'map') quitRepeat(); if (tab === 'chess' && v !== 'chess') ChessUI.leave(); tab = v; $('#app').dataset.tab = v; $('#ttl').textContent = TITLE[v] || ''; document.querySelectorAll('#nav button').forEach(b => b.toggleAttribute('aria-current', b.dataset.v === v)); view.scrollTop = 0; tune(v); V[v](); if (v !== 'home') FX.lift(view); view.querySelectorAll('[data-card]').forEach(b => b.onclick = () => tab === 'cards' ? pickKnight(b.dataset.card) : detail(b.dataset.card)); top(); }
 
   const wait = ms => new Promise(r => setTimeout(r, ms));
   function close() { modal.hidden = true; modal.innerHTML = ''; go(tab); }
@@ -412,6 +436,8 @@
     const box = $('#adventure-party'); if (!box) return;
     const ids = squadIds();
     box.innerHTML = Array.from({ length: 5 }, (_, i) => { const c = C.BY[ids[i]]; return c ? `<span class="on">${squadFace(c)}</span>` : '<span>자동</span>'; }).join('');
+    const r = A.resonance(ids.map(id => C.BY[id].el));
+    $('#adventure-reso').innerHTML = `${r ? A.chip(r) : `<small>${AT.noReso}</small>`}${ids.length < 5 ? `<small>${AT.fillShort}</small>` : ''}`;
   }
   function adventureCollection(trigger, region, initialEquipMode = true) {
     const roster = () => C.adventureCards().filter(c => Object.hasOwn(S.cards, c.id));
@@ -440,6 +466,7 @@
           </div>
         </header>
         <div class="adventure-slots" aria-label="편성한 카드"></div>
+        <div class="adv-squad-reso" aria-live="polite"></div>
         <div class="adventure-cards-list g-scroll"></div>
       </section>`;
       const list = modal.querySelector('.adventure-cards-list');
@@ -472,6 +499,8 @@
             ? `<button type="button" data-unpick="${c.id}" title="${escapeHtml(c.name)} 편성 해제" aria-label="${escapeHtml(c.name)} 편성 해제"><b>${index + 1}</b><span class="pic">${squadFace(c)}</span><span class="who"><strong>${escapeHtml(c.name)}</strong><small><em class="r${c.r}">${C.RN[c.r]}</em> Lv ${S.cards[c.id].lv}</small></span><i aria-hidden="true">×</i></button>`
             : `<span class="adv-empty-slot"><b>${index + 1}</b><span class="who">자동</span></span>`;
         }).join('');
+        const r = A.resonance(squad.map(id => C.BY[id].el));
+        modal.querySelector('.adv-squad-reso').innerHTML = `${r ? A.chip(r) : `<small>${AT.noReso}</small>`}${squad.length < 5 ? `<small>${AT.fill}</small>` : ''}`;
         const previous = list.scrollTop;
         list.innerHTML = sections || '<p class="adv-roster-empty">검색 결과가 없습니다.</p>';
         list.scrollTop = previous;
@@ -542,7 +571,7 @@
     const hall = r => `<div class="rs-hall b${r}" aria-hidden="true"></div>`;
     modal.innerHTML = `${hall(best)}<div class="s3 b${best}" style="--n:${n}"><div class="flo"><i></i><i></i><i></i></div><div class="pil"></div><div class="orb">${out.map((o, i) => `<span class="ob" style="--i:${i}"><span class="bk"></span><span class="bk in"></span></span>`).join('')}</div><p class="dim">터치로 건너뛰기</p></div>`;
     Sound.music('reveal'); Sound.play(best === 3 ? 'up3' : 'up2'); await tap(2500);
-    const NEW = { new: '신규', copy: '', plus: '강화 +1', gold: '골드 +200' };
+    const got = A.gotLabels(out, S), left = A.pityLeft(S);
     for (const o of out.filter(o => o.r === 3)) {
       const c = C.BY[o.id];
       if (Stage.solid(o.id)) { modal.innerHTML = `${hall(3)}<div class="s3 b3 in3"><div class="flo"><i></i><i></i><i></i></div><div class="rs-plate"><small>${c.t2}</small><h2>${c.name}</h2><div class="rs-chips">${rankChip(c)}${elChip(c)}</div></div><p class="dim">좌우로 밀어 회전 · 터치로 계속</p></div>`; Stage.figure(modal.querySelector('.s3'), o.id, 1); Sound.play('item'); await tap(8000); }
@@ -550,7 +579,7 @@
       Sound.play('up3'); await tap(5200);
     }
     const added = out.filter(o => o.got === 'new'), title = !added.length ? '소환 결과' : n === 1 ? `${C.BY[added[0].id].name} · 체스 지휘관으로 쓸 수 있어요` : '새 기사는 체스 지휘관으로 쓸 수 있어요';
-    modal.innerHTML = `${hall(best)}<div class="reveal rs-result"><h2>${title}</h2><div class="grid ${n > 1 ? 'ten' : ''}" >${out.map((o, i) => flip(o, 'turn', i, NEW[o.got], n > 1 ? 'face' : '')).join('')}</div><div class="acts">${added.length ? '<button type="button" class="g-btn" id="toChess">체스로</button>' : ''}<button type="button" class="g-btn primary" id="ok">확인</button></div></div>`;
+    modal.innerHTML = `${hall(best)}<div class="reveal rs-result"><h2>${title}</h2><p class="rs-sum g-num"><span>${A.gotSummary(out)}</span><span>SSR 확정까지 <b>${left}회</b> (${S.pity}/${A.PITY})</span></p><div class="grid ${n > 1 ? 'ten' : ''}" >${out.map((o, i) => flip(o, 'turn', i, got[i], n > 1 ? 'face' : '')).join('')}</div><div class="acts">${added.length ? '<button type="button" class="g-btn" id="toChess">체스로</button>' : ''}<button type="button" class="g-btn primary" id="ok">확인</button></div></div>`;
     $('#ok').onclick = close; if ($('#toChess')) $('#toChess').onclick = () => { modal.hidden = true; modal.innerHTML = ''; ChessUI.tab = 'solo'; go('chess'); }; busy = false;
   }
 
@@ -590,6 +619,26 @@
     : `<span class="pic" style="background-image:url(${art(u.id, u.evo)});${faceCss(u.id, u.evo, z, a, t)}"></span>`;
   const shortName = c => c.name.trim().split(/\s+/).at(-1); // '선봉 기사 메이브' -> '메이브'; the button label keeps the full name
   let openingBattle = false;
+  // Auto-repeat of a cleared stage: the same battle played again and again through start() and result(), so every run pays exactly
+  // what a normal one does. rep = { st, n, i: the run in progress, won, lost, gold, gems, souls, off: no further run, t: timer of the next run }
+  let rep = null;
+  function startRepeat(st, n) {
+    if (B || openingBattle || rep || st >= S.cleared) return;
+    rep = { st, n, i: 0, won: 0, lost: 0, gold: 0, gems: 0, souls: 0, off: false, t: 0 };
+    Sound.play('click'); start(st);
+  }
+  function nextRun(b, ms = A.REPEAT_GAP) { // an open window holds the next run back, as it holds a battle
+    rep.t = setTimeout(() => {
+      if (!rep || rep.off || B !== b) return;
+      if (!modal.hidden) return nextRun(b, 300);
+      const st = rep.st; stop(); start(st);
+    }, ms);
+  }
+  const repeatSum = r => `자동 반복 ${r.won + r.lost}판 · ${r.won}승`;
+  function quitRepeat() { // left before the end: what was won so far is already saved
+    const r = rep; rep = null; clearTimeout(r.t); if (B) stop();
+    if (r.won + r.lost) toast(`${repeatSum(r)} · 골드 +${fmt(r.gold)}${r.gems ? ` · 보석 +${r.gems}` : ''}${r.souls ? ` · 영혼석 +${r.souls}` : ''}`, 3200);
+  }
   async function start(st) {
     if (B || openingBattle) return;
     openingBattle = true;
@@ -600,7 +649,9 @@
     modal.hidden = true;
     const D = C.draw(S, st, TIER, X.ODDS, Math.random);
     B = new C.Battle(D, st, Math.random);
-    B.auto = Boolean(prefs.advAuto);
+    if (rep) rep.i++;
+    B.auto = Boolean(rep || prefs.advAuto); // a repeat casts by itself; the saved setting is left as it is
+    const reso = A.resonate(B);
     fight.hidden = false;
     shade(true);
     fight.style.backgroundImage = `url(assets/bg/bg${B.stage.bg}.webp)`;
@@ -608,6 +659,7 @@
       <div class="hud">
         <button class="g-btn" id="quit">${ico('back')}나가기</button>
         <div class="adv-hud-title"><span id="adventure-wave" class="g-micro gold"></span><b>${st + 1}. ${B.stage.n}</b></div>
+        ${rep ? `<div id="adv-rep-hud"><span class="g-num" role="status">자동 반복 <b>${rep.i}/${rep.n}</b></span><button type="button" class="g-btn" id="adv-rep-stop" aria-label="자동 반복 그만">그만</button></div>` : ''}
         <button type="button" class="g-btn" id="adv-automatic" aria-label="자동 스킬">자동 스킬</button>
         <div class="g-seg adv-speed" role="group" aria-label="전투 속도">${[1, 2, 3].map(n => `<button type="button" data-speed="${n}" aria-label="${n}배속">×${n}</button>`).join('')}</div>
         <button class="g-btn icon" id="aset" aria-label="설정"><svg class="icon" aria-hidden="true"><use href="#i-gear"/></svg></button>
@@ -616,6 +668,7 @@
         <div class="adv-allies" aria-hidden="true">${B.A.map(figure).join('')}</div>
         <div class="foes"></div>
       </div>
+      ${reso ? `<div class="adv-reso-on" role="status">${A.chip(reso)}</div>` : ''}
       <div class="units">
         <div class="adv-chips" aria-hidden="true">${B.A.map(u => `
           <div class="adv-chip r${u.c.r}" data-element="${u.el}">${facePic(u, 1.7, 1.2, .45, false)}<span class="adv-chip-name">${escapeHtml(shortName(u.c))}</span><span class="bar"><i></i></span><span class="bar g"><i></i></span></div>`).join('')}
@@ -647,12 +700,20 @@
       paint();
     };
     markAuto();
+    autoSkill.hidden = Boolean(rep);
+    fight.querySelector('.adv-reso-on')?.addEventListener('animationend', e => { if (e.target === e.currentTarget) e.target.remove(); });
+    if (rep) $('#adv-rep-stop').onclick = () => { // this battle goes on as a normal one, and no other follows
+      if (!rep) return;
+      rep.off = true; B.auto = Boolean(prefs.advAuto); Sound.play('click');
+      $('#adv-rep-hud').remove(); autoSkill.hidden = false; markAuto(); paint();
+      toast('이번 전투까지만 하고 멈춰요.');
+    };
     fight.querySelectorAll('[data-speed]').forEach(b => b.onclick = () => { prefs.cs = prefs.speed = +b.dataset.speed; save(); Sound.play('click'); paint(); }); // the same value the settings window writes
-    $('#aset').onclick = () => settings(); $('#quit').onclick = () => { stop(); go('map'); };
+    $('#aset').onclick = () => settings(); $('#quit').onclick = () => { if (rep) quitRepeat(); else stop(); go('map'); };
     acc = 0; hold = 0; flush(); clock = performance.now(); timer = requestAnimationFrame(loop);
   }
   const shade = on => document.querySelectorAll('#top,#view,#nav').forEach(e => { e.inert = on; });
-  function stop() { shade(false); cancelAnimationFrame(timer); B = null; fight.hidden = true; fight.innerHTML = ''; els.clear(); party.clear(); }
+  function stop() { clearTimeout(rep?.t); shade(false); cancelAnimationFrame(timer); B = null; fight.hidden = true; fight.innerHTML = ''; els.clear(); party.clear(); }
   document.addEventListener('keydown', event => {
     if (!B || B.over || !modal.hidden || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
     if (/^[1-5]$/.test(event.key)) {
@@ -753,17 +814,24 @@
   function result() {
     const win = B.over === 'win', st = B.st, r = C.reward(S, st, win);
     if (win) Q.add('adv'); save();
+    if (rep) { rep[win ? 'won' : 'lost']++; rep.gold += r.gold; rep.gems += r.gems; rep.souls += r.souls; }
     Sound.music('none');
     Sound.play(win ? 'win' : 'lose'); { const b = B; setTimeout(() => { if (B === b && b && b.over && tab === 'map') Sound.music(win ? 'champion' : 'result'); }, 1400); }
-  
+    showResult(r, win);
+  }
+  function showResult(r, win) { // drawn twice when a repeat is stopped between two runs; the reward is paid once, in result()
+    const st = B.st;
     const next = win && st + 1 < C.STAGES.length;
     const hero = win ? B.A.find(u => u.hp > 0) ?? B.A[0] : null;
     const finalClear = win && st === C.STAGES.length - 1 && r.first;
     const title = finalClear ? '왕국을 지켜 냈어요!' : win ? '승리' : '패배';
+    const going = Boolean(rep && win && !rep.off && rep.i < rep.n), done = going ? null : rep; // going: another run follows by itself
+    if (!going) rep = null;
+    const sum = done || r, foe = A.counter(st); // the end of a repeat shows what all its runs brought
     const rewards = [
-      ['gold', '골드', r.gold],
-      ['gem', '보석', r.gems],
-      ['soul', '영혼석', r.souls],
+      ['gold', '골드', sum.gold],
+      ['gem', '보석', sum.gems],
+      ['soul', '영혼석', sum.souls],
     ].filter(([, , n]) => n > 0).map(([icon, name, n]) =>
       `<li class="g-chip"><span role="img" aria-label="${name}">${ico('cur-' + icon, 'cur-' + icon)}</span><b>+${fmt(n)}</b></li>`
     ).join('');
@@ -780,14 +848,16 @@
         </header>
         <ul class="adv-rewards" aria-label="획득 보상">${rewards}</ul>
         ${r.first ? '<p class="adv-first">최초 클리어 보상 포함</p>' : ''}
-        ${win ? '' : `<p class="adv-tip">${AT.lose}</p>`}
-        <div class="adv-actions">
+        ${going ? `<p class="adv-first adv-rep-line" role="status"><b>자동 반복 ${rep.i}/${rep.n}</b>곧 다음 전투를 시작해요</p>` : ''}
+        ${done ? `<p class="adv-first adv-rep-line"><b>${repeatSum(done)}</b>${win ? '모두 합친 보상이에요' : '모두 합친 보상 · 져서 멈췄어요'}</p>` : ''}
+        ${win ? '' : `<p class="adv-tip"><b>잃은 것은 없어요. 위로 골드 +${fmt(r.gold)}</b><span>주요 적은 ${C.ELN[foe.foe]} 속성 · <em class="el-${foe.best}">${C.ELN[foe.best]} 속성</em>이 강해요</span>${done ? '' : `<span>${AT.lose}</span>`}</p>`}
+        ${going ? '<div class="adv-actions adv-going"><button type="button" class="g-btn lg" id="adv-rep-halt">그만</button></div></div>' : `<div class="adv-actions">
           <button type="button" class="g-btn primary lg" id="r2">${win ? (next ? '다음 스테이지' : '왕국으로') : '기사 육성'}</button>
           <button type="button" class="g-btn" id="r1">재도전</button>
           <button type="button" class="g-btn" id="r3">${win ? '기사 육성' : '왕국으로'}</button>
           <button type="button" class="g-btn ghost" id="r4">지도로</button>
         </div>
-      </div>
+      </div>`}
       ${hero ? `<figure class="adv-hero" ${hero.c.adventure ? '' : `style="background-image:url(${art(hero.id, hero.evo)});${faceCss(hero.id, hero.evo, 1.2, 1.02, .35)}"`}>
         ${hero.c.adventure ? bigMedia(hero.c) : ''}
         <figcaption><small>대표 기사</small><strong>${escapeHtml(hero.c.name)}</strong></figcaption>
@@ -795,6 +865,13 @@
   
     fight.querySelectorAll('.hud, .units').forEach(node => { node.inert = true; });
     fight.append(d);
+    if (going) {
+      nextRun(B);
+      const halt = $('#adv-rep-halt');
+      halt.onclick = () => { clearTimeout(rep.t); rep.off = true; Sound.play('click'); d.remove(); showResult(r, win); };
+      halt.focus({ preventScroll: true });
+      return;
+    }
     const openAdventureTraining = () => {
       go('map');
       adventureCollection($('#adventure-cards'), C.STAGES[st].bg, false);
@@ -813,7 +890,7 @@
 
   $('#nav').onclick = e => { const v = e.target.closest('[data-v]')?.dataset.v; if (v) { Sound.play('click'); go(v); } };
   $('#bk').innerHTML = ico('back'); $('#bk').onclick = () => { Sound.play('click'); if (tab === 'chess') ChessUI.leave(); go('home'); };
-  setInterval(() => { const e = $('#idle'); if (e && !B) { const i = C.idle(S, Date.now()); e.textContent = idleText(i); } }, 5000);
+  setInterval(() => { const e = $('#idle'); if (e && !B) { const i = C.idle(S, Date.now()); e.textContent = idleText(i); } if (tab === 'home') idleBadge(); }, 5000);
   load();
   window.TheiaCardForge?.ready.then(() => {
     let changed = false;

@@ -67,6 +67,7 @@ http://127.0.0.1:8798/ 에 접속한다. 처음 빌드할 때는 Python과 Node.
 | `dev/duo-check.mjs` | 브라우저 두 개로 친구 대전을 끝까지 돌려 양쪽 결과가 같은지 본다 |
 | `dev/import-ndrive-cards.py` | 모험 카드 그림과 `site/card-assets.js`를 다시 만든다(2.16.0). N 드라이브 NAIA 원화에 배경을 얹고 대기 모션을 줄여 넣는다. 빠진 그림은 지우지 않고 `dev/retired-art/`로 옮긴다. 옛 `dev/import-card-assets.py`는 다시 돌리지 않는다(뺀 카드가 되살아난다) |
 | `dev/import-loop-cards.py`, `site/assets/custom-cards-loop/` | 움직이는 모험 카드(2.20.0). 그림 폴더의 정지 그림과 반복 영상으로 카드 그림, 작은 대기 모션, 큰 그림, 반복 영상(H.264, 폭 480, 소리 없음, 약 300 KB)을 만들어 `site/card-assets.js` 끝에 붙인다. 카드의 `loop`는 상세, 크게 보기, 승리 화면에서 돌고, `focus`는 넓은 화면이 볼 높이, `line`은 보고서의 한 줄, `wide`와 `wideLoop`는 가로 그림을 크게 볼 때 쓰는 전체 그림이다. 목록, 스킬 컷인, 움직임 줄이기 설정에서는 정지 그림만 보인다. 확인은 `dev/shots-loop.json` |
+| `site/adv-extra.js`, `adv-extra.css` | 모험 편의 기능(2.21.0). 깬 스테이지 자동 반복(3, 5, 10회. 매번 실제로 싸우고 보상도 한 판씩 받는다), 같은 속성 2명부터 붙는 속성 공명(아군만, 전투 시작 때 확정. 체스에는 없다), SSR 확정까지 남은 횟수, 중복 카드가 무엇이 됐는지, 패배 안내, 자리를 비운 동안 쌓인 수입 표시. 숫자는 파일 위쪽 표(`RESONANCE` 등)에서 고치고, 화면은 `ui.js`가 그린다. 새로 저장하는 값은 없다. 확인은 `dev/shots-v221.json` |
 | `dev/buildweb.py` | `site`를 `web/public`으로 채운다. 지운 파일은 `web/public`에서 따로 치워야 한다(덮어쓰기만 함) |
 | `dev/t/` | 자동 시험 도구 |
 

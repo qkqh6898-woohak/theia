@@ -1,0 +1,184 @@
+[
+ {
+  "name": "00",
+  "eval": "window.z=ms=>new Promise(r=>setTimeout(r,ms)); window.q=s=>document.querySelector(s); window.qa=s=>[...document.querySelectorAll(s)]; window.by=el=>Core.CARDS.filter(c=>c.el===el).map(c=>c.id); window.map=()=>q('#nav [data-v=map]').click(); window.until=async(f,n=900)=>{for(let i=0;i<n&&!f();i++)await z(100);return !!f()}; return 'ext '+('ext' in Shell.S)",
+  "wait": 100,
+  "shot": false
+ },
+ {
+  "name": "01-map-uncleared",
+  "eval": "Shell.S.cleared=0; Shell.S.adventureTeam=[]; Shell.save(); map(); await z(200); return 'repeat hidden '+q('#adv-rep').hidden+' | '+q('#adventure-reso').innerText",
+  "wait": 700
+ },
+ {
+  "name": "02-map-cleared",
+  "eval": "Shell.S.cleared=7; Shell.S.adventureTeam=by('fire').slice(0,3); Shell.save(); map(); await z(200); q('[data-st=\"5\"]').click(); await z(100); return 'repeat hidden '+q('#adv-rep').hidden+' | '+q('#adventure-reso').innerText",
+  "wait": 700
+ },
+ {
+  "name": "03-repeat-choice",
+  "eval": "q('#adv-rep').click(); return qa('[data-rep]').map(b=>b.innerText+' '+Math.round(View.box(b).height)).join()",
+  "wait": 700
+ },
+ {
+  "name": "04-map-two-elements",
+  "eval": "Shell.S.adventureTeam=[...by('fire').slice(0,3),...by('water').slice(0,2)]; Shell.save(); map(); await z(100); return q('#adventure-reso').innerText",
+  "wait": 700
+ },
+ {
+  "name": "05-editor-two",
+  "eval": "q('#adventure-cards').click(); return q('.adv-squad-reso').innerText",
+  "wait": 900
+ },
+ {
+  "name": "06-editor-three",
+  "eval": "qa('[data-unpick]')[4].click(); qa('[data-unpick]')[3].click(); return q('.adv-squad-reso').innerText",
+  "wait": 700
+ },
+ {
+  "name": "07-editor-none",
+  "eval": "while(q('[data-unpick]')) q('[data-unpick]').click(); return q('.adv-squad-reso').innerText",
+  "wait": 500
+ },
+ {
+  "name": "08-battle-bonus",
+  "eval": "q('.adventure-collection-close').click(); Shell.S.adventureTeam=by('fire').slice(0,5); for(const id of by('fire')) Object.assign(Shell.S.cards[id],{lv:20}); Shell.prefs.advAuto=0; Shell.prefs.speed=1; Shell.save(); map(); await z(200); q('#go').click(); await z(500); return q('.adv-reso-on')?.innerText",
+  "wait": 700
+ },
+ {
+  "name": "09-bonus-gone",
+  "eval": "await z(4000); const gone=!q('.adv-reso-on'); q('#quit').click(); return 'chip gone '+gone+' fight hidden '+q('#fight').hidden",
+  "wait": 300,
+  "shot": false
+ },
+ {
+  "name": "10-repeat-run1",
+  "eval": "window.C0=Core.reward; window.pays=0; Core.reward=(s,...a)=>{ if(s===Shell.S) pays++; return C0(s,...a) }; window.BT=Core.Battle; window.made=[]; Core.Battle=class extends BT{constructor(...a){super(...a); made.push(this)}}; const S=Shell.S; S.cleared=3; Shell.prefs.speed=Shell.prefs.cs=3; Shell.save(); map(); await z(200); q('[data-st=\"0\"]').click(); await z(100); window.was=[S.gold,S.gems,S.souls]; q('#adv-rep').click(); q('[data-rep=\"3\"]').click(); await z(600); return q('#adv-rep-hud').innerText+' auto button hidden '+q('#adv-automatic').hidden+' auto '+made.at(-1).auto+' saved '+Shell.prefs.advAuto+' stop h '+Math.round(View.box(q('#adv-rep-stop')).height)",
+  "wait": 300
+ },
+ {
+  "name": "11-repeat-between",
+  "eval": "const ok=await until(()=>q('.adv-going')); return ok+' '+q('.adv-copy').innerText.replace(/\\s+/g,' ')",
+  "wait": 250
+ },
+ {
+  "name": "12-repeat-run2",
+  "eval": "const ok=await until(()=>q('#adv-rep-hud b')?.innerText==='2/3',100); return ok+' battles '+made.length",
+  "wait": 400
+ },
+ {
+  "name": "13-repeat-window-open",
+  "eval": "q('#aset').click(); const t=made.at(-1).time; await z(1500); return 'paused '+(made.at(-1).time-t<.2)+' battles '+made.length",
+  "wait": 200
+ },
+ {
+  "name": "14-repeat-held",
+  "eval": "q('#sok').click(); await until(()=>q('.adv-going')); Shell.settings(); await z(2500); const n=made.length; q('#sok').click(); await until(()=>made.length>n,40); return 'battles while open '+n+', after closing '+made.length",
+  "wait": 100,
+  "shot": false
+ },
+ {
+  "name": "15-repeat-summary",
+  "eval": "await until(()=>q('.adv-result')&&!q('.adv-going')); await z(1800); const S=Shell.S; return q('.adv-copy').innerText.replace(/\\s+/g,' ')+' | battles '+made.length+' paid '+pays+' gained '+[S.gold-was[0],S.gems-was[1],S.souls-was[2]]",
+  "wait": 400
+ },
+ {
+  "name": "16-stop-in-battle",
+  "eval": "q('#r4').click(); await z(200); q('[data-st=\"0\"]').click(); q('#adv-rep').click(); q('[data-rep=\"10\"]').click(); await z(900); q('#adv-rep-stop').click(); const n=made.length, t='hud '+!!q('#adv-rep-hud')+' auto '+made.at(-1).auto+' shown '+!q('#adv-automatic').hidden; q('#adv-automatic').click(); await until(()=>q('.adv-result')); await z(2000); return t+' | more battles '+(made.length-n)+' | '+q('.adv-copy').innerText.replace(/\\s+/g,' ')",
+  "wait": 300
+ },
+ {
+  "name": "17-stop-between",
+  "eval": "q('#adv-automatic').click; q('#r4').click(); await z(200); q('[data-st=\"0\"]').click(); q('#adv-rep').click(); q('[data-rep=\"5\"]').click(); await until(()=>q('.adv-going')); const n=made.length,p=pays; const b=q('.adv-going button').getBoundingClientRect(), hit=document.elementFromPoint(b.left+b.width/2,b.top+b.height/2); hit.click(); await z(2000); return 'tapped '+hit.id+' more battles '+(made.length-n)+' more pay '+(pays-p)+' | '+q('.adv-copy').innerText.replace(/\\s+/g,' ')",
+  "wait": 300
+ },
+ {
+  "name": "18-quit",
+  "eval": "q('#r4').click(); await z(200); q('[data-st=\"0\"]').click(); q('#adv-rep').click(); q('[data-rep=\"5\"]').click(); await until(()=>q('#adv-rep-hud b')?.innerText==='2/5'); const n=made.length; q('#quit').click(); await z(300); const t=q('#toast').innerText; await z(1700); return t+' | more battles '+(made.length-n)+' fight hidden '+q('#fight').hidden",
+  "wait": 200
+ },
+ {
+  "name": "19-other-screen",
+  "eval": "await z(1500); q('[data-st=\"0\"]').click(); q('#adv-rep').click(); q('[data-rep=\"5\"]').click(); await until(()=>q('.adv-going')); const n=made.length; Shell.go('home'); await z(2500); return 'more battles '+(made.length-n)+' fight hidden '+q('#fight').hidden+' tab '+q('#app').dataset.tab+' inert '+q('#view').inert",
+  "wait": 200,
+  "shot": false
+ },
+ {
+  "name": "20-repeat-loss",
+  "eval": "const S=Shell.S; S.cleared=15; S.adventureTeam=by('light').slice(0,3); for(const id in S.cards) S.cards[id].lv=1; Shell.save(); map(); await z(200); q('#adv-rep').click(); q('[data-rep=\"3\"]').click(); await until(()=>made.at(-1).st===14); made.at(-1).A.forEach(u=>u.hp=Math.min(u.hp,1)); await until(()=>q('.adv-result')); const n=made.length; await z(2000); return 'more battles '+(made.length-n)+' | '+q('.adv-copy').innerText.replace(/\\s+/g,' ')",
+  "wait": 300
+ },
+ {
+  "name": "21-loss",
+  "eval": "Shell.S.cleared=14; Shell.save(); q('#r4').click(); await z(200); q('#go').click(); await z(600); made.at(-1).A.forEach(u=>u.hp=Math.min(u.hp,1)); await until(()=>q('.adv-result')); return q('.adv-copy').innerText.replace(/\\s+/g,' ')",
+  "wait": 900
+ },
+ {
+  "name": "30-summon",
+  "eval": "q('#r4').click(); await z(200); const S=Shell.S; S.gems=6000; S.pity=12; Shell.save(); q('#nav [data-v=summon]').click(); await z(200); return q('.pity').innerText.replace(/\\s+/g,' ')",
+  "wait": 1600
+ },
+ {
+  "name": "31-ten-result",
+  "eval": "const S=Shell.S,C=Core.CARDS; for(const c of C) Object.assign(S.cards[c.id],{lv:8,evo:0,copies:0,plus:0}); C.forEach((c,i)=>{ if(i%3===1) Object.assign(S.cards[c.id],{evo:1,copies:1,plus:2}); if(i%3===2) Object.assign(S.cards[c.id],{evo:1,copies:1,plus:10}); }); let k=0; const R=Math.random; Math.random=()=>{k++; return k<=20 ? (k%2 ? .5 : ((k>>1)%5)/5+.02) : R()}; q('#p10').click(); Math.random=R; for(let i=0;i<60&&!q('.rs-result');i++){ q('#modal').onclick?.(); await z(150);} return q('.rs-sum').innerText+' | '+qa('.rs-result .tag').map(t=>t.innerText).join(', ')+' | pity '+S.pity",
+  "wait": 1500
+ },
+ {
+  "name": "32-ten-ssr",
+  "eval": "q('#ok').click(); await z(200); let k=0; const R=Math.random; Math.random=()=>{k++; return k===1 ? .01 : R()}; q('#p10').click(); Math.random=R; for(let i=0;i<90&&!q('.rs-result');i++){ q('#modal').onclick?.(); await z(150);} return q('.rs-sum').innerText+' | '+qa('.rs-result .tag').map(t=>t.innerText).join(', ')+' | pity '+Shell.S.pity",
+  "wait": 1500
+ },
+ {
+  "name": "33-one",
+  "eval": "q('#ok').click(); await z(200); q('#p1').click(); for(let i=0;i<60&&!q('.rs-result');i++){ q('#modal').onclick?.(); await z(150);} return q('.rs-sum').innerText",
+  "wait": 1500
+ },
+ {
+  "name": "34-detail-plain",
+  "eval": "q('#ok').click(); await z(200); Object.assign(Shell.S.cards.seraph,{lv:3,evo:0,copies:1,plus:0}); qa('.banner').find(b=>b.dataset.k==='seraph').click(); q('.promo').click(); await z(200); const s=q('.rs-side'); return q('.rs-copy').innerText+' scroll '+(s.scrollHeight-s.clientHeight)",
+  "wait": 900
+ },
+ {
+  "name": "35-detail-plus",
+  "eval": "q('#x').click(); await z(200); Object.assign(Shell.S.cards.seraph,{lv:20,evo:1,copies:1,plus:3}); qa('.banner').find(b=>b.dataset.k==='seraph').click(); q('.promo').click(); await z(200); const s=q('.rs-side'); return q('.rs-copy').innerText+' scroll '+(s.scrollHeight-s.clientHeight)",
+  "wait": 900
+ },
+ {
+  "name": "36-detail-max",
+  "eval": "q('#x').click(); await z(200); Object.assign(Shell.S.cards.seraph,{lv:40,evo:1,copies:1,plus:10}); qa('.banner').find(b=>b.dataset.k==='seraph').click(); q('.promo').click(); await z(200); const s=q('.rs-side'); return q('.rs-copy').innerText+' scroll '+(s.scrollHeight-s.clientHeight)",
+  "wait": 900
+ },
+ {
+  "name": "37-roster",
+  "eval": "q('#x').click(); await z(200); q('#nav [data-v=cards]').click(); await z(200); q('[data-card=seraph]').click(); await z(200); const s=q('.rs-side'); return q('.rs-copy').innerText+' scroll '+(s.scrollHeight-s.clientHeight)",
+  "wait": 900
+ },
+ {
+  "name": "40-lobby-set",
+  "eval": "const S=Shell.S; S.idleAt=Date.now()-2*36e5; S.cleared=7; Shell.save(); return 1",
+  "wait": 100,
+  "shot": false
+ },
+ {
+  "name": "41-lobby-badge",
+  "eval": "window.q=s=>document.querySelector(s); window.qa=s=>[...document.querySelectorAll(s)]; window.z=ms=>new Promise(r=>setTimeout(r,ms)); window.until=async(f,n=900)=>{for(let i=0;i<n&&!f();i++)await z(100);return !!f()}; await until(()=>q('#toast').classList.contains('on'),30); return q('.lb-wait')?.innerText+' | '+q('#claim').getAttribute('aria-label')+' | toast '+q('#toast').classList.contains('on')+' '+q('#toast').innerText",
+  "wait": 300,
+  "reload": true
+ },
+ {
+  "name": "42-lobby-claimed",
+  "eval": "q('#claim').click(); await z(200); q('[data-get=idle]').click(); await z(200); q('.rw-x').click(); await z(200); return 'badge '+!!q('.lb-wait')",
+  "wait": 2600
+ },
+ {
+  "name": "43-lobby-once",
+  "eval": "Shell.S.idleAt=Date.now()-12*36e5; q('#toast').textContent=''; q('#nav [data-v=summon]').click(); await z(200); Shell.go('home'); await z(1800); return q('.lb-wait').innerText+' toast again: '+q('#toast').classList.contains('on')",
+  "wait": 200
+ },
+ {
+  "name": "50-save-move",
+  "eval": "const before=Shell.S.gold; const t=JSON.stringify(Shell.S); return 'save ok '+/^[\\w가-힣 .,·+-]*$/.test(Object.keys(Shell.S).join(' '))+' ext '+('ext' in Shell.S)+' api '+Object.keys(SaveMove)",
+  "wait": 100,
+  "shot": false
+ }
+]
