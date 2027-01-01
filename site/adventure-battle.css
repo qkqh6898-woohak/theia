@@ -133,7 +133,7 @@
 
 .adv-cut-art, .adv-cut-effect, .adv-cut-rays { position: absolute; inset: 0; }
 .adv-cut-art { inset-inline: 32% 0; }
-.adv-cut-art .adv-media { object-position: center 29%; }
+.adv-cut-art .adv-media { object-position: center var(--fy, 29%); }
 .adv-cut-still { position: absolute; inset: 0; background-size: 120%; background-position: 50% 13%; }
 .adv-cut-effect { inset-inline: 18% 0; opacity: .65; mask-image: linear-gradient(90deg, transparent, #000 34%); }
 .adv-cut-effect .adv-media { object-fit: cover; }
@@ -161,7 +161,7 @@
 
 .adv-cut-caption small { color: var(--skill-color); font-weight: 800; font-size: 11px; }
 .adv-cut-caption strong { font-size: clamp(17px, 4.2cqw, 36px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#app #fight .adv-hero .adv-media { position: absolute; inset: 0; object-position: center 30%; z-index: -1; }
+#app #fight .adv-hero .adv-media { position: absolute; inset: 0; object-position: center var(--fy, 30%); z-index: -1; }
 
 @keyframes adv-cinematic {
   0% { transform: translateX(15%); opacity: 0; }

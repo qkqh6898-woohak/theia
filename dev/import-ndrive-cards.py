@@ -6,6 +6,7 @@
 - adds hand-picked, general-rated NAIA portraits from the N drive with their own scenery and idle loop
 
 Run from the project root:  python dev/import-ndrive-cards.py [--only-new] [--no-motion]
+The moving cards of dev/import-loop-cards.py (the ones with "loop") pass through untouched.
 Large stills only:           python dev/import-ndrive-cards.py --hd [--force]
   Writes site/assets/custom-cards-hd/<id>.webp (same picture, same crop, 720 px wide) for the cards already in
   card-assets.js whose source is in the NAIA or the OLD folder, and marks them there with "hd". Nothing else changes.
@@ -330,6 +331,8 @@ def hd_cards(cards, force=False):
     HD_OUT.mkdir(parents=True, exist_ok=True)
     made = 0
     for card in cards:
+        if "loop" in card:  # a moving card: its stills come from import-loop-cards.py
+            continue
         target = HD_OUT / f"{card['id']}.webp"
         if target.is_file() and not force:
             continue
@@ -377,7 +380,8 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     fresh, sources = new_cards(motion="--no-motion" not in sys.argv)
     kept = kept_cards([c for c in current if not c["id"].startswith("asset_naia_")], refresh=not only_new)
-    cards = fresh + kept
+    moving = [c for c in current if "loop" in c]  # made by import-loop-cards.py: kept as they are, at the end
+    cards = fresh + kept + moving
     assert len({c["id"] for c in cards}) == len(cards) and len({c["name"] for c in cards}) == len(cards)
     write_manifest(manifest, cards)
     (ROOT / "dev" / "ndrive-cards.json").write_text(json.dumps(sources, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -388,7 +392,7 @@ def main():
         if path.name not in used:
             shutil.move(str(path), str(RETIRED / path.name))
             moved += 1
-    print(f"cards {len(cards)} (new {len(fresh)}, kept {len(kept)}), retired files {moved}")
+    print(f"cards {len(cards)} (new {len(fresh)}, kept {len(kept)}, moving {len(moving)}), retired files {moved}")
 
 
 if __name__ == "__main__":

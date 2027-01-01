@@ -3,6 +3,7 @@
 // steps.json: [{ "name": "home", "eval": "js run in the page (may be async)", "wait": 800, "shot": true }]
 //   - every step runs in the SAME page, in order; "eval" is optional; "shot": false skips the picture
 //   - a step with "reload": true reloads the page first; "size": [w,h] changes the viewport from that step on
+//   - "media": [{ "name": "prefers-reduced-motion", "value": "reduce" }] sets media features from that step on ([] clears them)
 // It prints one line per step: the eval result (or the error) and the file written. Page errors are printed at the end.
 import { spawn } from 'node:child_process'; import { mkdir, writeFile, readFile, rm } from 'node:fs/promises'; import { join, resolve } from 'node:path'; import os from 'node:os';
 const a = process.argv.slice(2), opt = (k, d) => { const i = a.indexOf('--' + k); return i < 0 ? d : a[i + 1]; };
@@ -30,6 +31,7 @@ for (const s of steps) {
   let res = '';
   try {
     if (s.size) await size(s.size[0], s.size[1]);
+    if (s.media) await send('Emulation.setEmulatedMedia', { features: s.media });
     if (s.reload) await go(s.url || url);
     if (s.eval) { const r = await send('Runtime.evaluate', { expression: `(async()=>{${s.eval}})()`, awaitPromise: true, returnByValue: true, userGesture: true }); res = r.exceptionDetails ? 'ERROR ' + (r.exceptionDetails.exception?.description || r.exceptionDetails.text) : JSON.stringify(r.result.value ?? null); }
     await zz(s.wait ?? 600);

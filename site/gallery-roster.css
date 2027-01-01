@@ -22,6 +22,7 @@ small.rs-el, .rs-skill > .rs-el { background: none; }
 .card.r4 { --rar: var(--g-r4); --frame-img: url(assets/card-frames/platinum.webp); }
 .card.r5 { --rar: var(--g-r5); --frame-img: url(assets/card-frames/diamond.webp); }
 .card > .mk { display: none; }
+.card > .mv { display: none; } /* the mark of a moving card: only the party picker shows it (gallery-adventure.css) */
 #app :is(.reveal, .adventure-grid) .card {
   position: relative; display: block; isolation: isolate; box-sizing: border-box; width: 100%; height: 100%; min-width: 0; min-height: 0;
   aspect-ratio: auto; margin: 0; padding: 0; overflow: hidden; text-align: left; color: var(--g-ink);
@@ -129,7 +130,7 @@ small.rs-el, .rs-skill > .rs-el { background: none; }
 .rs-stage > .rs-art { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
 #app .rs-stage > .rs-art:active { translate: none; filter: none; }
 .rs-art > .rs-im { position: absolute; inset: 0; background: center top / cover no-repeat; }
-.rs-art > .adv-media { object-position: center top; }
+.rs-art > .adv-media { object-position: center var(--fy, top); } /* --fy: the card's "focus" (ui.js bigMedia) */
 .rs-stage.off :is(.rs-im, .rs-live) { filter: grayscale(1) brightness(.42) contrast(1.1); }
 .rs-live { position: absolute; inset: 0; background: radial-gradient(ellipse 65% 24% at 50% 82%, color-mix(in srgb, var(--rar) 32%, transparent), transparent 72%), linear-gradient(rgba(6, 9, 18, .55), rgba(6, 9, 18, .84)), var(--art) center top / cover no-repeat; touch-action: none; }
 .rs-live > canvas.fig { position: absolute; inset: 0; display: block; width: 100%; height: calc(100% - 56px); }
@@ -221,6 +222,7 @@ small.rs-el, .rs-skill > .rs-el { background: none; }
 .rs-paper dl > div { display: grid; grid-template-columns: 34px minmax(0, 1fr); align-items: center; min-height: 23px; border-bottom: 1px solid var(--g-line); }
 .rs-paper dt { color: var(--pen-2); }
 .rs-paper dd { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rs-line { margin: 6px 0 0; line-height: 1.35; word-break: keep-all; color: var(--pen); }
 .rs-psk { display: flex; align-items: center; gap: 8px; min-height: 28px; line-height: 1.3; word-break: keep-all; }
 .rs-psk > b { flex: none; color: var(--g-gold-hi); }
 .rs-psk > span { flex: none; display: grid; place-items: center; width: 26px; height: 26px; background: var(--g-bg); border: 1px solid var(--g-gold-dim); color: var(--g-gold-hi); }

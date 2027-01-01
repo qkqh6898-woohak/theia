@@ -1,0 +1,76 @@
+[
+ {
+  "name": "l0",
+  "shot": false,
+  "wait": 200,
+  "eval": "window.z=ms=>new Promise(r=>setTimeout(r,ms)); window.q=s=>document.querySelector(s); window.qa=s=>[...document.querySelectorAll(s)];window.IDS=[\"asset_sky_0101_0001\", \"asset_sky_0101_0005\", \"asset_sky_0101_0009\", \"asset_sky_0101_0011\", \"asset_sky_0101_0013\", \"asset_sky_0101_0016\"]; window.vid=()=>q('.rs-art > video.adv-media');window.plays=async v=>{ if(!v) return 'no video'; for(let i=0;i<60&&(v.readyState<3||v.paused||v.currentTime===0);i++) await z(100); const a=v.currentTime; await z(450); const b=v.currentTime; return (v.paused?'PAUSED ':'')+(b!==a?'moving':'STILL')+' '+v.videoWidth+'x'+v.videoHeight+' '+(v.loop?'loop':'ONCE')+' '+(v.muted?'muted':'SOUND'); };window.fits=()=>{ const out=[]; const W=View.W,H=View.H; for(const e of qa('#modal .rs-plate h2, #modal .rs-chips, #modal .rs-side, #modal .rs-side *, #modal #x, #modal #report, #modal .rs-paper, #modal .rs-photos .ph')){ const r=View.box(e); if(!r.width) continue; if(r.left<-1||r.top<-1||r.right>W+1||r.bottom>H+1) out.push('OUT '+(e.id||e.className||e.tagName)+' '+[r.left,r.top,r.right,r.bottom].map(Math.round)); } const h=q('#modal .rs-plate h2'); if(h&&h.scrollWidth>h.clientWidth+1) out.push('NAME CUT'); return out.length?out.join('; '):'fits'; };Shell.S.gold=99999; Shell.S.cleared=7; Shell.save(); return Shell.ver+' stage '+Math.round(View.W)+'x'+Math.round(View.H)+' rot '+View.rot"
+ },
+ {
+  "name": "l1-collection",
+  "wait": 1300,
+  "eval": "q('#nav [data-v=map]').click(); await z(400); q('#adventure-cards').click(); await z(700); q('[data-adv-mode=detail]').click(); await z(300);const all=qa('[data-adventure-card]').length, marks=qa('[data-adventure-card] .mv').filter(e=>getComputedStyle(e).display!=='none').length;const s=q('.adv-roster-search'); s.value='움직'; s.oninput(); await z(500);const shown=qa('[data-adventure-card]'); const bad=[]; for(const b of shown){ const m=b.querySelector('.mv'), r=b.querySelector('.rr'); if(!m) {bad.push('no mark '+b.dataset.adventureCard); continue;} const a=m.getBoundingClientRect(), c=r.getBoundingClientRect(), e=b.querySelector('.el').getBoundingClientRect(), f=b.querySelector('.ft').getBoundingClientRect(); const hit=(x,y)=>!(x.right<=y.left||y.right<=x.left||x.bottom<=y.top||y.bottom<=x.top); if(hit(a,c)||hit(a,e)) bad.push('mark overlaps '+b.dataset.adventureCard); const im=b.querySelector('img'); if(!im||!im.naturalWidth) bad.push('no picture '+b.dataset.adventureCard); }return 'cards '+all+', marks '+marks+', found by the word '+shown.length+': '+shown.map(b=>b.dataset.adventureCard.slice(-4)+' '+b.querySelector('.rr').textContent+' '+b.getAttribute('aria-label')).join(' | ')+' // '+(bad.join('; ')||'tiles ok')+' // all six '+IDS.every(i=>shown.some(b=>b.dataset.adventureCard===i))"
+ },
+ {
+  "name": "l2-detail",
+  "wait": 900,
+  "eval": "q('[data-adventure-card=\"'+IDS[0]+'\"]').click(); await z(500); const v=vid(); const p=await plays(v);return p+' / '+v.getAttribute('src')+' poster '+v.getAttribute('poster')+' / looks at '+getComputedStyle(v).objectPosition+' '+getComputedStyle(v).objectFit+' / '+q('.rs-plate h2').textContent+' '+q('.rs-chips').innerText.replace(/\\s+/g,' ')+' / '+fits()"
+ },
+ {
+  "name": "l3-levelup",
+  "wait": 500,
+  "eval": "const v=vid(), t=v.currentTime, lv=Shell.S.cards[IDS[0]].lv; q('#lv').click(); await z(350); const w=vid();return 'same video '+(w===v)+', '+(w.paused?'PAUSED':'playing')+', level '+lv+' -> '+Shell.S.cards[IDS[0]].lv+', '+await plays(w)"
+ },
+ {
+  "name": "l4-zoom",
+  "wait": 900,
+  "eval": "q('#zoom').click(); await z(400); const v=q('#modal .full video'); const p=await plays(v); const r=View.box(v), s=getComputedStyle(v);return p+' / '+s.objectFit+' in '+Math.round(r.width)+'x'+Math.round(r.height)+' / the detail loop behind '+(vid()?(vid().paused?'paused':'playing'):'gone')"
+ },
+ {
+  "name": "l5-report",
+  "wait": 900,
+  "eval": "q('#modal .full').click(); await z(250); q('#report').click(); await z(500); const l=q('.rs-line'), pa=q('.rs-paper');return (l?l.textContent:'NO LINE')+' / paper scrolls '+(pa.scrollHeight>pa.clientHeight+1)+' / '+fits()"
+ },
+ {
+  "name": "l6-all",
+  "wait": 400,
+  "shot": false,
+  "eval": "q('#x').click(); await z(300); const out=[]; for(const id of IDS){ q('#x').click(); await z(350); const b=q('[data-adventure-card=\"'+id+'\"]'); if(!b){out.push(id+' NOT IN LIST'); continue;} b.click(); await z(450); const v=vid(); out.push(id.slice(-4)+' '+q('.rs-plate h2').textContent+': '+await plays(v)+', looks at '+(v?getComputedStyle(v).objectPosition:'-')+', '+fits()); }return out.join(' | ')"
+ },
+ {
+  "name": "l7-wide",
+  "wait": 900,
+  "eval": "const v=vid(); const r=View.box(v); return q('.rs-plate h2').textContent+' '+Math.round(r.width)+'x'+Math.round(r.height)+' '+getComputedStyle(v).objectFit+' '+await plays(v)"
+ },
+ {
+  "name": "l8-wide-zoom",
+  "wait": 900,
+  "eval": "q('#zoom').click(); await z(400); const v=q('#modal .full video'); const r=View.box(v);return await plays(v)+' '+getComputedStyle(v).objectFit+' in '+Math.round(r.width)+'x'+Math.round(r.height)+' '+v.getAttribute('src')+' poster '+v.getAttribute('poster')"
+ },
+ {
+  "name": "l9-reduced",
+  "wait": 900,
+  "media": [
+   {
+    "name": "prefers-reduced-motion",
+    "value": "reduce"
+   }
+  ],
+  "eval": "const w=q('#modal .full .adv-media'); q('#modal .full').click(); await z(250); q('#zoom').click(); await z(350); const ws=q('#modal .full .adv-media'); const wide=ws.tagName+' '+ws.getAttribute('src')+' '+ws.naturalWidth+'x'+ws.naturalHeight; q('#modal .full').click(); await z(200);q('#x').click(); await z(350); q('[data-adventure-card=\"'+IDS[1]+'\"]').click(); await z(600); const m=q('.rs-art > .adv-media');const a=m.tagName+' '+m.getAttribute('src'); q('#zoom').click(); await z(300); const f=q('#modal .full .adv-media'); const b=f.tagName; q('#modal .full').click(); await z(200);return 'reduced motion '+matchMedia('(prefers-reduced-motion: reduce)').matches+': whole picture '+wide+', detail '+a+', zoom '+b+', videos on the page '+qa('#modal video').length"
+ },
+ {
+  "name": "l10-fight",
+  "wait": 600,
+  "media": [],
+  "eval": "q('#x').click(); await z(300); q('.adventure-collection-close').click(); await z(300); Shell.S.adventureTeam=IDS.slice(0,5); Shell.S.cleared=2; Shell.save(); q('#nav [data-v=map]').click(); await z(400); q('#go').click(); await z(3200);const u=qa('#fight .unit'); return 'units '+u.length+', moving faces '+qa('#fight .unit img').filter(i=>/-idle\\.webp$/.test(i.currentSrc||i.src)&&i.naturalWidth).length+', figures '+qa('#fight .ally').map(a=>a.className.replace('ally ','')).join(',')+', videos in the fight '+qa('#fight video').length"
+ },
+ {
+  "name": "l11-cut",
+  "wait": 0,
+  "eval": "for(let i=0;i<300&&!q('.unit.rdy[aria-disabled=false]');i++) await z(50); q('.unit.rdy')?.click(); for(let i=0;i<60&&!q('.adv-cut');i++) await z(20); const m=q('.adv-cut-art .adv-media'); return m?m.tagName+' '+m.getAttribute('src')+' '+q('.adv-cut').getAttribute('aria-label'):'no cut-in'"
+ },
+ {
+  "name": "l12-result",
+  "wait": 1200,
+  "eval": "q('[data-speed=\"3\"]')?.click(); if(q('#adv-automatic')?.getAttribute('aria-pressed')!=='true') q('#adv-automatic')?.click(); for(let i=0;i<1200&&!q('.adv-result');i++) await z(100); const h=q('.adv-hero .adv-media'); if(!h) return 'no featured card: '+(q('.adv-result')?.innerText||'no result').slice(0,80);const r=View.box(q('.adv-hero')); return q('.adv-hero figcaption').innerText.replace(/\\s+/g,' ')+': '+h.tagName+' '+(h.tagName==='VIDEO'?await plays(h):h.getAttribute('src'))+' looks at '+getComputedStyle(h).objectPosition+' box '+[r.left,r.top,r.right,r.bottom].map(Math.round)+' of '+Math.round(View.W)+'x'+Math.round(View.H)"
+ }
+]

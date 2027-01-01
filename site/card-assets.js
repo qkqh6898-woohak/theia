@@ -2549,5 +2549,106 @@ window.TheiaCardAssets = [
       "wind"
     ],
     "hd": "assets/custom-cards-hd/asset_portrait_1701.webp"
+  },
+  {
+    "id": "asset_sky_0101_0001",
+    "name": "하늘고래 기수 갈레네",
+    "art": "assets/custom-cards/asset_sky_0101_0001.webp",
+    "tags": [
+      "하늘기수",
+      "하늘고래",
+      "rider",
+      "shield",
+      "wind"
+    ],
+    "motion": "assets/custom-cards/asset_sky_0101_0001-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_sky_0101_0001.webp",
+    "loop": "assets/custom-cards-loop/asset_sky_0101_0001.mp4",
+    "focus": 25,
+    "line": "벚꽃 마을 하늘길을 아기 하늘고래와 함께 누비는 기수."
+  },
+  {
+    "id": "asset_sky_0101_0005",
+    "name": "별빛 검사 조랴",
+    "art": "assets/custom-cards/asset_sky_0101_0005.webp",
+    "tags": [
+      "별의 검사",
+      "용족",
+      "swordswoman",
+      "blade",
+      "light"
+    ],
+    "motion": "assets/custom-cards/asset_sky_0101_0005-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_sky_0101_0005.webp",
+    "loop": "assets/custom-cards-loop/asset_sky_0101_0005.mp4",
+    "line": "새벽별이 뜨면 꽃정원 분수 앞에서 검을 뽑는 용족 검사."
+  },
+  {
+    "id": "asset_sky_0101_0009",
+    "name": "노을 정령사 헤스페라",
+    "art": "assets/custom-cards/asset_sky_0101_0009.webp",
+    "tags": [
+      "정령술사",
+      "노을",
+      "spirit",
+      "magic",
+      "fire"
+    ],
+    "motion": "assets/custom-cards/asset_sky_0101_0009-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_sky_0101_0009.webp",
+    "loop": "assets/custom-cards-loop/asset_sky_0101_0009.mp4",
+    "line": "노을 진 구름바다에서 수정을 깨워 길을 밝히는 정령술사."
+  },
+  {
+    "id": "asset_sky_0101_0011",
+    "name": "구름 항해사 에우도라",
+    "art": "assets/custom-cards/asset_sky_0101_0011.webp",
+    "tags": [
+      "항해사",
+      "구름섬",
+      "navigator",
+      "marksman",
+      "water"
+    ],
+    "motion": "assets/custom-cards/asset_sky_0101_0011-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_sky_0101_0011.webp",
+    "loop": "assets/custom-cards-loop/asset_sky_0101_0011.mp4",
+    "focus": 8,
+    "line": "떠 있는 섬 사이 항로를 새끼 용과 함께 그려 가는 항해사."
+  },
+  {
+    "id": "asset_sky_0101_0013",
+    "name": "꽃밭 기계공 클로리스",
+    "art": "assets/custom-cards/asset_sky_0101_0013.webp",
+    "tags": [
+      "기계공",
+      "별의 아이",
+      "mechanic",
+      "heal",
+      "light"
+    ],
+    "motion": "assets/custom-cards/asset_sky_0101_0013-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_sky_0101_0013.webp",
+    "loop": "assets/custom-cards-loop/asset_sky_0101_0013.mp4",
+    "line": "꽃밭 공방에서 고장 난 것은 무엇이든 고쳐 내는 기계공."
+  },
+  {
+    "id": "asset_sky_0101_0016",
+    "name": "바람 마법사 네펠레",
+    "art": "assets/custom-cards/asset_sky_0101_0016.webp",
+    "tags": [
+      "마법사",
+      "풍차 마을",
+      "witch",
+      "magic",
+      "wind"
+    ],
+    "motion": "assets/custom-cards/asset_sky_0101_0016-idle.webp",
+    "hd": "assets/custom-cards-hd/asset_sky_0101_0016.webp",
+    "loop": "assets/custom-cards-loop/asset_sky_0101_0016.mp4",
+    "wide": "assets/custom-cards-hd/asset_sky_0101_0016-wide.webp",
+    "wideLoop": "assets/custom-cards-loop/asset_sky_0101_0016-wide.mp4",
+    "focus": 30,
+    "line": "절벽 풍차 마을 부두에서 바닷바람을 지팡이에 감는 마법사."
   }
 ];

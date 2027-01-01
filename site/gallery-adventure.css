@@ -185,6 +185,7 @@
 #app #modal .adventure-squad .adventure-knight .rr { inset: 4px 4px auto auto; padding: 2px 4px; border: 0; border-radius: 2px; background: rgba(6, 9, 18, .82); color: var(--rank); box-shadow: none; text-shadow: none; font: 700 11px/1.1 var(--g-sans); }
 #app #modal .adventure-squad .adventure-knight .el { inset: 4px auto auto 4px; }
 #app #modal .adventure-squad .adventure-knight .tag { z-index: 4; inset: 4px auto auto 4px; display: grid; place-items: center; width: 22px; height: 22px; background: var(--g-gold); color: #161006; font: 700 13px/1 var(--g-sans); text-shadow: none; }
+#app #modal .adventure-squad .adventure-knight .mv { position: absolute; z-index: 4; inset: 23px 4px auto auto; display: grid; place-items: center; width: 16px; height: 16px; background: rgba(16, 25, 50, .84); color: var(--g-gold-hi); } /* under the rank: this card's picture moves in the large views */
 #app #modal .adventure-squad .adventure-knight[aria-pressed="true"] { border-color: var(--g-gold-hi); outline: 0; }
 #app #modal .adventure-squad .adventure-knight[aria-pressed="true"] .el { display: none; }
 #app #modal .adventure-squad .adventure-knight:focus-visible { outline: 2px solid var(--g-gold-hi); outline-offset: 2px; }

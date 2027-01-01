@@ -1,7 +1,7 @@
 // Screens, animation, saving. Rules live in core.js.
 {
   const C = Core, $ = s => document.querySelector(s), view = $('#view'), modal = $('#modal'), fight = $('#fight');
-  const KEY = 'starlight-knights-v1', VER = '2.19.0';
+  const KEY = 'starlight-knights-v1', VER = '2.20.0';
   let S, tab = 'home', B = null, timer = 0, busy = false, picking = [], prefs = { snd: 1, speed: 1, auto: 1, advAuto: 0, vAll: .8, vFx: .8, vBgm: .7 };
   const art = (id, evo) => `assets/cards/${id}${evo || NEWART[id] ? 2 : 1}.webp`;
   const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -23,9 +23,16 @@
   }
   // The big views (detail stage, zoom, skill cut-in, result). The bundled idle loops are 144 px wide, far too soft there, so a
   // bundled card shows its large still, or the 384 px one when it has none. A forged card keeps its own picture or motion.
-  function bigMedia(c) {
-    const large = mediaUrl(c.hd);
-    if (large) return `<img class="adv-media" src="${escapeHtml(large)}" data-small="${escapeHtml(mediaUrl(c.art))}" data-k="4" alt="" draggable="false">`;
+  // A moving card (2.20.0, "loop" in card-assets.js) plays its loop there over the large still; the still alone is shown with
+  // reduced motion, in the short skill cut-in (still = true) and when the video does not arrive (the poster stays).
+  // "focus" is the height the wide views look at (0 top to 100 bottom) when the face is not near the top of the picture.
+  // A landscape picture is cut to the card's shape everywhere but in the full-screen view (whole = true), which shows all
+  // of it ("wide" and "wideLoop").
+  function bigMedia(c, still, whole) {
+    const all = whole && mediaUrl(c.wide), large = all || mediaUrl(c.hd), loop = !still && !FX.reduced && mediaUrl(all ? c.wideLoop : c.loop);
+    const look = Number.isFinite(c.focus) ? ` style="--fy:${Math.min(100, Math.max(0, c.focus))}%"` : '';
+    if (loop) return `<video class="adv-media" src="${escapeHtml(loop)}" poster="${escapeHtml(large || mediaUrl(c.art))}"${look} aria-hidden="true" muted autoplay loop playsinline disablepictureinpicture disableremoteplayback preload="auto"></video>`;
+    if (large) return `<img class="adv-media" src="${escapeHtml(large)}" data-small="${escapeHtml(mediaUrl(c.art))}" data-k="4"${look} alt="" draggable="false">`;
     return cardMedia(c, !/-idle\.webp$/.test(c.motion || ''), false);
   }
   document.addEventListener('error', e => { // a large still that does not load gives way to the small one at once (data-k="4": no retries by index.html)
@@ -85,6 +92,7 @@
   }
   let tt; function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 1900); }
 
+  const MOVING = '<span class="mv" aria-hidden="true"><svg viewBox="0 0 10 10" width="8" height="8" focusable="false"><path fill="currentColor" d="M2.5 1.2 8.8 5 2.5 8.8z"/></svg></span>'; // the mark of a card whose picture moves
   function card(id, o, opt = {}) {
     const c = C.BY[id], evo = opt.evo ?? (o ? o.evo : 0), owned = !!o || opt.show;
     const crop = opt.crop ?? (opt.cls === 'face' ? [1.7, 4 / 3] : null);
@@ -92,7 +100,7 @@
     const image = c.adventure
       ? `<span class="im adv-custom-art">${cardMedia(c, opt.animate, opt.lazy)}</span>`
       : `<span class="im" style="background-image:url(${art(id, evo)});${framing}"></span>`;
-    return `<${opt.tag || 'button'} class="card r${c.r} ${opt.cls || ''} ${owned ? '' : 'off'}" ${opt.attr || ''} aria-label="${escapeHtml(opt.label || c.name)}">${image}<span class="el ${c.el}">${ico('t-' + c.el)}</span><span class="rr">${C.RN[c.r]}</span>${opt.cost ? `<span class="cost">${X.U[id].cost}</span>` : ''}${opt.mark && o && (o.evo || o.copies) ? `<span class="mk ${o.evo ? 'evo' : ''}">${o.evo ? '★' + (o.plus ? '+' + o.plus : '') : '×' + o.copies}</span>` : ''}${opt.tagText ? `<span class="tag">${escapeHtml(opt.tagText)}</span>` : ''}<span class="ft">${owned ? escapeHtml(c.name) : opt.mark ? `${escapeHtml(c.name)}<span><i>미보유</i></span>` : '미보유'}${o && !opt.plain ? `<span><i>Lv ${o.lv}</i><i>${o.evo ? '진화' + (o.plus ? ' +' + o.plus : '') : o.copies ? '중복 ' + o.copies + '장' : ''}</i></span>` : ''}</span></${opt.tag || 'button'}>`;
+    return `<${opt.tag || 'button'} class="card r${c.r} ${opt.cls || ''} ${owned ? '' : 'off'}" ${opt.attr || ''} aria-label="${escapeHtml(opt.label || c.name)}">${image}<span class="el ${c.el}">${ico('t-' + c.el)}</span><span class="rr">${C.RN[c.r]}</span>${c.loop ? MOVING : ''}${opt.cost ? `<span class="cost">${X.U[id].cost}</span>` : ''}${opt.mark && o && (o.evo || o.copies) ? `<span class="mk ${o.evo ? 'evo' : ''}">${o.evo ? '★' + (o.plus ? '+' + o.plus : '') : '×' + o.copies}</span>` : ''}${opt.tagText ? `<span class="tag">${escapeHtml(opt.tagText)}</span>` : ''}<span class="ft">${owned ? escapeHtml(c.name) : opt.mark ? `${escapeHtml(c.name)}<span><i>미보유</i></span>` : '미보유'}${o && !opt.plain ? `<span><i>Lv ${o.lv}</i><i>${o.evo ? '진화' + (o.plus ? ' +' + o.plus : '') : o.copies ? '중복 ' + o.copies + '장' : ''}</i></span>` : ''}</span></${opt.tag || 'button'}>`;
   }
   const X = Chess, TIER = Object.fromEntries(Object.values(X.U).map(u => [u.id, u.r])), owned = () => C.CARDS.filter(c => S.cards[c.id]).length, pct = x => Math.round(x * 100) + '%';
   const oddsTable = () => `<table><thead><tr><th>레벨</th>${[1, 2, 3, 4, 5].map(c => `<th class="o${c}">${c}골드</th>`).join('')}</tr></thead><tbody>${[2, 3, 4, 5, 6, 7, 8, 9, 10].map(l => `<tr><th>${l}</th>${X.ODDS[l].map((q, i) => `<td class="o${i + 1}${q ? '' : ' nil'}">${pct(q)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -125,7 +133,7 @@
     const c = C.BY[id], q = s => root.querySelector(s), l = q('.live3'); if (l) Stage.figure(l, id);
     if (q('#zoom')) q('#zoom').onclick = () => {
       const f = document.createElement('div'), was = modal.hidden; f.className = 'full';
-      if (c.adventure) { f.classList.add('adv-full-art'); f.innerHTML = bigMedia(c); } else f.style.cssText = `position:absolute;inset:0;z-index:8;background-color:#0b0820;background-image:url(${art(id, evo)})`;
+      if (c.adventure) { f.classList.add('adv-full-art'); f.innerHTML = bigMedia(c, false, true); } else f.style.cssText = `position:absolute;inset:0;z-index:8;background-color:#0b0820;background-image:url(${art(id, evo)})`;
       f.onclick = () => { f.remove(); if (was) modal.hidden = true; }; modal.append(f); modal.hidden = false;
     };
     q('[data-rs-solid]')?.addEventListener('click', e => on.solid(+e.currentTarget.dataset.rsSolid));
@@ -150,7 +158,7 @@
     modal.hidden = false;
     modal.innerHTML = `<section class="rs rs-dossier" role="dialog" aria-label="${escapeHtml(c.name)} 분석 보고서"><div class="rs-photos ${o ? '' : 'off'}" aria-hidden="true"><figure class="ph main">${pic}</figure><figure class="ph sub">${c.adventure ? pic : `<span class="im" style="background-image:url(${art(id, evo)});${face}"></span>`}</figure></div>
       <article class="rs-paper g-scroll"><header><div><span class="g-micro">${knightNo(c)}</span><h2>분석 보고서</h2></div><b class="rs-stamp">${C.RN[c.r]}</b></header>
-      <h3>프로필</h3><dl>${info('등급', C.RN[c.r])}${info('이름', escapeHtml(c.name))}${info('속성', `${C.ELN[c.el]} · ${C.ELN[C.BEATS[c.el]]}에 강함`)}${info('칭호', escapeHtml(evo ? c.t2 : c.t1))}${info('비용', u ? `${u.cost}골드 · 총 ${X.POOL[TIER[id]]}장` : '-')}${info('역할', escapeHtml(traitsOf(c).join(' · ') || '모험 전용'))}</dl>
+      <h3>프로필</h3><dl>${info('등급', C.RN[c.r])}${info('이름', escapeHtml(c.name))}${info('속성', `${C.ELN[c.el]} · ${C.ELN[C.BEATS[c.el]]}에 강함`)}${info('칭호', escapeHtml(evo ? c.t2 : c.t1))}${info('비용', u ? `${u.cost}골드 · 총 ${X.POOL[TIER[id]]}장` : '-')}${info('역할', escapeHtml(traitsOf(c).join(' · ') || '모험 전용'))}</dl>${typeof c.line === 'string' && c.line ? `<p class="rs-line">${escapeHtml(c.line)}</p>` : ''}
       <h3>스킬</h3><p class="rs-psk"><span>${ico('t-' + c.el)}</span><b>${escapeHtml(c.sk)}</b>${escapeHtml(c.d)}</p>
       <h3>능력치</h3><table class="g-num"><thead><tr><th scope="col">항목</th><th scope="col">초기 Lv 1</th><th scope="col">${o ? `현재 Lv ${o.lv}` : '미보유'}</th><th scope="col">성장</th></tr></thead><tbody>${row('전투력', C.power(id, base), o ? C.power(id, o) : 0)}${row('공격력', a.atk, b?.atk)}${row('체력', a.hp, b?.hp)}</tbody></table></article>
       <button type="button" class="g-btn icon rs-x" id="x" aria-label="닫기">${ico('back')}</button></section>`;
@@ -445,14 +453,14 @@
       };
       function paint() {
         const squad = squadIds();
-        const displayed = roster().filter(c => !query || `${c.name} ${c.t1} ${C.ELN[c.el]} ${c.sk} ${C.RN[c.r]}`.toLocaleLowerCase('ko-KR').includes(query));
+        const displayed = roster().filter(c => !query || `${c.name} ${c.t1} ${C.ELN[c.el]} ${c.sk} ${C.RN[c.r]}${c.loop ? ' 움직이는 그림' : ''}`.toLocaleLowerCase('ko-KR').includes(query));
         const sections = [5, 4, 3, 2, 1].map(rank => {
           const group = displayed.filter(c => c.r === rank);
           if (!group.length) return '';
           const cards = group.map(c => card(c.id, S.cards[c.id], {
             cls: 'face adventure-knight', lazy: true,
             attr: `type="button" data-adventure-card="${c.id}" ${equipMode ? `aria-pressed="${squad.includes(c.id)}"` : ''}`,
-            label: `${c.name}, ${C.RN[rank]}, 레벨 ${S.cards[c.id].lv}`,
+            label: `${c.name}, ${C.RN[rank]}, 레벨 ${S.cards[c.id].lv}${c.loop ? ', 움직이는 그림' : ''}`,
             tagText: equipMode && squad.includes(c.id) ? squad.indexOf(c.id) + 1 : '',
           })).join('');
           return `<section class="adventure-rarity${group.length < 4 ? ' few' : ''}" data-rank="${rank}" style="--n:${group.length}"><h3><b>${C.RN[rank]}</b><small class="g-micro">${group.length}장</small></h3><div class="adventure-grid">${cards}</div></section>`;
@@ -552,7 +560,10 @@
   function detail(id, backToCollection) {
     const c = C.BY[id], o = S.cards[id]; let show = o ? o.evo : 0, solid = !c.adventure && Stage.solid(id) ? 1 : 0; modal.hidden = false;
     const draw = (focus = '#x') => {
+      const playing = modal.querySelector('.rs-art > video.adv-media'); // a redraw (a level up) keeps the loop running where it was
       modal.innerHTML = `<section class="rs rs-detail"><button class="g-btn icon rs-x" id="x" aria-label="${backToCollection ? '보유 기사로 돌아가기' : '닫기'}">${backToCollection ? ico('back') : '✕'}</button><div class="rs-center">${knightStage(c, o, show, solid)}</div><div class="info rs-side g-panel flat">${knightInfo(c, o, show)}</div></section>`;
+      const again = playing && modal.querySelector('.rs-art > video.adv-media');
+      if (again && again.getAttribute('src') === playing.getAttribute('src')) again.replaceWith(playing);
       $('#x').onclick = backToCollection || close;
       bindKnight(modal, id, show, { solid: v => { solid = v; draw('[data-rs-solid]'); }, show: v => { show = v; draw('#swap'); }, grown: sel => { if (sel === '#swap') show = 1; draw(sel); modal.querySelector('.g-stats')?.classList.add('grew'); }, report: () => dossier(id, () => draw('#report')) });
       if (backToCollection) (modal.querySelector(`${focus}:not(:disabled)`) || $('#x')).focus({ preventScroll: true });
@@ -697,7 +708,7 @@
     cut.dataset.element = unit.el;
     cut.dataset.visual = SKILL_VISUAL[c.k] || 'wave';
     cut.setAttribute('aria-label', `${c.name} · ${c.sk}`);
-    const portrait = c.adventure ? bigMedia(c)
+    const portrait = c.adventure ? bigMedia(c, true)
       : `<span class="adv-cut-still" style="background-image:url(${art(unit.id, unit.evo)});${faceCss(unit.id, unit.evo, 1.15, .2)}"></span>`;
     const custom = mediaMarkup(c.skillMotion, c.skillMotionType, { animate: true, once: true });
     cut.innerHTML = `<span class="adv-cut-art" aria-hidden="true">${portrait}</span>
